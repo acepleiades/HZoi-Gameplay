@@ -2,6 +2,7 @@ local WitnessTrace = require("WitnessTraceBridge")
 local Json = require("SceneZOIAddon.Json")
 local Localization = require("Localization")
 local M = {context = nil}
+local nativeInvitations = {HZoiGameplay_SelectVenue = true, HZoiGameplay_FindVenue = true}
 local notices = {
     picker_unavailable = "The partner picker could not open.",
     picker_busy = "Close the open picker before choosing a partner.",
@@ -31,6 +32,7 @@ local notices = {
     transport_timeout = "SceneZOI did not respond. Check that it is installed and enabled.",
     unsupported_venue = "SceneZOI could not find a supported bed or adjacent sofa seats here.",
     update_scenezoi = "Update SceneZOI to use HZoi Gameplay.",
+    walk_cancelled = "The walk to the venue was canceled.",
     walk_failed = "Both Zois need a clear path to the selected bed.",
 }
 
@@ -59,13 +61,16 @@ function M.on_lua_message(self, component, kind, content)
         if self.actor then WitnessTrace.reply(self.actor, content) end
         return
     end
-    if kind == "HZoiGameplay.PickerPaused" then
-        if isControlled(self.actor) then
-            inzoi.cli.execute("toast.show immediate=true message=" .. Json.encode(content))
+    if kind == "SceneZOI.InteractionBlocked" then
+        if nativeInvitations[content] and isControlled(self.actor) then
+            showNotice(notices.session_already_running)
         end
-    elseif kind == "HZoiGameplay.Notice" then
+        return
+    end
+    if kind == "HZoiGameplay.Notice" then
         -- The player can switch Zois while the notification is in transit.
-        if content == "arrival_privacy_denied" and not isControlled(self.actor) then return end
+        if (content == "arrival_privacy_denied" or content == "session_already_running")
+            and not isControlled(self.actor) then return end
         showNotice(notices[content] or notices.failed)
     end
 end

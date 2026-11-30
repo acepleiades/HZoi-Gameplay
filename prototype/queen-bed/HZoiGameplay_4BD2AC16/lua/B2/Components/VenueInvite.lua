@@ -35,7 +35,7 @@ local FEATURES = {
     "shared_interaction_menu",
 }
 local client, pollNpc
-local attempts, participants, romancePicks = {}, {}, {}
+local attempts, participants, invitationEntries = {}, {}, {}
 local OBSERVATION_INTERVAL = 8
 local INVITATION_AVAILABILITY_SECONDS = 10
 local VENUE_CHECK_INTERVAL = 1
@@ -49,7 +49,7 @@ local ARRIVAL_PRIVACY_RETRIES = 3
 local ARRIVAL_PRIVACY_REPLY_SECONDS = 2
 local subscriptions = {}
 local venueSerial, npcSerial = 0, 0
-local venueClick, beginAttempt, beginVenueSearch, guarded
+local beginAttempt, beginVenueSearch, guarded
 
 local function log(attempt, phase, details)
     details = details or {}
@@ -101,22 +101,48 @@ local function forRequest(requestId)
     return nonce and attempts[nonce]
 end
 
+local function currentEntry(actions, entry)
+    return tostring(actions:GetCurrentInteractionBagId()) == entry.bag
+        and (entry.queueId == nil or actions:GetCurrentInteractionQueueId() == entry.queueId)
+end
+
+local function finishEntry(entry)
+    if not entry or invitationEntries[entry.who] ~= entry then return end
+    invitationEntries[entry.who] = nil
+    local person = actor(entry.who)
+    if not person then return end
+    local actions = interaction(person)
+    if not currentEntry(actions, entry) then return end
+    local queueId = actions:GetCurrentInteractionQueueId()
+    local ok, finished = pcall(function()
+        local action = actions:GetCurrentAction(inzoi.EB1ActionType.Delay)
+        if not action then return false end
+        return action:TryFinish(inzoi.EB2InteractionFailReason.None) ~= false
+    end)
+    if (not ok or not finished) and currentEntry(actions, entry) then
+        actions:TryCancelInteraction(queueId, inzoi.EB1InteractionCancelReason.User,
+            "HZoi Gameplay finished preparing the invitation")
+    end
+end
+
 local function release(attempt)
     attempts[attempt.nonce] = nil
     if attempt.searchVenue then NpcVenue.release(attempt.nonce) end
     participants[attempt.initiator] = nil
     if attempt.partner then participants[attempt.partner] = nil end
+    finishEntry(attempt.entry)
+    attempt.entry = nil
 end
 
 local function notify(who, code)
     inzoi.message.send_to_client(entity(who), "HZoiGameplay.Notice", code)
 end
 
-local function queue(attempt, person, target, point, bag)
+local function queue(attempt, person, target, point, bag, insertFront)
     local playReason = inzoi.EB1InteractionPlayReason
     local reason = attempt.npc and playReason.Autonomy or playReason.User
     local result = interaction(person):AddInteractionQueueByParam(
-        target, point, bag, reason, false, false, "HZoiGameplay", true, false)
+        target, point, bag, reason, insertFront == true, false, "HZoiGameplay", true, false)
     return result == inzoi.EB1AddInteractionQueueResult.Success, result
 end
 
@@ -153,7 +179,7 @@ local function cancelDialogue(who, target, bags)
     if not ok then log(nil, "dialogue_cleanup_failed", {participant = who, reason = tostring(problem)}) end
 end
 
-local function fail(attempt, reason, notice, pickerMessage)
+local function fail(attempt, reason, notice)
     if not attempt then return end
     local record = attempt.encounter
     local incidents = record and record.witnessPolicy and record.witnessPolicy.incidents
@@ -187,10 +213,8 @@ local function fail(attempt, reason, notice, pickerMessage)
     elseif attempt.ground and notice == "walk_failed" then
         notice = "ground_walk_failed"
     end
-    if notice == "arrival_privacy_denied" then
+    if notice == "arrival_privacy_denied" or notice == "session_already_running" then
         if controlledId() == attempt.initiator then notify(attempt.initiator, notice) end
-    elseif notice == "game_paused" and type(pickerMessage) == "string" and not attempt.npc then
-        inzoi.message.send_to_client(entity(attempt.initiator), "HZoiGameplay.PickerPaused", pickerMessage)
     elseif not attempt.npc then
         notify(attempt.initiator, notice or "failed")
     end
@@ -280,7 +304,8 @@ end
 local function queueWalk(attempt, person, who, walk, bag)
     walk.bag = bag
     local spot = walk.point
-    local queued, reason = queue(attempt, person, entity(), spot, bag)
+    local queued, reason = queue(attempt, person, entity(), spot, bag,
+        not attempt.npc and who == attempt.initiator)
     if not queued then
         walk.bag = nil
         fail(attempt, "Native walk could not be queued for " .. who .. ": " .. tostring(reason), "walk_failed")
@@ -335,7 +360,7 @@ local function retryWalk(attempt)
     local initiator, partner = confirmPair(attempt)
     local person, otherPerson = actor(who), actor(otherId)
     if walk.userAction then
-        fail(attempt, "A player action superseded the walk for " .. who, "walk_failed")
+        fail(attempt, "A player action superseded the walk for " .. who, "walk_cancelled")
         return
     end
     local ready = queueReadyForRetry(person)
@@ -416,48 +441,68 @@ local function positiveId(value)
     return candidate and candidate:match("^[1-9]%d*$")
 end
 
-local function readVenueClick(person, eventTarget)
-    local actions = interaction(person)
-    local isCurrent = tostring(actions:GetCurrentInteractionBagId()) == SELECT_VENUE
-    local currentId = isCurrent and actions:GetCurrentInteractionQueueId()
-    local eventFurniture = positiveId(eventTarget)
-    if eventFurniture and not manager():FindGameObject(entity(eventFurniture)) then eventFurniture = nil end
-    -- interaction.started fires before the game assigns the current bag and
-    -- queue ID. The unique queued request still holds the original selection.
-    for _, row in ipairs(actions.InteractionQueue or {}) do
-        if tostring(row.InteractionBagId) == SELECT_VENUE and (not isCurrent or row.InteractionQueueId == currentId) then
-            local picked = id(row.PickedEntityId)
-            local furniture = positiveId(picked) or eventFurniture
-            if furniture then return furniture end
-            if tonumber(picked) and row.ImpactPoint then return nil, row.ImpactPoint end
-            break
-        end
-    end
-    if eventFurniture then return eventFurniture end
-    if isCurrent then
-        local picked = id(actions:GetCurrentInteractionPickedEntityId())
-        local furniture = positiveId(picked)
-        if furniture then return furniture end
-        if not tonumber(picked) then return end
-        local ok, action = pcall(actions.GetCurrentAction, actions, inzoi.EB1ActionType.Delay)
-        if ok and action then return nil, action.NonTargetLocation end
-    end
-end
-
-local function consumeVenueClick(who)
-    if not venueClick or venueClick.who ~= who then return end
-    if who ~= controlledId() then
-        venueClick = nil
-        return
-    end
+local function nativeEntry(who, bag, target, queueId)
     local person = actor(who)
     if not person then return end
-    local furniture, point = readVenueClick(person, venueClick.target)
-    if not furniture and not point then return end
-    venueClick = nil
-    venueSerial = venueSerial + 1
-    local nonce = ("venue-%d-%d"):format(os.time(), venueSerial)
-    beginAttempt(who, nonce, furniture, point and UE.FVector(point.X, point.Y, point.Z))
+    local actions = interaction(person)
+    -- During the native start callback, the request can still be in the queue.
+    for _, row in ipairs(actions.InteractionQueue or {}) do
+        if tostring(row.InteractionBagId) == bag and (queueId == nil or row.InteractionQueueId == queueId) then
+            local point = row.ImpactPoint
+            return {who = who, bag = bag, queueId = row.InteractionQueueId,
+                target = positiveId(row.PickedEntityId) or positiveId(target),
+                point = point and UE.FVector(point.X, point.Y, point.Z), reason = row.PlayReason}
+        end
+    end
+    return {who = who, bag = bag, queueId = queueId, target = positiveId(target)}
+end
+
+local function runEntry(entry)
+    if entry.dispatched then return end
+    local person = actor(entry.who)
+    if not person then return end
+    local actions = interaction(person)
+    if not currentEntry(actions, entry) then
+        entry.promotionChecks = (entry.promotionChecks or 0) + 1
+        if entry.reason == nil and entry.promotionChecks >= 2 then invitationEntries[entry.who] = nil end
+        return
+    end
+    entry.queueId = actions:GetCurrentInteractionQueueId()
+    -- Native start callbacks can precede promotion to the current interaction.
+    -- Read its reason only after both the bag and captured queue ID match.
+    if entry.reason == nil then entry.reason = actions:GetCurrentInteractionPlayReason() end
+    if entry.who ~= controlledId() and entry.reason ~= inzoi.EB1InteractionPlayReason.User then
+        if entry.reason ~= nil then invitationEntries[entry.who] = nil end
+        return
+    end
+    -- The native partner picker requires its owner to be controlled. Keep this
+    -- exact User action and venue while the player controls another Zoi.
+    if entry.bag == SELECT_VENUE and entry.who ~= controlledId() then return end
+    entry.dispatched = true
+    local who = entry.who
+    local target = entry.target or positiveId(actions:GetCurrentInteractionPickedEntityId())
+    if entry.bag == FIND_VENUE then
+        local started, notice = beginVenueSearch(who, target, false, nil, entry)
+        if started then return end
+        log(nil, "invitation_entry_denied", {initiator = who, target = target,
+            reason = notice or "failed", queue_id = entry.queueId})
+        if notice then notify(who, notice) end
+    elseif who == controlledId() then
+        local point = entry.point
+        if not target and not point then
+            local action = actions:GetCurrentAction(inzoi.EB1ActionType.Delay)
+            point = action and action.NonTargetLocation
+        end
+        if target or point then
+            venueSerial = venueSerial + 1
+            local nonce = ("venue-%d-%d"):format(os.time(), venueSerial)
+            if beginAttempt(who, nonce, target, not target and UE.FVector(point.X, point.Y, point.Z) or nil,
+                entry) then return end
+        else
+            notify(who, "ground_click_missing")
+        end
+    end
+    finishEntry(entry)
 end
 
 local function deliverRelationship(attempt, name, ...)
@@ -630,24 +675,25 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
         local walk = attempt.walks[who]
         if not walk then return end
         if kind == "started" and bag ~= WALK and bag ~= WALK_RETRY then
-            local reason = event.play_reason or event.reason
-            if tostring(reason) == "User" or (reason ~= nil and reason == inzoi.EB1InteractionPlayReason.User) then
+            local playReason = event.play_reason or event.reason
+            if tostring(playReason) == "User" or (playReason ~= nil and playReason == inzoi.EB1InteractionPlayReason.User) then
                 walk.userAction = bag
             end
         end
         if walk.finished then return end
-        if walk.retryPending and kind == "canceled" and cancelReason(event.reason, "User") then
-            fail(attempt, "Walk retry canceled by the player for " .. who, "walk_failed")
+        local matchesWalk = bag == walk.bag or (walk.retryPending and bag == WALK)
+        if matchesWalk and kind == "canceled" and cancelReason(reason, "User") then
+            fail(attempt, "Walk canceled by the player for " .. who, "walk_cancelled")
         elseif bag == walk.bag then
             if kind == "finished" then
                 walk.finished = true
             elseif bag == WALK and kind == "canceled"
-                and (cancelReason(event.reason, "CharacterOverlap") or cancelReason(event.reason, "FailedMoveOver")) then
+                and (cancelReason(reason, "CharacterOverlap") or cancelReason(reason, "FailedMoveOver")) then
                 walk.bag, walk.retryPending = nil, true
                 walk.hadOverlap = true
-                log(attempt, "walk_retry_waiting", {participant = who, reason = tostring(event.reason)})
+                log(attempt, "walk_retry_waiting", {participant = who, reason = tostring(reason)})
             elseif kind ~= "started" then
-                fail(attempt, "Walk " .. kind .. " for " .. who .. ": " .. tostring(event.reason), "walk_failed")
+                fail(attempt, "Walk " .. kind .. " for " .. who .. ": " .. tostring(reason), "walk_failed")
             end
         end
     end
@@ -656,36 +702,27 @@ end
 local function onNativeEvent(kind, event)
     local who, target = id(event.entity_id), id(event.target_entity_id)
     local bag = tostring(event.interaction_bag_id)
-    if bag == FIND_VENUE then
+    if bag == SELECT_VENUE or bag == FIND_VENUE then
         if not who then return end
+        local entry = invitationEntries[who]
         if kind == "started" then
-            local person = actor(who)
-            local actions = person and interaction(person)
-            local queued = actions and startingQueueEntry(actions, FIND_VENUE)
-            if who == controlledId() or (queued and queued.PlayReason == inzoi.EB1InteractionPlayReason.User) then
-                romancePicks[who] = {partner = queued and positiveId(id(queued.PickedEntityId)) or positiveId(target)}
+            if entry then return end
+            entry = nativeEntry(who, bag, target, event.interaction_queue_id)
+            if entry then invitationEntries[who] = entry end
+        elseif entry and entry.bag == bag
+            and (event.interaction_queue_id == nil or entry.queueId == nil
+                or event.interaction_queue_id == entry.queueId) then
+            invitationEntries[who] = nil
+            if entry.attempt then
+                local reason = event.reason or event.Reason
+                local userCanceled = kind == "canceled" and cancelReason(reason, "User")
+                if userCanceled then
+                    release(entry.attempt)
+                    log(entry.attempt, "invitation_preparation_cancelled")
+                else
+                    guarded(entry.attempt, fail, "The queued invitation " .. kind, "queue_failed")
+                end
             end
-        else
-            local pick = romancePicks[who]
-            romancePicks[who] = nil
-            if kind == "finished" and pick then
-                local partner = pick.partner or positiveId(target)
-                local started, notice = beginVenueSearch(who, partner)
-                if not started and notice and who == controlledId() then notify(who, notice) end
-            end
-        end
-        return
-    end
-    if bag == SELECT_VENUE then
-        if kind == "started" and who == controlledId() then
-            venueClick = {who = who, target = target, deadline = os.time() + 2}
-        elseif kind == "failed" or kind == "canceled" then
-            if venueClick and venueClick.who == who then venueClick = nil end
-            return
-        end
-        if venueClick and venueClick.who == who then
-            if not positiveId(venueClick.target) then venueClick.target = target end
-            pcall(consumeVenueClick, who)
         end
         return
     end
@@ -743,7 +780,6 @@ local function inGameplayGroup(person)
 end
 
 local pickerFailureNotices = {
-    game_paused = true,
     initiator_not_controlled = true,
     partner_ineligible = true,
     picker_busy = true,
@@ -761,9 +797,24 @@ local function pickerFailureNotice(attempt, code)
     return "picker_unavailable"
 end
 
+local function waitForResume(attempt, resume)
+    attempt.phase, attempt.resume = "awaiting_resume", resume
+    log(attempt, "waiting_for_game_to_resume")
+end
+
+local function waitForControl(attempt, resume)
+    attempt.phase, attempt.resume = "awaiting_control", resume
+    attempt.controlWaitStarted = attempt.controlWaitStarted or os.time()
+    log(attempt, "waiting_for_initiator_control")
+end
+
 local function openPicker(attempt)
     if controlledId() ~= attempt.initiator then
-        release(attempt)
+        waitForControl(attempt, openPicker)
+        return
+    end
+    if not Initiative.isSimulationRunning() then
+        waitForResume(attempt, openPicker)
         return
     end
     local owner = actor(attempt.initiator)
@@ -789,7 +840,10 @@ local function openPicker(attempt)
         return
     end
     attempt.phase, attempt.deadline = "picking", os.time() + PICKER_TIMEOUT_SECONDS
-    request(attempt, "picker", "open_partner_picker", {candidate_ids = candidates})
+    attempt.pickerCount = (attempt.pickerCount or 0) + 1
+    attempt.pickerControlChanged = nil
+    attempt.pickerStep = attempt.pickerCount == 1 and "picker" or "picker-" .. attempt.pickerCount
+    request(attempt, attempt.pickerStep, "open_partner_picker", {candidate_ids = candidates})
 end
 
 local function recoverDisplacedZoi(attempt, who, walk, other, initiator, partner)
@@ -1054,7 +1108,13 @@ local function queueInvitation(attempt, initiator, partner)
         fail(attempt, "The pair no longer meets the native invitation rules", "not_eligible")
         return
     end
-    local queued, reason = queue(attempt, initiator, partner:GetEntityId(), partner:GetLocation(), INVITE)
+    local entry = attempt.entry
+    if entry and not currentEntry(interaction(initiator), entry) then
+        fail(attempt, "The queued invitation is no longer current", "queue_failed")
+        return
+    end
+    local queued, reason = queue(attempt, initiator, partner:GetEntityId(), partner:GetLocation(), INVITE,
+        entry ~= nil)
     if not queued then
         local denied = reason == inzoi.EB1AddInteractionQueueResult.EnqueueConditionCheckFail
         fail(attempt, "Invitation enqueue failed: " .. tostring(reason), denied and "not_eligible" or "queue_failed")
@@ -1062,9 +1122,15 @@ local function queueInvitation(attempt, initiator, partner)
     end
     attempt.invitationQueued = true
     log(attempt, attempt.conversationRetried and "invitation_requeued" or "invitation_queued")
+    attempt.entry = nil
+    finishEntry(entry)
 end
 
 local function ask(attempt, initiator, partner, result)
+    if attempt.entry and not Initiative.isSimulationRunning() then
+        waitForResume(attempt, function(active) ask(active, initiator, partner, result) end)
+        return
+    end
     if attempt.ground then
         -- Keep the preflight's scene and roles so the same Zoi anchors playback
         -- at the clicked or explicitly selected location.
@@ -1222,6 +1288,38 @@ local function onArrivalPrivacy(attempt, reply, who)
     startAfterPrivacy(attempt, witnesses)
 end
 
+local function continueEntry(attempt)
+    if not attempt.npc and not Initiative.isSimulationRunning() then
+        waitForResume(attempt, continueEntry)
+        return
+    end
+    if attempt.searchVenue then
+        discoverVenue(attempt, "venues", {attempt.initiator, attempt.partner})
+    elseif attempt.ground then
+        openPicker(attempt)
+    else
+        discoverVenue(attempt, "venue")
+    end
+end
+
+local function checkSessionMembership(attempt, sessions)
+    local partnerBusy = false
+    for _, session in ipairs(sessions) do
+        for _, participant in ipairs(session.participants or {}) do
+            if participant.id == attempt.initiator then
+                fail(attempt, "The initiating Zoi is already in a SceneZOI session", "session_already_running")
+                return
+            end
+            if participant.id == attempt.partner then partnerBusy = true end
+        end
+    end
+    if partnerBusy then
+        fail(attempt, "The selected partner is already in a SceneZOI session", "participant_busy")
+    else
+        continueEntry(attempt)
+    end
+end
+
 local function onResponse(attempt, reply)
     local prefix = "encounter." .. attempt.nonce .. "."
     if reply.request_id:sub(1, #prefix) ~= prefix then return end
@@ -1243,11 +1341,22 @@ local function onResponse(attempt, reply)
         if attempt.phase == "starting" then attempt.nextObservation = os.time() end
         return
     end
+    local isPicker = step:match("^picker") ~= nil
+    if isPicker and (attempt.phase ~= "picking" or step ~= attempt.pickerStep) then return end
+    if isPicker and not reply.ok and reply.code == "game_paused" then
+        waitForResume(attempt, openPicker)
+        return
+    end
+    if isPicker and not reply.ok and (reply.code == "initiator_not_controlled"
+        or reply.code == "picker_unavailable"
+            and (attempt.pickerControlChanged or controlledId() ~= attempt.initiator)) then
+        waitForControl(attempt, openPicker)
+        return
+    end
     if not reply.ok then
-        local pickerMessage = step == "picker" and reply.code == "game_paused" and reply.message
-        local notice = step == "picker" and pickerFailureNotice(attempt, reply.code) or reply.code
+        local notice = isPicker and pickerFailureNotice(attempt, reply.code) or reply.code
         fail(attempt, step .. ": " .. tostring(reply.code) .. " " .. tostring(reply.message or ""),
-            notice, pickerMessage)
+            notice)
         return
     end
     local result = reply.result
@@ -1256,22 +1365,20 @@ local function onResponse(attempt, reply)
             if result.features[key] ~= 1 then fail(attempt, "Missing SceneZOI feature " .. key, "update_scenezoi"); return end
         end
         attempt.stopDisplayReason = result.features.stop_session_display_reason == 1
-        if attempt.searchVenue then
-            if attempt.npc and result.features.background_sessions ~= 1 then
-                fail(attempt, "SceneZOI does not support background sessions", "update_scenezoi")
-                return
-            end
-            discoverVenue(attempt, "venues", {attempt.initiator, attempt.partner})
-        elseif attempt.ground then
-            openPicker(attempt)
+        if attempt.npc and result.features.background_sessions ~= 1 then
+            fail(attempt, "SceneZOI does not support background sessions", "update_scenezoi")
+        elseif not attempt.npc and result.features.session_registry == 1 then
+            request(attempt, "sessions", "list_sessions")
         else
-            discoverVenue(attempt, "venue")
+            continueEntry(attempt)
         end
+    elseif step == "sessions" then
+        checkSessionMembership(attempt, result.sessions or {})
     elseif step == "venues" then
         collectVenues(attempt, result.furniture)
     elseif step == "venue-" .. tostring(attempt.candidateIndex) then
         considerVenue(attempt, result)
-    elseif step == "picker" then
+    elseif isPicker then
         if not result or not result.opened then
             fail(attempt, "The native partner picker did not acknowledge opening", pickerFailureNotice(attempt, "picker_unavailable"))
         end
@@ -1333,9 +1440,8 @@ local function onResponse(attempt, reply)
 end
 
 local function onSessionEvent(attempt, event)
-    local prefix = "encounter." .. attempt.nonce
-    if event.name == "partner_picker_finished" and event.request_id == prefix .. ".picker"
-        and attempt.phase == "picking" then
+    if event.name == "partner_picker_finished" and attempt.phase == "picking"
+        and event.request_id == requestId(attempt, attempt.pickerStep) then
         if event.code == "cancelled" then
             log(attempt, "picker_cancelled")
             release(attempt)
@@ -1350,6 +1456,7 @@ local function onSessionEvent(attempt, event)
                 return
             end
             attempt.partner = event.partner_id
+            attempt.controlWaitStarted, attempt.pickerControlChanged = nil, nil
             participants[attempt.partner] = attempt
             attempt.phase, attempt.deadline = "preflight", os.time() + 45
             confirmPair(attempt)
@@ -1358,6 +1465,9 @@ local function onSessionEvent(attempt, event)
             else
                 request(attempt, "definitions", "get_definitions")
             end
+        elseif event.code == "picker_unavailable"
+            and (attempt.pickerControlChanged or controlledId() ~= attempt.initiator) then
+            waitForControl(attempt, openPicker)
         else
             fail(attempt, "Partner picker finished: " .. tostring(event.code), pickerFailureNotice(attempt, event.code))
         end
@@ -1398,7 +1508,7 @@ function M.on_begin()
         subscriptions[name] = inzoi.event.on(name, function(info) onNativeEvent(kind, info) end)
     end
     pollNpc = Initiative.new(M.beginNpc, Eligibility.canInvite, function(who)
-        return participants[who] ~= nil or romancePicks[who] ~= nil
+        return participants[who] ~= nil or invitationEntries[who] ~= nil
     end)
     log(nil, "simulation_ready")
 end
@@ -1412,15 +1522,21 @@ local function newAttempt(who, nonce, partner)
     return attempt
 end
 
-beginAttempt = function(who, nonce, furniture, ground)
+local function invitationBusy(active, who)
+    if active and active.encounter and active.encounter.started then return "session_already_running" end
+    if active and active.initiator == who and active.phase == "picking" then return "picker_busy" end
+    return "busy"
+end
+
+beginAttempt = function(who, nonce, furniture, ground, entry)
     if not client or who ~= controlledId() then return end
     local attempt = newAttempt(who, nonce)
     if not attempt then
-        local active = participants[who]
-        notify(who, active and active.initiator == who and active.phase == "picking" and "picker_busy" or "busy")
+        notify(who, invitationBusy(participants[who], who))
         return
     end
-    attempt.furniture, attempt.ground = furniture, ground
+    attempt.furniture, attempt.ground, attempt.entry = furniture, ground, entry
+    entry.attempt = attempt
     guarded(attempt, function(active)
         local owner = actor(active.initiator)
         if not Eligibility.moodAllowsInvitation(owner) then
@@ -1438,9 +1554,10 @@ beginAttempt = function(who, nonce, furniture, ground)
         end
         request(attempt, "features", "get_version")
     end)
+    return attempts[nonce] == attempt
 end
 
-beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted)
+beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted, entry)
     if not client then return false, "simulation_unavailable" end
     local first, second = positiveId(initiatorId), positiveId(partnerId)
     if not first or not second or first == second then return false, "partner_ineligible" end
@@ -1451,9 +1568,12 @@ beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted)
     npcSerial = npcSerial + 1
     local nonce = ("%s-%d-%d"):format(npc and "npc" or "romance", os.time(), npcSerial)
     local attempt = newAttempt(first, nonce, second)
-    if not attempt then return false, "busy" end
+    if not attempt then return false, invitationBusy(participants[first], first) end
     attempt.searchVenue, attempt.npc = true, npc
     attempt.onPlaybackStarted = onPlaybackStarted
+    if entry then
+        attempt.entry, entry.attempt = entry, attempt
+    end
     if npc then log(attempt, "initiative_selected") end
     guarded(attempt, request, "features", "get_version")
     -- The attempt already reported any synchronous failure.
@@ -1470,7 +1590,19 @@ function M.on_lua_message(self, component, kind, content)
     local who = id(component:GetOwnerEntityId())
     if kind == "HZoiGameplay.FurnitureInvite" then
         local nonce, initiator, furniture = content:match("^(invite%-%d+%-%d+)|([1-9]%d*)|([1-9]%d*)$")
-        if nonce and initiator == who then beginAttempt(who, nonce, furniture) end
+        if not nonce or initiator ~= who or who ~= controlledId() then return end
+        local active = participants[who]
+        if active or invitationEntries[who] then
+            notify(who, invitationBusy(active, who))
+            return
+        end
+        local owner, target = actor(who), manager():FindGameObject(entity(furniture))
+        if not owner or not target then
+            notify(who, "furniture_unavailable")
+            return
+        end
+        local queued = queue({npc = false}, owner, entity(furniture), target:GetLocation(), SELECT_VENUE)
+        if not queued then notify(who, "queue_failed") end
         return
     end
     if kind == "HZoiGameplay.WitnessResult" then
@@ -1575,10 +1707,28 @@ local function tickAttempt(attempt)
         end
         return
     end
-    -- The picker belongs to the initiating player. After selection, the
-    -- invitation and walks belong to the two Zois even if possession changes.
+    -- Unknown-partner invitations wait for their original picker owner. SDK
+    -- callbacks may still finish preflight while control is elsewhere.
     if not attempt.npc and not attempt.partner and controlledId() ~= attempt.initiator then
-        release(attempt)
+        attempt.controlWaitStarted = attempt.controlWaitStarted or now
+        if attempt.phase == "picking" then attempt.pickerControlChanged = true end
+        return
+    end
+    if attempt.controlWaitStarted then
+        attempt.deadline = attempt.deadline + now - attempt.controlWaitStarted
+        attempt.controlWaitStarted = nil
+    end
+    if attempt.phase == "awaiting_control" then
+        local resume = attempt.resume
+        attempt.phase, attempt.deadline, attempt.resume = "preflight", now + 45, nil
+        resume(attempt)
+        return
+    end
+    if attempt.phase == "awaiting_resume" then
+        if not Initiative.isSimulationRunning() then return end
+        local resume = attempt.resume
+        attempt.phase, attempt.deadline, attempt.resume = "preflight", now + 45, nil
+        resume(attempt)
         return
     end
     if attempt.phase == "awaiting_availability" then
@@ -1654,42 +1804,50 @@ local function tickAttempt(attempt)
 end
 
 function M.tick(dt)
-    if venueClick then
-        local who = venueClick.who
-        local ok, problem = pcall(consumeVenueClick, who)
-        if venueClick and (not ok or os.time() >= venueClick.deadline) then
-            venueClick = nil
-            log(nil, "venue_click_unresolved", {initiator = who, reason = tostring(problem or "Native action ended")})
-            notify(who, "ground_click_missing")
+    if not client then return end
+    -- Age in-flight requests before issuing new ones. The first tick after a
+    -- pause can include the time since the last simulation update.
+    local who = next(attempts) and controlledId()
+    local owner = who and actor(who)
+    if owner then client:tick(math.min(dt, 1), owner) end
+    if next(invitationEntries) and Initiative.isSimulationRunning() then
+        for who, entry in pairs(invitationEntries) do
+            local ok, problem = pcall(runEntry, entry)
+            if not ok then
+                log(nil, "invitation_entry_failed", {initiator = who, reason = tostring(problem)})
+                if entry.attempt then
+                    guarded(entry.attempt, fail, problem, "queue_failed")
+                else
+                    finishEntry(entry)
+                    if who == controlledId() then notify(who, "queue_failed") end
+                end
+            end
         end
     end
-    if not client then return end
     if pollNpc then pollNpc() end
-    if next(attempts) == nil then return end
-    local who = controlledId()
-    if not who then return end
-    local owner = actor(who)
     if not owner then return end
-    client:tick(dt, owner)
     for _, active in pairs(attempts) do guarded(active, tickAttempt) end
 end
 
 function M.on_end(self, component)
     local who = id(component:GetOwnerEntityId())
-    romancePicks[who] = nil
     local active = participants[who]
     if active and not active.encounter then guarded(active, fail, "Participant unloaded") end
+    invitationEntries[who] = nil
 end
 
 function M.shutdown()
     for _, active in pairs(attempts) do
         guarded(active, fail, "Gameplay mod unloaded")
     end
+    for _, entry in pairs(invitationEntries) do
+        finishEntry(entry)
+    end
     for name, handle in pairs(subscriptions) do
         if handle and handle ~= 0 then inzoi.event.off(name, handle) end
     end
-    subscriptions, client, venueClick, pollNpc = {}, nil, nil, nil
-    romancePicks = {}
+    subscriptions, client, pollNpc = {}, nil, nil
+    invitationEntries = {}
     attempts, participants = {}, {}
 end
 

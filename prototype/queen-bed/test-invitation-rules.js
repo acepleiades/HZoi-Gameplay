@@ -8,7 +8,7 @@ function readJson(file) {
 }
 function rows(table) {
     const patch = readJson(path.join(patchFolder, table + '_patch.json'));
-    return new Map(patch.PatchList.map(({Value}) => [Value.Id ?? Value.ID, Value]));
+    return new Map(patch.PatchList.map(({Value}) => [Value.Id ?? Value.ID ?? Value.id, Value]));
 }
 
 const enqueue = rows('Condition_Enqueue').get('HZoiGameplay_EligibleForMood');
@@ -34,9 +34,9 @@ assert.equal(furnitureMenu.id, '_UIMod_HZoiGameplay_4BD2AC16/venue-invitation~' 
 assert.deepEqual(trigger.filter.objectCategory, ['Bed', 'Sofa']);
 assert.equal(furnitureMenu.icon, trigger.icon);
 assert.equal(furnitureMenu.label, trigger.label_key);
-assert.equal(groundMenu.label, bags.get(groundMenu.id).DisplayInfo.DisplayTextId);
 assert.equal(romanceMenu.id, romance.Id);
-assert.equal(romanceMenu.label, romance.DisplayInfo.DisplayTextId);
+const nativeInteractionText = new Map(fs.readFileSync(path.join(__dirname, 'interaction-text.csv'), 'utf8')
+    .trim().split(/\r?\n/).slice(1).map(row => row.split(',')));
 assert.deepEqual(menu.data.entries.map(({menu}) => menu), ['object', 'object', 'talk']);
 assert.deepEqual(groundMenu.mood_locks.map(mood => `Lock_Emotion_${mood}_Lv3`),
     bags.get(groundMenu.id).InteractionBagTags);
@@ -73,7 +73,17 @@ for (const name of ['Invite', 'FindVenue', 'SelectVenue']) {
 }
 
 const queueTextId = 'mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId';
+assert.equal(nativeInteractionText.get(queueTextId), 'Invite to Have Sex');
 assert.equal(invitation.DisplayInfo.OverrideQueueTextId, queueTextId);
+for (const name of ['FindVenue', 'SelectVenue']) {
+    const display = bags.get(`HZoiGameplay_${name}`).DisplayInfo;
+    // inZOI uses the display text for the task at the front of the queue.
+    // The SceneZOI menu rules provide the distinct titles in the interaction menus.
+    assert.equal(display.DisplayTextId, queueTextId);
+    assert.equal(display.OverrideQueueTextId, queueTextId);
+    assert.equal(display.InteractionQueueIcon, invitation.DisplayInfo.Icon);
+    assert.equal(display.bHideUI, false);
+}
 for (const [branch, suffix] of [['Accept', ''], ['Refuse', '_Fail']]) {
     const dialogue = coop.get(`HZoiGameplay_Coop_${branch}`).TaskInfos[1];
     for (const [index, feedback] of ['', '_Feedback'].entries()) {
@@ -172,17 +182,30 @@ assert.deepEqual(manifest.triggers.filter(({type}) => type === 'interaction_menu
 assert.equal(manifest.display.input_policy, 'passthrough');
 
 const venueBag = bags.get(venue);
+assert.notEqual(venueBag.InteractionBagCategory, 'Click', 'Move Here must not replace the queued invitation');
 assert.deepEqual(venueBag.InteractionBagTags, romance.InteractionBagTags);
-assert.equal(venueBag.DisplayInfo.DisplayTextId, 'Have Sex Here');
+assert.equal(groundMenu.label, 'Have Sex Here');
 assert.equal(venueBag.DisplayInfo.PanelIconId, 'Conversation_Icon_Mood');
 assert.equal(venueBag.bUniqueInQueue, true);
 assert.equal(venueBag.bAddSameInteractionToGroupMember, false);
 assert.deepEqual(venueBag.InteractionSequence.flatMap(({InteractionInfos}) =>
     InteractionInfos.map(({InteractionId}) => InteractionId)), [venue]);
+assert.deepEqual(romance.InteractionSequence.flatMap(({InteractionInfos}) =>
+    InteractionInfos.map(({InteractionId}) => InteractionId)), [venue]);
 
-const action = rows('Interaction').get(venue);
-assert.equal(action.NoneTargetPlayable, true, 'The same action can start from a targetless ground click');
-assert.equal(action.bCheckCanMoveToSlot, false, 'Opening the picker must not walk Zois to furniture');
-assert.equal(action.InteractionSlotUsage, 'None', 'Opening the picker must not reserve a seat');
-assert.deepEqual(action.ActionIdList, ['Delay_0.1']);
+const interaction = rows('Interaction').get(venue);
+assert.equal(interaction.NoneTargetPlayable, true, 'The same action can start from a targetless ground click');
+assert.equal(interaction.bCheckCanMoveToSlot, false, 'Opening the picker must not walk Zois to furniture');
+assert.equal(interaction.InteractionSlotUsage, 'None', 'Opening the picker must not reserve a seat');
+const markerId = 'HZoiGameplay_WaitForClock';
+assert.deepEqual(interaction.ActionIdList, [markerId]);
+const marker = rows('Action_Interaction').get(markerId);
+assert.deepEqual(marker.actions, [{
+    duration: 0,
+    isWaitFinishAction: true,
+    bEnableInsertAutoMove: false,
+    baseObject: 'Self',
+    command: 'Delay',
+    f1: 1440,
+}]);
 console.log('Native relationship rules, ground action and generic furniture trigger passed.');

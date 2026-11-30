@@ -2,7 +2,8 @@ local callbacks, clientCallbacks, pending, queued, logs = {}, nil, {}, {}, {}
 local clock, ownerId, partnerId, bedId, alternateBedId = 100, 20522, 20524, 21166, 21167
 local sofaId, sofaLocation = 21168, {X = 900, Y = 500, Z = 0}
 local controlled, blockedSide, queueResult = ownerId, false, "Success"
-local notices, privacyQueries, speech, pickerNotices = {}, {}, {}, {}
+local notices, privacyQueries, speech = {}, {}, {}
+local simulationRunning = true
 local observerId = 20526
 local scores = {}
 local partnerStage, partnerGender, ownerGender = 32, 2, 1
@@ -13,30 +14,82 @@ local bedPath = function() return true end
 local bedRoom = function() return true end
 local bedSlots
 local SELECT_VENUE = "HZoiGameplay_SelectVenue"
+local INVITE = "HZoiGameplay_Invite"
 local pendingCoops, currentCoops = {}, {}
 local nativeSchedulers = {}
 local nativeQueues, nativeInteractions, nativePlayReasons = {}, {}, {}
+local markerSequence, markerEffects = 100, {}
 local function entity(i) return {Value = i or -1} end
 local function point(x, y, z) return {X = x, Y = y, Z = z} end
 local function actor(i)
     local pos = point(0, 0, 0)
-    local component = {
+    local activeMarker, activeBag, activeReason
+    local component
+    local function enqueueMarker(target, location, front)
+        markerSequence = markerSequence + 1
+        local row = {InteractionQueueId = markerSequence, InteractionBagId = SELECT_VENUE,
+            PickedEntityId = entity(target), ImpactPoint = location, PlayReason = inzoi.EB1InteractionPlayReason.User}
+        table.insert(component.InteractionQueue, front and 1 or #component.InteractionQueue + 1, row)
+        markerEffects[#markerEffects + 1] = {kind = "queued", id = row.InteractionQueueId, front = front}
+        return row
+    end
+    local function endMarker(row, kind, reason)
+        if activeMarker == row then activeMarker = nil end
+        for index, queuedRow in ipairs(component.InteractionQueue) do
+            if queuedRow == row then table.remove(component.InteractionQueue, index); break end
+        end
+        markerEffects[#markerEffects + 1] = {kind = kind, id = row.InteractionQueueId}
+        callbacks["interaction." .. kind]({entity_id = entity(i), target_entity_id = row.PickedEntityId,
+            interaction_bag_id = row.InteractionBagId, interaction_queue_id = row.InteractionQueueId, reason = reason})
+    end
+    component = {
         IsCurrentInteractionCoop = function() return currentCoops[i] == true end,
         IsPendingCoop = function() return pendingCoops[i] == true end,
         GetCurrentCoopSchedulerId = function() return entity() end,
-        IsQueueEmpty = function() return not nativeQueues[i] end,
-        IsPlayingInteraction = function() return currentCoops[i] == true or nativeInteractions[i] == true end,
-        GetCurrentInteractionPlayReason = function() return nativePlayReasons[i] or 0 end,
-        GetCurrentInteractionBagId = function() return "None" end,
-        GetCurrentInteractionQueueId = function() return -1 end,
+        IsQueueEmpty = function() return not nativeQueues[i] and #component.InteractionQueue == 0 end,
+        IsPlayingInteraction = function()
+            return activeMarker ~= nil or activeBag ~= nil or currentCoops[i] == true or nativeInteractions[i] == true
+        end,
+        GetCurrentInteractionPlayReason = function()
+            return activeMarker and activeMarker.PlayReason or activeReason or nativePlayReasons[i] or 0
+        end,
+        GetCurrentInteractionBagId = function() return activeMarker and SELECT_VENUE or activeBag or "None" end,
+        GetCurrentInteractionQueueId = function()
+            return activeMarker and activeMarker.InteractionQueueId or (activeBag and 76 or -1)
+        end,
+        GetCurrentInteractionPickedEntityId = function() return activeMarker and activeMarker.PickedEntityId or entity() end,
+        GetCurrentInteractionTargetEntityId = function() return activeMarker and activeMarker.PickedEntityId or entity() end,
+        GetCurrentAction = function(_, actionType)
+            assert(actionType == inzoi.EB1ActionType.Delay)
+            local row = activeMarker
+            if row then
+                return {NonTargetLocation = row.ImpactPoint, TryFinish = function(_, reason)
+                    assert(reason == inzoi.EB2InteractionFailReason.None)
+                    endMarker(row, "finished", reason)
+                    return true
+                end}
+            end
+        end,
         InteractionQueue = {},
-        AddInteractionQueueByParam = function(_, target, destination, bag)
+        AddInteractionQueueByParam = function(_, target, destination, bag, _, front)
+            if bag == SELECT_VENUE then
+                enqueueMarker(target.Value, destination, front)
+                return "Success"
+            end
             if queueResult ~= "Success" then return queueResult end
-            queued[#queued + 1] = {id = i, target = target.Value, destination = destination, bag = bag}
+            queued[#queued + 1] = {id = i, target = target.Value, destination = destination, bag = bag, front = front}
+            if bag == INVITE and activeMarker then
+                markerEffects[#markerEffects + 1] = {kind = "invitation", id = activeMarker.InteractionQueueId, front = front}
+            end
             return "Success"
         end,
         TryCancelInteractionByBagId = function(_, bag)
             logs[#logs + 1] = "native_cancel " .. bag
+        end,
+        TryCancelInteraction = function(_, queueId, reason)
+            if activeMarker and activeMarker.InteractionQueueId == queueId then
+                endMarker(activeMarker, "canceled", reason)
+            end
         end,
     }
     return {
@@ -47,23 +100,27 @@ local function actor(i)
         IsSpawned = function() return true end,
         GetGenderType = function() return i == ownerId and ownerGender or partnerGender end,
         GetLocation = function() return pos end,
-        ClickVenue = function(_, target, location, inQueue)
-            -- The real start event arrived before the current bag and ID changed.
-            component.GetCurrentInteractionBagId = function() return inQueue and "None" or SELECT_VENUE end
-            component.GetCurrentInteractionQueueId = function() return inQueue and -1 or 40 end
-            component.GetCurrentInteractionPickedEntityId = function() return entity(target) end
-            component.InteractionQueue = {
-                {InteractionQueueId = 39, InteractionBagId = "Other", PickedEntityId = entity(22222),
-                    ImpactPoint = point(1, 2, 3)},
-            }
-            if inQueue then
-                component.InteractionQueue[2] = {InteractionQueueId = 40,
-                    InteractionBagId = SELECT_VENUE, PickedEntityId = entity(target), ImpactPoint = location}
+        ClickVenue = function(_, target, location) return enqueueMarker(target, location, false) end,
+        StartVenue = function(_, row, beforePromotion, beforeCurrent)
+            local function promote()
+                activeMarker = row
+                for index, queuedRow in ipairs(component.InteractionQueue) do
+                    if queuedRow == row then table.remove(component.InteractionQueue, index); break end
+                end
             end
-            component.GetCurrentAction = function()
-                return {NonTargetLocation = location}
+            if not beforePromotion then promote() end
+            if beforePromotion == "unlisted" then
+                for index, queuedRow in ipairs(component.InteractionQueue) do
+                    if queuedRow == row then table.remove(component.InteractionQueue, index); break end
+                end
             end
+            callbacks["interaction.started"]({entity_id = entity(i), target_entity_id = row.PickedEntityId,
+                interaction_bag_id = SELECT_VENUE, interaction_queue_id = row.InteractionQueueId})
+            if beforeCurrent then beforeCurrent() end
+            if beforePromotion then promote() end
         end,
+        CancelVenue = function(_, row) endMarker(row, "canceled", inzoi.EB1InteractionCancelReason.User) end,
+        SetOrdinaryAction = function(_, bag, reason) activeBag, activeReason = bag, reason end,
         MoveTo = function(_, p) pos = p end,
     }
 end
@@ -121,16 +178,15 @@ inzoi = {
             local query = require("SceneZOIAddon.Json").decode(value)
             query.testCarrier = target.Value
             if query.kind == "arrival" then privacyQueries[#privacyQueries + 1] = query end
-        elseif kind == "HZoiGameplay.PickerPaused" then
-            pickerNotices[#pickerNotices + 1] = {who = target.Value, message = value}
         else
             assert(kind == "HZoiGameplay.Notice")
             notices[#notices + 1] = value
         end
     end},
     EB1ActionType = {Delay = 33},
+    EB2InteractionFailReason = {None = 0},
     EB2ComponentType = {Interaction = 1, Slot = 2}, EB1InteractionPlayReason = {User = 1},
-    EB1InteractionCancelReason = {User = 1, CharacterOverlap = 77, FailedMoveOver = 78, CoopCanceled = 79},
+    EB1InteractionCancelReason = {None = 0, User = 1, CharacterOverlap = 77, FailedMoveOver = 78, CoopCanceled = 79},
     EB1AddInteractionQueueResult = {Success = "Success", EnqueueConditionCheckFail = "EnqueueConditionCheckFail"},
     FB2ControllerSystem = {GetPossessEntityId = function() return entity(controlled) end},
     event = {
@@ -174,7 +230,10 @@ package.loaded["SceneZOIAddon.Client"] = {
         }
     end,
 }
-package.loaded.NpcInitiative = {new = function() end}
+package.loaded.NpcInitiative = {
+    new = function() end,
+    isSimulationRunning = function() return simulationRunning end,
+}
 package.loaded.InvitationEligibility = {
     moodAllowsInvitation = function(who) return who ~= nil and initiatorMood end,
     canSelect = function(first, second) return first ~= nil and second ~= nil and pairEligible end,
@@ -197,9 +256,12 @@ local function request(op)
     assert(call.op == op, call.op)
     return call
 end
-local function reply(op, value)
+local function reply(op, value, sessions)
     local call = request(op)
     clientCallbacks.response({request_id = call.key, ok = true, result = value})
+    if op == "get_version" and pending[1] and pending[1].op == "list_sessions" then
+        reply("list_sessions", {sessions = sessions or {}})
+    end
     return call
 end
 local json = require("SceneZOIAddon.Json")
@@ -243,10 +305,19 @@ local function features(hasStopExplanation, missingFeature)
 end
 
 local furnitureClicks = 0
-local function selectFurniture(furniture)
+local function selectFurniture(furniture, leaveQueued)
     furnitureClicks = furnitureClicks + 1
+    local selector = controlled == ownerId and owner or partner
+    local before = #markerEffects
     module.on_lua_message(state, component, "HZoiGameplay.FurnitureInvite",
         ("invite-1234567890000-%d|%d|%d"):format(furnitureClicks, controlled, furniture))
+    if #markerEffects == before then return end
+    local marker = selector:GetComponent().InteractionQueue[#selector:GetComponent().InteractionQueue]
+    if not leaveQueued then
+        selector:StartVenue(marker, true)
+        tick()
+    end
+    return marker
 end
 
 local function invite(partner, bed, bedStatus, rejection, cancelPicker, preflightResult)
@@ -288,7 +359,7 @@ local function invite(partner, bed, bedStatus, rejection, cancelPicker, prefligh
     assert(preflight.args.furniture_id == tostring(bed) and preflight.args.stages == 4)
     assert(#preflight.args.goals == 2 and preflight.args.start_mode == "start_autonomous_scene")
 end
-local INVITE, WALK, RETRY = "HZoiGameplay_Invite", "HZoiGameplay_Walk", "HZoiGameplay_WalkRetry"
+local WALK, RETRY = "HZoiGameplay_Walk", "HZoiGameplay_WalkRetry"
 local COOP_WALK = "ClickMove_Self"
 
 local function cancelNativeApproach(origin, coopId, targetId, withDialogue, cancelReason, failedWalker)
@@ -354,10 +425,37 @@ end
 fire("finished", controlled, SELECT_VENUE, bedId)
 fire("started", partnerId, SELECT_VENUE, bedId)
 assert(#pending == 0, "Only a native start from the controlled Zoi opens the picker")
+local ownerActions = owner:GetComponent()
+local ordinaryWork = {InteractionQueueId = 61, InteractionBagId = "Read"}
+ownerActions.InteractionQueue = {ordinaryWork}
+local queuedMarker = assert(selectFurniture(bedId, true))
+assert(ownerActions.InteractionQueue[1] == ordinaryWork and ownerActions.InteractionQueue[2] == queuedMarker
+    and markerEffects[#markerEffects].front == false and queuedMarker.PickedEntityId.Value == bedId,
+    "Furniture selection appends its native marker behind ordinary work and stores the selected target")
+tick()
+assert(#pending == 0, "A queued native furniture action cannot preflight before it becomes current")
+owner:CancelVenue(queuedMarker)
+tick()
+assert(#pending == 0 and ownerActions.InteractionQueue[1] == ordinaryWork,
+    "Canceling a queued furniture action preserves ordinary work and makes no SDK calls")
+ownerActions.InteractionQueue = {}
+local activeMarker = assert(selectFurniture(bedId))
+owner:CancelVenue(activeMarker)
+reply("get_version", {features = features(1)})
+tick()
+assert(#pending == 0 and #queued == 0, "Canceling the active furniture marker discards late preflight replies")
 invite(partnerId, bedId, nil, nil, true)
 assert(#queued == 0 and #pending == 0 and logs[#logs]:find("picker_cancelled"))
 invite(partnerId, bedId)
 assert(queued[1].bag == INVITE and queued[1].target == partnerId)
+do
+    local last = #markerEffects
+    assert(queued[1].front == true and markerEffects[last - 1].kind == "invitation"
+        and markerEffects[last].kind == "finished" and markerEffects[last - 1].id == markerEffects[last].id,
+        "Put the real invitation first, then finish the selected furniture marker")
+    tick()
+    assert(#markerEffects == last, "Finish the native furniture marker exactly once")
+end
 conversation(true, true)
 assert(logs[#logs]:find("refused") and #queued == 1 and #pending == 0)
 
@@ -788,15 +886,141 @@ invite(partnerId, bedId, nil, "EnqueueConditionCheckFail")
 assert(#queued == 0 and notices[#notices] == "not_eligible")
 
 local ordinaryNotices = #notices
+simulationRunning = false
 selectFurniture(bedId)
+tick()
+assert(#pending == 0 and #queued == 0 and #notices == ordinaryNotices,
+    "Pause must defer the session lookup as well as venue discovery")
+simulationRunning = true
+tick()
+reply("get_version", {features = features(1)}, {{participants = {{id = tostring(ownerId)}}}})
+assert(#pending == 0 and #queued == 0 and notices[#notices] == "session_already_running",
+    "Reject a busy Zoi on resume before asking or opening a picker")
+ordinaryNotices = #notices
+simulationRunning = false
+selectFurniture(bedId)
+local pauseStart = clock
+clock = clock + 600
+tick()
+assert(#pending == 0 and #queued == 0 and #notices == ordinaryNotices,
+    "A paused invitation waits without timing out or starting")
+simulationRunning = true
+tick()
 reply("get_version", {features = features(1)})
+assert(pending[1].op == "find_furniture", "Resume the saved furniture selection")
 reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
 local pausedPicker = request("open_partner_picker")
+simulationRunning = false
 clientCallbacks.response({request_id = pausedPicker.key, ok = false, code = "game_paused", message = "Game paused"})
-assert(#pending == 0 and #queued == 0 and #notices == ordinaryNotices and #pickerNotices == 1
-    and pickerNotices[1].who == controlled and pickerNotices[1].message == "Game paused",
-    "A paused invitation shows the host's message exactly once and does not start gameplay")
+tick()
+assert(#pending == 0 and #queued == 0 and #notices == ordinaryNotices)
+simulationRunning = true
+tick()
+local resumedPicker = reply("open_partner_picker", {opened = true})
+assert(resumedPicker.key ~= pausedPicker.key, "Retry a raced picker request under a fresh ID")
+clientCallbacks.event({name = "partner_picker_finished", request_id = pausedPicker.key, code = "cancelled"})
+clientCallbacks.event({name = "partner_picker_finished", request_id = resumedPicker.key, code = "cancelled"})
+assert(logs[#logs]:find("picker_cancelled"))
+clock = pauseStart
 invite(partnerId, bedId, nil, nil, true)
+
+do
+    local savedClock, noticesBefore, effectsBefore = clock, #notices, #markerEffects
+    local actions = owner:GetComponent()
+    local futureWork = {InteractionQueueId = 71, InteractionBagId = "Read"}
+    simulationRunning = false
+    local marker = assert(selectFurniture(bedId, true))
+    actions.InteractionQueue[#actions.InteractionQueue + 1] = futureWork
+    controlled = observerId
+    owner:StartVenue(marker)
+    clock = clock + 600
+    tick()
+    simulationRunning = true
+    tick()
+    assert(#pending == 0 and #queued == 0 and #markerEffects == effectsBefore + 1,
+        "A non-controlled User marker promoted before its callback waits on the original Zoi")
+    owner:CancelVenue(marker)
+    tick()
+    assert(#pending == 0 and #notices == noticesBefore and actions.InteractionQueue[1] == futureWork,
+        "Canceling a deferred marker preserves later ordinary work and sends no SDK request")
+    actions.InteractionQueue = {}
+
+    controlled = ownerId
+    marker = assert(selectFurniture(alternateBedId, true))
+    owner:SetOrdinaryAction("Read", inzoi.EB1InteractionPlayReason.User)
+    controlled = observerId
+    owner:StartVenue(marker, "unlisted", function()
+        tick()
+        assert(#pending == 0, "Do not use the previous current action's User reason before native promotion")
+    end)
+    tick()
+    callbacks["interaction.canceled"]({entity_id = entity(ownerId), target_entity_id = entity(alternateBedId),
+        interaction_bag_id = SELECT_VENUE, interaction_queue_id = marker.InteractionQueueId - 1,
+        reason = inzoi.EB1InteractionCancelReason.User})
+    clock = clock + 600
+    tick()
+    assert(#pending == 0, "Keep the original venue marker while its picker owner is not controlled")
+    controlled = ownerId
+    tick()
+    controlled = observerId
+    reply("get_version", {features = features(1)})
+    local discovery = reply("find_furniture", {furniture = {
+        {furniture_id = tostring(alternateBedId), profile = {kind = "bed.single"}, status = "available"}}})
+    assert(discovery.args.origin_id == tostring(ownerId) and #pending == 0,
+        "Preflight retains the same initiator and ignores a different marker's stale cancellation")
+    clock = clock + 600
+    tick()
+    assert(#pending == 0 and #notices == noticesBefore, "Waiting for control does not consume the preflight deadline")
+    controlled = ownerId
+    tick()
+    local raced = request("open_partner_picker")
+    controlled = observerId
+    clientCallbacks.response({request_id = raced.key, ok = false, code = "initiator_not_controlled"})
+    tick()
+    controlled = ownerId
+    tick()
+    local opened = reply("open_partner_picker", {opened = true})
+    assert(opened.key ~= raced.key, "A raced picker retry uses a new request ID")
+    controlled = observerId
+    tick()
+    clientCallbacks.event({name = "partner_picker_finished", request_id = opened.key, code = "picker_unavailable"})
+    controlled = ownerId
+    tick()
+    local resumed = reply("open_partner_picker", {opened = true})
+    clientCallbacks.event({name = "partner_picker_finished", request_id = opened.key, code = "selected",
+        partner_id = tostring(partnerId)})
+    assert(#pending == 0 and #queued == 0, "A replaced picker's late selection cannot choose a partner")
+    controlled = observerId
+    clientCallbacks.event({name = "partner_picker_finished", request_id = resumed.key, code = "cancelled"})
+    assert(#pending == 0 and #queued == 0 and #notices == noticesBefore,
+        "Canceling the current picker while another Zoi is controlled releases the original marker")
+    owner:SetOrdinaryAction()
+
+    controlled = ownerId
+    local floorPoint = point(120, 150, 0)
+    marker = owner:ClickVenue(-1, floorPoint)
+    controlled = observerId
+    owner:StartVenue(marker)
+    tick()
+    assert(#pending == 0, "A ground invitation also waits for its original picker owner")
+    controlled = ownerId
+    tick()
+    reply("get_version", {features = features(1)})
+    local groundPicker = reply("open_partner_picker", {opened = true})
+    clientCallbacks.event({name = "partner_picker_finished", request_id = groundPicker.key, code = "cancelled"})
+    assert(#pending == 0 and logs[#logs]:find("picker_cancelled"), "The deferred ground picker can be canceled normally")
+
+    marker = owner:ClickVenue(bedId)
+    marker.PlayReason = 8
+    owner:SetOrdinaryAction("Read", inzoi.EB1InteractionPlayReason.User)
+    controlled = observerId
+    owner:StartVenue(marker, "unlisted", function() tick() end)
+    tick()
+    assert(#pending == 0, "A previous User action does not authorize a non-User marker")
+    owner:CancelVenue(marker)
+    owner:SetOrdinaryAction()
+    controlled, clock = ownerId, savedClock
+end
 
 do
     local function preparePicker()
@@ -843,9 +1067,7 @@ for _, missing in ipairs({"autonomous_auto_speed_minimum", "shared_interaction_m
 end
 invite(partnerId, bedId, nil, nil, true)
 
-local bedActions = owner:GetComponent()
-bedActions.InteractionQueue = {}
-fire("started", controlled, SELECT_VENUE, bedId)
+selectFurniture(bedId)
 reply("get_version", {features = features(1)})
 reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
 local lostPicker = reply("open_partner_picker", {opened = true})
@@ -965,8 +1187,9 @@ local standing = {valid = true, scene_id = "hzoi.standing", anchor_participant_i
 local function selectGround(inQueue)
     queued = {}
     local selector = controlled == ownerId and owner or partner
-    selector:ClickVenue(-1, clickedFloor, inQueue)
-    fire("started", controlled, SELECT_VENUE, -1)
+    local marker = selector:ClickVenue(-1, clickedFloor)
+    selector:StartVenue(marker, inQueue)
+    tick()
 end
 
 local function groundInvite()
@@ -1018,8 +1241,8 @@ assert(#pending == 0 and #queued == 0 and notices[#notices] == "ground_unavailab
 -- when neither the ground queue row nor the active ground action exists.
 local clickComponent = owner:GetComponent()
 clickComponent.InteractionQueue = {}
-fire("started", ownerId, SELECT_VENUE, -1)
-clock = clock + 3
+local missingPoint = owner:ClickVenue(-1)
+owner:StartVenue(missingPoint)
 tick()
 assert(#pending == 0 and #queued == 0 and notices[#notices] == "ground_click_missing")
 walkable = function() return true end
@@ -1169,9 +1392,7 @@ line("Encounter results passed: request and roster matching, deduplication, lost
 
 local function recoveryAction(who, bag, reason)
     local actions = who:GetComponent()
-    actions.GetCurrentInteractionQueueId = function() return bag and 76 or -1 end
-    actions.GetCurrentInteractionBagId = function() return bag or "None" end
-    actions.GetCurrentInteractionPlayReason = function() return reason end
+    who:SetOrdinaryAction(bag, reason)
     actions.InteractionQueue = {}
 end
 
@@ -1216,9 +1437,13 @@ assert(#pending == 0 and notices[#notices] == "furniture_unavailable", "Retried 
 
 ownerSpot = prepareOverlap()
 fire("canceled", partnerId, WALK, -1, 77)
+local noticeCount = #notices
 fire("canceled", partnerId, "ClickMove_Self", -1, "User")
+assert(#notices == noticeCount, "An unrelated canceled task does not cancel the recovery walk")
+fire("canceled", partnerId, WALK, -1, "User")
 tick()
-assert(#queued == 3 and #pending == 0 and notices[#notices] == "walk_failed")
+assert(#queued == 3 and #pending == 0 and notices[#notices] == "walk_cancelled",
+    "An explicit cancellation of the owned walk prevents a pending recovery")
 
 ownerSpot = prepareOverlap()
 fire("canceled", partnerId, WALK, -1, "CharacterOverlap")
@@ -1240,9 +1465,15 @@ tick()
 assert(#queued == 5 and #pending == 0 and notices[#notices] == "walk_failed", "Only one retry per participant")
 
 prepareOverlap()
-fire("canceled", partnerId, WALK, -1, 1)
+fire("canceled", ownerId, WALK, -1, nil, inzoi.EB1InteractionCancelReason.User)
 tick()
-assert(#queued == 3 and #pending == 0 and notices[#notices] == "walk_failed")
+assert(#queued == 3 and #pending == 0 and notices[#notices] == "walk_cancelled",
+    "Canceling the venue walk must report cancellation and never retry the route")
+prepareOverlap()
+fire("canceled", partnerId, WALK, -1, "FailedFindPath")
+tick()
+assert(#queued == 3 and #pending == 0 and notices[#notices] == "walk_failed",
+    "A genuine path failure still reports the selected venue's path requirement")
 line("Arrival overlap checks passed: serial retry, stale events, current native recovery, superseding actions, cancellation, and final revalidation.")
 
 bedSlots = {

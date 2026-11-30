@@ -1,10 +1,13 @@
 local now = 100
 local controlled = 1
+local timeScale = 1
 local callbacks, wire, queued, canceled, completed, terminal = {}, {}, {}, {}, {}, {}
 local observers, tickCount
 local standing
 local privacyQueries, speech = {}, {}
 local schedulers, notices = {}, {}
+local menu = "HZoiGameplay_FindVenue"
+local markerSequence, markerEffects = 100, {}
 local Json = require("SceneZOIAddon.Json")
 local function entity(value) return {Value = value or -1} end
 local function point(x, y, z) return {X = x, Y = y or 0, Z = z or 0} end
@@ -14,21 +17,48 @@ local actors = {}
 for _, number in ipairs({1, 11, 12, 21, 22, 31}) do
     local location = point(300)
     local busy, currentBag, currentReason, currentTarget, autonomy = false, nil, nil, nil, true
-    local finishing = false
-    local interaction = {
-        GetCurrentInteractionQueueId = function() return currentBag and 42 or -1 end,
-        GetCurrentInteractionBagId = function() return currentBag or "None" end,
-        GetCurrentInteractionTargetEntityId = function() return entity(currentTarget) end,
-        GetCurrentInteractionPlayReason = function() return currentReason end,
+    local finishing, activeMarker = false, nil
+    local interaction
+    local function endMarker(row, kind, reason)
+        if activeMarker == row then activeMarker = nil end
+        for index, queuedRow in ipairs(interaction.InteractionQueue or {}) do
+            if queuedRow == row then table.remove(interaction.InteractionQueue, index); break end
+        end
+        markerEffects[#markerEffects + 1] = {kind = kind, id = row.InteractionQueueId}
+        callbacks["interaction." .. kind]({entity_id = entity(number), target_entity_id = row.PickedEntityId,
+            interaction_bag_id = menu, interaction_queue_id = row.InteractionQueueId, reason = reason})
+    end
+    interaction = {
+        GetCurrentInteractionQueueId = function()
+            return activeMarker and activeMarker.InteractionQueueId or (currentBag and 42 or -1)
+        end,
+        GetCurrentInteractionBagId = function() return activeMarker and menu or currentBag or "None" end,
+        GetCurrentInteractionTargetEntityId = function() return activeMarker and activeMarker.PickedEntityId or entity(currentTarget) end,
+        GetCurrentInteractionPickedEntityId = function() return activeMarker and activeMarker.PickedEntityId or entity(currentTarget) end,
+        GetCurrentInteractionPlayReason = function() return activeMarker and activeMarker.PlayReason or currentReason end,
+        GetCurrentAction = function(_, actionType)
+            assert(actionType == inzoi.EB1ActionType.Delay)
+            local row = activeMarker
+            if row then
+                return {TryFinish = function(_, reason)
+                    assert(reason == inzoi.EB2InteractionFailReason.None)
+                    endMarker(row, "finished", reason)
+                    return true
+                end}
+            end
+        end,
         IsQueueEmpty = function() return not busy end,
-        IsPlayingInteraction = function() return busy or finishing end,
+        IsPlayingInteraction = function() return activeMarker ~= nil or busy or finishing end,
         IsInteractionEnabled = function() return true end,
         IsCurrentInteractionInfinite = function() return false end,
         IsCurrentInteractionAlmostFinished = function() return finishing end,
         IsCurrentInteractionCoop = function() return false end,
         IsPendingCoop = function() return false end,
-        AddInteractionQueueByParam = function(_, target, destination, bag, reason)
+        AddInteractionQueueByParam = function(_, target, destination, bag, reason, front)
             queued[#queued + 1] = {who = number, target = target.Value, point = destination, bag = bag, reason = reason}
+            if activeMarker and bag == "HZoiGameplay_Invite" then
+                markerEffects[#markerEffects + 1] = {kind = "invitation", id = activeMarker.InteractionQueueId, front = front}
+            end
             return 1
         end,
         TryCancelInteractionByBagId = function(_, bag)
@@ -39,6 +69,21 @@ for _, number in ipairs({1, 11, 12, 21, 22, 31}) do
         end,
     }
     actors[number] = {
+        queueMarker = function(_, target)
+            markerSequence = markerSequence + 1
+            local row = {InteractionQueueId = markerSequence, InteractionBagId = menu,
+                PickedEntityId = entity(target), PlayReason = inzoi.EB1InteractionPlayReason.User}
+            interaction.InteractionQueue = interaction.InteractionQueue or {}
+            table.insert(interaction.InteractionQueue, row)
+            return row
+        end,
+        promoteMarker = function(_, row)
+            activeMarker = row
+            for index, queuedRow in ipairs(interaction.InteractionQueue) do
+                if queuedRow == row then table.remove(interaction.InteractionQueue, index); break end
+            end
+        end,
+        cancelMarker = function(_, row) endMarker(row, "canceled", inzoi.EB1InteractionCancelReason.User) end,
         GetEntityId = function() return entity(number) end,
         GetGrowthStep = function() return 32 end,
         GetGenderType = function() return number % 2 == 0 and 2 or 1 end,
@@ -94,19 +139,30 @@ local sites = {
     FindClosestSite = function() return site end,
     IsIndoor = function(_, p) return site:IsIn(p) and roomAt(p) > 0 end,
 }
+local nativeClock = {
+    GetTimeScaleValue = function(_, excludePause)
+        assert(excludePause == false)
+        return timeScale
+    end,
+}
 
 inzoi = {
     FB1EntityId = entity, FB1NavigationQueryParams = function() return {} end,
-    getB2Manager = function(name) return name == "FB2EntityManager" and manager or sites end,
+    getB2Manager = function(name)
+        if name == "FB2TimeManager" then return nativeClock end
+        return name == "FB2EntityManager" and manager or sites
+    end,
     getB2Subsystem = function()
         return {IsOnWalkableGrid = function(_, p) return site:IsIn(p) and p.Y >= -800 and p.Y <= 800 end}
     end,
     EB1GrowthStep = {Youth = 32, Adult = 64, Old = 128, Elderly = 256}, EB1GenderType = {Male = 1, Female = 2},
     EB1SiteType = {Residence = 1}, EB2EntityType = {Character = 3, CoopScheduler = 4},
     EB2ComponentType = {Interaction = 1},
+    EB1ActionType = {Delay = 33}, EB2InteractionFailReason = {None = 0},
     EB1InteractionPlayReason = {User = 3, Autonomy = 8}, EB1InteractionCancelReason = {User = 1},
     EB1AddInteractionQueueResult = {Success = 1, EnqueueConditionCheckFail = 17},
-    FB2ControllerSystem = {GetPossessEntityId = function() return entity(controlled) end},
+    FB2ControllerSystem = {GetPossessEntityId = function() return entity(controlled) end,
+        IsBuildMode = function() return false end},
     event = {
         on = function(name, callback) callbacks[name] = callback; return 1 end,
         off = function(name) callbacks[name] = nil end,
@@ -124,7 +180,11 @@ inzoi = {
 }
 UE = {FVector = point}
 local emit = print
-print = function() end
+local entryDenials = {}
+print = function(line)
+    local data = tostring(line):match("^%[HZoiGameplay%] invitation_entry_denied (.+)$")
+    if data then entryDenials[#entryDenials + 1] = Json.decode(data) end
+end
 os.time = function() return now end
 tickCount = 0
 package.loaded["SceneZOIAddon.Client"] = {
@@ -132,14 +192,15 @@ package.loaded["SceneZOIAddon.Client"] = {
         observers = handlers
         return {
             client_id = "client.npc-test",
-            tick = function(_, _, owner)
+            tick = function(_, delta, owner)
                 assert(owner:GetEntityId().Value == controlled)
                 tickCount = tickCount + 1
+                for _, request in pairs(wire) do request.age = request.age + delta end
             end,
             request = function(_, owner, key, op, args)
                 assert(owner:GetEntityId().Value == controlled)
                 assert(not wire[key])
-                wire[key] = {op = op, args = args or {}}
+                wire[key] = {op = op, args = args or {}, age = 0}
             end,
         }
     end,
@@ -157,7 +218,6 @@ package.loaded["EncounterConsequences"] = {
 local Initiative = require("NpcInitiative")
 Initiative.new = function() end
 Initiative.canAct = function(person) return person:autonomyAllowed() end
-Initiative.isSimulationRunning = function() return true end
 package.loaded.InvitationEligibility = {
     canInvite = function() return true end,
     canSelect = function() return true end,
@@ -196,14 +256,24 @@ local function confirmPrivacy(nonce, visible)
             observations = Json.array(visible or {}),
         }))
 end
-local function tick()
+local function tick(delta)
     local before = tickCount
-    main.on_tick(0.05)
-    assert(tickCount == before + 1, "Tick the shared SDK once per frame")
+    main.on_tick(delta or 0.05)
+    assert(tickCount <= before + 1, "Tick the shared SDK at most once per frame")
 end
 local function event(name, who, target, bag, reason)
     callbacks["interaction." .. name]({entity_id = entity(who), target_entity_id = entity(target),
         interaction_bag_id = bag, reason = reason})
+end
+local function startRomance(first, second, leaveQueued)
+    local person = actors[first]
+    local row = person:queueMarker(second)
+    if not leaveQueued then
+        event("started", first, -1, menu)
+        person:promoteMarker(row)
+        tick()
+    end
+    return row
 end
 
 local sofaprofile = {kind = "sofa.pair", sitting_spots = {
@@ -219,6 +289,9 @@ local knownFeatures = setmetatable({}, {__index = function() return 1 end})
 local definitions = {actions = {handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"}}}
 local function preflight(nonce, first, second, furniture)
     reply(nonce, "features", "get_version", {features = knownFeatures})
+    if wire["encounter." .. nonce .. ".sessions"] then
+        reply(nonce, "sessions", "list_sessions", {sessions = {}})
+    end
     local search = reply(nonce, "venues", "find_furniture", {furniture = furniture or rows})
     assert(search.include_unavailable and search.origin_id == tostring(first))
     assert(search.participants[1] == tostring(first) and search.participants[2] == tostring(second))
@@ -550,6 +623,73 @@ assert(not wire["encounter." .. nonce .. ".cancel-start"], "An already-playing s
 actors[11]:autonomyAllowed(true)
 invite.shutdown()
 
+local registryFeatures = setmetatable({session_registry = 1}, {__index = knownFeatures})
+for _, case in ipairs({
+    {held = "11", notice = "session_already_running"},
+    {held = "12", notice = "participant_busy"},
+    {held = "21"},
+}) do
+    invite.on_begin()
+    controlled, wire, notices = 11, {}, {}
+    local queuedBefore = #queued
+    startRomance(11, 12)
+    local nonce = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+    reply(nonce, "features", "get_version", {features = registryFeatures})
+    assert(not wire["encounter." .. nonce .. ".venues"], "Check session membership before venue discovery")
+    reply(nonce, "sessions", "list_sessions", {sessions = {{participants = {{id = "31"}, {id = case.held}}}}})
+    assert(#queued == queuedBefore, "A registry reply must not queue a native invitation")
+    if case.notice then
+        assert(not next(wire), "A conflicting SceneZOI roster must stop the Romance action before venue discovery")
+        assert(#notices == 1 and notices[1].owner == 11 and notices[1].code == case.notice)
+    else
+        expect(nonce, "venues", "find_furniture")
+        assert(#notices == 0, "Unrelated SceneZOI sessions must leave the Romance action available")
+    end
+    invite.shutdown()
+end
+
+invite.on_begin()
+controlled, wire, notices, timeScale = 11, {}, {}, 0
+local queuedBeforePause = #queued
+local pausedMarker = startRomance(11, 12)
+for _, elapsed in ipairs({46, 300}) do
+    now = now + elapsed
+    tick()
+    assert(not next(wire) and #queued == queuedBeforePause and #notices == 0,
+        "A paused Romance action must wait without any SDK request, native invitation or timeout")
+end
+timeScale = 1
+tick(300)
+local featureKey, feature = next(wire)
+local pausedRomance = assert(assert(featureKey):match("^encounter%.(romance%-[^.]+)%.features$"))
+assert(feature.age == 0, "The first update after resuming must not age a just-issued request")
+timeScale = 0
+now = now + 30
+timeScale = 1
+tick(30)
+assert(feature.age > 0 and feature.age <= 1 and #notices == 0,
+    "An in-flight SDK request must not receive the full time spent paused")
+reply(pausedRomance, "features", "get_version", {features = registryFeatures})
+reply(pausedRomance, "sessions", "list_sessions", {sessions = {}})
+local _, resumedSearch = expect(pausedRomance, "venues", "find_furniture")
+assert(resumedSearch.origin_id == "11" and resumedSearch.participants[1] == "11"
+    and resumedSearch.participants[2] == "12" and #notices == 0,
+    "Resume the original Romance selection with a fresh preflight deadline")
+reply(pausedRomance, "venues", "find_furniture", {furniture = rows})
+reply(pausedRomance, "definitions", "get_definitions", definitions)
+reply(pausedRomance, "venue-1", "validate_start", valid(11, 12))
+assert(#queued == queuedBeforePause + 1 and queued[#queued].target == 12,
+    "Resume one native invitation to the originally selected partner")
+local order = #markerEffects
+assert(markerEffects[order - 1].kind == "invitation" and markerEffects[order - 1].front == true
+    and markerEffects[order - 1].id == pausedMarker.InteractionQueueId
+    and markerEffects[order].kind == "finished" and markerEffects[order].id == pausedMarker.InteractionQueueId,
+    "Queue the actual invitation first and finish exactly the selected native marker afterward")
+tick()
+assert(#markerEffects == order, "A resumed selection must finish the marker exactly once")
+nativeConversation(11, 12, true)
+invite.shutdown()
+
 invite.on_begin()
 for _, pair in ipairs({{11, 12}, {12, 11}}) do
     local first, second = table.unpack(pair)
@@ -557,19 +697,34 @@ for _, pair in ipairs({{11, 12}, {12, 11}}) do
     actors[first]:autonomyAllowed(false)
     actors[second]:autonomyAllowed(false)
     local queuedBefore = #queued
-    local menu = "HZoiGameplay_FindVenue"
-    local actions = actors[first]:GetComponent(1)
-    actions.InteractionQueue = {{InteractionBagId = menu, PickedEntityId = entity(second),
-        PlayReason = inzoi.EB1InteractionPlayReason.User}}
+    local selector = actors[first]
+    local marker = startRomance(first, second, true)
     event("started", first, -1, menu)
-    event("canceled", first, -1, menu)
+    tick()
+    assert(next(wire) == nil, "A start event without native queue promotion must not start a search")
+    local otherMarker = startRomance(first, 31, true)
+    selector:promoteMarker(otherMarker)
+    tick()
+    assert(next(wire) == nil, "The same action bag with a different native queue ID must stay untouched")
+    selector:cancelMarker(marker)
+    selector:cancelMarker(otherMarker)
     event("finished", first, second, menu)
+    tick()
     assert(next(wire) == nil, "A canceled Romance interaction must not start a search")
+
+    marker = startRomance(first, second)
+    local canceledNonce = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+    selector:cancelMarker(marker)
+    reply(canceledNonce, "features", "get_version", {features = registryFeatures})
+    tick()
+    assert(next(wire) == nil and #queued == queuedBefore,
+        "Canceling the active native marker must discard even a late SDK response")
+
+    marker = startRomance(first, second, true)
     event("started", first, -1, menu)
-    assert(next(wire) == nil, "Wait until the native menu action finishes")
-    actions.InteractionQueue = nil
     controlled = 1
-    event("finished", first, -1, menu)
+    selector:promoteMarker(marker)
+    tick()
     local key = assert(next(wire), "Use the clicked partner across possession changes")
     local nonce = assert(key:match("^encounter%.(romance%-[^.]+)%.features$"))
     preflight(nonce, first, second)
@@ -587,8 +742,7 @@ for _, person in pairs(actors) do
     person:move(point(300))
     person:setRunning()
 end
-event("started", 11, 12, "HZoiGameplay_FindVenue")
-event("finished", 11, 12, "HZoiGameplay_FindVenue")
+startRomance(11, 12)
 local romance = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
 preflight(romance, 11, 12)
 reply(romance, "venue-1", "validate_start", valid(11, 12))
@@ -613,8 +767,7 @@ local function prepareRomanceHandoff()
         person:move(point(300))
         person:setRunning()
     end
-    event("started", 11, 12, "HZoiGameplay_FindVenue")
-    event("finished", 11, 12, "HZoiGameplay_FindVenue")
+    startRomance(11, 12)
     local key = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
     preflight(key, 11, 12)
     reply(key, "venue-1", "validate_start", valid(11, 12))
@@ -679,5 +832,79 @@ assert(#queued == 0 and #canceled == canceledBefore,
 actors[11]:busy(false)
 assert(invite.beginNpc(11, 12), "A superseded invitation releases both Zois")
 invite.shutdown()
+
+do
+    invite.on_begin()
+    controlled, wire, queued, notices, timeScale = 1, {}, {}, {}, 0
+    local originalPermission, originalPath = site.IsCharacterAllowedInRoom, site.IsExistInternalPath
+    site.IsCharacterAllowedInRoom = function() return true end
+    site.IsExistInternalPath = function(_, _, _, params)
+        assert(params.bIgnorePermission == false and actors[params.EntityId.Value])
+        return true
+    end
+    local denialsBefore = #entryDenials
+    local requesters, markers, genders = {11, 12, 21, 22, 31}, {}, {}
+    for _, who in ipairs(requesters) do
+        local person = actors[who]
+        person:move(point(300))
+        person:setRunning()
+        genders[who] = person.GetGenderType
+        person.GetGenderType = function() return inzoi.EB1GenderType.Female end
+        local marker = person:queueMarker(1)
+        markers[who] = marker
+        -- The queue row is already gone and a different Zoi is controlled.
+        -- Recognition must read this marker's current reason, not old work.
+        person:promoteMarker(marker)
+        event("started", who, 1, menu)
+        tick()
+    end
+    local effectsBefore = #markerEffects
+    now = now + 600
+    tick()
+    assert(next(wire) == nil and #queued == 0 and #notices == 0 and #markerEffects == effectsBefore,
+        "Five paused User Romance markers remain on their original female requesters")
+    timeScale = 1
+    tick(600)
+    local count, nonce = 0
+    for key in pairs(wire) do
+        count = count + 1
+        nonce = assert(key:match("^encounter%.(romance%-[^.]+)%.features$"))
+    end
+    assert(count == 1 and #notices == 4 and #markerEffects == effectsBefore + 4,
+        "On resume one requester reserves the shared male partner before any SDK response")
+    assert(#entryDenials == denialsBefore + 4, "Every denied marker writes one structured diagnostic")
+    local denied = {}
+    for _, notice in ipairs(notices) do
+        assert(notice.code == "busy" and markers[notice.owner] and not denied[notice.owner],
+            "Every overlapping non-controlled User requester receives its own busy notice once")
+        denied[notice.owner] = true
+    end
+    for index = denialsBefore + 1, #entryDenials do
+        local denial = entryDenials[index]
+        assert(denied[tonumber(denial.initiator)] and denial.target == "1" and denial.reason == "busy"
+            and denial.queue_id == markers[tonumber(denial.initiator)].InteractionQueueId,
+            "A busy diagnostic identifies the original requester, partner and native marker")
+    end
+    local winner
+    for _, who in ipairs(requesters) do if not denied[who] then assert(not winner); winner = who end end
+    assert(winner and controlled == 1, "Arbitration does not change possession or replace the requested pair")
+    preflight(nonce, winner, 1)
+    local args = reply(nonce, "venue-1", "validate_start", valid(winner, 1))
+    assert(args.initiator == tostring(winner) and args.participants[1] == tostring(winner)
+        and args.participants[2] == "1" and args.start_mode == "start_autonomous_scene",
+        "The successful request uses the original pair and the autonomous background start path")
+    assert(#queued == 1 and queued[1].who == winner and queued[1].target == 1
+        and queued[1].reason == inzoi.EB1InteractionPlayReason.User,
+        "Exactly one native invitation follows the five resumed Romance markers")
+    nativeConversation(winner, 1, true)
+    tick()
+    assert(next(wire) == nil and #queued == 1 and #notices == 4,
+        "The first refusal finishes normally without reviving the four rejected markers")
+    assert(invite.beginNpc(11, 12) and invite.beginNpc(21, 22),
+        "After arbitration the released Zois can still start disjoint autonomous encounters")
+    invite.shutdown()
+    for who, getter in pairs(genders) do actors[who].GetGenderType = getter end
+    site.IsCharacterAllowedInRoom, site.IsExistInternalPath = originalPermission, originalPath
+end
 
 emit("NPC invitation checks passed: concurrent sessions, privacy, venue fallback, and one-time return after native overlap.")

@@ -10,7 +10,7 @@
         "NoneTargetPlayable": true,
         "bCheckCanMoveToSlot": false,
         "ActionIdList": [
-          "Delay_0.1"
+          "HZoiGameplay_WaitForClock"
         ],
         "ID": "HZoiGameplay_SelectVenue",
         "InteractionSlotUsage": "None"

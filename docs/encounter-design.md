@@ -22,6 +22,18 @@ To invite a specific Zoi and let the pair choose the location, click that Zoi
 and choose **Romance → Have Sex**. This uses the same venue search as an
 autonomous invitation. Both menu options use the burning heart icon.
 
+Both options add a cancellable **Invite to Have Sex** task to the Zoi's
+action queue, even while the game clock is paused. The task waits for earlier
+actions to finish and for play to resume. Hover over the task to see its
+name. **Have Sex Here** keeps the original spot and waits to open the picker
+until you control the Zoi who queued it. **Have Sex** keeps the partner
+selected in the Romance menu. Once the partner is known, the invitation and
+walk to the venue can continue while you control another Zoi. Autonomous
+invitations already have a partner and use the same conversation.
+Tasks added afterward stay behind the invitation. SceneZOI clears remaining
+actions when it takes over for playback. A Zoi already in a SceneZOI session
+cannot start another invitation.
+
 ### Who can invite whom
 
 HZoi Gameplay uses inZOI's **Set the Mood** relationship and mood rules. The
@@ -55,13 +67,15 @@ message if SceneZOI can't find one. See the
 
 1. The initiator walks up to the partner and asks using the native **Set the
    Mood** conversation. During the invitation, the action queue shows
-   **Invite To Have Sex**.
+   **Invite to Have Sex**.
 2. A confirmed refusal ends the attempt and applies the
    [relationship loss](#romance-changes). If the conversation is canceled
    before the answer, the relationship score stays as it was.
 3. On acceptance, both Zois walk to separate spots near the venue. HZoi
    Gameplay rechecks the pair, venue, and arrival points, then checks
    [who can see them](#arrival-privacy-check) before asking SceneZOI to play.
+   Canceling the walk shows a cancellation message. If the game cannot find
+   a route, the message explains that the Zois need a clear path.
 
 Switching the controlled Zoi during the conversation or walk lets the pair
 carry on. A temporary path blockage can trigger a short, native walk to a

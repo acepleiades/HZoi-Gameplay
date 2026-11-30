@@ -1,6 +1,6 @@
 {
   "messages": {
-    "Invite To Have Sex": "Invite To Have Sex",
+    "Invite to Have Sex": "Invite to Have Sex",
     "Have Sex": "Have Sex",
     "Have Sex Here": "Have Sex Here",
     "No eligible partners are available.": "No eligible partners are available.",
@@ -34,6 +34,7 @@
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI did not respond. Check that it is installed and enabled.",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI could not find a supported bed or adjacent sofa seats here.",
     "Update SceneZOI to use HZoi Gameplay.": "Update SceneZOI to use HZoi Gameplay.",
+    "The walk to the venue was canceled.": "The walk to the venue was canceled.",
     "Both Zois need a clear path to the selected bed.": "Both Zois need a clear path to the selected bed.",
     "It’s... hard to concentrate like this.": "It’s... hard to concentrate like this.",
     "That’s... a little distracting.": "That’s... a little distracting.",

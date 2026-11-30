@@ -35,11 +35,22 @@ deliver("arrival_privacy_denied")
 assert(#toasts == 1, "A transition without an active character must suppress the privacy toast")
 
 controlled = initiator
-UI.on_lua_message(state, nil, "HZoiGameplay.PickerPaused", "Jeu en pause")
-assert(#toasts == 2 and toasts[2]:match("Jeu en pause"), "Use SceneZOI's localized picker pause message")
+deliver("session_already_running")
+assert(#toasts == 2 and toasts[2]:match("End the current SceneZOI session"))
 controlled = bystander
-UI.on_lua_message(state, nil, "HZoiGameplay.PickerPaused", "Jeu en pause")
-assert(#toasts == 2, "Do not show a delayed picker notice for another Zoi")
+deliver("session_already_running")
+assert(#toasts == 2, "Do not show a delayed active session notice for another Zoi")
+
+controlled = initiator
+for _, bag in ipairs({"HZoiGameplay_SelectVenue", "HZoiGameplay_FindVenue"}) do
+    local before = #toasts
+    UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", bag)
+    assert(#toasts == before + 1 and toasts[#toasts]:match("End the current SceneZOI session"))
+end
+UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", "ClickMove_Self")
+controlled = bystander
+UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", "HZoiGameplay_SelectVenue")
+assert(#toasts == 4, "Only owned actions from the controlled Zoi should show a session toast")
 
 controlled = initiator
 for _, notice in ipairs({

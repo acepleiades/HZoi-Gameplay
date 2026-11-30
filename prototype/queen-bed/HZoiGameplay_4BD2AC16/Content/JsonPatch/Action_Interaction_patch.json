@@ -1,0 +1,25 @@
+{
+  "Struct": "Action",
+  "BaseVersion": "20261026.16562.W.MODKIT.EGS",
+  "SaveVersion": "20261026.16562.W.MODKIT.EGS",
+  "PatchList": [
+    {
+      "Method": "Append",
+      "Query": "Action_Interaction",
+      "Value": {
+        "id": "HZoiGameplay_WaitForClock",
+        "actions": [
+          {
+            "duration": 0,
+            "isWaitFinishAction": true,
+            "bEnableInsertAutoMove": false,
+            "baseObject": "Self",
+            "command": "Delay",
+            "f1": 1440
+          }
+        ]
+      },
+      "Enabled": true
+    }
+  ]
+}

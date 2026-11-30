@@ -227,7 +227,7 @@
     "[From walking in on Zois having sex]": "[Por sorprender a unos Zois mientras tenían sexo]"
   },
   "messages": {
-    "Invite To Have Sex": "Invitar a tener sexo",
+    "Invite to Have Sex": "Invitar a tener sexo",
     "Have Sex": "Tener sexo",
     "Have Sex Here": "Tener sexo aquí",
     "No eligible partners are available.": "No hay parejas aptas disponibles.",
@@ -261,6 +261,7 @@
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI no ha respondido. Comprueba que esté instalado y activado.",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI no encontró una cama compatible ni plazas contiguas de sofá en este lugar.",
     "Update SceneZOI to use HZoi Gameplay.": "Actualiza SceneZOI para usar HZoi Gameplay.",
+    "The walk to the venue was canceled.": "Se ha cancelado el desplazamiento al lugar del encuentro.",
     "Both Zois need a clear path to the selected bed.": "Los dos Zois necesitan un camino despejado hasta la cama elegida.",
     "It’s... hard to concentrate like this.": "Así... cuesta concentrarse.",
     "That’s... a little distracting.": "Eso... me distrae un poco.",

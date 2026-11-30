@@ -39,7 +39,7 @@ python prepare-release.py filter --modkit-root $modkitRoot --project $project `
 if ($LASTEXITCODE -ne 0) { throw "Container filtering failed." }
 
 python prepare-release.py archive --scenezoi $sceneZOI --modkit-root $modkitRoot `
-  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.0.1.zip"
+  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.1.0.zip"
 if ($LASTEXITCODE -ne 0) { throw "Package verification failed." }
 ```
 
@@ -73,9 +73,27 @@ ordinary interactions for these checks.
    Compare it with **Have Sex** under Romance. Check the score thresholds,
    native compatibility, remote-city status, and initiator mood restrictions.
    Change a partner's eligibility with the picker open and verify **Invite** rechecks it.
+   Repeat with the clock paused, first with an empty queue and then with
+   ordinary tasks before and after the invitation. Hover over the waiting
+   burning-heart speech bubble and check for **Invite to Have Sex**. Verify
+   the task can be canceled and runs in order when play resumes. Include
+   **Move Here** in the queue. Switch away before each invitation reaches the
+   front. The venue task should wait for its original Zoi's picker and open at
+   the selected location when you switch back. The Romance invitation should
+   continue with the chosen partner while you control another Zoi. Queue
+   several Romance invitations for the same partner while paused. On resume,
+   one invitation should proceed. The overlapping requests should report that
+   an invitation is already in progress and clear from their owners' queues.
+   While the controlled Zoi is in a SceneZOI session, try another
+   invitation from furniture, the ground, and the Romance menu. The existing
+   session should continue and the new invitation should clear. On framework
+   builds that emit `SceneZOI.InteractionBlocked`, also verify that the
+   active-session toast appears. SceneZOI 1.7.5 clears the action silently.
 2. Run one refusal and one acceptance. Make sure both queues clear after
    refusal. After acceptance, watch both Zois walk to the venue and verify
-   **Exit** restores normal movement. Repeat on a bed, sofa and walkable ground.
+   **Exit** restores normal movement. Cancel the walk after acceptance and
+   verify its toast is distinct from an unreachable venue. Repeat on a bed,
+   sofa and walkable ground.
 3. With autonomy enabled, run the [NPC venue checks](../prototype/queen-bed/npc-venues.md#test-the-venue-search).
    Verify a native bed assignment, the fallback without an assignment, both
    search passes, and independent claims. Test the controlled Zoi as both

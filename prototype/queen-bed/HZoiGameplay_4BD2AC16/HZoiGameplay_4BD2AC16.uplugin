@@ -1,7 +1,7 @@
 {
   "FileVersion": 3,
-  "Version": 26,
-  "VersionName": "1.0.1",
+  "Version": 27,
+  "VersionName": "1.1.0",
   "FriendlyName": "HZoi Gameplay",
   "Description": "Invite a partner at a supported bed, sofa, or spot on the ground. Zois can also send invitations autonomously.",
   "Category": "Other",

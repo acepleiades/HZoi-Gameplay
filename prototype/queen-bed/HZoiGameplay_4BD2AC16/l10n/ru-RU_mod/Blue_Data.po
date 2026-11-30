@@ -871,5 +871,5 @@ msgid "Oh. I’ll just be quiet over here."
 msgstr "Ой. Я тут лучше помолчу."
 
 msgctxt "ST_InteractionBag_4bd2ac16,mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId"
-msgid "Invite To Have Sex"
+msgid "Invite to Have Sex"
 msgstr "Предложить заняться сексом"

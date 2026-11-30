@@ -1,6 +1,6 @@
 {
   "messages": {
-    "Invite To Have Sex": "セックスに誘う",
+    "Invite to Have Sex": "セックスに誘う",
     "Have Sex": "セックスする",
     "Have Sex Here": "ここでセックスする",
     "No eligible partners are available.": "候補となるパートナーがいません。",
@@ -34,6 +34,7 @@
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI から応答がありません。インストール済みで有効になっているか確認してください。",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI は、ここで対応するベッドや隣り合うソファの席を見つけられませんでした。",
     "Update SceneZOI to use HZoi Gameplay.": "HZoi Gameplay を使うには、SceneZOI をアップデートしてください。",
+    "The walk to the venue was canceled.": "待ち合わせ場所への移動がキャンセルされました。",
     "Both Zois need a clear path to the selected bed.": "両方の Zoi が選択したベッドまで歩いて行ける必要があります。",
     "It’s... hard to concentrate like this.": "こういう状況だと……集中しづらいな。",
     "That’s... a little distracting.": "ちょっと……気が散るな。",

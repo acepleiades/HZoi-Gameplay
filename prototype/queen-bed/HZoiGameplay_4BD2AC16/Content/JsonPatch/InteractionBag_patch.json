@@ -278,7 +278,6 @@
       "Query": "InteractionBag",
       "Enabled": true,
       "Value": {
-        "InteractionBagCategory": "Click",
         "PostureGroupId": "AllGroup",
         "AgingConditionFlags": 511,
         "bUniqueInQueue": true,
@@ -291,10 +290,13 @@
           "Lock_Emotion_Worried_Lv3"
         ],
         "DisplayInfo": {
-          "DisplayTextId": "Have Sex Here",
+          "DisplayTextId": "mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId",
           "DisplayCategoryTextId": "InteractionBag_DisplayInfo_ClickMove_Self_DisplayCategoryTextId",
+          "OverrideQueueTextId": "mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId",
           "Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
-          "PanelIconId": "Conversation_Icon_Mood"
+          "InteractionQueueIcon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
+          "PanelIconId": "Conversation_Icon_Mood",
+          "bHideUI": false
         },
         "InteractionSequence": [
           {
@@ -328,10 +330,10 @@
         ],
         "DisplayInfo": {
           "DisplayCategoryTextId": "",
-          "DisplayTextId": "Have Sex",
-          "OverrideQueueTextId": "",
+          "DisplayTextId": "mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId",
+          "OverrideQueueTextId": "mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId",
           "Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
-          "InteractionQueueIcon": "None",
+          "InteractionQueueIcon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
           "PanelIcon": "None",
           "PanelIconId": "Conversation_Icon_Mood",
           "PanelIconColorId": "None",
