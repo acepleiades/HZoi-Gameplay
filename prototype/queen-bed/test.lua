@@ -14,6 +14,7 @@ local bedPath = function() return true end
 local bedRoom = function() return true end
 local bedSlots
 local SELECT_VENUE = "HZoiGameplay_SelectVenue"
+local QUEUED_FURNITURE = "HZoiGameplay_QueuedFurniture"
 local INVITE = "HZoiGameplay_Invite"
 local pendingCoops, currentCoops = {}, {}
 local nativeSchedulers = {}
@@ -25,9 +26,9 @@ local function actor(i)
     local pos = point(0, 0, 0)
     local activeMarker, activeBag, activeReason
     local component
-    local function enqueueMarker(target, location, front)
+    local function enqueueMarker(bag, target, location, front)
         markerSequence = markerSequence + 1
-        local row = {InteractionQueueId = markerSequence, InteractionBagId = SELECT_VENUE,
+        local row = {InteractionQueueId = markerSequence, InteractionBagId = bag,
             PickedEntityId = entity(target), ImpactPoint = location, PlayReason = inzoi.EB1InteractionPlayReason.User}
         table.insert(component.InteractionQueue, front and 1 or #component.InteractionQueue + 1, row)
         markerEffects[#markerEffects + 1] = {kind = "queued", id = row.InteractionQueueId, front = front}
@@ -53,7 +54,7 @@ local function actor(i)
         GetCurrentInteractionPlayReason = function()
             return activeMarker and activeMarker.PlayReason or activeReason or nativePlayReasons[i] or 0
         end,
-        GetCurrentInteractionBagId = function() return activeMarker and SELECT_VENUE or activeBag or "None" end,
+        GetCurrentInteractionBagId = function() return activeMarker and activeMarker.InteractionBagId or activeBag or "None" end,
         GetCurrentInteractionQueueId = function()
             return activeMarker and activeMarker.InteractionQueueId or (activeBag and 76 or -1)
         end,
@@ -72,8 +73,9 @@ local function actor(i)
         end,
         InteractionQueue = {},
         AddInteractionQueueByParam = function(_, target, destination, bag, _, front)
-            if bag == SELECT_VENUE then
-                enqueueMarker(target.Value, destination, front)
+            if bag == SELECT_VENUE or bag == QUEUED_FURNITURE then
+                if queueResult ~= "Success" then return queueResult end
+                enqueueMarker(bag, target.Value, destination, front)
                 return "Success"
             end
             if queueResult ~= "Success" then return queueResult end
@@ -100,7 +102,7 @@ local function actor(i)
         IsSpawned = function() return true end,
         GetGenderType = function() return i == ownerId and ownerGender or partnerGender end,
         GetLocation = function() return pos end,
-        ClickVenue = function(_, target, location) return enqueueMarker(target, location, false) end,
+        ClickVenue = function(_, target, location) return enqueueMarker(SELECT_VENUE, target, location, false) end,
         StartVenue = function(_, row, beforePromotion, beforeCurrent)
             local function promote()
                 activeMarker = row
@@ -115,7 +117,7 @@ local function actor(i)
                 end
             end
             callbacks["interaction.started"]({entity_id = entity(i), target_entity_id = row.PickedEntityId,
-                interaction_bag_id = SELECT_VENUE, interaction_queue_id = row.InteractionQueueId})
+                interaction_bag_id = row.InteractionBagId, interaction_queue_id = row.InteractionQueueId})
             if beforeCurrent then beforeCurrent() end
             if beforePromotion then promote() end
         end,
@@ -430,8 +432,9 @@ local ordinaryWork = {InteractionQueueId = 61, InteractionBagId = "Read"}
 ownerActions.InteractionQueue = {ordinaryWork}
 local queuedMarker = assert(selectFurniture(bedId, true))
 assert(ownerActions.InteractionQueue[1] == ordinaryWork and ownerActions.InteractionQueue[2] == queuedMarker
-    and markerEffects[#markerEffects].front == false and queuedMarker.PickedEntityId.Value == bedId,
-    "Furniture selection appends its native marker behind ordinary work and stores the selected target")
+    and markerEffects[#markerEffects].front == false and queuedMarker.PickedEntityId.Value == -1
+    and queuedMarker.InteractionBagId == QUEUED_FURNITURE,
+    "The waiting action must keep its place in the queue without targeting the furniture")
 tick()
 assert(#pending == 0, "A queued native furniture action cannot preflight before it becomes current")
 owner:CancelVenue(queuedMarker)
@@ -439,6 +442,32 @@ tick()
 assert(#pending == 0 and ownerActions.InteractionQueue[1] == ordinaryWork,
     "Canceling a queued furniture action preserves ordinary work and makes no SDK calls")
 ownerActions.InteractionQueue = {}
+do
+    -- Native bulk queue clearing does not necessarily emit a canceled event.
+    simulationRunning = false
+    assert(selectFurniture(bedId, true))
+    ownerActions.InteractionQueue = {}
+    local retry = assert(selectFurniture(alternateBedId, true))
+    assert(retry.PickedEntityId.Value == -1)
+    owner:CancelVenue(retry)
+    simulationRunning = true
+
+    local original = owner:ClickVenue(bedId)
+    ownerActions.InteractionQueue[#ownerActions.InteractionQueue + 1] = ordinaryWork
+    owner:StartVenue(original)
+    tick()
+    local replacement = ownerActions.InteractionQueue[1]
+    assert(#pending == 0 and replacement.InteractionBagId == QUEUED_FURNITURE
+        and replacement.PickedEntityId.Value == -1 and ownerActions.InteractionQueue[2] == ordinaryWork,
+        "Retire a native furniture target before preflight without advancing past the invitation")
+    owner:StartVenue(replacement)
+    tick()
+    reply("get_version", {features = features(1)})
+    assert(pending[1].op == "find_furniture")
+    owner:CancelVenue(replacement)
+    reply("find_furniture", {furniture = {}})
+    ownerActions.InteractionQueue = {}
+end
 local activeMarker = assert(selectFurniture(bedId))
 owner:CancelVenue(activeMarker)
 reply("get_version", {features = features(1)})
@@ -882,6 +911,9 @@ assert(#pending == 0 and notices[#notices] == "walk_failed", "Reject another flo
 queued = {}
 invite(partnerId, bedId, "occupied")
 assert(#queued == 0 and notices[#notices] == "furniture_unavailable")
+invite(partnerId, bedId, nil, nil, nil, {valid = false, code = "furniture_unavailable"})
+assert(#queued == 0 and notices[#notices] == "furniture_unavailable",
+    "If the bed becomes occupied during the picker, reject it before queuing the invitation")
 invite(partnerId, bedId, nil, "EnqueueConditionCheckFail")
 assert(#queued == 0 and notices[#notices] == "not_eligible")
 
@@ -955,7 +987,7 @@ do
     end)
     tick()
     callbacks["interaction.canceled"]({entity_id = entity(ownerId), target_entity_id = entity(alternateBedId),
-        interaction_bag_id = SELECT_VENUE, interaction_queue_id = marker.InteractionQueueId - 1,
+        interaction_bag_id = QUEUED_FURNITURE, interaction_queue_id = marker.InteractionQueueId - 1,
         reason = inzoi.EB1InteractionCancelReason.User})
     clock = clock + 600
     tick()

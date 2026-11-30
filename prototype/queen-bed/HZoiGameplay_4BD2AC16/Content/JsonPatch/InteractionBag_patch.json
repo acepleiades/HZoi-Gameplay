@@ -316,6 +316,46 @@
     {
       "Method": "Append",
       "Query": "InteractionBag",
+      "Enabled": true,
+      "Value": {
+        "PostureGroupId": "AllGroup",
+        "AgingConditionFlags": 511,
+        "bUniqueInQueue": true,
+        "bAddSameInteractionToGroupMember": false,
+        "InteractionBagTags": [
+          "Lock_Emotion_Sad_Lv3",
+          "Lock_Emotion_Uneasy_Lv3",
+          "Lock_Emotion_Cringing_Lv3",
+          "Lock_Emotion_Irritated_Lv3",
+          "Lock_Emotion_Worried_Lv3"
+        ],
+        "DisplayInfo": {
+          "DisplayTextId": "mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId",
+          "DisplayCategoryTextId": "InteractionBag_DisplayInfo_ClickMove_Self_DisplayCategoryTextId",
+          "OverrideQueueTextId": "mod_InteractionBag_DisplayInfo_HZoiGameplay_Invite_OverrideQueueTextId",
+          "Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
+          "InteractionQueueIcon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
+          "PanelIconId": "Conversation_Icon_Mood",
+          "bHideUI": false
+        },
+        "InteractionSequence": [
+          {
+            "Probability": 1,
+            "bSequencial": true,
+            "InteractionInfos": [
+              {
+                "InteractionId": "HZoiGameplay_SelectVenue",
+                "Label": "A"
+              }
+            ]
+          }
+        ],
+        "ID": "HZoiGameplay_QueuedFurniture"
+      }
+    },
+    {
+      "Method": "Append",
+      "Query": "InteractionBag",
       "Value": {
         "Id": "HZoiGameplay_FindVenue",
         "PostureGroupId": "TalkGroup",

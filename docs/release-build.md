@@ -39,7 +39,7 @@ python prepare-release.py filter --modkit-root $modkitRoot --project $project `
 if ($LASTEXITCODE -ne 0) { throw "Container filtering failed." }
 
 python prepare-release.py archive --scenezoi $sceneZOI --modkit-root $modkitRoot `
-  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.1.0.zip"
+  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.1.1.zip"
 if ($LASTEXITCODE -ne 0) { throw "Package verification failed." }
 ```
 
@@ -79,7 +79,11 @@ ordinary interactions for these checks.
    the task can be canceled and runs in order when play resumes. Include
    **Move Here** in the queue. Switch away before each invitation reaches the
    front. The venue task should wait for its original Zoi's picker and open at
-   the selected location when you switch back. The Romance invitation should
+   the selected location when you switch back. On beds, check that an empty
+   bed stays available while the picker is open. The queued task remembers
+   the furniture without targeting it through the native action queue.
+   Check that a bed in use by another Zoi still blocks the invitation.
+   The Romance invitation should
    continue with the chosen partner while you control another Zoi. Queue
    several Romance invitations for the same partner while paused. On resume,
    one invitation should proceed. The overlapping requests should report that

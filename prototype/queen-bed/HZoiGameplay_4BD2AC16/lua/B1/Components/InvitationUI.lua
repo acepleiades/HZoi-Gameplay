@@ -2,7 +2,11 @@ local WitnessTrace = require("WitnessTraceBridge")
 local Json = require("SceneZOIAddon.Json")
 local Localization = require("Localization")
 local M = {context = nil}
-local nativeInvitations = {HZoiGameplay_SelectVenue = true, HZoiGameplay_FindVenue = true}
+local nativeInvitations = {
+    HZoiGameplay_SelectVenue = true,
+    HZoiGameplay_QueuedFurniture = true,
+    HZoiGameplay_FindVenue = true,
+}
 local notices = {
     picker_unavailable = "The partner picker could not open.",
     picker_busy = "Close the open picker before choosing a partner.",

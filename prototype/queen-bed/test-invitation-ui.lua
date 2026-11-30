@@ -42,15 +42,15 @@ deliver("session_already_running")
 assert(#toasts == 2, "Do not show a delayed active session notice for another Zoi")
 
 controlled = initiator
-for _, bag in ipairs({"HZoiGameplay_SelectVenue", "HZoiGameplay_FindVenue"}) do
+for _, bag in ipairs({"HZoiGameplay_SelectVenue", "HZoiGameplay_QueuedFurniture", "HZoiGameplay_FindVenue"}) do
     local before = #toasts
     UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", bag)
     assert(#toasts == before + 1 and toasts[#toasts]:match("End the current SceneZOI session"))
 end
 UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", "ClickMove_Self")
 controlled = bystander
-UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", "HZoiGameplay_SelectVenue")
-assert(#toasts == 4, "Only owned actions from the controlled Zoi should show a session toast")
+UI.on_lua_message(state, nil, "SceneZOI.InteractionBlocked", "HZoiGameplay_QueuedFurniture")
+assert(#toasts == 5, "Only owned actions from the controlled Zoi should show a session toast")
 
 controlled = initiator
 for _, notice in ipairs({

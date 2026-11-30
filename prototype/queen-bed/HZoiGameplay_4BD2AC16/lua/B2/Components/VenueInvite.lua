@@ -22,6 +22,7 @@ local CONVERSATION_WALK = "ClickMove_Self"
 local WALK = "HZoiGameplay_Walk"
 local WALK_RETRY = "HZoiGameplay_WalkRetry"
 local SELECT_VENUE = "HZoiGameplay_SelectVenue"
+local QUEUED_FURNITURE = "HZoiGameplay_QueuedFurniture"
 local FIND_VENUE = "HZoiGameplay_FindVenue"
 local DIALOGUE = {
     accept = "HZoiGameplay_InviteDialogue",
@@ -106,9 +107,7 @@ local function currentEntry(actions, entry)
         and (entry.queueId == nil or actions:GetCurrentInteractionQueueId() == entry.queueId)
 end
 
-local function finishEntry(entry)
-    if not entry or invitationEntries[entry.who] ~= entry then return end
-    invitationEntries[entry.who] = nil
+local function finishNativeEntry(entry)
     local person = actor(entry.who)
     if not person then return end
     local actions = interaction(person)
@@ -123,6 +122,12 @@ local function finishEntry(entry)
         actions:TryCancelInteraction(queueId, inzoi.EB1InteractionCancelReason.User,
             "HZoi Gameplay finished preparing the invitation")
     end
+end
+
+local function finishEntry(entry)
+    if not entry or invitationEntries[entry.who] ~= entry then return end
+    invitationEntries[entry.who] = nil
+    finishNativeEntry(entry)
 end
 
 local function release(attempt)
@@ -441,18 +446,48 @@ local function positiveId(value)
     return candidate and candidate:match("^[1-9]%d*$")
 end
 
+local function queuedEntry(actions, bag, queueId)
+    for _, row in ipairs(actions.InteractionQueue or {}) do
+        if tostring(row.InteractionBagId) == bag and (queueId == nil or row.InteractionQueueId == queueId) then
+            return row
+        end
+    end
+end
+
+local function queueFurniture(person, furniture, replaced)
+    local who = id(person:GetEntityId())
+    local entry = {who = who, bag = QUEUED_FURNITURE, target = furniture, reason = inzoi.EB1InteractionPlayReason.User}
+    invitationEntries[who] = entry
+    -- A slotless interaction can still make its native target report IsInUse.
+    -- Keep the chosen venue on the invitation and leave the native target empty.
+    local queued = queue({npc = false}, person, entity(), person:GetLocation(), entry.bag, replaced ~= nil)
+    if not queued then
+        if invitationEntries[who] == entry then invitationEntries[who] = replaced end
+        return false
+    end
+    if entry.queueId == nil and invitationEntries[who] == entry then
+        local actions = interaction(person)
+        local row = queuedEntry(actions, entry.bag)
+        entry.queueId = row and row.InteractionQueueId
+        if not entry.queueId and currentEntry(actions, entry) then
+            entry.queueId = actions:GetCurrentInteractionQueueId()
+        end
+    end
+    if replaced then finishNativeEntry(replaced) end
+    return true
+end
+
 local function nativeEntry(who, bag, target, queueId)
     local person = actor(who)
     if not person then return end
     local actions = interaction(person)
     -- During the native start callback, the request can still be in the queue.
-    for _, row in ipairs(actions.InteractionQueue or {}) do
-        if tostring(row.InteractionBagId) == bag and (queueId == nil or row.InteractionQueueId == queueId) then
-            local point = row.ImpactPoint
-            return {who = who, bag = bag, queueId = row.InteractionQueueId,
-                target = positiveId(row.PickedEntityId) or positiveId(target),
-                point = point and UE.FVector(point.X, point.Y, point.Z), reason = row.PlayReason}
-        end
+    local row = queuedEntry(actions, bag, queueId)
+    if row then
+        local point = row.ImpactPoint
+        return {who = who, bag = bag, queueId = row.InteractionQueueId,
+            target = positiveId(row.PickedEntityId) or positiveId(target),
+            point = point and UE.FVector(point.X, point.Y, point.Z), reason = row.PlayReason}
     end
     return {who = who, bag = bag, queueId = queueId, target = positiveId(target)}
 end
@@ -463,8 +498,12 @@ local function runEntry(entry)
     if not person then return end
     local actions = interaction(person)
     if not currentEntry(actions, entry) then
+        if entry.bag == QUEUED_FURNITURE and queuedEntry(actions, entry.bag, entry.queueId) then return end
         entry.promotionChecks = (entry.promotionChecks or 0) + 1
-        if entry.reason == nil and entry.promotionChecks >= 2 then invitationEntries[entry.who] = nil end
+        -- Native queue clearing can remove a waiting action without a cancel event.
+        if (entry.reason == nil or entry.bag == QUEUED_FURNITURE) and entry.promotionChecks >= 2 then
+            invitationEntries[entry.who] = nil
+        end
         return
     end
     entry.queueId = actions:GetCurrentInteractionQueueId()
@@ -477,7 +516,7 @@ local function runEntry(entry)
     end
     -- The native partner picker requires its owner to be controlled. Keep this
     -- exact User action and venue while the player controls another Zoi.
-    if entry.bag == SELECT_VENUE and entry.who ~= controlledId() then return end
+    if entry.bag ~= FIND_VENUE and entry.who ~= controlledId() then return end
     entry.dispatched = true
     local who = entry.who
     local target = entry.target or positiveId(actions:GetCurrentInteractionPickedEntityId())
@@ -487,17 +526,28 @@ local function runEntry(entry)
         log(nil, "invitation_entry_denied", {initiator = who, target = target,
             reason = notice or "failed", queue_id = entry.queueId})
         if notice then notify(who, notice) end
-    elseif who == controlledId() then
+    elseif entry.bag == SELECT_VENUE and target then
+        -- A native object-targeted entry must release the object before preflight.
+        if queueFurniture(person, target, entry) then return end
+        notify(who, "queue_failed")
+    elseif entry.bag == QUEUED_FURNITURE then
+        if entry.target then
+            venueSerial = venueSerial + 1
+            local nonce = ("venue-%d-%d"):format(os.time(), venueSerial)
+            if beginAttempt(who, nonce, entry.target, nil, entry) then return end
+        else
+            notify(who, "furniture_unavailable")
+        end
+    else
         local point = entry.point
         if not target and not point then
             local action = actions:GetCurrentAction(inzoi.EB1ActionType.Delay)
             point = action and action.NonTargetLocation
         end
-        if target or point then
+        if point then
             venueSerial = venueSerial + 1
             local nonce = ("venue-%d-%d"):format(os.time(), venueSerial)
-            if beginAttempt(who, nonce, target, not target and UE.FVector(point.X, point.Y, point.Z) or nil,
-                entry) then return end
+            if beginAttempt(who, nonce, nil, UE.FVector(point.X, point.Y, point.Z), entry) then return end
         else
             notify(who, "ground_click_missing")
         end
@@ -702,11 +752,16 @@ end
 local function onNativeEvent(kind, event)
     local who, target = id(event.entity_id), id(event.target_entity_id)
     local bag = tostring(event.interaction_bag_id)
-    if bag == SELECT_VENUE or bag == FIND_VENUE then
+    if bag == SELECT_VENUE or bag == FIND_VENUE or bag == QUEUED_FURNITURE then
         if not who then return end
         local entry = invitationEntries[who]
         if kind == "started" then
-            if entry then return end
+            if entry then
+                if entry.bag == QUEUED_FURNITURE and entry.bag == bag and entry.queueId == nil then
+                    entry.queueId = event.interaction_queue_id
+                end
+                return
+            end
             entry = nativeEntry(who, bag, target, event.interaction_queue_id)
             if entry then invitationEntries[who] = entry end
         elseif entry and entry.bag == bag
@@ -1592,17 +1647,23 @@ function M.on_lua_message(self, component, kind, content)
         local nonce, initiator, furniture = content:match("^(invite%-%d+%-%d+)|([1-9]%d*)|([1-9]%d*)$")
         if not nonce or initiator ~= who or who ~= controlledId() then return end
         local active = participants[who]
+        local owner = actor(who)
+        local entry = invitationEntries[who]
+        if owner and entry and entry.bag == QUEUED_FURNITURE and entry.queueId and not entry.attempt then
+            local actions = interaction(owner)
+            if not currentEntry(actions, entry) and not queuedEntry(actions, entry.bag, entry.queueId) then
+                invitationEntries[who] = nil
+            end
+        end
         if active or invitationEntries[who] then
             notify(who, invitationBusy(active, who))
             return
         end
-        local owner, target = actor(who), manager():FindGameObject(entity(furniture))
-        if not owner or not target then
+        if not owner or not manager():FindGameObject(entity(furniture)) then
             notify(who, "furniture_unavailable")
             return
         end
-        local queued = queue({npc = false}, owner, entity(furniture), target:GetLocation(), SELECT_VENUE)
-        if not queued then notify(who, "queue_failed") end
+        if not queueFurniture(owner, furniture) then notify(who, "queue_failed") end
         return
     end
     if kind == "HZoiGameplay.WitnessResult" then
