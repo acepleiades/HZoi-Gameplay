@@ -798,7 +798,8 @@ local function validated(attempt, step, result)
 end
 
 local function discoverVenue(attempt, step, participants)
-    request(attempt, step, "find_furniture", {origin_id = attempt.initiator, radius_m = 100,
+    local selected = not attempt.searchVenue and attempt.exactFurnitureSearch and attempt.furniture or nil
+    request(attempt, step, "find_furniture", {origin_id = attempt.initiator, radius_m = 100, furniture_id = selected,
         include_unavailable = true, participants = participants})
 end
 
@@ -1420,6 +1421,7 @@ local function onResponse(attempt, reply)
             if result.features[key] ~= 1 then fail(attempt, "Missing SceneZOI feature " .. key, "update_scenezoi"); return end
         end
         attempt.stopDisplayReason = result.features.stop_session_display_reason == 1
+        attempt.exactFurnitureSearch = result.features.exact_furniture_search == 1
         if attempt.npc and result.features.background_sessions ~= 1 then
             fail(attempt, "SceneZOI does not support background sessions", "update_scenezoi")
         elseif not attempt.npc and result.features.session_registry == 1 then

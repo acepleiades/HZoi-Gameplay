@@ -322,15 +322,20 @@ local function selectFurniture(furniture, leaveQueued)
     return marker
 end
 
-local function invite(partner, bed, bedStatus, rejection, cancelPicker, preflightResult)
+local function invite(partner, bed, bedStatus, rejection, cancelPicker, preflightResult, legacyFurnitureSearch)
     local before = #queued
     selectFurniture(bed)
-    reply("get_version", {features = features(1)})
+    reply("get_version", {features = features(1, legacyFurnitureSearch and "exact_furniture_search" or nil)})
     local venues = reply("find_furniture", {furniture = {
         {furniture_id = tostring(bedId), profile = {kind = "bed.queen"}, status = bedStatus or "available"},
         {furniture_id = tostring(alternateBedId), profile = {kind = "bed.single"}, status = "available"}
     }})
     assert(venues.args.origin_id == tostring(controlled))
+    if legacyFurnitureSearch then
+        assert(venues.args.furniture_id == nil, "Use the older host's nearby furniture search")
+    else
+        assert(venues.args.furniture_id == tostring(bed), "Inspect only the selected bed when the host supports it")
+    end
 
     if bedStatus == "occupied" then return end
     if not pairEligible then
@@ -473,7 +478,7 @@ owner:CancelVenue(activeMarker)
 reply("get_version", {features = features(1)})
 tick()
 assert(#pending == 0 and #queued == 0, "Canceling the active furniture marker discards late preflight replies")
-invite(partnerId, bedId, nil, nil, true)
+invite(partnerId, bedId, nil, nil, true, nil, true)
 assert(#queued == 0 and #pending == 0 and logs[#logs]:find("picker_cancelled"))
 invite(partnerId, bedId)
 assert(queued[1].bag == INVITE and queued[1].target == partnerId)
@@ -1135,7 +1140,8 @@ local function sofaInvite(available)
     queued = {}
     selectFurniture(sofaId)
     reply("get_version", {features = setmetatable({}, {__index = function() return 1 end})})
-    reply("find_furniture", {furniture = {sofaRow(false, false), sofaRow(true, false)}})
+    local discovery = reply("find_furniture", {furniture = {sofaRow(false, false), sofaRow(true, false)}})
+    assert(discovery.args.furniture_id == tostring(sofaId), "Inspect only the selected sofa before the picker")
     local picker = reply("open_partner_picker", {opened = true})
     clientCallbacks.event({name = "partner_picker_finished", request_id = picker.key,
         code = "selected", partner_id = tostring(partnerId)})
@@ -1143,6 +1149,7 @@ local function sofaInvite(available)
         sofaRow(false, true, sofaId + 1), sofaRow(false, false), sofaRow(true, available),
     }})
     assert(search.args.participants[1] == tostring(ownerId) and search.args.participants[2] == tostring(partnerId))
+    assert(search.args.furniture_id == tostring(sofaId), "Recheck that sofa for the chosen pair")
     if not available then return end
     reply("get_definitions", {actions = {
         handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},

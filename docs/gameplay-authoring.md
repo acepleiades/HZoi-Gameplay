@@ -33,6 +33,11 @@ SceneZOI supplies the furniture profiles and shared menu, so an add-on can
 support mod-added furniture without maintaining a second list of sofa IDs.
 [Shared controls and picker](https://github.com/acepleiades/SceneZOI/blob/main/docs/addon-controls.md)
 
+Pass the object ID to `find_furniture` when SceneZOI advertises
+`exact_furniture_search`. We use it when the player clicks a bed or sofa and
+again after the player chooses a partner for a sofa. The wider search is for
+invitations that need to find their own venue.
+
 Start from a native interaction close to what you're making. For HZoi Gameplay
 that was **Set the Mood**. We use its conversation and answer rules in our
 own `HZoiGameplay_*` rows. When you borrow a sequence, follow it through the
