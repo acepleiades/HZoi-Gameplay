@@ -1,4 +1,5 @@
 local UI = require("Components.InvitationUI")
+local Json = require("SceneZOIAddon.Json")
 local M = {}
 local MOD = "HZoiGameplay_4BD2AC16"
 local COMMAND = "uimod.cfg_load mod_id=" .. MOD .. " section=gameplay key=furniture_invite"
@@ -31,6 +32,16 @@ local function readCommand()
         or value:match('"value"%s*:%s*"(invite%-%d+%-%d+|[1-9]%d*|[1-9]%d*)"')
 end
 
+local function restoreViewportFocus()
+    local ok, label, data = inzoi.cli.execute("ui.get_blocking")
+    if not ok then return end
+    local state = Json.decode(data or label)
+    if type(state) ~= "table" or state.blocked ~= false or state.esc_stack_remains
+        or (state.input_block_ui_type and state.input_block_ui_type ~= "")
+        or type(state.pause_reasons) ~= "table" or next(state.pause_reasons) then return end
+    UE.UWidgetBlueprintLibrary.SetFocusToGameViewport()
+end
+
 local function pollFurnitureClick(context)
     local command = readCommand()
     if not command or command == lastCommand then return end
@@ -39,6 +50,8 @@ local function pollFurnitureClick(context)
     if math.abs(os.time() - math.floor(tonumber(time) / 1000)) > 5 then return end
     local controller = UE.UGameplayStatics.GetPlayerController(context, 0)
     local controlled = controller and controller:GetCharacterEntityId()
+    -- The trigger view has hidden. Give the keyboard back before validation or a picker opens.
+    if controlled then pcall(restoreViewportFocus) end
     if controlled and tostring(controlled.Value) == initiator and not readBlockingMood(controller) then
         inzoi.message.send_to_sim(controlled, "HZoiGameplay.FurnitureInvite", command)
     end

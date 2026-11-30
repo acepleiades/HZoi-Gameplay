@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const patchFolder = path.join(__dirname, 'HZoiGameplay_4BD2AC16', 'Content', 'JsonPatch');
 function readJson(file) {
@@ -208,4 +209,38 @@ assert.deepEqual(marker.actions, [{
     command: 'Delay',
     f1: 1440,
 }]);
-console.log('Native relationship rules, ground action and generic furniture trigger passed.');
+async function checkFurnitureTriggerFocus() {
+    let activate;
+    let possessed = {entity_id: 17};
+    const calls = [];
+    const inzoi = {
+        trigger: {onActivated(handler) { activate = handler; }},
+        view: {hide() { calls.push('hide'); }},
+        cli: {async execute(command, args) {
+            calls.push(command);
+            if (command === 'entity.get_possessed') return {data: possessed};
+            assert.equal(command, 'uimod.cfg_save');
+            assert.match(args.value, /^invite-\d+-\d+\|17\|42$/);
+        }},
+    };
+    const source = path.join(patchFolder, '..', '..', 'ui', 'venue-invitation', 'app.js');
+    vm.runInNewContext(fs.readFileSync(source, 'utf8'), {inzoi});
+    assert.deepEqual(calls.splice(0), ['hide']);
+
+    const event = {triggerId: 'scenezoi_furniture', targetEntityId: 42};
+    await activate(event);
+    assert.deepEqual(calls.splice(0), ['entity.get_possessed', 'hide', 'uimod.cfg_save'],
+        'Hide the trigger view before handing the furniture click to gameplay');
+
+    possessed = {};
+    await activate(event);
+    assert.deepEqual(calls, ['entity.get_possessed', 'hide'],
+        'Hide the trigger view even when there is no controlled Zoi');
+}
+
+checkFurnitureTriggerFocus().then(() => {
+    console.log('Native relationship rules, ground action and furniture trigger focus passed.');
+}).catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

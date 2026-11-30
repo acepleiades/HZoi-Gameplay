@@ -17,6 +17,8 @@ Here**. Select one partner in the game's picker and click **Invite**. If nobody
 qualifies, the picker stays closed. If the selected Zoi becomes ineligible
 while the picker is open, the invitation stops there. The game also requires
 the initiator to leave their group and close any other open picker first.
+If a venue is occupied or an invitation cannot start, the keyboard returns to
+gameplay without another click.
 
 To invite a specific Zoi and let the pair choose the location, click that Zoi
 and choose **Romance → Have Sex**. This uses the same venue search as an

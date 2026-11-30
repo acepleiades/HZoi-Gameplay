@@ -6,6 +6,8 @@ local emotion = {CurrentEmotionInfo = {EmotionId = "Sad", Level = 2}}
 local time = os.time() * 1000
 local command = ("invite-%d-1|37|321"):format(time)
 local dispatched = {}
+local restored = 0
+local uiState = '{"blocked":false,"input_block_ui_type":"","pause_reasons":[]}'
 
 package.loaded["Components.InvitationUI"] = {context = context}
 UE = {
@@ -21,13 +23,15 @@ UE = {
             end,
         }
     end},
-    UWidgetBlueprintLibrary = {GetAllWidgetsOfClass = function()
-        error("SceneZOI owns menu scanning")
-    end},
+    UWidgetBlueprintLibrary = {
+        GetAllWidgetsOfClass = function() error("SceneZOI owns menu scanning") end,
+        SetFocusToGameViewport = function() restored = restored + 1 end,
+    },
 }
 inzoi = {
     UB1EmotionComponent = {StaticClass = function() return emotionClass end},
     cli = {execute = function(key)
+        if key == "ui.get_blocking" then return true, nil, uiState end
         assert(key:find("key=furniture_invite", 1, true))
         return true, nil, '{"value":"' .. command .. '"}'
     end},
@@ -40,7 +44,7 @@ inzoi = {
 local Bridge = assert(loadfile(source .. "Main.lua"))()
 Bridge.on_begin()
 Bridge.on_tick(.1)
-assert(#dispatched == 0, "Ignore the persisted click on startup")
+assert(#dispatched == 0 and restored == 0, "Ignore the persisted click on startup")
 
 command = ("invite-%d-2|37|987"):format(time)
 Bridge.on_tick(.05)
@@ -48,6 +52,7 @@ assert(#dispatched == 0, "Poll clicks every tenth of a second")
 Bridge.on_tick(.05)
 Bridge.on_tick(.1)
 assert(#dispatched == 1 and dispatched[1] == command, "Dispatch the exact furniture ID once, even after the menu closes")
+assert(restored == 1, "Restore gameplay focus once per furniture click")
 
 command = ("invite-%d-3|38|987"):format(time)
 Bridge.on_tick(.1)
@@ -59,8 +64,19 @@ emotion.CurrentEmotionInfo.Level = 3
 command = ("invite-%d-5|37|987"):format(time)
 Bridge.on_tick(.1)
 assert(#dispatched == 1, "Block the furniture click when the controlled Zoi cannot ask")
+assert(restored == 3, "Return focus even when the click cannot start the invitation")
 emotion.CurrentEmotionInfo.EmotionId = "Joyful"
 Bridge.on_tick(.1)
 assert(#dispatched == 1, "Do not replay the blocked click after mood recovery")
 
-print("Furniture click delivery, stale click protection and native mood checks passed without widget scans.")
+uiState = '{"blocked":false,"input_block_ui_type":"","pause_reasons":["ZoiGroupSelect"]}'
+command = ("invite-%d-6|37|987"):format(time)
+Bridge.on_tick(.1)
+assert(#dispatched == 2 and restored == 3, "An existing native picker keeps focus and the invitation still validates")
+
+uiState = '{"blocked":true,"input_block_ui_type":"","pause_reasons":[]}'
+command = ("invite-%d-7|37|987"):format(time)
+Bridge.on_tick(.1)
+assert(#dispatched == 3 and restored == 3, "Do not take focus from blocked native UI")
+
+print("Furniture click delivery, stale click protection, native mood checks and focus restoration passed.")

@@ -2,9 +2,12 @@
 (function () {
     'use strict';
     var writing = false;
-    function close() {
+    function finish() {
         writing = false;
+    }
+    function close() {
         inzoi.view.hide();
+        finish();
     }
 
     inzoi.trigger.onActivated(function (event) {
@@ -15,6 +18,8 @@
         if (!/^[1-9]\d*$/.test(target)) return close();
         writing = true;
         return inzoi.cli.execute('entity.get_possessed').then(function (reply) {
+            // Retire the trigger view before Lua handles the click and restores viewport focus.
+            inzoi.view.hide();
             if (!reply || reply.success === false) return;
             var result = reply.data !== undefined ? reply.data : reply;
             if (typeof result === 'string') result = JSON.parse(result);
@@ -27,7 +32,7 @@
                 key: 'furniture_invite',
                 value: [nonce, initiator, target].join('|')
             });
-        }).then(close, close);
+        }, close).then(finish, finish);
     });
     close();
 })();
