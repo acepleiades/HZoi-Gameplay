@@ -17,6 +17,7 @@ local Initiative = require("NpcInitiative")
 local Eligibility = require("InvitationEligibility")
 
 local M = {}
+local ADDON_ID = "hzoi.gameplay"
 local INVITE = "HZoiGameplay_Invite"
 local CONVERSATION_WALK = "ClickMove_Self"
 local WALK = "HZoiGameplay_Walk"
@@ -454,9 +455,17 @@ local function queuedEntry(actions, bag, queueId)
     end
 end
 
+local function playerInitiated(entry)
+    if not entry then return false end
+    if entry.playerInitiated ~= nil then return entry.playerInitiated end
+    local reason = entry.reason
+    return reason ~= nil and (reason == "User" or reason == inzoi.EB1InteractionPlayReason.User)
+end
+
 local function queueFurniture(person, furniture, replaced)
     local who = id(person:GetEntityId())
-    local entry = {who = who, bag = QUEUED_FURNITURE, target = furniture, reason = inzoi.EB1InteractionPlayReason.User}
+    local entry = {who = who, bag = QUEUED_FURNITURE, target = furniture, reason = inzoi.EB1InteractionPlayReason.User,
+        playerInitiated = not replaced or playerInitiated(replaced)}
     invitationEntries[who] = entry
     -- A slotless interaction can still make its native target report IsInUse.
     -- Keep the chosen venue on the invitation and leave the native target empty.
@@ -1281,6 +1290,11 @@ local function startAfterPrivacy(attempt, witnesses)
     end
     attempt.encounter.arrivalWitnessLocations = locations
     attempt.observationSerial, attempt.nextObservation = 0, os.time() + OBSERVATION_INTERVAL
+    if attempt.invitationOrigin then
+        local context = attempt.args.context or {}
+        context[ADDON_ID] = {version = 1, invitation_origin = attempt.invitationOrigin, initiator_id = attempt.initiator}
+        attempt.args.context = context
+    end
     request(attempt, "start", "start_autonomous_scene", attempt.args)
 end
 
@@ -1553,7 +1567,7 @@ end
 
 function M.on_begin()
     if client then return end
-    client = Client.new("hzoi.gameplay", {
+    client = Client.new(ADDON_ID, {
         response = function(reply) guarded(forRequest(reply.request_id), onResponse, reply) end,
         event = function(event) guarded(forRequest(event.request_id), onSessionEvent, event) end,
         instance_changed = function()
@@ -1570,9 +1584,9 @@ function M.on_begin()
     log(nil, "simulation_ready")
 end
 
-local function newAttempt(who, nonce, partner)
+local function newAttempt(who, nonce, partner, origin)
     if not client or attempts[nonce] or participants[who] or (partner and participants[partner]) then return end
-    local attempt = {nonce = nonce, initiator = who, partner = partner, phase = "preflight",
+    local attempt = {nonce = nonce, initiator = who, partner = partner, invitationOrigin = origin, phase = "preflight",
         deadline = os.time() + 45, walks = {}, dialogue = {}}
     attempts[nonce], participants[who] = attempt, attempt
     if partner then participants[partner] = attempt end
@@ -1587,7 +1601,7 @@ end
 
 beginAttempt = function(who, nonce, furniture, ground, entry)
     if not client or who ~= controlledId() then return end
-    local attempt = newAttempt(who, nonce)
+    local attempt = newAttempt(who, nonce, nil, playerInitiated(entry) and "player" or nil)
     if not attempt then
         notify(who, invitationBusy(participants[who], who))
         return
@@ -1624,7 +1638,8 @@ beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted, entr
         and Initiative.readiness(partner)) then return false, "busy" end
     npcSerial = npcSerial + 1
     local nonce = ("%s-%d-%d"):format(npc and "npc" or "romance", os.time(), npcSerial)
-    local attempt = newAttempt(first, nonce, second)
+    local origin = npc and "npc" or playerInitiated(entry) and "player" or nil
+    local attempt = newAttempt(first, nonce, second, origin)
     if not attempt then return false, invitationBusy(participants[first], first) end
     attempt.searchVenue, attempt.npc = true, npc
     attempt.onPlaybackStarted = onPlaybackStarted

@@ -101,6 +101,19 @@ observations and cleanup. See the real
 [invitation handler](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua)
 for retries, uncertain acknowledgements and cancellation.
 
+### Read the invitation's origin
+
+HZoi Gameplay adds an origin record to the actual start request. SceneZOI
+copies it to `addon_context["hzoi.gameplay"]` on the session and its events.
+The record has `version = 1`, `invitation_origin = "player"` or `"npc"`,
+and `initiator_id` as a decimal string. Check `addon_id == "hzoi.gameplay"`
+and the record version before using it. An unverified origin leaves the
+record absent.
+
+The record follows the original invitation through venue retries, control
+changes and later stages. Both origins use the same automatic playback API.
+For example, an NPC invitation can start while you control its initiator.
+
 ## What Auto mode does
 
 The builder requests one new `excitement` completion for every Zoi, with

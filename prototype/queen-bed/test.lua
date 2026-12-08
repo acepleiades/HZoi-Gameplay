@@ -539,6 +539,9 @@ local start = reply("start_autonomous_scene", {accepted = true, stages = 4})
 assert(start.args.scene_id == "hzoi.bed" and start.args.bindings.male == "20522")
 assert(start.args.initiator == tostring(partnerId) and start.carrier == observerId and #notices == noticesAfterInvite,
     "Accept the outstanding privacy result and dispatch playback without changing the original initiator")
+local origin = start.args.context["hzoi.gameplay"]
+assert(origin.version == 1 and origin.invitation_origin == "player" and origin.initiator_id == tostring(partnerId),
+    "Retain the original player invitation through the privacy retry and change of control")
 assert(logs[#logs]:find("start_accepted") and not logs[#logs]:find("session_started"))
 clientCallbacks.event(snapshot(start, "unrelated", "playing", {name = "session_started",
     addon_client_id = "different.client"}))
@@ -1315,6 +1318,7 @@ confirmPrivacy()
 local groundStart = reply("start_autonomous_scene", {accepted = true})
 assert(groundStart.args.scene_id == standing.scene_id and groundStart.args.bindings == standing.bindings)
 assert(not groundStart.args.furniture_id and not groundStart.args.furniture_pair_id)
+assert(groundStart.args.context["hzoi.gameplay"].invitation_origin == "player")
 clientCallbacks.event(snapshot(groundStart, "ground", "playing", {name = "session_started"}))
 reportWitnessStop("ground", groundStart, false)
 clock = clock + 9
