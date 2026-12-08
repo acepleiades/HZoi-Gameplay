@@ -114,6 +114,26 @@ The record follows the original invitation through venue retries, control
 changes and later stages. Both origins use the same automatic playback API.
 For example, an NPC invitation can start while you control its initiator.
 
+### Read the planned lead-in
+
+The invitation record also includes `stage_intent` in recent builds. Check its
+own `version = 1` before use.
+
+| Field | Meaning |
+| --- | --- |
+| `participant_ids` | Decimal string IDs for the original initiator and invitee, in that order. Use their actual SceneZOI bindings to determine who performs or receives an action. |
+| `lead_in_stage` | Stage `2` is the opening phase where an add-on can offer an optional conversation. Check that its current scene is ready and suitable. |
+| `preferred_contact_stage` | Stage `3` is the first stage where the route prefers intercourse. |
+| `late_stage` | Stage `4` continues the same preference. |
+| `contact_action` | `"vaginal_sex"` when SceneZOI classified it as `coital` and the plan includes it in the preferred tier for stages `3` and `4`. The field is otherwise absent. The tier can contain other eligible actions. |
+
+The stage record describes what the invitation asks Auto mode to prefer.
+SceneZOI can use a fallback at any stage, keep playing the current scene, or
+finish the plan before later stages. `plan_stage_changed` can report the new
+stage while its payload still describes the outgoing scene. For effects that
+depend on a specific action or role, recheck the entered scene and its current
+bindings before applying them.
+
 ## What Auto mode does
 
 The builder requests one new `excitement` completion for every Zoi, with

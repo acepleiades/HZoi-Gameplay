@@ -365,6 +365,7 @@ local function invite(partner, bed, bedStatus, rejection, cancelPicker, prefligh
     assert((actions:find("anal_sex", 1, true) ~= nil) == (ownerGender == 1 and partnerGender == 1))
     assert(preflight.args.furniture_id == tostring(bed) and preflight.args.stages == 4)
     assert(#preflight.args.goals == 2 and preflight.args.start_mode == "start_autonomous_scene")
+    assert(preflight.args.context == nil, "Invitation context belongs to the actual playback request")
 end
 local WALK, RETRY = "HZoiGameplay_Walk", "HZoiGameplay_WalkRetry"
 local COOP_WALK = "ClickMove_Self"
@@ -542,6 +543,12 @@ assert(start.args.initiator == tostring(partnerId) and start.carrier == observer
 local origin = start.args.context["hzoi.gameplay"]
 assert(origin.version == 1 and origin.invitation_origin == "player" and origin.initiator_id == tostring(partnerId),
     "Retain the original player invitation through the privacy retry and change of control")
+local stageIntent = origin.stage_intent
+assert(stageIntent.version == 1 and #stageIntent.participant_ids == 2
+    and stageIntent.participant_ids[1] == tostring(partnerId) and stageIntent.participant_ids[2] == tostring(ownerId)
+    and stageIntent.lead_in_stage == 2 and stageIntent.preferred_contact_stage == 3
+    and stageIntent.late_stage == 4 and stageIntent.contact_action == "vaginal_sex",
+    "Publish the original invited pair and the vaginal lead-in policy when coital metadata supports it")
 assert(logs[#logs]:find("start_accepted") and not logs[#logs]:find("session_started"))
 clientCallbacks.event(snapshot(start, "unrelated", "playing", {name = "session_started",
     addon_client_id = "different.client"}))

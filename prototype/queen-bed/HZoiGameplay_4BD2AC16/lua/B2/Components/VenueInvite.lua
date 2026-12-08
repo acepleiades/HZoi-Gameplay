@@ -1118,12 +1118,12 @@ local function prepareArguments(attempt, initiator, partner)
     local male = inzoi.EB1GenderType.Male
     -- Iteration 1 uses the native two-Zoi invitation and approach.
     local roster = {attempt.initiator, attempt.partner}
-    local args, reason = makeArguments(attempt.actionDefinitions, attempt.initiator, roster, attempt.furniture,
+    local args, reason, stageIntent = makeArguments(attempt.actionDefinitions, attempt.initiator, roster, attempt.furniture,
         attempt.seats and attempt.seats.id,
         initiator:GetGenderType() == male and partner:GetGenderType() == male)
     if not args then fail(attempt, reason, reason); return false end
     if attempt.npc then args.background = true end
-    attempt.args = args
+    attempt.args, attempt.stageIntent = args, stageIntent
     return true
 end
 
@@ -1292,7 +1292,12 @@ local function startAfterPrivacy(attempt, witnesses)
     attempt.observationSerial, attempt.nextObservation = 0, os.time() + OBSERVATION_INTERVAL
     if attempt.invitationOrigin then
         local context = attempt.args.context or {}
-        context[ADDON_ID] = {version = 1, invitation_origin = attempt.invitationOrigin, initiator_id = attempt.initiator}
+        context[ADDON_ID] = {
+            version = 1,
+            invitation_origin = attempt.invitationOrigin,
+            initiator_id = attempt.initiator,
+            stage_intent = attempt.stageIntent,
+        }
         attempt.args.context = context
     end
     request(attempt, "start", "start_autonomous_scene", attempt.args)

@@ -11,6 +11,7 @@ local excludedPolicy = {
     choking = true, kissing_foot = true, pulling_hair = true,
     spanking = true, tickling_foot = true,
 }
+local leadInStage, preferredContactStage, lateStage = 2, 3, 4
 
 local function matchesInOrder(first, second)
     local matches = {}
@@ -21,15 +22,18 @@ end
 
 local function makeEncounterArguments(actions, initiatorId, participantIds, furnitureId, furniturePairId, allowAnalIntercourse)
     local opening, intercourse, entry, excluded, intercourseOnly = {}, {}, {}, {}, {}
+    local contactAction
     for id, action in pairs(actions) do
         local activity = action.sexual_activity
         local isOpening = openingPolicy[id] and (
             activity == "non_penetrative" or activity == "penetrative_non_coital"
         )
-        local isIntercourse = (id == "vaginal_sex" and activity == "coital")
+        local isVaginal = id == "vaginal_sex" and activity == "coital"
+        local isIntercourse = isVaginal
             or (allowAnalIntercourse and id == "anal_sex" and activity == "penetrative_non_coital")
         if isOpening then opening[#opening + 1] = id end
         if isIntercourse then intercourse[#intercourse + 1] = id end
+        if isVaginal then contactAction = id end
         if isOpening or isIntercourse then entry[#entry + 1] = id end
         if activity == "coital" or id == "anal_sex" then
             intercourseOnly[#intercourseOnly + 1] = id
@@ -51,9 +55,10 @@ local function makeEncounterArguments(actions, initiatorId, participantIds, furn
     local intercourseMatch = #intercourse > 0 and {any_actions = intercourse} or nil
     local openingFirst = matchesInOrder(openingMatch, intercourseMatch)
     local intercourseFirst = matchesInOrder(intercourseMatch, openingMatch)
-    local goals = {}
+    local goals, stageParticipants = {}, {}
     for _, id in ipairs(participantIds) do
         goals[#goals + 1] = {participant_id = id, task_id = "excitement", completions = 1}
+        stageParticipants[#stageParticipants + 1] = id
     end
     return {
         initiator = initiatorId,
@@ -63,19 +68,26 @@ local function makeEncounterArguments(actions, initiatorId, participantIds, furn
         search = {any_actions = entry},
         goals = goals,
         end_policy = {type = "goals"},
-        stages = 4,
+        stages = lateStage,
         stage_progress = "fastest",
         stage_priorities = {
             {stage = 1, matches = openingFirst},
-            {stage = 2, matches = openingFirst},
-            {stage = 3, matches = intercourseFirst},
-            {stage = 4, matches = intercourseFirst},
+            {stage = leadInStage, matches = openingFirst},
+            {stage = preferredContactStage, matches = intercourseFirst},
+            {stage = lateStage, matches = intercourseFirst},
         },
         auto_restrictions = #excluded > 0 and {excluded_actions = excluded} or nil,
         auto_speed = {start = 0.5, finish = 2, minimum = 1},
         post_completion_stay_seconds = 6,
         skip_post_completion_stay_after_manual = true,
         placement = {exit = "restore"},
+    }, nil, {
+        version = 1,
+        participant_ids = stageParticipants,
+        lead_in_stage = leadInStage,
+        preferred_contact_stage = preferredContactStage,
+        late_stage = lateStage,
+        contact_action = contactAction,
     }
 end
 return makeEncounterArguments

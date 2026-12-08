@@ -119,13 +119,30 @@ assert(not Relationship.onResult({}, {participants = {"1", "2", "3"}, completion
     "The two-Zoi reward must not settle a group encounter")
 
 local roster = {"1", "2", "3"}
-local route = require("EncounterArguments")({handjob = {sexual_activity = "non_penetrative"}}, "1", roster)
+local makeArguments = require("EncounterArguments")
+local route, _, stageIntent = makeArguments({handjob = {sexual_activity = "non_penetrative"}}, "1", roster)
 assert(#route.participants == 3 and #route.goals == 3 and route.goals[3].participant_id == "3")
 assert(route.auto_speed.start == 0.5 and route.auto_speed.finish == 2 and route.auto_speed.minimum == 1,
     "Every HZoi Gameplay route sets the Auto-mode speed floor to 1x")
 local group = Ledger.new("group", "test.client", {initiator = "1", partner = "2"}, route.participants)
 roster[3] = "4"
 assert(group.participants[3] == "3", "The ledger owns the roster it validated")
+assert(stageIntent.participant_ids[3] == "3", "The stage intent owns the roster it advertised")
+local actions = {
+    handjob = {sexual_activity = "non_penetrative"},
+    vaginal_sex = {sexual_activity = "non_penetrative"},
+    anal_sex = {sexual_activity = "penetrative_non_coital"},
+}
+local _, _, analIntent = makeArguments(actions, "1", {"1", "2"}, nil, nil, true)
+assert(analIntent.contact_action == nil, "Anal eligibility and a vaginal ID alone do not establish vaginal intent")
+actions.vaginal_sex.sexual_activity = "coital"
+local mixedPlan, _, mixedIntent = makeArguments(actions, "1", {"1", "2"}, nil, nil, true)
+assert(mixedIntent.contact_action == "vaginal_sex")
+for stage = mixedIntent.preferred_contact_stage, mixedIntent.late_stage do
+    local matches = mixedPlan.stage_priorities[stage].matches[1].any_actions
+    assert(matches[1] == "anal_sex" and matches[2] == mixedIntent.contact_action,
+        "The invitation's contact action remains in the preferred tier alongside other allowed intercourse")
+end
 local startedEvent = {name = "session_started", session_id = "group-session", request_id = "group",
     addon_id = "hzoi.gameplay", addon_client_id = "test.client", phase = "playing"}
 local observedCompletions = 0

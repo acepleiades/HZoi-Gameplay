@@ -377,6 +377,9 @@ local args = reply(a, "start", "start_autonomous_scene", {accepted = true})
 assert(args.background and args.furniture_id == "411" and args.initiator == "11")
 local provenance = args.context["hzoi.gameplay"]
 assert(provenance.version == 1 and provenance.invitation_origin == "npc" and provenance.initiator_id == "11")
+local stageIntent = provenance.stage_intent
+assert(stageIntent.participant_ids[1] == "11" and stageIntent.participant_ids[2] == "12"
+    and stageIntent.contact_action == nil, "An opening-only NPC plan must not declare a preferred contact action")
 assert(starts == 0, "Acceptance, arrival and the SDK's accepted start request do not start the cooldown")
 observers.event(snapshot(a, "session-a", 11, 12, "preparing", "session_preparing"))
 assert(starts == 0, "Preparing playback does not start the cooldown")
@@ -423,6 +426,9 @@ confirmPrivacy(retry)
 local resumed = reply(retry, "start", "start_autonomous_scene", {accepted = true})
 assert(resumed.context["hzoi.gameplay"].invitation_origin == "npc"
     and resumed.context["hzoi.gameplay"].initiator_id == "21", "Changing venues preserves the original invitation")
+local resumedPair = resumed.context["hzoi.gameplay"].stage_intent.participant_ids
+assert(#resumedPair == 2 and resumedPair[1] == "21" and resumedPair[2] == "22",
+    "A venue retry cannot borrow another session's invited pair")
 observers.event(snapshot(retry, "session-b", 21, 22, "preparing", "session_preparing"))
 assert(recoveredStarts == 0)
 now = now + 8
