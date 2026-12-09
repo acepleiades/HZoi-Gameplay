@@ -1705,7 +1705,7 @@ function M.on_lua_message(self, component, kind, content)
                     serial=serial+1
                     local key="witness."..serial
                     request(active,"speech-"..serial,"queue_speech",{session_id=active.encounter.session_id,
-                        revision=active.encounter.snapshot.revision,key=key,priority=50,expires_in=12,lines=lines})
+                        revision=active.encounter.snapshot.revision,key=key,priority=50,lines=lines})
                 end
             end
             observeWitnesses(active, Witness.reply, active.encounter, active.actionDefinitions, content,

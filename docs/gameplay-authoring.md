@@ -143,4 +143,4 @@ the relevant case in game when it depends on native queues, routing or UI.
 
 ## Witness conversations
 
-When SceneZOI advertises `session_speech`, each sighting submits its witness and participant lines together at priority 50. The exchange expires after 12 seconds waiting. Reactions do not hold tasks or delay a witness-triggered stop. An interrupted scene discards unfinished speech. Older hosts use the native bubble calls and removal timer. [SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
+When SceneZOI advertises `session_speech`, each sighting submits its witness and participant lines together at priority 50. A higher-priority conversation can finish before the witness speaks. The reaction uses SceneZOI’s standard 30-second waiting limit. Changing the scene or stage discards the old reaction immediately. Reactions do not hold tasks or delay a witness-triggered stop. Older hosts use the native bubble calls and removal timer. [SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
