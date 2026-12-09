@@ -60,7 +60,7 @@ function M.tick(record, definitions, owner, time)
     }))
 end
 
-local function sayAsArrivalObserver(witness, target, participants)
+local function sayAsArrivalObserver(witness, target, participants, say)
     for _, participant in pairs(participants) do
         if Native.isOfficialPartner(witness, participant) then return end
     end
@@ -73,8 +73,20 @@ local function sayAsArrivalObserver(witness, target, participants)
         pool = "Recluse"
     end
     local bubble = "HZoiGameplay_Arrival" .. pool .. math.random(5)
-    Native.say(witness, target, bubble)
+    say(witness, target, bubble)
     return bubble
+end
+
+local function exchange(record)
+    if not record.queueSpeech then return Native.say, function() end end
+    local lines={}
+    return function(speaker,target,row)
+        lines[#lines+1]={speaker_id=tostring(speaker:GetEntityId().Value),target_id=tostring(target:GetEntityId().Value),
+            row=row,text_table="/HZoiGameplay_4BD2AC16/String/mod_ST_SpeechBubble_4bd2ac16.mod_ST_SpeechBubble_4bd2ac16",
+            text_key="mod_SpeechBubble_SpeechBubbleData_1_"..row.."_MessageTextId"}
+    end,function()
+        if #lines>0 and record.snapshot.focused then record.queueSpeech(lines) end
+    end
 end
 
 local function sayArrivalReactions(record, watch, visible, participants, actor, log)
@@ -84,7 +96,9 @@ local function sayArrivalReactions(record, watch, visible, participants, actor, 
         if target and watch.approved[id] then
             local witness = actor(id)
             if witness then
-                local ok, bubble = pcall(sayAsArrivalObserver, witness, target, participants)
+                local say,submit=exchange(record)
+                local ok, bubble = pcall(sayAsArrivalObserver, witness, target, participants, say)
+                submit()
                 if not ok or bubble then
                     log("arrival_bystander_dialogue", {session = record.session_id, speaker = id,
                         bubble = ok and bubble or nil, error = not ok and tostring(bubble) or nil})
@@ -108,7 +122,8 @@ local function sayReactions(record, watch, result, participants, actor, log)
     watch.participantDialogue = spoken
     for _, sighting in ipairs(result.sightings) do
         local witness = actor(sighting.witness_id)
-        local ok, bubble = pcall(Native.sayAsWitness, witness, participants[sighting.seen_actor], sighting.pool)
+        local say,submit=exchange(record)
+        local ok, bubble = pcall(Native.sayAsWitness, witness, participants[sighting.seen_actor], sighting.pool, say)
         if not ok or bubble then
             log("witness_dialogue", {session = record.session_id, witness = sighting.witness_id,
                 pool = sighting.pool, bubble = ok and bubble or nil, error = not ok and tostring(bubble) or nil})
@@ -122,12 +137,13 @@ local function sayReactions(record, watch, result, participants, actor, log)
                 if pool then
                     local line = "HZoiGameplay_Witness" .. pool .. math.random(5)
                     spoken[id] = true
-                    local said, why = pcall(Native.say, participant, witness, line)
+                    local said, why = pcall(say, participant, witness, line)
                     log("witness_participant_dialogue", {session = record.session_id, participant = id,
                         bubble = line, ok = said, reason = not said and tostring(why) or nil})
                 end
             end
         end
+        submit()
     end
 end
 

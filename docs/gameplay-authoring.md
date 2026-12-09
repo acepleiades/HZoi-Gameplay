@@ -140,3 +140,7 @@ Try refusal, acceptance, a failed start and an immediate retry. Switch control
 during the approach, then Exit a running session and check that both Zois can
 take ordinary game actions. Use the automated tests for decisions and repeat
 the relevant case in game when it depends on native queues, routing or UI.
+
+## Witness conversations
+
+When SceneZOI advertises `session_speech`, each sighting submits its witness and participant lines together at priority 50. The exchange expires after 12 seconds waiting. Reactions do not hold tasks or delay a witness-triggered stop. An interrupted scene discards unfinished speech. Older hosts use the native bubble calls and removal timer. [SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)

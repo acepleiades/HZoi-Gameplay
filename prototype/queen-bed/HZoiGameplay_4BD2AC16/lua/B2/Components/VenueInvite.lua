@@ -1403,6 +1403,10 @@ local function onResponse(attempt, reply)
         log(attempt, "start_cancel_reply", {ok = reply.ok, code = reply.code})
         return
     end
+    if step:match("^speech%-") then
+        if not reply.ok then log(attempt, "witness_speech_rejected", {code=reply.code}) end
+        return
+    end
     if step == "witness-stop" then
         log(attempt, "witness_stop_reply", {ok = reply.ok, code = reply.code})
         return
@@ -1439,6 +1443,7 @@ local function onResponse(attempt, reply)
         for _, key in ipairs(FEATURES) do
             if result.features[key] ~= 1 then fail(attempt, "Missing SceneZOI feature " .. key, "update_scenezoi"); return end
         end
+        attempt.sessionSpeech = result.features.session_speech == 1
         attempt.stopDisplayReason = result.features.stop_session_display_reason == 1
         attempt.exactFurnitureSearch = result.features.exact_furniture_search == 1
         if attempt.npc and result.features.background_sessions ~= 1 then
@@ -1694,6 +1699,15 @@ function M.on_lua_message(self, component, kind, content)
         if active and active.phase == "arrival_privacy" and reply.kind == "arrival" then
             guarded(active, onArrivalPrivacy, reply, who)
         elseif active and active.phase == "playing" and active.encounter and reply.kind == nil then
+            if active.sessionSpeech and not active.encounter.queueSpeech then
+                local serial=0
+                active.encounter.queueSpeech=function(lines)
+                    serial=serial+1
+                    local key="witness."..serial
+                    request(active,"speech-"..serial,"queue_speech",{session_id=active.encounter.session_id,
+                        revision=active.encounter.snapshot.revision,key=key,priority=50,expires_in=12,lines=lines})
+                end
+            end
             observeWitnesses(active, Witness.reply, active.encounter, active.actionDefinitions, content,
                 actor, os.time(), function(...) onOrdinarySighting(active, ...) end,
                 function(...) stopForWitness(active, ...) end, function(...) log(active, ...) end)

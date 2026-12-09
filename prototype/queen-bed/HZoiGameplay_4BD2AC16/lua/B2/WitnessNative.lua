@@ -133,14 +133,15 @@ end
 
 local witnessDialogueStages = {"HighTeen", "Youth", "Adult", "Old", "Elderly"}
 
-function M.sayAsWitness(witness, participant, pool)
+function M.sayAsWitness(witness, participant, pool, say)
     local steps = inzoi.EB1GrowthStep
     local step = witness:GetGrowthStep()
     if not steps or step == nil then return end
     for _, name in ipairs(witnessDialogueStages) do
         if step == steps[name] then
             local bubble = "HZoiGameplay_Witness" .. pool .. math.random(5)
-            M.say(witness, participant, bubble)
+            local speak = say or M.say
+            speak(witness, participant, bubble)
             return bubble
         end
     end
