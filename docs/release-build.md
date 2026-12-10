@@ -39,7 +39,7 @@ python prepare-release.py filter --modkit-root $modkitRoot --project $project `
 if ($LASTEXITCODE -ne 0) { throw "Container filtering failed." }
 
 python prepare-release.py archive --scenezoi $sceneZOI --modkit-root $modkitRoot `
-  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.1.1.zip"
+  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.2.0.zip"
 if ($LASTEXITCODE -ne 0) { throw "Package verification failed." }
 ```
 
