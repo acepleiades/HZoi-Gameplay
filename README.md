@@ -10,10 +10,27 @@ invitations, moodlets and relationship changes.
 ### Install
 
 **[Download HZoi Gameplay and follow the install guide](https://acepleiades.github.io/HZoi-Gameplay/).**
-Use the [latest SceneZOI release](https://github.com/acepleiades/SceneZOI/releases/latest)
-and a compatible content pack. I recommend HZoi. See
-[GitHub releases](https://github.com/acepleiades/HZoi-Gameplay/releases/latest)
-for the ZIP and update notes.
+Install the Windows ZIP alongside the latest SceneZOI release and a compatible
+content pack. HZoi supplies standing, bed and sofa scenes. Close inZOI, extract
+each ZIP to `Documents/inZOI/Mods`, and enable the mods in the game.
+[HZoi Gameplay releases](https://github.com/acepleiades/HZoi-Gameplay/releases/latest) ·
+[Get SceneZOI](https://github.com/acepleiades/SceneZOI/releases/latest) ·
+[Get HZoi](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155)
+
+Choose **Have Sex** under **Romance** to let the pair find a place, or click
+supported furniture or clear ground and choose **Have Sex Here**.
+HZoi Gameplay's invitations start playback directly through SceneZOI.
+[Encounter and eligibility guide](docs/encounter-design.md#player-interaction)
+
+### Optional add-ons
+
+- **SceneZOI Barrier Protection** adds visible condoms and per-pair protection
+  controls in explicit scenes. [Download on Nexus Mods](https://www.nexusmods.com/inzoi/mods/1991)
+- **SceneZOI Pregnancy** uses those protection choices and can use HZoi
+  Gameplay 1.2.0 or newer to time conversations during staged encounters.
+  Follow its requirements for SceneZOI, Barrier Protection and HZoi.
+  [Download on Nexus Mods](https://www.nexusmods.com/inzoi/mods/1999) ·
+  [Setup and requirements](https://github.com/acepleiades/SceneZOI-Pregnancy#install-and-play)
 
 For help or to share what happens in your game, join the
 [OStim/SceneZOI Community Discord](https://discord.gg/RECvhVaRcU).
@@ -38,6 +55,9 @@ language entry in Game Options. English uses the standard English entry.
 - **[Start a goal-driven session](docs/autonomous-scene-start.md).** Build the
   Lua request, choose stage preferences and handle packs with fewer scenes
   or no compatible route.
+- **[Coordinate two gameplay add-ons](docs/gameplay-authoring.md#coordinate-with-other-add-ons).**
+  Use the invitation origin and stage intent that Pregnancy reads, and the
+  shared speech queue that gives important conversations time to finish.
 - **[See how an HZoi Gameplay encounter works](docs/encounter-design.md).**
   Read the full flow from eligibility to cleanup, cooldowns and rewards.
 - **[Look up inZOI's romance rules](docs/inzoi-romance.md).** See what

@@ -103,7 +103,7 @@ for retries, uncertain acknowledgements and cancellation.
 
 ### Read the invitation's origin
 
-HZoi Gameplay adds an origin record to the actual start request. SceneZOI
+HZoi Gameplay 1.2.0 added an origin record to the actual start request. SceneZOI
 copies it to `addon_context["hzoi.gameplay"]` on the session and its events.
 The record has `version = 1`, `invitation_origin = "player"` or `"npc"`,
 and `initiator_id` as a decimal string. Check `addon_id == "hzoi.gameplay"`
@@ -116,7 +116,7 @@ For example, an NPC invitation can start while you control its initiator.
 
 ### Read the planned lead-in
 
-The invitation record also includes `stage_intent` in recent builds. Check its
+The invitation record also includes `stage_intent` in 1.2.0 and later. Check its
 own `version = 1` before use.
 
 | Field | Meaning |
@@ -133,6 +133,14 @@ finish the plan before later stages. `plan_stage_changed` can report the new
 stage while its payload still describes the outgoing scene. For effects that
 depend on a specific action or role, recheck the entered scene and its current
 bindings before applying them.
+
+SceneZOI Pregnancy uses both records to recognize player and NPC invitations
+and offer protection conversations during a suitable lead-in. It checks the
+entered scene's actions and the committed protection of the affected pair before
+it treats an encounter as eligible. Other add-ons can use the same records for
+their own staged decisions.
+[Pregnancy's staged integration](https://github.com/acepleiades/SceneZOI-Pregnancy/blob/main/workspace/lua/B2/SceneZOIPregnancy/StagedProtection.lua) ·
+[Barrier Protection's participant policy](https://github.com/acepleiades/SceneZOI-Barrier-Protection#integration)
 
 ## What Auto mode does
 

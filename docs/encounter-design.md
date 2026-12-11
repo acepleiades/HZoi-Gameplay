@@ -188,6 +188,13 @@ to finish a manual session. If the last goal completes in manual mode,
 turning Auto back on skips the six-second stay once active effects settle.
 SceneZOI restores both Zois to their arrival positions.
 
+SceneZOI Pregnancy can follow player and NPC invitations in HZoi Gameplay
+1.2.0 or newer. It uses the planned stages to time protection conversations
+and reads the affected pair's protection from Barrier Protection. The
+optional add-ons handle their own decisions and outcomes.
+[Install the companion add-ons](../README.md#optional-add-ons) ·
+[Invitation origin and stage data](autonomous-scene-start.md#read-the-invitations-origin)
+
 ### Romance changes
 
 HZoi Gameplay uses the native relationship command. It requests changes to
@@ -246,7 +253,12 @@ use the highest Romance score from the witness toward either participant.
 A walk-away action is queued for an idle NPC with a reachable place to go.
 Controlled Zois and those already busy keep their actions. Overhead witness
 dialogue starts at the Teenager stage. Younger witnesses can still react and
-walk away. HZoi's overhead lines last five real-time seconds.
+walk away. On SceneZOI 1.9.0 or newer, HZoi Gameplay 1.2.0 sends the lines
+through the shared speech queue. A pending walk-in reaction can wait for
+another add-on's higher-priority conversation. A reaction that no longer
+fits the scene or stage is dropped. Older compatible hosts use five-second
+native speech bubbles.
+[Witness speech details](gameplay-authoring.md#witness-conversations)
 
 ### How the participants react
 

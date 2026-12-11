@@ -4,14 +4,16 @@ To test a source change in game, build a ZIP in an isolated Windows ModKit
 project. Use the SceneZOI checkout used to
 build the framework package you will test with. Use a build that reports
 `features.shared_interaction_menu = 1` and
-`features.autonomous_auto_speed_minimum = 1` in `get_version`.
+`features.autonomous_auto_speed_minimum = 1` in `get_version`. Use the latest
+SceneZOI release for integration checks, including shared witness speech
+through `features.session_speech = 1`.
 [Installation instructions](../README.md#install)
 
 ## Stage and cook
 
-From `prototype/queen-bed`, run the following. Set the three paths to your
-matching SceneZOI checkout, isolated ModKit installation and isolated project.
-Use a fresh path for `$exportRoot`.
+From `prototype/queen-bed`, run the following. Set the SceneZOI checkout,
+ModKit installation and isolated project paths. Use fresh paths for
+`$exportRoot` and `$filteredExport`.
 
 ```powershell
 $sceneZOI = "C:/repos/SceneZOI"
@@ -58,8 +60,8 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 
 ## Verify the release ZIP
 
-Install the exact ZIP with the matching SceneZOI build and the recommended HZoi
-1.4.1 pack for the venue and gameplay checks. Also check a compatible third-party
+Install the exact ZIP with the matching SceneZOI build and the recommended
+HZoi 1.5.1 pack for the venue and gameplay checks. Also check a compatible third-party
 pack with HZoi removed and a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
 ordinary interactions for these checks.
@@ -131,6 +133,15 @@ ordinary interactions for these checks.
    the check. For a player invitation on visible living-room floor, expect
    just the localized privacy toast. Verify both queues clear and no playback
    starts. Overhead walk-in reactions belong to sightings during playback.
+8. With Barrier Protection and SceneZOI Pregnancy enabled, try a player
+   invitation and a native autonomous invitation. Confirm the original source
+   and the planned lead-in reach Pregnancy even if control changes. On a
+   visible session, queue an ordinary walk-in reaction alongside a protection
+   conversation. Check that the bubbles take turns, task progress resumes
+   after the protection exchange, and navigation discards a stale reaction.
+   Repeat an ordinary witness reaction with Pregnancy disabled.
+   [Pregnancy setup](https://github.com/acepleiades/SceneZOI-Pregnancy) ·
+   [Speech priority](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
 
 Use the [encounter checks](encounter-design.md#acceptance-checks)
 and the [full invitation test notes](../prototype/queen-bed/README.md#test-in-game)

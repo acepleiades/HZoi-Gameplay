@@ -144,3 +144,21 @@ the relevant case in game when it depends on native queues, routing or UI.
 ## Witness conversations
 
 When SceneZOI advertises `session_speech`, each sighting submits its witness and participant lines together at priority 50. A higher-priority conversation can finish before the witness speaks. The reaction uses SceneZOI’s standard 30-second waiting limit. Changing the scene or stage discards the old reaction immediately. Reactions do not hold tasks or delay a witness-triggered stop. Older hosts use the native bubble calls and removal timer. [SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
+
+## Coordinate with other add-ons
+
+Publish the information another mod needs through the framework. HZoi Gameplay
+1.2.0 adds the original invitation source and a stage plan to its start request.
+Pregnancy reads that metadata, checks the current scene, and requests changes
+through Barrier Protection's policy when Zois agree. Each mod can test its own
+decisions with the others disabled.
+[Invitation origin and stages](autonomous-scene-start.md#read-the-invitations-origin) ·
+[Pregnancy source](https://github.com/acepleiades/SceneZOI-Pregnancy) ·
+[Barrier Protection integration](https://github.com/acepleiades/SceneZOI-Barrier-Protection#integration)
+
+Use the shared queue when both mods might speak during the same scene.
+Pregnancy uses priority 100 for its protection conversation and can hold the
+two participants' relevant tasks. HZoi Gameplay uses priority 50 and leaves
+task progress running. Test the two exchanges together, including a scene
+change while one reaction is waiting.
+[SceneZOI speech and priority rules](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
