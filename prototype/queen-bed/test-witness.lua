@@ -95,18 +95,19 @@ local Json = require("SceneZOIAddon.Json")
 local Bridge = require("EncounterWitness")
 local send, stops, explanation, announced, logs, logData, seenParticipant, shouldWalk
 inzoi = {
+    EB1BodyAgeType = {Adult = 2, Youth = 3},
     EB2ComponentType = {Bio = "Bio", Relationship = "Relationship", Trait = "Trait", Howling = "Howling"},
     message = {send_to_client = function(ownerId, kind, raw)
         assert(ownerId == "1" and kind == "HZoiGameplay.WitnessTrace")
         send = Json.decode(raw)
     end},
 }
-local participants, scores, stages = {}, {}, {}
+local participants, scores, bodyAges = {}, {}, {}
 for _, id in ipairs({"1", "2", "3", "4"}) do
     participants[id] = {
         GetEntityId = function() return {Value = tonumber(id)} end,
         GetFirstName = function() return id == "1" and "Jaewoo" or "Minah" end,
-        GetGrowthStep = function() return stages[id] end,
+        GetBodyAgeType = function() return bodyAges[id] end,
         GetComponent = function(_, kind)
             if kind == "Relationship" then
                 return {FindRelationshipData = function(_, candidate)
@@ -197,7 +198,6 @@ inzoi.FB2Script_SpeechBubble = {Execute_AddSpeechBubble = function(context, comm
     assert(command.Prob == 1 and context.reason == "Howling")
     bubbles[#bubbles + 1] = {source = context.source, target = context.target, id = command.S1}
 end}
-inzoi.EB1GrowthStep = {LowTeen = 8, HighTeen = 16, Youth = 32, Adult = 64, Old = 128, Elderly = 256}
 local reactionTraits = {["1"] = "Perfectionist", ["2"] = "Helper"}
 for _, id in ipairs({"1", "2", "3"}) do
     local participant = participants[id]
@@ -273,7 +273,7 @@ participants["3"].GetLocation = function() return currentLocation end
 record = {session_id = "one", request_id = "arrival.start", participants = {"1", "2"},
     arrivalWitnesses = {["3"] = true}, arrivalWitnessLocations = {["3"] = originalLocation}, snapshot = first}
 announced, shouldWalk, stops, bubbles = nil, nil, nil, {}
-stages["3"], scores["3"] = inzoi.EB1GrowthStep.HighTeen, {[1] = 59, [2] = 30}
+bodyAges["3"], scores["3"] = inzoi.EB1BodyAgeType.Adult, {[1] = 59, [2] = 30}
 Bridge.tick(record, defs, carrier, 15)
 assert(send.baseline[1] == "3" and send.arrival_reactions)
 baselineVisible = {["3"] = "1"}
@@ -310,19 +310,19 @@ replyAt(21, witness("3", 1))
 assert(#bubbles == 2, "A bystander who leaves and returns still gets one walk-in line")
 
 record = {session_id = "one", request_id = "younger.start", participants = {"1", "2"}, snapshot = first}
-stages["3"], scores["3"] = inzoi.EB1GrowthStep.LowTeen, {[1] = 59, [2] = 0}
+bodyAges["3"], scores["3"] = inzoi.EB1BodyAgeType.Youth, {[1] = 59, [2] = 0}
 Bridge.tick(record, defs, carrier, 19)
 replyAt(19, witness("3", 1))
 assert(shouldWalk and #bubbles == 3 and bubbles[3].source == 2,
     "A quiet witness still walks and only the unfamiliar participant complains")
 record = {session_id = "one", request_id = "close.start", participants = {"1", "2"}, snapshot = first}
-stages["3"], scores["3"] = inzoi.EB1GrowthStep.Adult, {[1] = 30, [2] = 60}
+bodyAges["3"], scores["3"] = inzoi.EB1BodyAgeType.Adult, {[1] = 30, [2] = 60}
 Bridge.tick(record, defs, carrier, 20)
 replyAt(20, witness("3", 1))
 assert(not shouldWalk and #bubbles == 4)
 assert(bubbles[4].id:match("^HZoiGameplay_WitnessClose[1-5]$"))
 record = {session_id = "one", request_id = "affair.start", participants = {"1", "2"}, snapshot = first}
-stages["4"], scores["4"] = inzoi.EB1GrowthStep.Adult, {[1] = 90, [2] = 90}
+bodyAges["4"], scores["4"] = inzoi.EB1BodyAgeType.Adult, {[1] = 90, [2] = 90}
 Bridge.tick(record, defs, carrier, 21)
 replyAt(21, witness("4", 1))
 assert(stops == "caught_by_partner" and #record.witnessPolicy.incidents == 1)
@@ -333,7 +333,7 @@ assert(bubbles[5].id:match("^HZoiGameplay_WitnessBetrayed[1-5]$"))
 -- even though neither has a trait-specific line.
 reactionTraits["1"], reactionTraits["2"] = "Introvert", "Introvert"
 record = {session_id = "one", request_id = "introvert.start", participants = {"1", "2"}, snapshot = first}
-stages["3"], scores["3"] = inzoi.EB1GrowthStep.Adult, nil
+bodyAges["3"], scores["3"] = inzoi.EB1BodyAgeType.Adult, nil
 stops, bubbles = nil, {}
 Bridge.tick(record, defs, carrier, 22)
 replyAt(22, witness("3", 1))

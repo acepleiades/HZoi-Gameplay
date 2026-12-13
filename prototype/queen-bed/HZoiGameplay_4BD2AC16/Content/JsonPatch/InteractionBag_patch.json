@@ -413,7 +413,7 @@
       "Value": {
         "Id": "HZoiGameplay_InviteDialogue",
         "PostureGroupId": "StandGroup",
-        "AgingConditionFlags": 504,
+        "AgingConditionFlags": 511,
         "RepeatCount": 1,
         "DisplayInfo": {
           "DisplayCategoryTextId": "InteractionBag_DisplayInfo_Coop_TalkLike_Before_MakeLove_DisplayCategoryTextId",
@@ -443,7 +443,7 @@
       "Value": {
         "Id": "HZoiGameplay_InviteDialogue_Feedback",
         "PostureGroupId": "StandGroup",
-        "AgingConditionFlags": 504,
+        "AgingConditionFlags": 511,
         "RepeatCount": 1,
         "DisplayInfo": {
           "DisplayCategoryTextId": "InteractionBag_DisplayInfo_Coop_TalkLike_Before_MakeLove_Feedback_DisplayCategoryTextId",
@@ -473,7 +473,7 @@
       "Value": {
         "Id": "HZoiGameplay_InviteDialogue_Fail",
         "PostureGroupId": "StandGroup",
-        "AgingConditionFlags": 504,
+        "AgingConditionFlags": 511,
         "RepeatCount": 1,
         "DisplayInfo": {
           "DisplayCategoryTextId": "InteractionBag_DisplayInfo_Coop_TalkLike_Before_MakeLove_Fail_DisplayCategoryTextId",
@@ -503,7 +503,7 @@
       "Value": {
         "Id": "HZoiGameplay_InviteDialogue_Fail_Feedback",
         "PostureGroupId": "StandGroup",
-        "AgingConditionFlags": 504,
+        "AgingConditionFlags": 511,
         "RepeatCount": 1,
         "DisplayInfo": {
           "DisplayCategoryTextId": "InteractionBag_DisplayInfo_Coop_TalkLike_Before_MakeLove_Fail_Feedback_DisplayCategoryTextId",

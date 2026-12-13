@@ -131,20 +131,13 @@ function M.clearSpeech()
     expireSpeech(math.huge)
 end
 
-local witnessDialogueStages = {"HighTeen", "Youth", "Adult", "Old", "Elderly"}
-
 function M.sayAsWitness(witness, participant, pool, say)
-    local steps = inzoi.EB1GrowthStep
-    local step = witness:GetGrowthStep()
-    if not steps or step == nil then return end
-    for _, name in ipairs(witnessDialogueStages) do
-        if step == steps[name] then
-            local bubble = "HZoiGameplay_Witness" .. pool .. math.random(5)
-            local speak = say or M.say
-            speak(witness, participant, bubble)
-            return bubble
-        end
-    end
+    local adult = inzoi.EB1BodyAgeType.Adult
+    if adult == nil or witness:GetBodyAgeType() ~= adult then return end
+    local bubble = "HZoiGameplay_Witness" .. pool .. math.random(5)
+    local speak = say or M.say
+    speak(witness, participant, bubble)
+    return bubble
 end
 
 return M

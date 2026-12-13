@@ -25,6 +25,8 @@ end
 -- Use the same directional scores and compatibility as Set the Mood.
 function M.canSelect(owner, partner)
     if not owner or not partner then return false end
+    local adult = inzoi.EB1BodyAgeType.Adult
+    if adult == nil or owner:GetBodyAgeType() ~= adult or partner:GetBodyAgeType() ~= adult then return false end
     local ownerId, partnerId = owner:GetEntityId(), partner:GetEntityId()
     if ownerId.Value == partnerId.Value then return false end
     local relationships = owner:GetComponent(inzoi.EB2ComponentType.Relationship)

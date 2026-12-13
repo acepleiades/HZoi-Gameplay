@@ -252,8 +252,8 @@ use the highest Romance score from the witness toward either participant.
 
 A walk-away action is queued for an idle NPC with a reachable place to go.
 Controlled Zois and those already busy keep their actions. Overhead witness
-dialogue starts at the Teenager stage. Younger witnesses can still react and
-walk away. On SceneZOI 1.9.0 or newer, HZoi Gameplay 1.2.0 sends the lines
+dialogue requires an Adult body. Other witnesses can still react and walk
+away. On SceneZOI 1.9.0 or newer, HZoi Gameplay 1.2.0 sends the lines
 through the shared speech queue. A pending walk-in reaction can wait for
 another add-on's higher-priority conversation. A reaction that no longer
 fits the scene or stage is dropped. Older compatible hosts use five-second

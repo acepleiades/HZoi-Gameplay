@@ -2,7 +2,7 @@ local Native = require("WitnessNative")
 
 local queued, speech = {}, {}
 local busy, occupiedFloor = false, false
-local step
+local bodyAge
 local function vector(x, y, z) return {X = x, Y = y, Z = z} end
 UE = {FVector = vector}
 local nativeWalk = {
@@ -19,7 +19,7 @@ local witnessId = {Value = 20}
 local nearId = {Value = 30}
 local witness = {
     GetEntityId = function() return witnessId end,
-    GetGrowthStep = function() return step end,
+    GetBodyAgeType = function() return bodyAge end,
     GetComponent = function() return nativeWalk end,
     GetLocation = function() return vector(250, 0, 15) end,
 }
@@ -37,7 +37,7 @@ local site = {
     end,
 }
 inzoi = {
-    EB1GrowthStep = {Child = 4, LowTeen = 8, HighTeen = 16},
+    EB1BodyAgeType = {Baby = 4, Youth = 3, Adult = 2},
     EB1ScriptReason = {Howling = "howling"},
     EB1BaseObject = {Self = "self"},
     EB1ExecuteType = {AddSpeechBubble = "speech"},
@@ -58,10 +58,11 @@ inzoi = {
     } end,
     getB2Subsystem = function() return grid end,
 }
-for _, age in ipairs({4, 8, 16}) do
-    step = age
+local ages = inzoi.EB1BodyAgeType
+for _, age in ipairs({ages.Baby, ages.Youth, ages.Adult}) do
+    bodyAge = age
     local bubble = Native.sayAsWitness(witness, near, "Uncomfortable")
-    assert((bubble ~= nil) == (age == 16))
+    assert((bubble ~= nil) == (age == ages.Adult))
     assert(Native.walkAway(witness, near) == 37)
 end
 assert(#speech == 1 and #queued == 3, "Speech age and ability to walk are independent")

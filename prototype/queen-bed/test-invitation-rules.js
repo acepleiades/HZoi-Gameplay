@@ -92,6 +92,7 @@ for (const [branch, suffix] of [['Accept', ''], ['Refuse', '_Fail']]) {
         const scenarios = dialogue.RolePlayingInfos[index].ScenarioInfos;
         assert.equal(scenarios[0].InteractionBagId, bagId);
         const bag = bags.get(bagId);
+        assert.equal(bag.AgingConditionFlags, allLifeStages, 'The dialogue relies on the invitation eligibility check');
         assert.equal(bag.DisplayInfo.OverrideQueueTextId, queueTextId);
         assert.equal(bag.InteractionSequence[0].InteractionInfos[0].InteractionId,
             `Coop_TalkLike_Before_MakeLove${suffix}${feedback}`);

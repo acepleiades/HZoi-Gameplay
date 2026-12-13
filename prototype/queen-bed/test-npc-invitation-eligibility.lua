@@ -1,4 +1,5 @@
-local model = {romance = 30, family = 30, named = {}}
+local ADULT, YOUTH = 2, 3
+local model = {romance = 30, family = 30, named = {}, ownerBody = ADULT, partnerBody = ADULT}
 local firstId, secondId = {Value = 1}, {Value = 2}
 local relationships = {
     FindRelationshipData = function(_, id)
@@ -18,6 +19,7 @@ local emotion = {
 }
 local first = {
     GetEntityId = function() return firstId end,
+    GetBodyAgeType = function() return model.ownerBody end,
     GetComponent = function(_, kind)
         if kind == "Emotion" then return emotion end
         assert(kind == "Relationship")
@@ -26,10 +28,12 @@ local first = {
 }
 local second = {
     GetEntityId = function() return secondId end,
+    GetBodyAgeType = function() return model.partnerBody end,
 }
 
 inzoi = {
     EB2ComponentType = {Relationship = "Relationship", Emotion = "Emotion"},
+    EB1BodyAgeType = {Adult = ADULT, Youth = YOUTH},
     EB1ScriptReason = {Coop = "Coop"},
     EB1ConditionType = {
         IsLovable = "IsLovable", IsFamilyRelationship = "IsFamilyRelationship", IsFromRemoteCity = "IsFromRemoteCity",
@@ -90,4 +94,8 @@ assert(not canInvite(first, second))
 model.remote, model.incompatible = nil, true
 assert(not canInvite(first, second))
 model.incompatible = false
-assert(canInvite(first, second), "The current native relationship checks supply eligibility without a separate life-stage rule")
+assert(canInvite(first, second), "Adult bodies and native IsLovable qualify without growth stages")
+model.ownerBody = YOUTH
+assert(not canInvite(first, second))
+model.ownerBody, model.partnerBody = ADULT, YOUTH
+assert(not canInvite(first, second))
