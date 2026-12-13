@@ -131,9 +131,14 @@ function M.clearSpeech()
     expireSpeech(math.huge)
 end
 
+function M.hasAdultBody(person)
+    local ages = inzoi.EB1BodyAgeType
+    local adult = ages and ages.Adult
+    return adult ~= nil and person ~= nil and person:GetBodyAgeType() == adult
+end
+
 function M.sayAsWitness(witness, participant, pool, say)
-    local adult = inzoi.EB1BodyAgeType.Adult
-    if adult == nil or witness:GetBodyAgeType() ~= adult then return end
+    if not M.hasAdultBody(witness) then return end
     local bubble = "HZoiGameplay_Witness" .. pool .. math.random(5)
     local speak = say or M.say
     speak(witness, participant, bubble)

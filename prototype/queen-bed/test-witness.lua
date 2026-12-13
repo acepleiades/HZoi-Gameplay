@@ -439,8 +439,21 @@ for _, variant in ipairs({{false, "Surprise"}, {"Entertainer", "Troublemaker"},
 end
 math.random, baselineVisible = realRandom, nil
 
+bodyAges["3"] = inzoi.EB1BodyAgeType.Youth
+record = arrivalRecord(snapshot(1, "cuddle"))
+stops, announced, bubbles = nil, nil, {}
+Bridge.tick(record, defs, carrier, 28)
+assert(send.arrival_reactions == true)
+baselineVisible = {["3"] = "2"}
+replyAt(28, witness("3", 1))
+assert(not stops and not announced and #bubbles == 0,
+    "A bystander with a Youth body stays silent during arrival")
+baselineVisible = nil
+bodyAges["3"] = inzoi.EB1BodyAgeType.Adult
+
 participants["5"] = {
     GetEntityId = function() return {Value = 5} end,
+    GetBodyAgeType = function() return inzoi.EB1BodyAgeType.Adult end,
     GetComponent = function() end,
 }
 record = arrivalRecord(first, {["3"] = true, ["4"] = true, ["5"] = true})

@@ -61,6 +61,7 @@ function M.tick(record, definitions, owner, time)
 end
 
 local function sayAsArrivalObserver(witness, target, participants, say)
+    if not Native.hasAdultBody(witness) then return end
     for _, participant in pairs(participants) do
         if Native.isOfficialPartner(witness, participant) then return end
     end
