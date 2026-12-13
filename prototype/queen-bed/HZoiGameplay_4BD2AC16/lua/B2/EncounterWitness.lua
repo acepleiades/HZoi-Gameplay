@@ -96,7 +96,7 @@ local function sayArrivalReactions(record, watch, visible, participants, actor, 
         local target = participants[targetId]
         if target and watch.approved[id] then
             local witness = actor(id)
-            if witness then
+            if witness and not Native.isGhost(witness) then
                 local say,submit=exchange(record)
                 local ok, bubble = pcall(sayAsArrivalObserver, witness, target, participants, say)
                 submit()
@@ -180,7 +180,7 @@ function M.reply(record, definitions, raw, actor, time, onSight, onStop, log)
         if type(row) == "table" and type(row.id) == "string" and row.id:match("^%d+$")
             and not watch.roster[row.id] then
             local witness = actor(row.id)
-            if witness then
+            if witness and not Native.isGhost(witness) then
                 row.partners = {}
                 row.romance = {}
                 local resolved = true
@@ -245,7 +245,9 @@ function M.finish(record, result, actor, log)
     end
     for _, incident in ipairs(watch.incidents) do
         local ok, outcome = pcall(function()
-            return Affair.deliver(actor(incident.witness_id), actor(incident.cheater_id), actor(incident.other_participant_id))
+            local witness = actor(incident.witness_id)
+            if witness and Native.isGhost(witness) then return {code = "ghost_ignored"} end
+            return Affair.deliver(witness, actor(incident.cheater_id), actor(incident.other_participant_id))
         end)
         if not ok then outcome = {code = "native_delivery_failed", error = tostring(outcome)} end
         log("witness_native_reaction", {session = record.session_id, incident = incident, result = outcome})

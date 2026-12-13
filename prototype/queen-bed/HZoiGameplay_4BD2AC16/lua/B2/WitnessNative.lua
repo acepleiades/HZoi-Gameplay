@@ -7,6 +7,24 @@ local function id(actor)
     return tostring(type(value) == "number" and value or value.Value)
 end
 
+function M.isGhost(witness)
+    local ok, ghost = pcall(function()
+        local who = witness:GetEntityId()
+        local context = inzoi.FB2ScriptContext(who, who, inzoi.EB1ScriptReason.Coop)
+        local condition = inzoi.FB1Condition()
+        condition.Command = inzoi.EB1ConditionType.IsGhostCharacter
+        condition.BaseObject = inzoi.EB1BaseObject.Self
+        condition.CompareType = inzoi.EB1CompareType.Equal
+        condition.UseHand = inzoi.EB1UseHandType.Default
+        condition.S1, condition.S2 = "None", "None"
+        condition.F1, condition.F2 = 0, 0
+        return inzoi.FB2Script_Character.Condition_IsGhostCharacter(context, condition)
+    end)
+    if ok and type(ghost) == "boolean" then return ghost end
+    local checked, reason = pcall(function() return witness:CheckGhostInteractionReason("Ghost") end)
+    return checked and reason == true
+end
+
 function M.isOfficialPartner(witness, participant)
     local components = inzoi.EB2ComponentType
     local bio = witness:GetComponent(components.Bio)

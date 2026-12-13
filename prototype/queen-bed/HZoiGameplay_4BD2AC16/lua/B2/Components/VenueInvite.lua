@@ -1347,14 +1347,17 @@ local function onArrivalPrivacy(attempt, reply, who)
         return
     end
     if not arrivalReady(attempt) then return end
-    local ok, witnesses, reason, witness = pcall(ArrivalPrivacy.evaluate, attempt.args.participants,
+    local ok, witnesses, reason, witness, evidence, ghosts = pcall(ArrivalPrivacy.evaluate, attempt.args.participants,
         reply.observations, actor, WitnessNative.relationshipScore)
     if not ok or witnesses == nil then
         retryPrivacy(attempt, ok and reason or tostring(witnesses), witness)
         return
     end
+    if ghosts and #ghosts > 0 then
+        log(attempt, "arrival_ghosts_ignored", {witnesses = Json.array(ghosts)})
+    end
     if witnesses == false then
-        log(attempt, "arrival_privacy_denied", {witness = witness})
+        log(attempt, "arrival_privacy_denied", {witness = witness, reason = reason, check = evidence})
         fail(attempt, reason, "arrival_privacy_denied")
         return
     end

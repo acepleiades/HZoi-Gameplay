@@ -29,24 +29,25 @@ local characters = {
 local traced, replies, participantCount, replySize = {}, {}, 3, 0
 local staticObstruction = {}
 local doorTargets = {}
+local simpleOnlyWalls = {[108] = 0, [111] = 7}
 local door
 local fartherWall = setmetatable({}, {
     __index = function() error("The wall does not expose door components") end,
 })
-local function primitive(name, blocks, queryEnabled)
+local function primitive(name, blocks, queryEnabled, simpleOnly)
     return {
         GetName = function() return name end,
         K2_IsQueryCollisionEnabled = function() return queryEnabled ~= false end,
         GetCollisionResponseToChannel = function(_, channel) assert(channel == 7); return 2 end,
         K2_LineTraceComponent = function(_, _, target, complex, draw, persistent)
-            assert(complex and not draw and not persistent)
-            return blocks[target.X] == true
+            assert(type(complex) == "boolean" and not draw and not persistent)
+            return blocks[target.X] == true or (not complex and simpleOnly and simpleOnly[target.X] == true) or false
         end,
     }
 end
 local proxy = primitive("InvisiblePlayerBlockingWall", {[101] = true, [102] = true, [103] = true,
     [104] = true, [105] = true, [106] = true, [107] = true})
-local firstLeaf = primitive("DoorMesh", {[101] = true, [105] = true})
+local firstLeaf = primitive("DoorMesh", {[101] = true, [105] = true}, true, {[109] = true, [112] = true})
 local secondLeaf = primitive("SecondDoorMesh", {[102] = true})
 local frame = primitive("DoorFrame", {[107] = true})
 local trigger = primitive("DoorAccessCheckBox", {[103] = true}, false)
@@ -76,14 +77,17 @@ inzoi = {
             return {CharacterMap = {ToTable = function() return characters end}}
         end}}
     end},
-    UB1FunctionLibrary = {B1LineTraceSingle = function(hit, witness, _, target, _, ignored, channel)
+    UB1FunctionLibrary = {B1LineTraceSingle = function(hit, witness, _, target, complex, ignored, channel)
         assert(witness == ignored[1])
         local skippingDoor = ignored[participantCount + 2] == door
         assert(#ignored == participantCount + (skippingDoor and 2 or 1))
         assert(channel == 7 or channel == 0)
-        assert(not skippingDoor or channel == 7, "WorldStatic must retain the original ignore list")
-        traced[#traced + 1] = {id = witness.id, channel = channel, x = target.X, skippedDoor = skippingDoor}
-        if channel == 7 and doorTargets[target.X] then
+        local simpleProxy = not complex and channel == 0 and (target.X == 109 or target.X == 110)
+        assert(not skippingDoor or channel == 7 or simpleProxy, "Each channel handles its own door hit")
+        traced[#traced + 1] = {id = witness.id, channel = channel, x = target.X,
+            skippedDoor = skippingDoor, complex = complex}
+        if not complex and simpleOnlyWalls[target.X] == channel then return true end
+        if (channel == 7 and doorTargets[target.X]) or simpleProxy then
             if not skippingDoor then
                 hit.actor, hit.component = door, proxy
                 return true
@@ -111,7 +115,7 @@ local function request(ids, extra)
 end
 
 request({"1", "2", "3"})
-assert(#replies == 1 and #traced == 5, "Only the witness near the third participant should be traced")
+assert(#replies == 1, "Sample the witness near the third participant")
 for _, ray in ipairs(traced) do
     assert(ray.id == "4")
     if ray.x == 30 then assert(ray.channel == 7, "Skip the second ray when Visibility is blocked") end
@@ -170,7 +174,12 @@ assert(#replies[6].observations == 29, "Do not drop arrival observers at the pla
 characters[33] = actor("33", 70)
 characters[33].K2_GetComponentsByClass = function() return {} end
 request({"1", "2"}, {kind = "arrival", points = points})
-assert(replies[7].diagnostic == "observer_view_unavailable", "Unresolved viewpoint cannot prove privacy")
+local missingView
+for _, observation in ipairs(replies[7].observations) do
+    if observation.id == "33" then missingView = observation end
+end
+assert(missingView and missingView.view_unavailable,
+    "B2 needs the ID to distinguish an untraceable ghost from a living observer")
 request({"1", "2"}, {kind = "arrival", points = {}})
 assert(#replies == 7, "Reject a malformed arrival point before native calls")
 
@@ -199,10 +208,14 @@ assert(#replies[11].observations == 0, "A wall that only blocks WorldStatic cann
 staticObstruction[20] = nil
 request({"1", "2"}, {kind = "arrival", points = nearWall})
 assert(#replies[12].observations == 1, "One arrival spot visible through a clear opening is sufficient")
+local sightline = replies[12].observations[1]
+assert(sightline.visible_target == "1" and sightline.observer_eye.x == 50 and sightline.target_point.x == 20,
+    "An arrival observation identifies the exact sightline")
 request({"1", "2"})
 assert(replies[13].observations[1].visible["1"], "A clear sightline can still produce a walk-in")
 
 for x = 101, 107 do doorTargets[x] = "door" end
+doorTargets[112] = "door"
 doorTargets[104] = "wall_behind_door"
 staticObstruction[106] = true
 local function doorReply(first, second, arrival)
@@ -232,6 +245,11 @@ assert(#doorReply(103, 30, true) == 1, "An open doorway can expose an arrival po
 assert(#doorReply(104, 30) == 0, "A separate Visibility occluder behind the open door still blocks the ray")
 assert(#doorReply(106, 30) == 0, "A solid WorldStatic obstruction behind the open door still blocks the ray")
 assert(#doorReply(107, 30) == 0, "The door frame still blocks sight when the leaves are out of the ray")
+assert(#doorReply(108, 30, true) == 0, "A wall with only simple WorldStatic collision protects the venue")
+assert(#doorReply(111, 30) == 0, "A wall with only simple Visibility collision prevents a walk-in")
+assert(#doorReply(109, 30, true) == 0, "A closed door can have only a simple WorldStatic proxy and leaf")
+assert(#doorReply(110, 30, true) == 1, "An open doorway can still be visible when its proxy blocks simple WorldStatic")
+assert(#doorReply(112, 30, true) == 0, "A door found by a complex ray can have a simple-only leaf")
 
 characters, wholeRoster, participantCount = {}, {}, 32
 local maxBaseline = {}
@@ -248,5 +266,12 @@ request(wholeRoster, {baseline = maxBaseline, arrival_reactions = true})
 local fullArrival = replies[#replies]
 assert(replySize <= 32768 and #fullArrival.observations == 24)
 for _, id in ipairs(maxBaseline) do assert(fullArrival.baseline_visible[id]) end
+
+local arrivalPoints = {}
+for _, id in ipairs(wholeRoster) do arrivalPoints[id] = {x = 200, y = -123, z = 0} end
+request(wholeRoster, {kind = "arrival", points = arrivalPoints})
+local maxArrival = replies[#replies]
+assert(not maxArrival.diagnostic and #maxArrival.observations == 128 and replySize <= 32768,
+    "Sightline diagnostics for every arrival observer fit the simulation message budget")
 
 print(("Witness trace bridge: door leaves, two-channel occlusion, bounded rosters, correlation and %d-byte full response passed."):format(fullReplySize))

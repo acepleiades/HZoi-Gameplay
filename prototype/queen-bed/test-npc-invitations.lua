@@ -224,6 +224,7 @@ package.loaded.InvitationEligibility = {
 }
 package.loaded.NpcStandingAnchors = {find = function() return standing or {} end}
 package.loaded.WitnessNative = {
+    isGhost = function() return false end,
     relationshipScore = function(observer)
         assert(observer == actors[31], "Read the observer's side")
         return 0

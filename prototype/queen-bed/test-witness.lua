@@ -499,6 +499,22 @@ for _, phase in ipairs({"preparing", "ended"}) do
 end
 
 local native = require("WitnessNative")
+-- A known ghost who would otherwise count as an official partner can neither
+-- trigger arrival speech nor become a walk-in or a native affair reaction.
+local ghost = participants["4"]
+function ghost:CheckGhostInteractionReason(reason) return reason == "Ghost" end
+local sample = snapshot(1)
+record = arrivalRecord(sample, {["4"] = true})
+baselineVisible, announced, stops, logs, bubbles = {["4"] = "1"}, nil, nil, nil, {}
+Bridge.tick(record, defs, carrier, 36)
+replyAt(36, witness("4", 1))
+assert(not announced and not stops and #bubbles == 0 and #record.witnessPolicy.incidents == 0)
+baselineVisible = nil
+record.witnessPolicy.incidents = {{witness_id = "4", cheater_id = "1", other_participant_id = "2"}}
+Bridge.finish(record, {cleanup_complete = true}, findActor, log)
+assert(logs == "witness_native_reaction" and logData.result.code == "ghost_ignored")
+ghost.CheckGhostInteractionReason = nil
+
 local removals = {}
 inzoi.FB1EntityId = function() return {} end
 inzoi.EB1ExecuteType.RemoveSpeechBubble = "RemoveSpeechBubble"

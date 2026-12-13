@@ -25,10 +25,10 @@ local function distanceSquared(a, b)
     return (a.X - b.X)^2 + (a.Y - b.Y)^2 + (a.Z - b.Z)^2
 end
 
-local function lineTrace(witness, start, target, ignore, channel)
+local function lineTrace(witness, start, target, ignore, channel, complex)
     local hit = UE.FHitResult()
     local blocked, result = inzoi.UB1FunctionLibrary.B1LineTraceSingle(
-        hit, witness, start, target, true, ignore, UE.ECollisionChannel[channel])
+        hit, witness, start, target, complex, ignore, UE.ECollisionChannel[channel])
     assert(type(blocked) == "boolean", "Sight trace did not return a result for " .. channel)
     return blocked, result or hit
 end
@@ -54,9 +54,11 @@ local function clearDoorGeometry(hit, start, target)
         if name ~= proxyName and (isLeaf or (component:K2_IsQueryCollisionEnabled()
             and component:GetCollisionResponseToChannel(UE.ECollisionChannel.ECC_Visibility)
                 == UE.ECollisionResponse.ECR_Block)) then
-            local blocked = component:K2_LineTraceComponent(start, target, true, false, false,
-                UE.FVector(), UE.FVector(), "", UE.FHitResult())
-            if blocked ~= false then return end
+            for _, complex in ipairs({true, false}) do
+                local blocked = component:K2_LineTraceComponent(start, target, complex, false, false,
+                    UE.FVector(), UE.FVector(), "", UE.FHitResult())
+                if blocked ~= false then return end
+            end
             foundFirst = foundFirst or name == firstLeaf
             foundSecond = foundSecond or name == secondLeaf
         end
@@ -64,26 +66,37 @@ local function clearDoorGeometry(hit, start, target)
     if foundFirst and foundSecond then return actor end
 end
 
-local function clearTrace(witness, start, target, participants)
-    local ignore = {witness}
-    for _, actor in ipairs(participants) do ignore[#ignore + 1] = actor end
-    local visibilityIgnore = ignore
+local function clearChannel(witness, start, target, ignore, channel, complex)
+    local rayIgnore = ignore
     for attempt = 0, MAX_DOORS_PER_TRACE do
-        local blocked, hit = lineTrace(witness, start, target, visibilityIgnore, "ECC_Visibility")
-        if not blocked then
-            -- Camera cutaways can leave walls that only block WorldStatic.
-            local wallBlocked = lineTrace(witness, start, target, ignore, "ECC_WorldStatic")
-            return not wallBlocked
-        end
+        local blocked, hit = lineTrace(witness, start, target, rayIgnore, channel, complex)
+        if not blocked then return true end
         if attempt == MAX_DOORS_PER_TRACE then return false end
         local clearDoor = clearDoorGeometry(hit, start, target)
         if not clearDoor then return false end
-        if visibilityIgnore == ignore then
-            visibilityIgnore = {table.unpack(ignore)}
-        end
-        visibilityIgnore[#visibilityIgnore + 1] = clearDoor
+        -- Only this ray can skip a proxy it actually hit.
+        if rayIgnore == ignore then rayIgnore = {table.unpack(ignore)} end
+        rayIgnore[#rayIgnore + 1] = clearDoor
     end
     return false
+end
+
+local function clearTrace(witness, start, target, participants)
+    local ignore = {witness}
+    for _, actor in ipairs(participants) do ignore[#ignore + 1] = actor end
+    -- Cutaway walls can block only WorldStatic, and some occluders can have
+    -- simple collision without a hit against their detailed mesh.
+    for _, complex in ipairs({true, false}) do
+        if not clearChannel(witness, start, target, ignore, "ECC_Visibility", complex)
+            or not clearChannel(witness, start, target, ignore, "ECC_WorldStatic", complex) then
+            return false
+        end
+    end
+    return true
+end
+
+local function logPoint(point)
+    return {x = math.floor(point.X + .5), y = math.floor(point.Y + .5), z = math.floor(point.Z + .5)}
 end
 
 -- Run in B1. The caller must correlate this response with the requesting
@@ -127,11 +140,12 @@ function M.sample(characters, participantIds, revision, arrivalPoints, baseline,
         local trackBaseline = baseline and baseline[row.id]
         if arrivalPoints or i <= 24 or trackBaseline then
             local eye = viewpoint(row.actor)
-            if arrivalPoints then
-                eye = eye or headPoint(row.actor)
-                if not eye then return {}, "observer_view_unavailable" end
-            end
-            if eye then
+            if arrivalPoints then eye = eye or headPoint(row.actor) end
+            if not eye and arrivalPoints then
+                if #observations == MAX_ARRIVAL_WITNESSES then return {}, "observer_limit" end
+                -- B2 decides whether an observer with no usable viewpoint is a ghost.
+                observations[#observations + 1] = {id = row.id, view_unavailable = true}
+            elseif eye then
                 local visible, firstVisible = {}, nil
                 for id, target in pairs(targets) do
                     if clearTrace(row.actor, eye, target, actors) then
@@ -146,7 +160,12 @@ function M.sample(characters, participantIds, revision, arrivalPoints, baseline,
                     if trackBaseline and baselineVisible then baselineVisible[row.id] = firstVisible end
                     if arrivalPoints then
                         if #observations == MAX_ARRIVAL_WITNESSES then return {}, "observer_limit" end
-                        observations[#observations + 1] = {id = row.id}
+                        observations[#observations + 1] = {
+                            id = row.id,
+                            visible_target = firstVisible,
+                            observer_eye = logPoint(eye),
+                            target_point = logPoint(targets[firstVisible]),
+                        }
                     elseif i <= 24 then
                         observations[#observations + 1] = {id = row.id, visible = visible, revision = revision}
                     end

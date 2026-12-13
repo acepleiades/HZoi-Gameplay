@@ -242,6 +242,7 @@ package.loaded.InvitationEligibility = {
     canInvite = function(first, second) return first ~= nil and second ~= nil and pairEligible and initiatorMood end,
 }
 package.loaded.WitnessNative = {
+    isGhost = function() return false end,
     say = function(...) speech[#speech + 1] = {...} end,
     relationshipScore = function(witness, target, stat)
         assert(witness == observer, "Read the score from the observer's side")
@@ -1349,7 +1350,17 @@ reply("validate_start", standing)
 scores[ownerId].Romance = 29
 local refusalBefore, outcomeBefore = #refusalEffects, #resultEffects
 local noticesBefore = #notices
-privacyReply(assert(table.remove(privacyQueries, 1)), {{id = tostring(observerId)}})
+local refusedSightline = {
+    id = tostring(observerId),
+    visible_target = tostring(ownerId),
+    observer_eye = {x = 162463, y = -72964, z = 3390},
+    target_point = {x = 162077, y = -72511, z = 3390},
+}
+privacyReply(assert(table.remove(privacyQueries, 1)), {refusedSightline})
+local denial = json.decode(assert(logs[#logs - 1]:match("arrival_privacy_denied (%b{})")))
+assert(denial.witness == refusedSightline.id and denial.reason == "observer_not_qualified")
+assert(denial.check.visible_target == refusedSightline.visible_target and denial.check.observer_eye.x == 162463
+    and denial.check.target_point.y == -72511 and denial.check.scores[tostring(ownerId)].romance == 29)
 assert(#pending == 0 and #notices == noticesBefore + 1 and notices[#notices] == "arrival_privacy_denied",
     "One privacy toast ends the attempt before SceneZOI starts")
 assert(#speech == 0, "Save walk-in dialogue for an active encounter")
