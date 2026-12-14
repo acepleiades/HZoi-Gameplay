@@ -19,9 +19,17 @@ Say what you clicked, which Zois and venue you chose, what you expected, and
 what happened. For example, say whether the picker opened, the invitation
 finished, both Zois arrived or playback actually began.
 
-The `[HZoiGameplay]` lines in the inZOI Lua log help with invitations and
-venue problems. If playback started or failed to start, include the
-`scenezoi_runtime` diagnostics too.
+On Windows, copy the `[HZoiGameplay]` lines for the attempt from
+`%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log` before restarting the game.
+For **They need more privacy**, include `arrival_privacy_denied` and any
+nearby `arrival_ghosts_ignored` or `arrival_privacy_unresolved` entries.
+The denial records the observer, the first visible arrival point and the
+relationship checks that ran. A screenshot of the walls and doors helps
+us compare the recorded sightline with the room. Review the excerpt for
+anything you want to keep private before posting.
+
+If playback started or failed to start, include the `scenezoi_runtime`
+diagnostics too.
 [Where to find SceneZOI's logs](https://github.com/acepleiades/SceneZOI/blob/main/docs/playing.md#report-a-problem)
 
 File issues about invitations, venue choice or gameplay outcomes here. If the

@@ -34,8 +34,8 @@ StringTable in ModKit. The tables live in [`Content/String/`](HZoiGameplay_4BD2A
 | Overhead speech | [`speech-text.csv`](speech-text.csv) |
 | Invitation in the action queue | [`interaction-text.csv`](interaction-text.csv) |
 
-Run `python prepare-localization.py --check` from this directory to verify
-the generated text files. Before release, use the
+Run `python prepare-localization.py` from this directory to regenerate the
+files, then `python prepare-localization.py --check` to verify them. Before release, use the
 [build steps](../../docs/release-build.md#stage-and-cook) to stage the mod
 with the SDK and package the native StringTables.
 
@@ -55,12 +55,19 @@ python prepare-localization.py --check
 ```
 
 The Lua fixtures need the mod's Lua folder and SceneZOI's `sdk/lua/` on the
-Lua search path. For example, with a Lua interpreter and a SceneZOI checkout
-at `C:/repos/SceneZOI`, run the invitation fixture like this.
+Lua search path. With a Lua interpreter and a SceneZOI checkout at
+`C:/repos/SceneZOI`, run the invitation, eligibility and privacy checks
+from this directory. Run each fixture in its own process.
 
 ```powershell
-$env:LUA_PATH = "./HZoiGameplay_4BD2AC16/lua/B2/?.lua;C:/repos/SceneZOI/sdk/lua/?.lua;;"
+$modLua = "./HZoiGameplay_4BD2AC16/lua"
+$env:LUA_PATH = "$modLua/B2/?.lua;$modLua/B2/Components/?.lua;$modLua/B1/?.lua;$modLua/B1/Components/?.lua;C:/repos/SceneZOI/sdk/lua/?.lua;;"
 lua test.lua
+lua test-npc-invitation-eligibility.lua
+lua test-arrival-privacy.lua
+lua test-witness-trace.lua
+lua test-witness.lua
+lua test-witness-walk.lua
 ```
 
 Use the [authoring walkthrough](../../docs/gameplay-authoring.md#give-an-ai-agent-the-part-you-want-to-work-on)
@@ -87,4 +94,5 @@ Look for `[HZoiGameplay]` in the inZOI Lua log. `accepted` or `refused`
 records the finished conversation. `both_arrived` should precede
 `session_started`. `session_ended` includes the SceneZOI cleanup result.
 Record the two Zois, the venue and the last step that completed when reporting
-a failure. [Release checks](../../docs/release-build.md#verify-the-release-zip)
+a failure. [Privacy diagnostics](../../CONTRIBUTING.md#report-a-problem) ·
+[Release checks](../../docs/release-build.md#verify-the-release-zip)

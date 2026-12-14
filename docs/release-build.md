@@ -1,19 +1,20 @@
 # Build HZoi Gameplay
 
 To test a source change in game, build a ZIP in an isolated Windows ModKit
-project. Use the SceneZOI checkout used to
-build the framework package you will test with. Use a build that reports
-`features.shared_interaction_menu = 1` and
-`features.autonomous_auto_speed_minimum = 1` in `get_version`. Use the latest
-SceneZOI release for integration checks, including shared witness speech
-through `features.session_speech = 1`.
+project. Use the same SceneZOI checkout for the SDK and the framework build.
+For integration checks, use the latest SceneZOI release.
+[`VenueInvite.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua)
+checks the full `FEATURES` list against `get_version` for every invitation.
+Autonomous invitations also require `background_sessions`. Test shared
+witness dialogue with `session_speech` enabled.
 [Installation instructions](../README.md#install)
 
 ## Stage and cook
 
 From `prototype/queen-bed`, run the following. Set the SceneZOI checkout,
 ModKit installation and isolated project paths. Use fresh paths for
-`$exportRoot` and `$filteredExport`.
+`$staged`, `$exportRoot`, `$filteredExport` and the output ZIP. The website
+looks for `HZoiGameplay-<version>.zip` on the matching `v<version>` release.
 
 ```powershell
 $sceneZOI = "C:/repos/SceneZOI"
@@ -22,6 +23,7 @@ $project = Join-Path $modkitRoot "inZOIModKit/inZOIModKit.uproject"
 $exportRoot = "C:/isolated-build/HZoiGameplay-export"
 $filteredExport = "C:/isolated-build/HZoiGameplay-filtered"
 $modId = "HZoiGameplay_4BD2AC16"
+$version = (Get-Content -Raw "$modId/$modId.uplugin" | ConvertFrom-Json).VersionName
 $staged = Join-Path (Split-Path $project -Parent) "Mods/$modId"
 
 python prepare-localization.py --check
@@ -41,7 +43,7 @@ python prepare-release.py filter --modkit-root $modkitRoot --project $project `
 if ($LASTEXITCODE -ne 0) { throw "Container filtering failed." }
 
 python prepare-release.py archive --scenezoi $sceneZOI --modkit-root $modkitRoot `
-  --prepared $staged --exported $filteredExport --output "HZoiGameplay-1.2.0.zip"
+  --prepared $staged --exported $filteredExport --output "HZoiGameplay-$version.zip"
 if ($LASTEXITCODE -ne 0) { throw "Package verification failed." }
 ```
 
@@ -60,9 +62,10 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 
 ## Verify the release ZIP
 
-Install the exact ZIP with the matching SceneZOI build and the recommended
-HZoi 1.5.1 pack for the venue and gameplay checks. Also check a compatible third-party
-pack with HZoi removed and a roster with no matching content.
+Install the exact ZIP with the matching SceneZOI build and the current HZoi
+player pack. For the 1.2.1 release these versions are SceneZOI 1.11.3 and
+HZoi 1.6.1. Also check a compatible third-party pack with HZoi and its
+dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
 ordinary interactions for these checks.
 
@@ -74,7 +77,9 @@ ordinary interactions for these checks.
    and blocks an ineligible selection on **Invite**.
    Compare it with **Have Sex** under Romance. Check the score thresholds,
    native compatibility, remote-city status, and initiator mood restrictions.
-   Change a partner's eligibility with the picker open and verify **Invite** rechecks it.
+   Verify that both Zois need the `Adult` body age and the pair must pass
+   `IsLovable`. Change a partner's eligibility with the picker open and
+   verify **Invite** rechecks it.
    Repeat with the clock paused, first with an empty queue and then with
    ordinary tasks before and after the invitation. Hover over the waiting
    burning-heart speech bubble and check for **Invite to Have Sex**. Verify
@@ -125,14 +130,16 @@ ordinary interactions for these checks.
 6. Let a married pair finish both goals. Verify the game receives one +10
    Family request after cleanup and no Romance reward. Check Family in both
    directions and account for inZOI's relationship limits.
-7. Use a neutral movement test with the installed witness code. Check that a
-   Child, an Adolescent and a Teenager can walk away and clear the movement
-   queue. Only the Teenager should display a speech bubble. For the arrival
-   score check, supply a visible observer with Friendship 50 toward the
-   same-sex participant and Romance 0 toward both. The observer should fail
-   the check. For a player invitation on visible living-room floor, expect
-   just the localized privacy toast. Verify both queues clear and no playback
-   starts. Overhead walk-in reactions belong to sightings during playback.
+7. Check the witness fixtures for the same `Adult` body-age requirement on
+   bystander remarks at playback start and walk-in lines. Use a neutral
+   movement test to verify a silent witness can still leave and clear the
+   queue. Repeat the privacy check with a ghost as the only observer. Verify
+   the ghost causes no denial, remark, stop vote or cheating reaction.
+   A visible living observer with Friendship 50 toward the same-sex
+   participant and Romance 0 toward both should fail the check. While
+   controlling the initiator, expect the privacy toast, cleared queues and
+   no playback. Check the sightline and scores in the
+   [invitation log](../CONTRIBUTING.md#report-a-problem).
 8. With Barrier Protection and SceneZOI Pregnancy enabled, try a player
    invitation and a native autonomous invitation. Confirm the original source
    and the planned lead-in reach Pregnancy even if control changes. On a

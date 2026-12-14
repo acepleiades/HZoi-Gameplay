@@ -98,7 +98,9 @@ The site tag is the declared venue check for showing the option. The visible con
 Among qualifying pairs, the configured acceptance chance is 70% for a named partner or fiancé below 30 Romance and 100% from 30. An uncommitted partner with a negative emotional tendency at 30–60 Romance has a 30% chance of accepting. At those same scores, neutral or positive partners take the acceptance branch, as do qualifying uncommitted partners with Romance ≥61. Spouses have a 70% acceptance chance below 30 Family and 100% from 30. The relationship checks read the initiator's score for the selected target. The live apartment menu showed the lover row enabled in both directions for Jaewoo and Yiming.
 
 **Have Sex** and **Have Sex Here** use those Romance and Family thresholds,
-`IsLovable` and the remote-city check. HZoi Gameplay checks its own venues,
+`IsLovable` and the remote-city check. HZoi Gameplay also checks both Zois'
+`Adult` body age in [its own selection code](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/InvitationEligibility.lua).
+HZoi Gameplay checks its own venues,
 so neither entry needs the native double-bed tag. In a test at Nuri Plaza,
 **Have Sex** was available to the pair but the search found no suitable venue
 and ended before the invitation. [How HZoi Gameplay starts an encounter](encounter-design.md#player-interaction)

@@ -24,8 +24,13 @@ The pair claims the room until the attempt is canceled or the session ends.
 When they arrive, HZoi rechecks the room, its booking and permissions if
 applicable, and furniture availability. It applies the
 [arrival privacy rules](../../docs/encounter-design.md#arrival-privacy-check)
-to anyone who can see either arrival point. An observer who fails the check
-causes both Zois to call off the encounter.
+to nearby living observers who can see either arrival point. An observer
+who fails the check causes both Zois to call off the encounter.
+
+Room occupancy and privacy are separate checks. The vacancy search counts
+other spawned characters by position, so a ghost can affect which room the
+pair tries first. A ghost at the chosen venue can't cause a privacy denial
+or a walk-in reaction.
 
 ## Follow the search in Lua
 

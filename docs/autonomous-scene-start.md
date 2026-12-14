@@ -10,7 +10,8 @@ code currently handle two Zois.
 
 ## Before starting playback
 
-1. Check that the installed content can support the selected Zois and venue.
+1. Check [invitation eligibility](encounter-design.md#who-can-invite-whom),
+   then check that the installed content supports the selected Zois and venue.
 2. Let the native invitation finish. SceneZOI accepting a request does not mean
    the other Zoi accepted the invitation.
 3. Walk both Zois to the venue, then check the content and placement again.
@@ -127,6 +128,13 @@ own `version = 1` before use.
 | `late_stage` | Stage `4` continues the same preference. |
 | `contact_action` | `"vaginal_sex"` when SceneZOI classified it as `coital` and the plan includes it in the preferred tier for stages `3` and `4`. The field is otherwise absent. The tier can contain other eligible actions. |
 
+The example above builds a plan without publishing an invitation record.
+The builder also returns the stage plan as its third result. On a verified
+invitation, [`startAfterPrivacy`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua)
+adds that result and the original invitation source under
+`attempt.args.context["hzoi.gameplay"]` immediately before the start request.
+Use your own add-on ID for your own records.
+
 The stage record describes what the invitation asks Auto mode to prefer.
 SceneZOI can use a fallback at any stage, keep playing the current scene, or
 finish the plan before later stages. `plan_stage_changed` can report the new
@@ -215,7 +223,9 @@ scene as an entry by themselves.
 Other explicit actions, plus the listed companion exclusions in the builder,
 are excluded through `auto_restrictions`. Turning Auto off removes that
 Auto-only filter. Manual navigation still respects SceneZOI's technical
-compatibility and any session-wide restrictions. The
+compatibility and any session-wide restrictions. SceneZOI filters the
+destinations for the current roster and bindings. A destination can require
+a particular growth stage even if the current scene only specifies body age. The
 [metadata guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/scene-metadata.md)
 explains action definitions and calculated ratings.
 

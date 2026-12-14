@@ -19,13 +19,23 @@ each ZIP to `Documents/inZOI/Mods`, and enable the mods in the game.
 
 Choose **Have Sex** under **Romance** to let the pair find a place, or click
 supported furniture or clear ground and choose **Have Sex Here**.
-HZoi Gameplay's invitations start playback directly through SceneZOI.
-[Encounter and eligibility guide](docs/encounter-design.md#player-interaction)
+Both options check the pair's eligibility and require a route that lets
+both Zois complete their Excitement goals. A solo animation alone won't work.
+[Who can invite whom](docs/encounter-design.md#who-can-invite-whom) ·
+[How Auto chooses scenes](docs/autonomous-scene-start.md#what-auto-mode-does)
+
+**They need more privacy.** A nearby Zoi who can see either arrival spot can
+stop the encounter before playback. Once it starts, a walk-in must see both
+participants in an intimate action. Ghosts don't count in either check.
+[Privacy rules](docs/encounter-design.md#arrival-privacy-check) ·
+[Witness reactions](docs/encounter-design.md#witnesses-and-cheating)
 
 ### Optional add-ons
 
 - **SceneZOI Barrier Protection** adds visible condoms and per-pair protection
-  controls in explicit scenes. [Download on Nexus Mods](https://www.nexusmods.com/inzoi/mods/1991)
+  controls in explicit scenes. It requires HZoi even if you use a different
+  pack for the animations. [Requirements](https://github.com/acepleiades/SceneZOI-Barrier-Protection#installation) ·
+  [Download on Nexus Mods](https://www.nexusmods.com/inzoi/mods/1991)
 - **SceneZOI Pregnancy** uses those protection choices and can use HZoi
   Gameplay 1.2.0 or newer to time conversations during staged encounters.
   Follow its requirements for SceneZOI, Barrier Protection and HZoi.

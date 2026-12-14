@@ -50,6 +50,12 @@ shows the original rows and their conditions. Compare them with
 [`Coop_patch.json`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/Content/JsonPatch/Coop_patch.json)
 and [`InvitationEligibility.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/InvitationEligibility.lua).
 
+The invitation code checks both Zois' `GetBodyAgeType()` values against
+`EB1BodyAgeType.Adult`, then checks the relationship, `IsLovable` and
+remote-city status. `canInvite` also checks the sender's mood. SceneZOI
+separately checks the actual pack's roles and route. An eligible partner in
+the picker can still lack a compatible scene at a particular venue.
+
 **Wait for the conversation to finish.** The opening queue entry can finish
 or report a co-op cancellation when the native scheduler takes over. Check
 that the expected co-op actually owns both Zois, then wait for its answer
@@ -106,10 +112,22 @@ trace in B1 (the presentation environment) and makes the privacy or witness
 decision in B2 (the simulation). Before playback, check who can see the
 arrival spots. During playback, check who can see both Zois in the current
 intimate action. Test an open door, a closed door and the game's cutaway
-camera. The on-screen wall is a poor way to infer what the trace hit.
+camera. Both simple and complex collision must leave a clear ray on
+`Visibility` and `WorldStatic`. If the ray hits a door's invisible movement
+blocker, check the door panels and other geometry before tracing beyond it.
 [`WitnessTrace.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B1/WitnessTrace.lua)
 · [`ArrivalPrivacy.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/ArrivalPrivacy.lua)
 · [`EncounterWitness.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterWitness.lua)
+
+[`WitnessNative.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessNative.lua)
+checks for ghosts in B2. B1 forwards even a missing arrival viewpoint so
+B2 can skip a ghost or retry an unresolved check for a living Zoi.
+`EncounterWitness` filters ghosts again during playback and before handing
+an incident to the native game. The `Adult` body-age check gates both types
+of witness speech. It doesn't decide who can see the pair or walk away.
+[Arrival tests](../prototype/queen-bed/test-arrival-privacy.lua) ·
+[Witness tests](../prototype/queen-bed/test-witness.lua) ·
+[Reading the privacy log](../CONTRIBUTING.md#report-a-problem)
 
 Keep the reaction to a sighting separate from the decision to stop. A Zoi
 can comment even if the other participant votes to continue. If an official
@@ -143,15 +161,23 @@ the relevant case in game when it depends on native queues, routing or UI.
 
 ## Witness conversations
 
-When SceneZOI advertises `session_speech`, each sighting submits its witness and participant lines together at priority 50. A higher-priority conversation can finish before the witness speaks. The reaction uses SceneZOI’s standard 30-second waiting limit. Changing the scene or stage discards the old reaction immediately. Reactions do not hold tasks or delay a witness-triggered stop. Older hosts use the native bubble calls and removal timer. [SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
+When SceneZOI advertises `session_speech`, HZoi Gameplay queues lines for
+the focused session only. Each sighting submits its witness and participant
+lines together at priority 50. A higher-priority conversation can finish
+first. The reaction uses SceneZOI's standard 30-second waiting limit.
+A scene change, a stage change or loss of focus discards the old reaction.
+Reactions do not hold tasks or delay a witness-triggered stop. Older hosts
+use native bubble calls and a removal timer.
+[SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
 
 ## Coordinate with other add-ons
 
 Publish the information another mod needs through the framework. HZoi Gameplay
-1.2.0 adds the original invitation source and a stage plan to its start request.
+1.2.0 introduced the original invitation source and a stage plan in the start request.
 Pregnancy reads that metadata, checks the current scene, and requests changes
-through Barrier Protection's policy when Zois agree. Each mod can test its own
-decisions with the others disabled.
+through Barrier Protection's policy when Zois agree. HZoi Gameplay runs
+without either add-on. To test Pregnancy separately, keep Barrier Protection
+and HZoi enabled and start a compatible scene from SceneZOI's picker.
 [Invitation origin and stages](autonomous-scene-start.md#read-the-invitations-origin) ·
 [Pregnancy source](https://github.com/acepleiades/SceneZOI-Pregnancy) ·
 [Barrier Protection integration](https://github.com/acepleiades/SceneZOI-Barrier-Protection#integration)

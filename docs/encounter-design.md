@@ -38,25 +38,27 @@ cannot start another invitation.
 
 ### Who can invite whom
 
-HZoi Gameplay uses inZOI's **Set the Mood** relationship and mood rules. The
-score is read from the initiator toward the partner.
+Both Zois must have the game's `Adult` body age and pass inZOI's
+`IsLovable` check as a pair. Body age and growth stage are separate game
+fields. A scene can have its own role requirements, including specific
+growth stages. SceneZOI checks those when it looks for a playable route.
+
+HZoi Gameplay uses **Set the Mood** relationship and mood rules. The score
+is read from the initiator toward the partner.
 
 | Relationship | Minimum score |
 | --- | --- |
-| Uncommitted pair | Romance 30 |
-| Committed lovers or fiancés | Romance −30 |
 | Spouses | Family −30 |
+| Committed lovers (`Youth_Lover`) or fiancés (`engagement`) | Romance −30 |
+| Other eligible non-family pairs | Romance 30 |
 
-The game also checks whether the pair can use a romantic interaction and
-whether either Zoi is from a remote city. The initiator's mood can block the
-invitation. The partner's mood and relationship affect the answer. See the
-[native Set the Mood rules](inzoi-romance.md#set-the-mood-next-to-bed-menu-rules).
-
-Eligibility follows the game's relationship scores and `IsLovable` check.
-That keeps the invitation rules usable for new life stages as long as the
-native relationship system supports them. A stage with a new engine flag may
-also need to be enabled on the menu entries. HZoi Gameplay can use a sofa,
-single bed, or standing spot as well as a double bed.
+The lower Romance threshold depends on a named partnership. A high score
+or a **Sweetheart** score label alone doesn't establish one. Spouses are
+the only eligible family relationship. Neither Zoi can be from a remote
+city. The initiator's mood can block the invitation, and the partner's mood
+and the relationship affect the answer. See the
+[native Set the Mood rules](inzoi-romance.md#set-the-mood-next-to-bed-menu-rules)
+and [the invitation checks](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/InvitationEligibility.lua).
 
 ### Content check and invitation
 
@@ -141,11 +143,16 @@ invitation reports the problem. See the [venue rules and test cases](../prototyp
 
 ## Arrival privacy check
 
-Right before playback, HZoi Gameplay checks any nearby Zoi within nine meters
-who can see either of the pair's arrival points. The trace checks both
-Visibility and WorldStatic, so a solid wall or closed door can protect the
-room even when the game camera cuts the wall away. An open doorway can expose
-the spot if the door itself and the rest of the geometry leave a clear view.
+Right before playback, HZoi Gameplay checks who can see **either** arrival
+spot from within nine meters. It checks the view at head height. A solid wall
+or closed door can protect the room even when the camera cuts the wall away.
+An open doorway can expose the spot if the door panel and other objects
+leave a clear view.
+
+**Ghosts don't count.** HZoi Gameplay skips them in the arrival check,
+walk-in reactions and cheating reports. If it can't verify a living
+observer's view or relationship, it retries the check up to twice before
+calling off the encounter. [How to report an unexpected result](../CONTRIBUTING.md#report-a-problem)
 
 Every visible observer must pass one of these checks. The scores run from the
 observer toward each participant.
@@ -164,8 +171,10 @@ controlling the initiator. The relationship score stays as it was.
 
 ### Bystander speech at playback start
 
-A qualifying bystander still in view can make one short comment when playback
-begins and then go about their business. The Troublemaker, Charmer, and Recluse
+A bystander who passed the privacy check and still has a clear view when
+playback begins can make one short comment. Both here and during a walk-in,
+the witness needs the `Adult` body age to speak. An official partner skips
+this opening remark. The Troublemaker, Charmer, and Recluse
 have their own pools of five lines. Other Zois use the general pool. A bystander
 who stays in view is treated as already present. If they move away and come
 back into view, the walk-in rules apply. An official partner who sees an
@@ -235,9 +244,9 @@ and the [in-game language instructions](../README.md#play-in-another-language).
 
 ## Witnesses and cheating
 
-During an intimate action, a walk-in needs a clear view of both Zois in that
-action. Zois can enter during playback, and opening a door can change what
-they can see.
+During playback, a walk-in needs a clear view of **both** Zois in the same
+intimate action. Opening a door can be enough. A ghost never triggers a
+witness reaction.
 
 ### What the witness does
 
@@ -251,11 +260,13 @@ use the highest Romance score from the witness toward either participant.
 | 60 or higher | Surprised, makes a familiar remark, and can carry on in the room |
 
 A walk-away action is queued for an idle NPC with a reachable place to go.
-Controlled Zois and those already busy keep their actions. Overhead witness
-dialogue requires an Adult body. Other witnesses can still react and walk
-away. On SceneZOI 1.9.0 or newer, HZoi Gameplay 1.2.0 sends the lines
-through the shared speech queue. A pending walk-in reaction can wait for
-another add-on's higher-priority conversation. A reaction that no longer
+The currently controlled Zoi and busy Zois keep their actions. The body-age
+check controls the witness's own speech. A silent witness can still react,
+walk away and prompt the pair to stop. With SceneZOI 1.9.0 or newer, HZoi
+Gameplay 1.2.0 and later queue dialogue for the focused session. An
+offscreen session can still register the sighting and its consequences.
+A pending reaction can wait for another add-on's higher-priority
+conversation. A reaction that no longer
 fits the scene or stage is dropped. Older compatible hosts use five-second
 native speech bubbles.
 [Witness speech details](gameplay-authoring.md#witness-conversations)
@@ -285,9 +296,10 @@ The cheating incident still counts even if the vote lets playback continue.
 
 When a lover, fiancé, or spouse catches their official partner, HZoi Gameplay
 records the witness, both involved Zois, and the session. After SceneZOI
-confirms restoration, HZoi Gameplay passes those roles to inZOI's native
-affair reaction once per witness and involved partner. The game supplies its
-normal reaction and relationship consequences. See the
+confirms restoration, HZoi Gameplay checks that the witness is still a
+living, eligible partner and has no pending confrontation. It can then
+request inZOI's native affair reaction once per witness and involved
+partner. The game handles the reaction and its relationship effects. See the
 [vanilla cheating test findings](inzoi-romance.md#conclusions-from-the-tests).
 
 ## Outcome moodlets and personality
