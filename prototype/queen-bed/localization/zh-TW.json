@@ -30,6 +30,7 @@
     "The invitation could not be added to the action queue.": "無法將邀請加入行動佇列。",
     "An activity needed for this encounter is unavailable.": "這次相處需要的一項活動目前無法使用。",
     "End the current SceneZOI session before starting another.": "請先結束目前的 SceneZOI 工作階段，再開始新的工作階段。",
+    "A social event interrupted the invitation. Try again when it ends.": "社交活動中斷了邀請。請等活動結束後再試一次。",
     "The invitation took too long. Check the Zois' action queues and try again.": "邀請逾時。請檢查兩位 Zoi 的行動佇列後再試一次。",
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI 沒有回應。請確認已安裝並啟用。",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI 在這裡找不到支援的床或相鄰的沙發座位。",

@@ -1,5 +1,6 @@
 local UI = require("Components.InvitationUI")
 local Json = require("SceneZOIAddon.Json")
+local History = require("GameplayHistory")
 local M = {}
 local MOD = "HZoiGameplay_4BD2AC16"
 local COMMAND = "uimod.cfg_load mod_id=" .. MOD .. " section=gameplay key=furniture_invite"
@@ -46,23 +47,39 @@ local function pollFurnitureClick(context)
     local command = readCommand()
     if not command or command == lastCommand then return end
     lastCommand = command
-    local time, initiator = command:match("^invite%-(%d+)%-%d+|(%d+)|%d+$")
-    if math.abs(os.time() - math.floor(tonumber(time) / 1000)) > 5 then return end
+    local nonce, time, initiator, furniture = command:match("^(invite%-(%d+)%-%d+)|(%d+)|(%d+)$")
+    local info = {click = nonce, initiator = initiator, furniture = furniture}
+    if math.abs(os.time() - math.floor(tonumber(time) / 1000)) > 5 then
+        info.status = "stale"
+        return History.client("furniture_click", info)
+    end
     local controller = UE.UGameplayStatics.GetPlayerController(context, 0)
     local controlled = controller and controller:GetCharacterEntityId()
     -- The trigger view has hidden. Give the keyboard back before validation or a picker opens.
     if controlled then pcall(restoreViewportFocus) end
-    if controlled and tostring(controlled.Value) == initiator and not readBlockingMood(controller) then
-        inzoi.message.send_to_sim(controlled, "HZoiGameplay.FurnitureInvite", command)
+    info.controlled = controlled and controlled.Value
+    if not controlled or tostring(controlled.Value) ~= initiator then
+        info.status = "not_controlled"
+        return History.client("furniture_click", info)
     end
+    info.mood = readBlockingMood(controller)
+    if info.mood then
+        info.status = "mood_blocked"
+    else
+        local sent = inzoi.message.send_to_sim(controlled, "HZoiGameplay.FurnitureInvite", command)
+        info.status = sent == false and "failed" or "forwarded"
+    end
+    History.client("furniture_click", info)
 end
 
 function M.on_begin()
+    History.client("client_ready", {schema = 1})
     lastCommand = readCommand()
     elapsed = 0
 end
 
 function M.on_tick(dt, moduleDt)
+    History.flush(os.time())
     local context = UI.context
     if not context then return end
     elapsed = (elapsed or 0) + (moduleDt or dt or 0)
@@ -74,6 +91,7 @@ function M.on_tick(dt, moduleDt)
 end
 
 function M.on_end()
+    History.flush()
     lastCommand = nil
 end
 

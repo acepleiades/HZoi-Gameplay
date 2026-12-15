@@ -6,6 +6,14 @@ local observers, tickCount
 local standing
 local privacyQueries, speech = {}, {}
 local schedulers, notices = {}, {}
+local history = {}
+local function historyRow(nonce, event, field)
+    for _, row in ipairs(history[nonce] or {}) do
+        if row:match(" event=(%S+)") == event and (not field or (row .. " "):find(" " .. field .. " ", 1, true)) then
+            return row
+        end
+    end
+end
 local menu = "HZoiGameplay_FindVenue"
 local markerSequence, markerEffects = 100, {}
 local Json = require("SceneZOIAddon.Json")
@@ -168,6 +176,17 @@ inzoi = {
         off = function(name) callbacks[name] = nil end,
     },
     message = {send_to_client = function(owner, kind, payload)
+        if kind == "HZoiGameplay.History" then
+            assert(owner.Value == controlled)
+            for row in payload:gmatch("[^\n]+") do
+                local nonce = row:match(" attempt=(%S+)")
+                if nonce then
+                    history[nonce] = history[nonce] or {}
+                    table.insert(history[nonce], row)
+                end
+            end
+            return
+        end
         if kind == "HZoiGameplay.Notice" then
             notices[#notices + 1] = {owner = owner.Value, code = payload}
             return
@@ -418,6 +437,12 @@ local ground = reply(retry, "venue-2", "validate_start", valid(21, 22))
 assert(not ground.furniture_id and ground.background)
 nativeConversation(21, 22)
 tick()
+assert(historyRow(a, "attempt_started", "initiator=11") and historyRow(a, "session_started", "session=session-a"))
+assert(historyRow(b, "attempt_started", "partner=22") and historyRow(b, "arrival_privacy_denied", "witness=31"))
+assert(historyRow(b, "notice_suppressed", "controlled=22") and not historyRow(b, "api_request", "step=start"),
+    "The denied pair never requested playback, even though the other session was already playing")
+assert(not historyRow(a, "failed") and not historyRow(b, "session_started") and not historyRow(retry, "failed"),
+    "A denied attempt must not be attributed to a concurrent session or the same pair's next invitation")
 assert(walkFor(21).point.X == 3320 and walkFor(22).point.X ~= 0, "Keep the ground role on the anchor")
 arrived(21)
 arrived(22)
@@ -485,6 +510,16 @@ local function runPartnerRetry()
 end
 
 invite.on_begin()
+do
+    local before = #notices
+    local interrupted = prepareApproach()
+    event("canceled", 12, -1, WALK, "SocialEventAction")
+    tick()
+    assert(#notices == before and not wire["encounter." .. interrupted .. ".arrival"],
+        "Autonomous interruptions stay silent")
+    assert(historyRow(interrupted, "social_event_interrupted", "participant=12"))
+    assert(historyRow(interrupted, "notice_suppressed", "reason=npc"))
+end
 local nonce, destination = prepareApproach()
 event("canceled", 12, -1, WALK, "CharacterOverlap")
 actors[12]:setRunning("ClickMove_Self", "MoveOver")
@@ -770,6 +805,39 @@ tick()
 assert(#queued == 4 and not wire["encounter." .. romance .. ".arrival"],
     "A player action after a Romance invitation supersedes an automatic return walk")
 invite.shutdown()
+assert(historyRow(romance, "walk_recovery_blocked", "reason=player_action"))
+assert(historyRow(romance, "failed", "phase=walking") and not historyRow(romance, "both_arrived"))
+local displaced = assert(historyRow(romance, "participant_state", "participant=11"))
+assert(tonumber(displaced:match(" horizontal_cm=(%S+)")) == 111 and displaced:find(" max_horizontal_cm=80", 1, true),
+    "A failed bed approach records how far the participant was from the target and the permitted distance")
+
+-- Recreate a player invitation that reaches the bed but never opens scene mode.
+-- The initiator is no longer selected when privacy fails, so no toast appears.
+do
+    invite.on_begin()
+    controlled, wire, queued, notices = 11, {}, {}, {}
+    actors[11]:move(point(300))
+    actors[12]:move(point(300))
+    startRomance(11, 12)
+    local key = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+    preflight(key, 11, 12)
+    local selected = reply(key, "venue-1", "validate_start", valid(11, 12))
+    assert(selected.furniture_id == "411")
+    nativeConversation(11, 12)
+    tick()
+    arrived(11, WALK, inzoi.EB1InteractionPlayReason.User)
+    arrived(12, WALK, inzoi.EB1InteractionPlayReason.User)
+    tick()
+    controlled = 12
+    reply(key, "arrival", "validate_start", valid(11, 12))
+    confirmPrivacy(key, {{id = "31"}})
+    tick()
+    assert(#notices == 0 and not next(wire))
+    assert(historyRow(key, "both_arrived", "furniture=411") and historyRow(key, "api_reply", "step=arrival"))
+    assert(historyRow(key, "arrival_privacy_denied", "witness=31") and historyRow(key, "failed", "code=arrival_privacy_denied"))
+    assert(historyRow(key, "notice_suppressed", "reason=not_controlled") and not historyRow(key, "api_request", "step=start"))
+    invite.shutdown()
+end
 
 invite.on_begin()
 local function prepareRomanceHandoff()

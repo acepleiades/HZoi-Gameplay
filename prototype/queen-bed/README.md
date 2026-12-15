@@ -63,6 +63,9 @@ from this directory. Run each fixture in its own process.
 $modLua = "./HZoiGameplay_4BD2AC16/lua"
 $env:LUA_PATH = "$modLua/B2/?.lua;$modLua/B2/Components/?.lua;$modLua/B1/?.lua;$modLua/B1/Components/?.lua;C:/repos/SceneZOI/sdk/lua/?.lua;;"
 lua test.lua
+lua test-npc-invitations.lua
+lua test-gameplay-diagnostics.lua
+lua test-gameplay-history.lua
 lua test-npc-invitation-eligibility.lua
 lua test-arrival-privacy.lua
 lua test-witness-trace.lua
@@ -90,9 +93,14 @@ a target with a negative emotional tendency. The native branch refuses about
 the venue. Use a qualifying pair with higher Romance for acceptance.
 [Native answer rules](../../docs/inzoi-romance.md#set-the-mood-next-to-bed-menu-rules)
 
-Look for `[HZoiGameplay]` in the inZOI Lua log. `accepted` or `refused`
-records the finished conversation. `both_arrived` should precede
-`session_started`. `session_ended` includes the SceneZOI cleanup result.
+Check [HZoi Gameplay's history.cfg](../../CONTRIBUTING.md#report-a-problem).
+If a native social event takes over during an approach or a venue walk,
+check for `social_event_interrupted` with the correct participant and
+action. Confirm the native event continues, the invitation ends once
+and a later invitation can start when the pair is free.
+`accepted` or `refused` records the finished conversation. For a successful
+start, follow `both_arrived`, arrival validation, `arrival_privacy_confirmed`,
+`start_accepted` and `session_started`. `session_ended` includes the SceneZOI cleanup result.
 Record the two Zois, the venue and the last step that completed when reporting
-a failure. [Privacy diagnostics](../../CONTRIBUTING.md#report-a-problem) ·
+a failure. [Reading the history](../../CONTRIBUTING.md#reading-an-invitation-history) ·
 [Release checks](../../docs/release-build.md#verify-the-release-zip)

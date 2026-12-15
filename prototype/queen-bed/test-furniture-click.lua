@@ -6,6 +6,9 @@ local emotion = {CurrentEmotionInfo = {EmotionId = "Sad", Level = 2}}
 local time = os.time() * 1000
 local command = ("invite-%d-1|37|321"):format(time)
 local dispatched = {}
+local history
+local historyAddress = " mod_id=HZoiGameplay_4BD2AC16 section=gameplay_runtime key=history"
+local historySave = "uimod.cfg_save" .. historyAddress .. ' value="'
 local restored = 0
 local uiState = '{"blocked":false,"input_block_ui_type":"","pause_reasons":[]}'
 
@@ -32,6 +35,15 @@ inzoi = {
     UB1EmotionComponent = {StaticClass = function() return emotionClass end},
     cli = {execute = function(key)
         if key == "ui.get_blocking" then return true, nil, uiState end
+        if key == "uimod.cfg_load" .. historyAddress then
+            if not history then return false, "Key not found" end
+            return true, history
+        end
+        if key:sub(1, #historySave) == historySave then
+            assert(key:sub(-1) == '"')
+            history = key:sub(#historySave + 1, -2)
+            return true
+        end
         assert(key:find("key=furniture_invite", 1, true))
         return true, nil, '{"value":"' .. command .. '"}'
     end},
@@ -79,4 +91,13 @@ command = ("invite-%d-7|37|987"):format(time)
 Bridge.on_tick(.1)
 assert(#dispatched == 3 and restored == 3, "Do not take focus from blocked native UI")
 
+Bridge.on_end()
+local outcomes = {}
+for line in history:gmatch("[^\n]+") do
+    if line:find("event=furniture_click", 1, true) then
+        assert(line:find("furniture=987", 1, true), "Never replay the persisted click")
+        outcomes[#outcomes + 1] = assert(line:match("status=([%w_]+)"))
+    end
+end
+assert(table.concat(outcomes, ",") == "forwarded,not_controlled,stale,mood_blocked,forwarded,forwarded")
 print("Furniture click delivery, stale click protection, native mood checks and focus restoration passed.")

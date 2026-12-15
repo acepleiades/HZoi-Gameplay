@@ -47,7 +47,8 @@ python prepare-release.py archive --scenezoi $sceneZOI --modkit-root $modkitRoot
 if ($LASTEXITCODE -ne 0) { throw "Package verification failed." }
 ```
 
-The script copies the matching SceneZOI SDK into the staged mod and regenerates
+The script stamps the staged diagnostics with the plugin version, copies
+the matching SceneZOI SDK into the staged mod and regenerates
 the invitation and localization files. Filter the cook before another cook
 replaces its response files. The filter keeps the mod's StringTables and
 omits base-game assets. The archive step lists the resulting containers again
@@ -63,7 +64,7 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.2.1 release these versions are SceneZOI 1.11.3 and
+player pack. For the 1.2.2 release these versions are SceneZOI 1.11.4 and
 HZoi 1.6.1. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
@@ -104,7 +105,10 @@ ordinary interactions for these checks.
    refusal. After acceptance, watch both Zois walk to the venue and verify
    **Exit** restores normal movement. Cancel the walk after acceptance and
    verify its toast is distinct from an unreachable venue. Repeat on a bed,
-   sofa and walkable ground.
+   sofa and walkable ground. Check [history.cfg](../CONTRIBUTING.md#reading-an-invitation-history)
+   for the packaged version and a distinct attempt for each invitation.
+   Switch control before arrival, then check focus or notice suppression.
+   Restart inZOI and verify that earlier entries survive the next invitation.
 3. With autonomy enabled, run the [NPC venue checks](../prototype/queen-bed/npc-venues.md#test-the-venue-search).
    Verify a native bed assignment, the fallback without an assignment, both
    search passes, and independent claims. Test the controlled Zoi as both

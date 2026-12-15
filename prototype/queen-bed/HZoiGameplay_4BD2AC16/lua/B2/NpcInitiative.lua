@@ -1,3 +1,4 @@
+local History = require("GameplayDiagnostics")
 local M = {}
 local TICKS_PER_MINUTE = 600000000
 local SCAN_INTERVAL_SECONDS = 5
@@ -181,6 +182,7 @@ function M.new(beginNpc, canInvite, isReserved)
         end
         if started ~= lastError then
             lastError = started
+            History.record("initiative_scan_failed", {reason = History.errorCode(started)})
             print("[HZoiGameplay] NPC initiative scan failed: " .. tostring(started))
         end
     end

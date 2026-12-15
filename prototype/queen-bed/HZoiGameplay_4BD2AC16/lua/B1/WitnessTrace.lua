@@ -84,8 +84,8 @@ end
 local function clearTrace(witness, start, target, participants)
     local ignore = {witness}
     for _, actor in ipairs(participants) do ignore[#ignore + 1] = actor end
-    -- Cutaway walls can block only WorldStatic, and some occluders can have
-    -- simple collision without a hit against their detailed mesh.
+    -- Some occluders only have simple collision. B2 checks the structural
+    -- walls that camera cutaways can remove from both collision channels.
     for _, complex in ipairs({true, false}) do
         if not clearChannel(witness, start, target, ignore, "ECC_Visibility", complex)
             or not clearChannel(witness, start, target, ignore, "ECC_WorldStatic", complex) then
@@ -101,8 +101,8 @@ end
 
 -- Run in B1. The caller must correlate this response with the requesting
 -- session and node revision before attaching B2 relationship information.
-function M.sample(characters, participantIds, revision, arrivalPoints, baseline, checkArrivalReactions)
-    local roster, targets, actors = {}, {}, {}
+function M.sample(characters, participantIds, arrivalPoints, baseline)
+    local roster, targets, actors, points = {}, {}, {}, {}
     for _, id in ipairs(participantIds) do
         local actor = characters[id]
         local target = headPoint(actor)
@@ -114,6 +114,7 @@ function M.sample(characters, participantIds, revision, arrivalPoints, baseline,
             target = UE.FVector(point.x, point.y, target.Z)
         end
         roster[id], targets[id] = true, target
+        points[id] = logPoint(target)
         actors[#actors + 1] = actor
     end
     if #actors < 2 then return {}, "encounter_roster_missing" end
@@ -135,7 +136,6 @@ function M.sample(characters, participantIds, revision, arrivalPoints, baseline,
     end)
 
     local observations, baselineAbsent = {}, {}
-    local baselineVisible = checkArrivalReactions and {} or nil
     for i, row in ipairs(nearby) do
         local trackBaseline = baseline and baseline[row.id]
         if arrivalPoints or i <= 24 or trackBaseline then
@@ -146,29 +146,22 @@ function M.sample(characters, participantIds, revision, arrivalPoints, baseline,
                 -- B2 decides whether an observer with no usable viewpoint is a ghost.
                 observations[#observations + 1] = {id = row.id, view_unavailable = true}
             elseif eye then
-                local visible, firstVisible = {}, nil
-                for id, target in pairs(targets) do
-                    if clearTrace(row.actor, eye, target, actors) then
-                        visible[id] = true
-                        firstVisible = firstVisible or id
-                        if arrivalPoints then break end
+                -- B2 may reject the first clear ray because of a hidden wall.
+                -- Send all candidates as one bit per participant (32 maximum).
+                local rays = 0
+                for index, id in ipairs(participantIds) do
+                    if clearTrace(row.actor, eye, targets[id], actors) then
+                        rays = rays | (1 << (index - 1))
                     end
                 end
-                if firstVisible then
-                    -- Baseline observers are already traced even beyond the
-                    -- ordinary playback cap. Report just one visible target.
-                    if trackBaseline and baselineVisible then baselineVisible[row.id] = firstVisible end
-                    if arrivalPoints then
-                        if #observations == MAX_ARRIVAL_WITNESSES then return {}, "observer_limit" end
-                        observations[#observations + 1] = {
-                            id = row.id,
-                            visible_target = firstVisible,
-                            observer_eye = logPoint(eye),
-                            target_point = logPoint(targets[firstVisible]),
-                        }
-                    elseif i <= 24 then
-                        observations[#observations + 1] = {id = row.id, visible = visible, revision = revision}
+                if rays ~= 0 then
+                    if arrivalPoints and #observations == MAX_ARRIVAL_WITNESSES then
+                        return {}, "observer_limit"
                     end
+                    observations[#observations + 1] = {
+                        id = row.id, observer_eye = logPoint(eye), rays = rays,
+                        baseline = trackBaseline, baseline_only = trackBaseline and i > 24 or nil,
+                    }
                 elseif trackBaseline then
                     baselineAbsent[#baselineAbsent + 1] = row.id
                 end
@@ -183,7 +176,7 @@ function M.sample(characters, participantIds, revision, arrivalPoints, baseline,
         end
         table.sort(baselineAbsent)
     end
-    return observations, nil, baselineAbsent, baselineVisible
+    return observations, nil, baselineAbsent, points
 end
 
 return M

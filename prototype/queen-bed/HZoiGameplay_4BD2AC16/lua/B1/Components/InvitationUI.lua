@@ -1,6 +1,7 @@
 local WitnessTrace = require("WitnessTraceBridge")
 local Json = require("SceneZOIAddon.Json")
 local Localization = require("Localization")
+local History = require("GameplayHistory")
 local M = {context = nil}
 local nativeInvitations = {
     HZoiGameplay_SelectVenue = true,
@@ -32,6 +33,7 @@ local notices = {
     queue_failed = "The invitation could not be added to the action queue.",
     required_stage_unavailable = "An activity needed for this encounter is unavailable.",
     session_already_running = "End the current SceneZOI session before starting another.",
+    social_event_interrupted = "A social event interrupted the invitation. Try again when it ends.",
     timeout = "The invitation took too long. Check the Zois' action queues and try again.",
     transport_timeout = "SceneZOI did not respond. Check that it is installed and enabled.",
     unsupported_venue = "SceneZOI could not find a supported bed or adjacent sofa seats here.",
@@ -49,33 +51,44 @@ function M.on_tick(self, component)
     if not M.context then M.on_begin(self, component) end
 end
 
-local function showNotice(message)
-    inzoi.cli.execute("toast.show immediate=true message=" .. Json.encode(Localization.text(message)))
-end
-
-local function isControlled(actor)
-    if not actor then return false end
+local function noticeRecipients(actor)
+    if not actor then return end
     local controller = UE.UGameplayStatics.GetPlayerController(actor, 0)
     local controlledId = controller and controller:GetCharacterEntityId()
-    return controlledId and controlledId.Value == actor:GetEntityId().Value
+    return actor:GetEntityId().Value, controlledId and controlledId.Value
+end
+
+local function showNotice(actor, code, blockedBag)
+    local ok, recipient, controlled = pcall(noticeRecipients, actor)
+    if not ok then recipient, controlled = nil, nil end
+    local info = {recipient = recipient, controlled = controlled, blocked_bag = blockedBag,
+        code = notices[code] and code or "failed"}
+    -- The player can switch Zois while a notice is in transit.
+    if (code == "arrival_privacy_denied" or code == "session_already_running")
+        and (not controlled or recipient ~= controlled) then
+        info.status = "suppressed"
+    else
+        local message = Localization.text(notices[info.code])
+        local sent = inzoi.cli.execute("toast.show immediate=true message=" .. Json.encode(message))
+        info.status = sent == false and "failed" or "sent"
+    end
+    History.client("client_notice", info)
 end
 
 function M.on_lua_message(self, component, kind, content)
+    if kind == History.MESSAGE then return History.receive(content) end
     if kind == "HZoiGameplay.WitnessTrace" then
         if self.actor then WitnessTrace.reply(self.actor, content) end
         return
     end
     if kind == "SceneZOI.InteractionBlocked" then
-        if nativeInvitations[content] and isControlled(self.actor) then
-            showNotice(notices.session_already_running)
+        if nativeInvitations[content] then
+            showNotice(self.actor, "session_already_running", content)
         end
         return
     end
     if kind == "HZoiGameplay.Notice" then
-        -- The player can switch Zois while the notification is in transit.
-        if (content == "arrival_privacy_denied" or content == "session_already_running")
-            and not isControlled(self.actor) then return end
-        showNotice(notices[content] or notices.failed)
+        showNotice(self.actor, content)
     end
 end
 

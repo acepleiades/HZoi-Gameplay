@@ -154,6 +154,14 @@ def stage(args):
     require(not mod.exists(), f"Use a fresh project staging directory. {mod} already exists.")
     require((args.scenezoi / "LICENSE").is_file() and (sdk / "Json.lua").is_file(), "Select the matching SceneZOI checkout.")
     shutil.copytree(source, mod)
+    # Record the exact packaged version even when players send only history.cfg.
+    version = load(mod / DESCRIPTOR)["VersionName"]
+    require(re.fullmatch(r"[A-Za-z0-9_.+-]+", version), "Invalid Gameplay version in the plugin descriptor.")
+    diagnostics = mod / "lua/B2/GameplayDiagnostics.lua"
+    script = diagnostics.read_text(encoding="utf-8")
+    marker = 'M.build = "source"'
+    require(script.count(marker) == 1, "Missing Gameplay diagnostics version marker.")
+    diagnostics.write_text(script.replace(marker, f'M.build = "{version}"'), encoding="utf-8")
     shutil.copytree(sdk, mod / "lua/B2/SceneZOIAddon")
     b1_sdk = mod / "lua/B1/SceneZOIAddon"
     b1_sdk.mkdir()

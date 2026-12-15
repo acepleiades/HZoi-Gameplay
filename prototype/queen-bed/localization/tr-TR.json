@@ -274,6 +274,7 @@
     "The invitation could not be added to the action queue.": "Davet eylem kuyruğuna eklenemedi.",
     "An activity needed for this encounter is unavailable.": "Bu buluşma için gereken bir etkinlik kullanılamıyor.",
     "End the current SceneZOI session before starting another.": "Yeni bir oturum başlatmadan önce mevcut SceneZOI oturumunu sonlandır.",
+    "A social event interrupted the invitation. Try again when it ends.": "Bir sosyal etkinlik daveti yarıda kesti. Etkinlik bitince tekrar dene.",
     "The invitation took too long. Check the Zois' action queues and try again.": "Davet çok uzun sürdü. Zoilerin eylem kuyruklarını kontrol edip tekrar dene.",
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI yanıt vermedi. Kurulu ve etkin olduğundan emin ol.",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI burada desteklenen bir yatak veya yan yana iki kanepe yeri bulamadı.",

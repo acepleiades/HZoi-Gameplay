@@ -1,4 +1,5 @@
 local Json = require("SceneZOIAddon.Json")
+local History = require("GameplayDiagnostics")
 local Traits = require("TraitOutcomes")
 local NativeWitness = require("WitnessNative")
 
@@ -30,6 +31,7 @@ end
 local function log(event, encounter, who, details)
     details.session_id = encounter.session_id
     details.participant_id = who
+    History.record(event, details)
     print("[HZoiGameplay] " .. event .. " " .. Json.encode(details))
 end
 

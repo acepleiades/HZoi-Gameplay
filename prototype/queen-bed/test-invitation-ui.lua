@@ -57,6 +57,7 @@ for _, notice in ipairs({
     {"picker_grouped", "Leave your group before choosing a partner."},
     {"picker_busy", "Close the open picker before choosing a partner."},
     {"picker_unavailable", "The partner picker could not open."},
+    {"social_event_interrupted", "A social event interrupted the invitation. Try again when it ends."},
 }) do
     deliver(notice[1])
     assert(toasts[#toasts] == "toast.show immediate=true message=" .. string.format('%q', notice[2]))

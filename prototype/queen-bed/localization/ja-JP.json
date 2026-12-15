@@ -30,6 +30,7 @@
     "The invitation could not be added to the action queue.": "招待を行動キューに追加できませんでした。",
     "An activity needed for this encounter is unavailable.": "このやりとりに必要なアクティビティを利用できません。",
     "End the current SceneZOI session before starting another.": "現在の SceneZOI セッションを終了してから、次のセッションを始めてください。",
+    "A social event interrupted the invitation. Try again when it ends.": "ソーシャルイベントで招待が中断されました。イベント終了後にもう一度お試しください。",
     "The invitation took too long. Check the Zois' action queues and try again.": "招待がタイムアウトしました。Zoi の行動キューを確認して、もう一度お試しください。",
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI から応答がありません。インストール済みで有効になっているか確認してください。",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI は、ここで対応するベッドや隣り合うソファの席を見つけられませんでした。",

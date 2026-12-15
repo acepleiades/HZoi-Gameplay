@@ -1,6 +1,7 @@
 local Json = require("SceneZOIAddon.Json")
 local Policy = require("WitnessPolicy")
 local Native = require("WitnessNative")
+local Walls = require("WitnessWalls")
 local Traits = require("TraitOutcomes")
 local Affair = require("NativeAffair")
 local StopReasons = require("StopReasons")
@@ -168,6 +169,15 @@ function M.reply(record, definitions, raw, actor, time, onSight, onStop, log)
     end
     watch.traceFailed = nil
     if type(reply.observations) ~= "table" then return end
+    local walls = Walls.resolve(reply, record.participants)
+    if walls and (walls.wall_error or walls.blocked_rays > 0) then
+        local flag = walls.wall_error and "wallErrorLogged" or "wallBlockLogged"
+        if not watch[flag] then
+            watch[flag] = true
+            walls.session = record.session_id
+            log("witness_wall_check", walls)
+        end
+    end
 
     local participants = {}
     for _, id in ipairs(record.participants) do

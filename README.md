@@ -30,6 +30,11 @@ participants in an intimate action. Ghosts don't count in either check.
 [Privacy rules](docs/encounter-design.md#arrival-privacy-check) ·
 [Witness reactions](docs/encounter-design.md#witnesses-and-cheating)
 
+**A social event interrupted the invitation.** If inZOI calls either Zoi
+away during the invitation or the walk, HZoi Gameplay leaves the event
+alone. You can invite the Zoi again when the event ends. This interruption
+doesn't count as a refusal.
+
 ### Optional add-ons
 
 - **SceneZOI Barrier Protection** adds visible condoms and per-pair protection
@@ -86,6 +91,15 @@ checked it.
 Check the [existing issues](https://github.com/acepleiades/HZoi-Gameplay/issues)
 and then [open an issue](https://github.com/acepleiades/HZoi-Gameplay/issues/new/choose).
 Include your versions, what you clicked and how far the encounter got.
+If both Zois reach the bed and the SceneZOI panel never opens, let the game
+run for a few more seconds. Attach **HZoi Gameplay's `history.cfg`** from
+the folder below and mention which Zoi you controlled.
+
+    Documents\inZOI\Mods\InGame\HZoiGameplay_4BD2AC16\gameplay_runtime
+
+This local file includes recent encounters, in-game IDs, positions and
+relationship checks. Review it before sharing. Nothing is uploaded automatically.
+Older builds may lack this file.
 [What to include in a report](CONTRIBUTING.md#report-a-problem)
 
 ## License

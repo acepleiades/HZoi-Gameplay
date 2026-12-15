@@ -257,6 +257,7 @@
     "The invitation could not be added to the action queue.": "No se pudo añadir la invitación a la cola de acciones.",
     "An activity needed for this encounter is unavailable.": "Una actividad necesaria para este encuentro no está disponible.",
     "End the current SceneZOI session before starting another.": "Termina la sesión de SceneZOI activa antes de iniciar otra.",
+    "A social event interrupted the invitation. Try again when it ends.": "Un evento social ha interrumpido la invitación. Vuelve a intentarlo cuando termine.",
     "The invitation took too long. Check the Zois' action queues and try again.": "Se agotó el tiempo de espera de la invitación. Comprueba las colas de acciones de los Zois e inténtalo de nuevo.",
     "SceneZOI did not respond. Check that it is installed and enabled.": "SceneZOI no ha respondido. Comprueba que esté instalado y activado.",
     "SceneZOI could not find a supported bed or adjacent sofa seats here.": "SceneZOI no encontró una cama compatible ni plazas contiguas de sofá en este lugar.",

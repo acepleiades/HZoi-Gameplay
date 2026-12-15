@@ -18,6 +18,8 @@ about: "Report a problem with an invitation, encounter or gameplay outcome."
 - SceneZOI:
 - Content packs and other relevant mods:
 
-<!-- Include the [HZoiGameplay] lines from the inZOI Lua log if available.
-For playback issues, also include the scenezoi_runtime folder.
-See CONTRIBUTING.md for details. -->
+<!-- Reproduce the problem, let the game run a few more seconds, then review
+and attach Documents\inZOI\Mods\InGame\HZoiGameplay_4BD2AC16\gameplay_runtime\history.cfg.
+Include the approximate time, time zone, and which Zoi you controlled.
+For playback or panel issues, include scenezoi_runtime too. See CONTRIBUTING.md
+for the fallback if history.cfg is missing. -->

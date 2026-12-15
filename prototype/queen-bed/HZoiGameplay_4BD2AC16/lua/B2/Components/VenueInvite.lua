@@ -1,5 +1,6 @@
 local Client = require("SceneZOIAddon.Client")
 local Json = require("SceneZOIAddon.Json")
+local History = require("GameplayDiagnostics")
 local makeArguments = require("EncounterArguments")
 local FurnitureKind = require("VenueFurnitureKind")
 local Bed = require("BedArrival")
@@ -8,6 +9,7 @@ local Ground = require("GroundArrival")
 local Approach = require("VenueApproach")
 local Witness = require("EncounterWitness")
 local WitnessNative = require("WitnessNative")
+local Walls = require("WitnessWalls")
 local ArrivalPrivacy = require("ArrivalPrivacy")
 local Ledger = require("EncounterLedger")
 local Consequences = require("EncounterConsequences")
@@ -49,12 +51,17 @@ local CONVERSATION_CLEAR_GRACE_SECONDS = 2
 local START_CANCEL_GRACE_SECONDS = 20
 local ARRIVAL_PRIVACY_RETRIES = 3
 local ARRIVAL_PRIVACY_REPLY_SECONDS = 2
+local MAX_WALK_HEIGHT_CM = 125
+local function horizontalLimit(attempt)
+    return attempt.ground and 65 or 80
+end
 local subscriptions = {}
 local venueSerial, npcSerial = 0, 0
 local beginAttempt, beginVenueSearch, guarded
 
-local function log(attempt, phase, details)
+local function log(attempt, phase, details, report)
     details = details or {}
+    History.record(phase, report or details, attempt)
     if attempt then
         details.request, details.initiator, details.partner, details.furniture =
             attempt.nonce, attempt.initiator, attempt.partner, attempt.furniture
@@ -140,8 +147,11 @@ local function release(attempt)
     attempt.entry = nil
 end
 
-local function notify(who, code)
-    inzoi.message.send_to_client(entity(who), "HZoiGameplay.Notice", code)
+local function notify(who, code, attempt)
+    History.record("notice_requested", {recipient = who, code = code}, attempt)
+    if inzoi.message.send_to_client(entity(who), "HZoiGameplay.Notice", code) == false then
+        History.record("notice_send_failed", {recipient = who, code = code}, attempt)
+    end
 end
 
 local function queue(attempt, person, target, point, bag, insertFront)
@@ -185,13 +195,51 @@ local function cancelDialogue(who, target, bags)
     if not ok then log(nil, "dialogue_cleanup_failed", {participant = who, reason = tostring(problem)}) end
 end
 
-local function fail(attempt, reason, notice)
-    if not attempt then return end
+-- Capture the native state before release or cancellation alters either queue.
+local function failureState(attempt, who)
+    local walk = attempt.walks[who]
+    local person = actor(who)
+    local state = {present = person ~= nil, dialogue = attempt.dialogue[who]}
+    if walk then
+        state.walk, state.finished = walk.bag, walk.finished == true
+        state.retry, state.other_action = walk.retryPending, walk.userAction
+        if person and walk.point then
+            local pos, point = person:GetLocation(), walk.point
+            state.horizontal_cm = math.sqrt((pos.X - point.X)^2 + (pos.Y - point.Y)^2)
+            state.height_cm = math.abs(pos.Z - point.Z)
+            state.max_horizontal_cm, state.max_height_cm = horizontalLimit(attempt), MAX_WALK_HEIGHT_CM
+        end
+    end
+    if person then
+        local actions = interaction(person)
+        state.current = tostring(actions:GetCurrentInteractionBagId())
+        state.queue_id = actions:GetCurrentInteractionQueueId()
+    end
+    return state
+end
+
+local function fail(attempt, reason, notice, diagnosticReason)
+    if not attempt or attempts[attempt.nonce] ~= attempt then return end
     local record = attempt.encounter
     local incidents = record and record.witnessPolicy and record.witnessPolicy.incidents
     log(attempt, "failed", {phase = attempt.phase, reason = tostring(reason),
         session = record and record.session_id, completions = record and record.completions,
-        witness_incidents = incidents and #incidents > 0 and incidents or nil})
+        witness_incidents = incidents and #incidents > 0 and incidents or nil}, {
+        reason = diagnosticReason or History.failureReason(reason), code = notice or "failed",
+        last_step = attempt.lastStep, branch = attempt.branch, session = record and record.session_id,
+        playback = record and record.started == true or false, completions = record and record.completions,
+        witness_incidents = incidents and #incidents})
+    History.inspect("failure_context", function()
+        return {controlled = controlledId(), deadline_s = attempt.deadline and attempt.deadline - os.time(),
+            privacy_revision = attempt.arrivalPrivacy and attempt.arrivalPrivacy.revision}
+    end, attempt)
+    for _, who in ipairs({attempt.initiator, attempt.partner}) do
+        History.inspect("participant_state", function()
+            local state = failureState(attempt, who)
+            state.participant = who
+            return state
+        end, attempt)
+    end
     -- Drop routing first. Native cancellation can publish another event immediately.
     release(attempt)
     local retry = attempt.conversationRetry
@@ -220,9 +268,16 @@ local function fail(attempt, reason, notice)
         notice = "ground_walk_failed"
     end
     if notice == "arrival_privacy_denied" or notice == "session_already_running" then
-        if controlledId() == attempt.initiator then notify(attempt.initiator, notice) end
+        local controlled = controlledId()
+        if controlled == attempt.initiator then
+            notify(attempt.initiator, notice, attempt)
+        else
+            History.record("notice_suppressed", {code = notice, reason = "not_controlled", controlled = controlled}, attempt)
+        end
     elseif not attempt.npc then
-        notify(attempt.initiator, notice or "failed")
+        notify(attempt.initiator, notice or "failed", attempt)
+    else
+        History.record("notice_suppressed", {code = notice or "failed", reason = "npc"}, attempt)
     end
 end
 
@@ -231,7 +286,17 @@ local function requestId(attempt, step)
 end
 
 local function request(attempt, step, operation, data)
-    client:request(carrier(), requestId(attempt, step), operation, data)
+    local owner, key = carrier(), requestId(attempt, step)
+    attempt.lastStep = step
+    if operation ~= "get_session" or attempt.phase ~= "playing" then
+        History.inspect("api_request", function()
+            return {step = step, operation = operation, request = key, carrier = id(owner:GetEntityId()),
+                check_start_distance = data and data.check_start_distance, scene = data and data.scene_id,
+                bindings = data and data.bindings, background = data and data.background,
+                anchor = attempt.groundAnchor, candidate = attempt.candidateIndex}
+        end, attempt)
+    end
+    client:request(owner, key, operation, data)
 end
 
 local function cancelPendingStart(attempt, reason, notice)
@@ -308,7 +373,7 @@ local function furnitureStillThere(attempt)
 end
 
 local function queueWalk(attempt, person, who, walk, bag)
-    walk.bag = bag
+    walk.bag, walk.queueId = bag, nil
     local spot = walk.point
     local queued, reason = queue(attempt, person, entity(), spot, bag,
         not attempt.npc and who == attempt.initiator)
@@ -326,6 +391,37 @@ end
 local function cancelReason(value, name)
     local expected = inzoi.EB1InteractionCancelReason[name]
     return tostring(value) == name or (expected ~= nil and value == expected)
+end
+
+-- Cancel reasons, failure reasons and play reasons are different enums.
+-- For example, numeric cancellation 69 means SocialEventAction, but failure
+-- 69 means InvalidComponents. Never infer an interruption from membership.
+local function socialCancel(kind, reason)
+    return kind == "canceled" and cancelReason(reason, "SocialEventAction")
+        or kind == "failed" and tostring(reason) == "SocialEventAction"
+end
+
+local function socialPlay(value)
+    return value ~= nil and (tostring(value) == "SocialEventAction"
+        or value == inzoi.EB1InteractionPlayReason.SocialEventAction)
+end
+
+local function socialInterruption(attempt, who, bag, status, queueId)
+    History.socialInterruption(attempt, who, bag, status, queueId)
+    fail(attempt, "SocialEventAction interrupted " .. bag .. " for " .. who, "social_event_interrupted")
+end
+
+-- A social event can take over between two owned actions, with no canceled
+-- walk to report. Check current activity at handoffs, not every frame.
+local function socialActionActive(attempt, initiator, partner)
+    for _, person in ipairs({initiator, partner}) do
+        local actions = interaction(person)
+        if actions:IsPlayingInteraction() and socialPlay(actions:GetCurrentInteractionPlayReason()) then
+            socialInterruption(attempt, id(person:GetEntityId()), tostring(actions:GetCurrentInteractionBagId()),
+                "current", actions:GetCurrentInteractionQueueId())
+            return true
+        end
+    end
 end
 
 local function overlapRecovery(bag, reason)
@@ -364,6 +460,7 @@ local function retryWalk(attempt)
         return
     end
     local initiator, partner = confirmPair(attempt)
+    if socialActionActive(attempt, initiator, partner) then return end
     local person, otherPerson = actor(who), actor(otherId)
     if walk.userAction then
         fail(attempt, "A player action superseded the walk for " .. who, "walk_cancelled")
@@ -408,6 +505,7 @@ end
 
 local function beginWalking(attempt)
     local initiator, partner = confirmPair(attempt)
+    if socialActionActive(attempt, initiator, partner) then return end
     if attempt.npc and (hasPlayerAction(initiator) or hasPlayerAction(partner)) then
         fail(attempt, "A player action superseded the autonomous approach", "busy")
         return
@@ -462,14 +560,16 @@ local function playerInitiated(entry)
     return reason ~= nil and (reason == "User" or reason == inzoi.EB1InteractionPlayReason.User)
 end
 
-local function queueFurniture(person, furniture, replaced)
+local function queueFurniture(person, furniture, replaced, click)
     local who = id(person:GetEntityId())
     local entry = {who = who, bag = QUEUED_FURNITURE, target = furniture, reason = inzoi.EB1InteractionPlayReason.User,
-        playerInitiated = not replaced or playerInitiated(replaced)}
+        playerInitiated = not replaced or playerInitiated(replaced), click = click}
     invitationEntries[who] = entry
     -- A slotless interaction can still make its native target report IsInUse.
     -- Keep the chosen venue on the invitation and leave the native target empty.
-    local queued = queue({npc = false}, person, entity(), person:GetLocation(), entry.bag, replaced ~= nil)
+    local queued, result = queue({npc = false}, person, entity(), person:GetLocation(), entry.bag, replaced ~= nil)
+    History.record("furniture_queue", {initiator = who, furniture = furniture, click = click,
+        queued = queued, result = tostring(result)})
     if not queued then
         if invitationEntries[who] == entry then invitationEntries[who] = replaced end
         return false
@@ -511,6 +611,8 @@ local function runEntry(entry)
         entry.promotionChecks = (entry.promotionChecks or 0) + 1
         -- Native queue clearing can remove a waiting action without a cancel event.
         if (entry.reason == nil or entry.bag == QUEUED_FURNITURE) and entry.promotionChecks >= 2 then
+            History.record("entry_dropped", {initiator = entry.who, bag = entry.bag, queue_id = entry.queueId,
+                reason = "queue_cleared"})
             invitationEntries[entry.who] = nil
         end
         return
@@ -520,12 +622,22 @@ local function runEntry(entry)
     -- Read its reason only after both the bag and captured queue ID match.
     if entry.reason == nil then entry.reason = actions:GetCurrentInteractionPlayReason() end
     if entry.who ~= controlledId() and entry.reason ~= inzoi.EB1InteractionPlayReason.User then
-        if entry.reason ~= nil then invitationEntries[entry.who] = nil end
+        if entry.reason ~= nil then
+            History.record("entry_dropped", {initiator = entry.who, bag = entry.bag, queue_id = entry.queueId,
+                reason = "not_player_initiated", play_reason = tostring(entry.reason)})
+            invitationEntries[entry.who] = nil
+        end
         return
     end
     -- The native partner picker requires its owner to be controlled. Keep this
     -- exact User action and venue while the player controls another Zoi.
-    if entry.bag ~= FIND_VENUE and entry.who ~= controlledId() then return end
+    if entry.bag ~= FIND_VENUE and entry.who ~= controlledId() then
+        if not entry.loggedWait then
+            History.record("entry_waiting_for_control", {initiator = entry.who, bag = entry.bag, queue_id = entry.queueId})
+            entry.loggedWait = true
+        end
+        return
+    end
     entry.dispatched = true
     local who = entry.who
     local target = entry.target or positiveId(actions:GetCurrentInteractionPickedEntityId())
@@ -608,34 +720,68 @@ local function conversationDispatched(attempt, coop)
     finishRefusal(attempt)
 end
 
-local function recordConversationWalk(attempt, who)
+local function nativeQueueId(value)
+    local number = tonumber(value)
+    return number and number >= 0 and number or nil
+end
+
+local function recordConversationWalk(attempt, who, queueId)
     local actions = interaction(actor(who))
     -- "started" arrives before the game moves the action from the queue to current.
+    queueId = nativeQueueId(queueId)
     local row = startingQueueEntry(actions, CONVERSATION_WALK)
-    local scheduler = row and row.CoopSchedulerId
-    if not row then scheduler = actions:GetCurrentCoopSchedulerId() end
+    local rowId = row and nativeQueueId(row.InteractionQueueId)
+    local scheduler
+    if row and (not queueId or not rowId or queueId == rowId) then
+        scheduler = row.CoopSchedulerId
+        queueId = queueId or rowId
+    elseif tostring(actions:GetCurrentInteractionBagId()) == CONVERSATION_WALK then
+        local currentId = nativeQueueId(actions:GetCurrentInteractionQueueId())
+        if queueId and currentId and queueId ~= currentId then return end
+        scheduler = actions:GetCurrentCoopSchedulerId()
+        queueId = queueId or currentId
+    end
     local schedulerId = positiveId(id(scheduler))
     local coop = schedulerId and invitationCoop(attempt, schedulerId)
     if not coop then return end
+    -- Move Here shares this bag. A later start must not steal the pending
+    -- approach or erase its queue ID when one callback omits it.
+    local pending = attempt.conversationWalks and attempt.conversationWalks[who]
+    if pending then
+        if pending.scheduler ~= schedulerId or pending.queueId and queueId and pending.queueId ~= queueId then return end
+        pending.queueId = pending.queueId or queueId
+        return true
+    end
     -- HZoi reports terminal invitation failures itself. A blocked
     -- approach can recover, so the native cancel toast is premature.
     if not attempt.npc then coop.bSuppressNextCancelToast = true end
     attempt.conversationWalks = attempt.conversationWalks or {}
-    attempt.conversationWalks[who] = true
+    attempt.conversationWalks[who] = {scheduler = schedulerId, queueId = queueId}
     if attempt.coopHandoffUntil then conversationDispatched(attempt, coop) end
     return true
 end
 
-local function finishConversationWalk(attempt, kind, who, reason)
+local function finishConversationWalk(attempt, kind, who, reason, queueId)
     local walks = attempt.conversationWalks
-    if not walks or not walks[who] then return end
+    local pending = walks and walks[who]
+    if not pending then return end
+    queueId = nativeQueueId(queueId)
+    if pending.queueId and queueId and pending.queueId ~= queueId then
+        History.record("conversation_walk_ignored", {participant = who, status = kind,
+            queue_id = queueId, expected_queue_id = pending.queueId}, attempt)
+        return
+    end
+    queueId = queueId or pending.queueId
     walks[who] = nil
     if kind == "finished" then return end
     local person = actor(who)
     local location = person and person:GetLocation()
-    log(attempt, "conversation_walk_failed", {participant = who, reason = tostring(reason),
+    log(attempt, "conversation_walk_failed", {participant = who, reason = tostring(reason), queue_id = queueId,
         x = location and location.X, y = location and location.Y, z = location and location.Z})
-    if (cancelReason(reason, "FailedMoveOver") or cancelReason(reason, "CharacterOverlap")) and not attempt.branch then
+    if socialCancel(kind, reason) then
+        socialInterruption(attempt, who, CONVERSATION_WALK, kind, queueId)
+    elseif kind == "canceled" and not attempt.branch
+        and (cancelReason(reason, "FailedMoveOver") or cancelReason(reason, "CharacterOverlap")) then
         local repositioned = attempt.firstRepositionedWalker
         local canMoveOther = repositioned and repositioned ~= who
         if attempt.npc or (attempt.conversationRetried and not canMoveOther) then
@@ -647,14 +793,65 @@ local function finishConversationWalk(attempt, kind, who, reason)
             requiresReposition = attempt.conversationRetried,
             earliest = now + CONVERSATION_RETRY_DELAY_SECONDS,
             expires = now + CONVERSATION_RETRY_WINDOW_SECONDS}
-    elseif cancelReason(reason, "User") then
+    elseif kind == "canceled" and cancelReason(reason, "User") then
         fail(attempt, "The player canceled the conversation approach")
+    end
+end
+
+-- Retail callbacks can omit the queue ID, including the cancellation that
+-- removes the row. Read it while the owned walk is being promoted instead.
+local function startingWalkId(who, bag)
+    local person = actor(who)
+    if not person then return end
+    local actions = interaction(person)
+    local row = startingQueueEntry(actions, bag)
+    local queued = row and nativeQueueId(row.InteractionQueueId)
+    if queued then return queued end
+    if tostring(actions:GetCurrentInteractionBagId()) == bag then
+        return nativeQueueId(actions:GetCurrentInteractionQueueId())
     end
 end
 
 local function onAttemptAction(attempt, kind, event, who, target, bag)
     local initiator, partner = attempt.initiator, attempt.partner
     local reason = event.Reason or event.reason
+    local queueId = nativeQueueId(event.interaction_queue_id)
+    local movement = attempt.phase == "walking" and attempt.walks[who]
+    if movement and not movement.finished and (bag == movement.bag or movement.retryPending and bag == WALK) then
+        if kind == "started" then
+            if not queueId then
+                local ok, started = pcall(startingWalkId, who, bag)
+                if ok then queueId = started end
+            end
+            movement.queueId = movement.queueId or queueId
+        end
+        if movement.queueId and queueId and movement.queueId ~= queueId then
+            History.record("venue_walk_ignored", {participant = who, bag = bag, status = kind,
+                queue_id = queueId, expected_queue_id = movement.queueId}, attempt)
+            return
+        end
+        queueId = queueId or movement.queueId
+    end
+    if bag:match("^HZoiGameplay_") or attempt.phase == "conversation" and bag == CONVERSATION_WALK then
+        History.record("native_action", {participant = who, action = bag, status = kind, target = target,
+            queue_id = queueId, reason = reason and tostring(reason)}, attempt)
+    end
+    if kind == "started" and not attempt.encounter and attempt.partner then
+        -- Native starts may arrive before the row becomes current. Use only
+        -- the event's own play reason or the matching incoming queue row.
+        local playReason = event.play_reason or event.PlayReason or reason
+        if playReason == nil and not bag:match("^HZoiGameplay_") then
+            local person = actor(who)
+            local row = person and startingQueueEntry(interaction(person), bag)
+            if row and (not event.interaction_queue_id or row.InteractionQueueId == event.interaction_queue_id) then
+                playReason = row.PlayReason
+            end
+        end
+        if socialPlay(playReason) then
+            socialInterruption(attempt, who, bag, kind, event.interaction_queue_id)
+            return
+        end
+    end
     if attempt.phase == "conversation" and who == initiator and target == partner and bag == INVITE then
         if kind == "started" then
             attempt.conversationStarted = true
@@ -662,6 +859,8 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
         elseif kind == "finished" then
             -- RequestCoop finishes before either Zoi starts talking.
             if attempt.conversationStarted then conversationDispatched(attempt) end
+        elseif socialCancel(kind, reason) then
+            socialInterruption(attempt, who, bag, kind, event.interaction_queue_id)
         elseif kind == "canceled" and attempt.conversationStarted and cancelReason(reason, "Coop") then
             -- The scheduler can replace RequestCoop with its own role actions.
             -- Only a scheduler for this invitation and pair proves that handoff.
@@ -677,17 +876,21 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
     elseif attempt.phase == "conversation" and attempt.conversationStarted then
         if bag == CONVERSATION_WALK then
             if kind ~= "started" then
-                finishConversationWalk(attempt, kind, who, reason)
+                finishConversationWalk(attempt, kind, who, reason, event.interaction_queue_id)
                 return
             end
             -- Move Here shares this bag. Only the owned scheduler's native
             -- move may bypass the check for a new player action below.
-            if not attempt.branch and recordConversationWalk(attempt, who) then return end
+            if not attempt.branch and recordConversationWalk(attempt, who, event.interaction_queue_id) then return end
         end
         local retry = attempt.conversationRetry
         if retry and retry.walking and who == retry.walker and bag == WALK_RETRY then
             if kind == "started" then return end
             retry.walking = nil
+            if socialCancel(kind, reason) then
+                socialInterruption(attempt, who, bag, kind, event.interaction_queue_id)
+                return
+            end
             if kind == "canceled" and cancelReason(reason, "User") then
                 fail(attempt, "The player canceled the conversation approach")
                 return
@@ -721,6 +924,8 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
             end
             attempt.conversationRetry = nil
             attempt.branch, attempt.dialogue[who] = branch, "started"
+        elseif socialCancel(kind, reason) and attempt.dialogue[who] ~= "finished" then
+            socialInterruption(attempt, who, bag, kind, event.interaction_queue_id)
         elseif attempt.branch == branch and attempt.dialogue[who] == "started" then
             if kind == "finished" then
                 attempt.dialogue[who] = "finished"
@@ -734,14 +939,16 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
         local walk = attempt.walks[who]
         if not walk then return end
         if kind == "started" and bag ~= WALK and bag ~= WALK_RETRY then
-            local playReason = event.play_reason or event.reason
+            local playReason = event.play_reason or reason
             if tostring(playReason) == "User" or (playReason ~= nil and playReason == inzoi.EB1InteractionPlayReason.User) then
                 walk.userAction = bag
             end
         end
         if walk.finished then return end
         local matchesWalk = bag == walk.bag or (walk.retryPending and bag == WALK)
-        if matchesWalk and kind == "canceled" and cancelReason(reason, "User") then
+        if matchesWalk and socialCancel(kind, reason) then
+            socialInterruption(attempt, who, bag, kind, queueId)
+        elseif matchesWalk and kind == "canceled" and cancelReason(reason, "User") then
             fail(attempt, "Walk canceled by the player for " .. who, "walk_cancelled")
         elseif bag == walk.bag then
             if kind == "finished" then
@@ -764,6 +971,9 @@ local function onNativeEvent(kind, event)
     if bag == SELECT_VENUE or bag == FIND_VENUE or bag == QUEUED_FURNITURE then
         if not who then return end
         local entry = invitationEntries[who]
+        local reason = event.Reason or event.reason
+        History.record("invitation_entry", {initiator = who, target = target, bag = bag, status = kind,
+            queue_id = event.interaction_queue_id, reason = reason and tostring(reason)}, entry and entry.attempt)
         if kind == "started" then
             if entry then
                 if entry.bag == QUEUED_FURNITURE and entry.bag == bag and entry.queueId == nil then
@@ -772,13 +982,25 @@ local function onNativeEvent(kind, event)
                 return
             end
             entry = nativeEntry(who, bag, target, event.interaction_queue_id)
-            if entry then invitationEntries[who] = entry end
+            if entry then
+                invitationEntries[who] = entry
+            else
+                History.record("entry_dropped", {initiator = who, bag = bag, reason = "actor_unavailable"})
+            end
         elseif entry and entry.bag == bag
             and (event.interaction_queue_id == nil or entry.queueId == nil
                 or event.interaction_queue_id == entry.queueId) then
             invitationEntries[who] = nil
-            if entry.attempt then
-                local reason = event.reason or event.Reason
+            if socialCancel(kind, reason) then
+                if entry.attempt then
+                    guarded(entry.attempt, socialInterruption, who, bag, kind, entry.queueId)
+                else
+                    History.socialInterruption(nil, who, bag, kind, entry.queueId)
+                    if playerInitiated(entry) or (entry.reason == nil and who == controlledId()) then
+                        notify(who, "social_event_interrupted")
+                    end
+                end
+            elseif entry.attempt then
                 local userCanceled = kind == "canceled" and cancelReason(reason, "User")
                 if userCanceled then
                     release(entry.attempt)
@@ -915,6 +1137,7 @@ local function recoverDisplacedZoi(attempt, who, walk, other, initiator, partner
     if attempt.phase ~= "walking" or attempt.reapproachUsed
         or not walk.reported or walk.hadOverlap
         or (attempt.npc and not other.hadOverlap) then return false end
+    if socialActionActive(attempt, initiator, partner) then return true end
     local person = actor(who)
     if walk.userAction then
         log(attempt, "walk_recovery_blocked", {participant = who, reason = "player_action", action = walk.userAction})
@@ -966,8 +1189,8 @@ local function arrived(attempt)
             local horizontal = math.sqrt((position.X - walk.point.X)^2 + (position.Y - walk.point.Y)^2)
             -- ClickMove takes a floor point; GetLocation includes the Zoi's capsule height.
             local height = math.abs(position.Z - walk.point.Z)
-            local limit = attempt.ground and 65 or 80
-            if horizontal <= limit and height <= 125 then
+            local limit = horizontalLimit(attempt)
+            if horizontal <= limit and height <= MAX_WALK_HEIGHT_CM then
                 if not walk.reported then
                     walk.reported = true
                     log(attempt, "walk_arrived", {participant = who, horizontal_cm = horizontal, height_cm = height})
@@ -975,7 +1198,7 @@ local function arrived(attempt)
             elseif bothFinished then
                 local problem = string.format("Walk ended away from the target for %s (%.1f cm across, %.1f cm in height)",
                     who, horizontal, height)
-                if displaced or height > 125 then
+                if displaced or height > MAX_WALK_HEIGHT_CM then
                     fail(attempt, problem, "walk_failed")
                     return false
                 end
@@ -1035,10 +1258,22 @@ local function observeSession(attempt, snapshot)
     local record = attempt.encounter
     local wasStarted = record.started
     local observed, countsComplete = Ledger.observe(record, snapshot, function(...) completed(attempt, ...) end)
-    if not observed then return false end
+    if not observed then
+        History.record("session_observation_ignored", {session = snapshot.session_id or snapshot.id,
+            expected_session = record.session_id, revision = snapshot.revision, status = snapshot.phase}, attempt)
+        return false
+    end
+    if snapshot.focused ~= nil and snapshot.focused ~= attempt.lastFocus then
+        attempt.lastFocus = snapshot.focused
+        History.inspect("session_focus", function()
+            return {session = record.session_id, focused = snapshot.focused, controlled = controlledId(),
+                status = snapshot.phase, scene = snapshot.node_id}
+        end, attempt)
+    end
     if record.started and not wasStarted then
         if snapshot.phase == "playing" then record.arrivalPlaybackRevision = snapshot.revision end
-        log(attempt, "session_started", {scene = snapshot.node_id, session = record.session_id})
+        log(attempt, "session_started", {scene = snapshot.node_id, session = record.session_id,
+            evidence = snapshot.name or snapshot.phase, revision = snapshot.revision, focused = snapshot.focused})
         local onPlaybackStarted = attempt.onPlaybackStarted
         attempt.onPlaybackStarted = nil
         if onPlaybackStarted then
@@ -1048,8 +1283,11 @@ local function observeSession(attempt, snapshot)
     end
     if snapshot.phase == "ended" or snapshot.name == "session_ended" then
         local result = Ledger.finish(record, snapshot, countsComplete)
+        local origin = result.stop_origin or {}
         log(attempt, "session_ended", {session = record.session_id, outcome = result.plan and result.plan.outcome,
             reason = result.stop_reason, cleanup = result.cleanup_code, restored = result.cleanup_complete,
+            playback = record.started == true, playing_seconds = result.playing_seconds, focused = snapshot.focused,
+            stop_source = origin.source, stop_addon = origin.addon_id, stop_code = origin.reason,
             completions = record.completions, task_counts_complete = countsComplete,
             outcome_eligible = result.apply_outcome})
         observeWitnesses(attempt, Witness.finish, record, result, function(who)
@@ -1169,6 +1407,7 @@ local function collectVenues(attempt, rows)
 end
 
 local function queueInvitation(attempt, initiator, partner)
+    if socialActionActive(attempt, initiator, partner) then return end
     if not Eligibility.canInvite(initiator, partner) then
         fail(attempt, "The pair no longer meets the native invitation rules", "not_eligible")
         return
@@ -1180,6 +1419,7 @@ local function queueInvitation(attempt, initiator, partner)
     end
     local queued, reason = queue(attempt, initiator, partner:GetEntityId(), partner:GetLocation(), INVITE,
         entry ~= nil)
+    if attempts[attempt.nonce] ~= attempt then return end
     if not queued then
         local denied = reason == inzoi.EB1AddInteractionQueueResult.EnqueueConditionCheckFail
         fail(attempt, "Invitation enqueue failed: " .. tostring(reason), denied and "not_eligible" or "queue_failed")
@@ -1259,6 +1499,7 @@ end
 
 local function arrivalReady(attempt)
     local initiator, partner = confirmPair(attempt)
+    if socialActionActive(attempt, initiator, partner) then return end
     if not arrived(attempt) then
         if attempts[attempt.nonce] == attempt then
             fail(attempt, "Could not confirm both arrivals", "walk_failed")
@@ -1321,6 +1562,8 @@ local function requestPrivacy(attempt)
     local token = requestId(attempt, "arrival-privacy-" .. privacy.revision)
     local owner = carrier()
     privacy.pending = {token = token, carrier = id(owner:GetEntityId()), expires = os.time() + ARRIVAL_PRIVACY_REPLY_SECONDS}
+    History.record("arrival_privacy_requested", {revision = privacy.revision, carrier = privacy.pending.carrier,
+        request = token, timeout_s = ARRIVAL_PRIVACY_REPLY_SECONDS}, attempt)
     local points = {}
     for _, who in ipairs(attempt.args.participants) do
         local point = attempt.walks[who].point
@@ -1336,7 +1579,12 @@ local function onArrivalPrivacy(attempt, reply, who)
     local privacy = attempt.arrivalPrivacy
     local pending = privacy and privacy.pending
     if not pending or pending.token ~= reply.token or pending.carrier ~= who
-        or reply.revision ~= privacy.revision or os.time() >= pending.expires then return end
+        or reply.revision ~= privacy.revision or os.time() >= pending.expires then
+        History.record("arrival_privacy_ignored", {carrier = who, expected_carrier = pending and pending.carrier,
+            revision = reply.revision, expected_revision = privacy and privacy.revision,
+            pending = pending ~= nil, expired = pending and os.time() >= pending.expires}, attempt)
+        return
+    end
     if reply.diagnostic then
         retryPrivacy(attempt, tostring(reply.diagnostic))
         return
@@ -1347,6 +1595,10 @@ local function onArrivalPrivacy(attempt, reply, who)
         return
     end
     if not arrivalReady(attempt) then return end
+    local walls = Walls.resolve(reply, attempt.args.participants)
+    if walls and (walls.blocked_rays > 0 or walls.wall_error) then
+        log(attempt, "arrival_wall_check", walls)
+    end
     local ok, witnesses, reason, witness, evidence, ghosts = pcall(ArrivalPrivacy.evaluate, attempt.args.participants,
         reply.observations, actor, WitnessNative.relationshipScore)
     if not ok or witnesses == nil then
@@ -1402,6 +1654,20 @@ local function onResponse(attempt, reply)
     local prefix = "encounter." .. attempt.nonce .. "."
     if reply.request_id:sub(1, #prefix) ~= prefix then return end
     local step = reply.request_id:sub(#prefix + 1)
+    if not (reply.ok and step:match("^observe%-") and attempt.phase == "playing") then
+        History.inspect("api_reply", function()
+            local result = reply.result or {}
+            local snapshot = result.session or result.result or result
+            return {request = reply.request_id, step = step, ok = reply.ok, code = reply.code,
+                result_code = result.code, valid = result.valid, route_uncertain = result.route_uncertain,
+                opened = result.opened, accepted = result.accepted, scene = result.scene_id or snapshot.node_id,
+                bindings = result.bindings, anchor = result.anchor_participant_id, seat_pair = result.furniture_pair_id,
+                session = snapshot.session_id or snapshot.id, status = snapshot.phase,
+                host = step == "features" and reply.instance_id or nil, framework_build = result.runtime_build,
+                sessions = result.sessions and #result.sessions, furniture_rows = result.furniture and #result.furniture,
+                detail = (result.message or reply.message) and History.errorCode(result.message or reply.message)}
+        end, attempt)
+    end
     if step == "cancel-start" then
         log(attempt, "start_cancel_reply", {ok = reply.ok, code = reply.code})
         return
@@ -1438,7 +1704,7 @@ local function onResponse(attempt, reply)
     if not reply.ok then
         local notice = isPicker and pickerFailureNotice(attempt, reply.code) or reply.code
         fail(attempt, step .. ": " .. tostring(reply.code) .. " " .. tostring(reply.message or ""),
-            notice)
+            notice, step .. ":" .. tostring(reply.code))
         return
     end
     local result = reply.result
@@ -1526,6 +1792,7 @@ end
 local function onSessionEvent(attempt, event)
     if event.name == "partner_picker_finished" and attempt.phase == "picking"
         and event.request_id == requestId(attempt, attempt.pickerStep) then
+        History.record("picker_result", {code = event.code, selected = event.partner_id, request = event.request_id}, attempt)
         if event.code == "cancelled" then
             log(attempt, "picker_cancelled")
             release(attempt)
@@ -1560,11 +1827,18 @@ local function onSessionEvent(attempt, event)
     if not attempt.encounter or event.request_id ~= attempt.encounter.request_id
         or event.addon_id ~= "hzoi.gameplay" then return end
     if event.name == "session_start_failed" and not attempt.encounter.started then
+        History.record("session_start_failed", {code = event.code, request = event.request_id,
+            detail = event.message and History.errorCode(event.message)}, attempt)
         local cancellation = attempt.startCancellation
         fail(attempt, cancellation and cancellation.reason or event.code, cancellation and cancellation.notice or event.code)
     elseif event.name == "session_preparing" or event.name == "session_started" or event.name == "task_completed"
         or event.name == "node_entered" or event.name == "node_preparing"
         or event.name == "game_clock_changed" or event.name == "session_ending" or event.name == "session_ended" then
+        if event.name ~= "game_clock_changed" and event.name ~= "task_completed" then
+            History.record("scene_event", {kind = event.name, session = event.session_id or event.id,
+                scene = event.node_id, status = event.phase, code = event.code, revision = event.revision,
+                index = event.event_index, request = event.request_id}, attempt)
+        end
         observeSession(attempt, event)
     end
 end
@@ -1574,7 +1848,7 @@ guarded = function(attempt, callback, ...)
     local ok, problem = pcall(callback, attempt, ...)
     if not ok and attempts[attempt.nonce] == attempt then
         local notice = attempt.phase == "walking" and "walk_failed" or nil
-        fail(attempt, problem, notice)
+        fail(attempt, problem, notice, History.errorCode(problem))
     end
 end
 
@@ -1583,7 +1857,8 @@ function M.on_begin()
     client = Client.new(ADDON_ID, {
         response = function(reply) guarded(forRequest(reply.request_id), onResponse, reply) end,
         event = function(event) guarded(forRequest(event.request_id), onSessionEvent, event) end,
-        instance_changed = function()
+        instance_changed = function(previous, current)
+            History.record("host_changed", {previous = previous, current = current})
             for _, active in pairs(attempts) do guarded(active, fail, "SceneZOI restarted", "update_scenezoi") end
         end,
     })
@@ -1594,13 +1869,15 @@ function M.on_begin()
     pollNpc = Initiative.new(M.beginNpc, Eligibility.canInvite, function(who)
         return participants[who] ~= nil or invitationEntries[who] ~= nil
     end)
-    log(nil, "simulation_ready")
+    History.begin(client.client_id)
+    log(nil, "simulation_ready", {history_schema = 1, gameplay_build = History.build})
 end
 
 local function newAttempt(who, nonce, partner, origin)
     if not client or attempts[nonce] or participants[who] or (partner and participants[partner]) then return end
+    local now = os.time()
     local attempt = {nonce = nonce, initiator = who, partner = partner, invitationOrigin = origin, phase = "preflight",
-        deadline = os.time() + 45, walks = {}, dialogue = {}}
+        createdAt = now, deadline = now + 45, walks = {}, dialogue = {}}
     attempts[nonce], participants[who] = attempt, attempt
     if partner then participants[partner] = attempt end
     return attempt
@@ -1612,6 +1889,17 @@ local function invitationBusy(active, who)
     return "busy"
 end
 
+local function recordStart(attempt, path)
+    History.inspect("attempt_started", function()
+        local entry, point = attempt.entry, attempt.ground
+        attempt.lastControlled = controlledId()
+        return {path = path, origin = attempt.invitationOrigin or "unknown", controlled = attempt.lastControlled,
+            gameplay_build = History.build,
+            queue_id = entry and entry.queueId, bag = entry and entry.bag, click = entry and entry.click,
+            ground = point and {x=point.X, y=point.Y, z=point.Z}}
+    end, attempt)
+end
+
 beginAttempt = function(who, nonce, furniture, ground, entry)
     if not client or who ~= controlledId() then return end
     local attempt = newAttempt(who, nonce, nil, playerInitiated(entry) and "player" or nil)
@@ -1621,6 +1909,7 @@ beginAttempt = function(who, nonce, furniture, ground, entry)
     end
     attempt.furniture, attempt.ground, attempt.entry = furniture, ground, entry
     entry.attempt = attempt
+    recordStart(attempt, ground and "ground" or "furniture")
     guarded(attempt, function(active)
         local owner = actor(active.initiator)
         if not Eligibility.moodAllowsInvitation(owner) then
@@ -1659,6 +1948,7 @@ beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted, entr
     if entry then
         attempt.entry, entry.attempt = entry, attempt
     end
+    recordStart(attempt, npc and "npc" or "romance")
     if npc then log(attempt, "initiative_selected") end
     guarded(attempt, request, "features", "get_version")
     -- The attempt already reported any synchronous failure.
@@ -1675,7 +1965,12 @@ function M.on_lua_message(self, component, kind, content)
     local who = id(component:GetOwnerEntityId())
     if kind == "HZoiGameplay.FurnitureInvite" then
         local nonce, initiator, furniture = content:match("^(invite%-%d+%-%d+)|([1-9]%d*)|([1-9]%d*)$")
-        if not nonce or initiator ~= who or who ~= controlledId() then return end
+        if not nonce or initiator ~= who or who ~= controlledId() then
+            History.record("furniture_click_ignored", {click = nonce, initiator = initiator, recipient = who,
+                reason = nonce and "control_changed" or "invalid_command"})
+            return
+        end
+        History.record("furniture_click_received", {click = nonce, initiator = who, furniture = furniture})
         local active = participants[who]
         local owner = actor(who)
         local entry = invitationEntries[who]
@@ -1693,12 +1988,15 @@ function M.on_lua_message(self, component, kind, content)
             notify(who, "furniture_unavailable")
             return
         end
-        if not queueFurniture(owner, furniture) then notify(who, "queue_failed") end
+        if not queueFurniture(owner, furniture, nil, nonce) then notify(who, "queue_failed") end
         return
     end
     if kind == "HZoiGameplay.WitnessResult" then
         local decoded, reply = pcall(Json.decode, content, 32768)
         local active = decoded and type(reply) == "table" and forRequest(reply.token)
+        if not decoded or type(reply) ~= "table" then
+            History.record("trace_reply_invalid", {carrier = who})
+        end
         if active and active.phase == "arrival_privacy" and reply.kind == "arrival" then
             guarded(active, onArrivalPrivacy, reply, who)
         elseif active and active.phase == "playing" and active.encounter and reply.kind == nil then
@@ -1732,6 +2030,7 @@ local function retryConversation(attempt, retry, now)
     if retry.walking or now < retry.earliest or now == retry.lastCheck then return end
     retry.lastCheck = now
     local initiator, partner = confirmPair(attempt)
+    if socialActionActive(attempt, initiator, partner) then return end
     local first, second = interaction(initiator), interaction(partner)
     if conversationBusy(first) or conversationBusy(second) or first:IsPlayingInteraction()
         or second:IsPlayingInteraction() or not first:IsQueueEmpty() or not second:IsQueueEmpty() then return end
@@ -1907,7 +2206,8 @@ function M.tick(dt)
     if not client then return end
     -- Age in-flight requests before issuing new ones. The first tick after a
     -- pause can include the time since the last simulation update.
-    local who = next(attempts) and controlledId()
+    local hadAttempts = next(attempts) ~= nil
+    local who = hadAttempts and controlledId()
     local owner = who and actor(who)
     if owner then client:tick(math.min(dt, 1), owner) end
     if next(invitationEntries) and Initiative.isSimulationRunning() then
@@ -1916,7 +2216,7 @@ function M.tick(dt)
             if not ok then
                 log(nil, "invitation_entry_failed", {initiator = who, reason = tostring(problem)})
                 if entry.attempt then
-                    guarded(entry.attempt, fail, problem, "queue_failed")
+                    guarded(entry.attempt, fail, problem, "queue_failed", History.errorCode(problem))
                 else
                     finishEntry(entry)
                     if who == controlledId() then notify(who, "queue_failed") end
@@ -1925,13 +2225,27 @@ function M.tick(dt)
         end
     end
     if pollNpc then pollNpc() end
-    if not owner then return end
-    for _, active in pairs(attempts) do guarded(active, tickAttempt) end
+    for _, active in pairs(attempts) do
+        if hadAttempts then
+            if who ~= active.lastControlled then
+                History.record("control_changed", {previous = active.lastControlled, controlled = who}, active)
+                active.lastControlled = who
+            end
+            if (active.carrierMissing == true) ~= (not owner) then
+                History.record(owner and "carrier_restored" or "carrier_missing", {controlled = who}, active)
+                active.carrierMissing = not owner
+            end
+        end
+        if owner then guarded(active, tickAttempt) end
+    end
+    -- The final attempt can disappear in an event callback before this tick.
+    History.flush()
 end
 
 function M.on_end(self, component)
     local who = id(component:GetOwnerEntityId())
     local active = participants[who]
+    if active or invitationEntries[who] then History.record("participant_unloaded", {participant = who}, active) end
     if active and not active.encounter then guarded(active, fail, "Participant unloaded") end
     invitationEntries[who] = nil
 end
@@ -1946,6 +2260,8 @@ function M.shutdown()
     for name, handle in pairs(subscriptions) do
         if handle and handle ~= 0 then inzoi.event.off(name, handle) end
     end
+    History.record("simulation_stopped")
+    History.flush(true)
     subscriptions, client, pollNpc = {}, nil, nil
     invitationEntries = {}
     attempts, participants = {}, {}

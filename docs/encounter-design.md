@@ -97,6 +97,15 @@ keep the pair on the intended floor and, indoors, in the intended room.
 SceneZOI reserves the selected sofa seat pair and leaves spare seats out of
 that reservation. See the [invitation and arrival tests](../prototype/queen-bed/README.md#test-in-game).
 
+### Social events during invitations
+
+When inZOI interrupts an invitation for a social event, HZoi Gameplay
+releases the invitation and stops its own pending walks. It leaves the
+game's event action in place. A player invitation shows a notice once.
+Autonomous attempts end quietly. This applies before handing the pair
+to SceneZOI, including the approach to the conversation and the trip
+to the venue. Merely attending an event doesn't block an invitation.
+
 ## NPC initiative
 
 An autonomous invitation uses the same relationship rules, native conversation,

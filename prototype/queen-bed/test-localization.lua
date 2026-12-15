@@ -19,4 +19,13 @@ time, setting = 7, false
 assert(Localization.culture() == "pt-br", "A transient settings error preserves the last language")
 time, setting = 10, "unknown"
 assert(Localization.text("Your Zoi cannot ask in this mood.") == "Your Zoi cannot ask in this mood.")
+local interruption = "A social event interrupted the invitation. Try again when it ends."
+local count = 0
+for culture, messages in pairs(require("Translations")) do
+    time, setting = time + 3, culture .. "_mod"
+    assert(messages[interruption] and Localization.text(interruption) == messages[interruption], culture)
+    assert((culture == "en-us") == (messages[interruption] == interruption), culture)
+    count = count + 1
+end
+assert(count == 15, "The social event notice must cover all game languages")
 print("Retail language selection, native language-pack aliases, translated toasts and fallback passed.")

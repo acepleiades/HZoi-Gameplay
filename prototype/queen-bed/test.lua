@@ -121,7 +121,7 @@ local function actor(i)
             if beforeCurrent then beforeCurrent() end
             if beforePromotion then promote() end
         end,
-        CancelVenue = function(_, row) endMarker(row, "canceled", inzoi.EB1InteractionCancelReason.User) end,
+        CancelVenue = function(_, row, reason) endMarker(row, "canceled", reason or inzoi.EB1InteractionCancelReason.User) end,
         SetOrdinaryAction = function(_, bag, reason) activeBag, activeReason = bag, reason end,
         MoveTo = function(_, p) pos = p end,
     }
@@ -163,8 +163,32 @@ local manager = {
 local line = print
 print = function(text) logs[#logs + 1] = text end
 os.time = function() return clock end
+-- Run the real B1 receiver and writer against an in-memory history.cfg.
+-- Validate the saved records, since a malformed B2 message can be discarded.
+local history = require("GameplayHistory")
+local historyFile = ""
+local function historyCommand(command)
+    local address = " mod_id=HZoiGameplay_4BD2AC16 section=gameplay_runtime key=history"
+    if command == "uimod.cfg_load" .. address then return false, "Key not found" end
+    local save = "uimod.cfg_save" .. address .. ' value="'
+    assert(command:sub(1, #save) == save and command:sub(-1) == '"')
+    historyFile = command:sub(#save + 1, -2)
+    return true
+end
+local function historyRow(requestKey, event, field)
+    history.flush()
+    local nonce = assert(requestKey:match("^encounter%.([%w_%-]+)%."))
+    for row in historyFile:gmatch("[^\n]+") do
+        if row:match(" attempt=(%S+)") == nonce and row:match(" event=(%S+)") == event
+            and (not field or (row .. " "):find(" " .. field .. " ", 1, true)) then
+            return row
+        end
+    end
+    error(("Missing history.cfg record for %s, %s %s"):format(nonce, event, field or ""))
+end
 UE = {FVector = point}
 inzoi = {
+    cli = {execute = historyCommand},
     FB1ZoiGroupId = entity,
     FB1EntityId = entity, getB2Manager = function(name)
         if name == "FB2SiteManager" then return {FindClosestSite = function() return site end} end
@@ -176,6 +200,7 @@ inzoi = {
     end,
     EB2EntityType = {Character = 3, CoopScheduler = 4}, EB1GenderType = {Male = 1, Female = 2},
     message = {send_to_client = function(target, kind, value)
+        if kind == "HZoiGameplay.History" then return history.receive(value) end
         if kind == "HZoiGameplay.WitnessTrace" then
             local query = require("SceneZOIAddon.Json").decode(value)
             query.testCarrier = target.Value
@@ -187,8 +212,9 @@ inzoi = {
     end},
     EB1ActionType = {Delay = 33},
     EB2InteractionFailReason = {None = 0},
-    EB2ComponentType = {Interaction = 1, Slot = 2}, EB1InteractionPlayReason = {User = 1},
-    EB1InteractionCancelReason = {None = 0, User = 1, CharacterOverlap = 77, FailedMoveOver = 78, CoopCanceled = 79},
+    EB2ComponentType = {Interaction = 1, Slot = 2}, EB1InteractionPlayReason = {User = 1, SocialEventAction = 33},
+    EB1InteractionCancelReason = {None = 0, User = 1, CharacterOverlap = 77, FailedMoveOver = 78,
+        CoopCanceled = 79, SocialEventAction = 69},
     EB1AddInteractionQueueResult = {Success = "Success", EnqueueConditionCheckFail = "EnqueueConditionCheckFail"},
     FB2ControllerSystem = {GetPossessEntityId = function() return entity(controlled) end},
     event = {
@@ -294,10 +320,10 @@ local function taskCounts(first, second)
 end
 local ordinaryEnd = {cleanup_complete = true, cleanup_code = "ok", stop_reason = "ok",
     stop_origin = {source = "framework", reason = "ok"}, playing_seconds = 1}
-local function fire(kind, player, bag, victim, reason, nativeReason)
+local function fire(kind, player, bag, victim, reason, nativeReason, queueId)
     callbacks["interaction." .. kind]({
         entity_id = entity(player), target_entity_id = entity(victim), interaction_bag_id = bag,
-        reason = reason, Reason = nativeReason,
+        reason = reason, Reason = nativeReason, interaction_queue_id = queueId,
     })
 end
 local function features(hasStopExplanation, missingFeature)
@@ -367,6 +393,7 @@ local function invite(partner, bed, bedStatus, rejection, cancelPicker, prefligh
     assert(preflight.args.furniture_id == tostring(bed) and preflight.args.stages == 4)
     assert(#preflight.args.goals == 2 and preflight.args.start_mode == "start_autonomous_scene")
     assert(preflight.args.context == nil, "Invitation context belongs to the actual playback request")
+    return preflight.key
 end
 local WALK, RETRY = "HZoiGameplay_Walk", "HZoiGameplay_WalkRetry"
 local COOP_WALK = "ClickMove_Self"
@@ -556,8 +583,12 @@ clientCallbacks.event(snapshot(start, "unrelated", "playing", {name = "session_s
 clientCallbacks.event(snapshot(start, "unrelated", "playing", {name = "session_started",
     participants = {{id = tostring(ownerId)}, {id = "999"}}}))
 assert(not logs[#logs]:find("session_started"))
-clientCallbacks.event(snapshot(start, "test", "playing", {name = "session_started"}))
+clientCallbacks.event(snapshot(start, "test", "playing", {name = "session_started", focused = false}))
 assert(logs[#logs]:find("session_started"))
+for _ = 1, 500 do
+    clientCallbacks.event(snapshot(start, "test", "playing", {name = "game_clock_changed", focused = false}))
+end
+clientCallbacks.event(snapshot(start, "test", "playing", {name = "game_clock_changed", focused = true}))
 
 local function reportWitnessStop(session, startCall, expectedDisplayReason)
     local json = require("SceneZOIAddon.Json")
@@ -595,6 +626,28 @@ assert(outcomes[1].record.completions[tostring(partnerId)].excitement == 0)
 assert(outcomes[1].record.furniture == tostring(alternateBedId))
 assert(outcomes[1].result.task_counts_complete and logs[#logs]:find("session_ended"))
 assert(#resultEffects == 1 and resultEffects[1] == "test", "Apply the relationship result once after cleanup")
+tick()
+do
+    -- The message carrier changed during the walk. The original pair, venue,
+    -- retry and playback milestones should still share the same attempt ID.
+    historyRow(start.key, "attempt_started", "initiator=" .. partnerId)
+    historyRow(start.key, "walk_arrived", "participant=" .. partnerId)
+    historyRow(start.key, "walk_arrived", "participant=" .. ownerId)
+    local arrived = historyRow(start.key, "both_arrived", "furniture=" .. alternateBedId)
+    assert(arrived:match(" initiator=(%d+)") == tostring(partnerId) and arrived:match(" partner=(%d+)") == tostring(ownerId))
+    historyRow(start.key, "api_request", "step=arrival")
+    historyRow(start.key, "api_reply", "step=arrival")
+    historyRow(start.key, "arrival_privacy_unresolved")
+    historyRow(start.key, "arrival_privacy_confirmed")
+    historyRow(start.key, "api_request", "step=start")
+    historyRow(start.key, "api_reply", "step=start")
+    historyRow(start.key, "start_accepted")
+    historyRow(start.key, "session_started", "session=test")
+    historyRow(start.key, "session_focus", "focused=false")
+    historyRow(start.key, "session_focus", "focused=true")
+    assert(not historyFile:find("game_clock_changed") and not historyFile:find("Jaewoo"))
+    historyRow(start.key, "session_ended", "session=test")
+end
 
 controlled, blockedSide, queued = ownerId, false, {}
 invite(partnerId, bedId)
@@ -1106,10 +1159,23 @@ do
     assert(logs[#logs]:find("picker_cancelled"), "Retry after a picker failure must open normally")
 end
 
+do
+    selectFurniture(bedId)
+    local offline = request("get_version")
+    clientCallbacks.response({request_id = offline.key, ok = false, code = "transport_timeout",
+        message = "UntrustedDetail"})
+    tick()
+    historyRow(offline.key, "api_reply", "code=transport_timeout")
+    historyRow(offline.key, "failed", "last_step=features")
+    assert(not historyFile:find("UntrustedDetail"), "Only save classified API errors")
+end
 for _, missing in ipairs({"autonomous_auto_speed_minimum", "shared_interaction_menu"}) do
     local noticeCountBeforeOldHost = #notices
     selectFurniture(bedId)
-    reply("get_version", {features = features(1, missing)})
+    local outdated = reply("get_version", {features = features(1, missing), runtime_build = "test.previous"})
+    tick()
+    historyRow(outdated.key, "api_reply", "framework_build=test.previous")
+    historyRow(outdated.key, "failed", "reason=Missing_SceneZOI_feature_" .. missing)
     assert(#pending == 0 and #queued == 0 and #notices == noticeCountBeforeOldHost + 1
         and notices[#notices] == "update_scenezoi", "A host missing " .. missing .. " needs an update")
 end
@@ -1356,7 +1422,8 @@ local refusedSightline = {
     observer_eye = {x = 162463, y = -72964, z = 3390},
     target_point = {x = 162077, y = -72511, z = 3390},
 }
-privacyReply(assert(table.remove(privacyQueries, 1)), {refusedSightline})
+local deniedQuery = assert(table.remove(privacyQueries, 1))
+privacyReply(deniedQuery, {refusedSightline})
 local denial = json.decode(assert(logs[#logs - 1]:match("arrival_privacy_denied (%b{})")))
 assert(denial.witness == refusedSightline.id and denial.reason == "observer_not_qualified")
 assert(denial.check.visible_target == refusedSightline.visible_target and denial.check.observer_eye.x == 162463
@@ -1365,6 +1432,13 @@ assert(#pending == 0 and #notices == noticesBefore + 1 and notices[#notices] == 
     "One privacy toast ends the attempt before SceneZOI starts")
 assert(#speech == 0, "Save walk-in dialogue for an active encounter")
 assert(#refusalEffects == refusalBefore and #resultEffects == outcomeBefore, "Keep relationships unchanged")
+tick()
+do
+    local detailed = historyRow(deniedQuery.token, "arrival_privacy_denied", "witness=" .. observerId)
+    assert(detailed:find("visible_target=" .. ownerId) and detailed:find("observer_eye=")
+        and detailed:find("x=162463") and detailed:find("y=%-72511") and detailed:find("romance=29"))
+    historyRow(deniedQuery.token, "notice_requested", "code=arrival_privacy_denied")
+end
 
 for _, other in ipairs({ownerId, observerId}) do
     arriveAtGround(false)
@@ -1376,6 +1450,10 @@ for _, other in ipairs({ownerId, observerId}) do
     privacyReply(query, {{id = tostring(observerId)}})
     assert(logs[#logs - 1]:find("arrival_privacy_denied", 1, true) and #pending == 0 and #notices == noticesBefore,
         "A privacy denial still cancels silently while the invited partner or a bystander is controlled")
+    tick()
+    historyRow(query.token, "arrival_privacy_denied", "witness=" .. observerId)
+    historyRow(query.token, "failed")
+    historyRow(query.token, "notice_suppressed")
 end
 
 arriveAtGround(false)
@@ -1397,8 +1475,13 @@ reply("validate_start", standing)
 confirmPrivacy()
 local startFailed = reply("start_autonomous_scene", {accepted = true})
 clientCallbacks.event({name = "session_start_failed", request_id = startFailed.key, addon_id = "hzoi.gameplay",
-    code = "start_failed"})
+    code = "start_failed", message = "Start bridge timed out"})
 assert(notices[#notices] == "start_failed" and #completions == 5 and #outcomes == 2)
+tick()
+historyRow(startFailed.key, "start_accepted")
+historyRow(startFailed.key, "session_start_failed", "detail=bridge_timeout")
+historyRow(startFailed.key, "failed", "playback=false")
+historyRow(startFailed.key, "notice_requested", "code=start_failed")
 
 arriveAtGround(false)
 reply("validate_start", standing)
@@ -1410,6 +1493,11 @@ local cancelCall = reply("cancel_start", {accepted = true})
 assert(cancelCall.args.start_request_id == timedOut.key)
 reply("get_request_status", {phase = "failed", code = "start_failed"})
 assert(notices[#notices] == "timeout", "Confirm cancellation before dropping the owned start")
+tick()
+historyRow(timedOut.key, "start_accepted")
+historyRow(timedOut.key, "start_cancel_requested")
+historyRow(timedOut.key, "start_cancel_reply")
+historyRow(timedOut.key, "failed", "phase=starting")
 
 arriveAtGround(false)
 reply("validate_start", standing)
@@ -1420,6 +1508,9 @@ clientCallbacks.event(snapshot(interrupted, "interrupted", "ended", {name = "ses
     result_facts = {stop_reason = "runtime_error", cleanup_code = "runtime_error", cleanup_complete = true},
     task_state = taskCounts(0, 1)}))
 assert(#completions == 6 and #outcomes == 2, "An interruption preserves confirmed completions")
+tick()
+historyRow(interrupted.key, "session_ended", "reason=runtime_error")
+historyRow(interrupted.key, "session_ended", "playback=true")
 
 arriveAtGround(false)
 reply("validate_start", standing)
@@ -1463,15 +1554,187 @@ local function prepareOverlap()
     partner:MoveTo(point(0, 0, 0))
     recoveryAction(owner)
     recoveryAction(partner)
-    invite(partnerId, bedId)
+    local key = invite(partnerId, bedId)
     conversation(false)
     assert(#queued == 3 and #pending == 0)
-    return queued[2].destination, queued[3].destination
+    return queued[2].destination, queued[3].destination, key
 end
 
 local function finishWalk(who, id, position, bag)
     who:MoveTo(point(position.X, position.Y, position.Z + 90))
     fire("finished", id, bag or WALK, -1)
+end
+
+do
+    local social = "social_event_interrupted"
+    local function expectOne(before)
+        tick()
+        assert(#notices == before + 1 and notices[#notices] == social and #pending == 0,
+            "A social event interrupts the player invitation once, without retrying or starting playback")
+    end
+    local before = #notices
+    controlled, queued = ownerId, {}
+    local marker = assert(selectFurniture(bedId, true))
+    owner:CancelVenue(marker, 69)
+    expectOne(before)
+    before = #notices
+    marker = assert(selectFurniture(bedId))
+    callbacks["interaction.canceled"]({entity_id = entity(ownerId), interaction_bag_id = marker.InteractionBagId,
+        interaction_queue_id = marker.InteractionQueueId, reason = "User",
+        Reason = setmetatable({}, {__tostring = function() return "SocialEventAction" end})})
+    owner:CancelVenue(marker) -- Late callback after the original cancellation.
+    local stale = reply("get_version", {features = features(1)})
+    expectOne(before)
+    historyRow(stale.key, "invitation_entry", "reason=SocialEventAction")
+    historyRow(stale.key, social, "bag=" .. QUEUED_FURNITURE)
+
+    before = #notices
+    invite(partnerId, bedId)
+    fire("started", ownerId, INVITE, partnerId)
+    fire("canceled", ownerId, INVITE, partnerId, "SocialEventAction")
+    expectOne(before)
+
+    before, queued = #notices, {}
+    invite(partnerId, bedId)
+    fire("started", ownerId, INVITE, partnerId)
+    fire("finished", ownerId, INVITE, partnerId)
+    fire("started", partnerId, dialogue .. "_Feedback", ownerId)
+    fire("canceled", partnerId, dialogue .. "_Feedback", ownerId, nil, 69)
+    expectOne(before)
+
+    -- The report showed the partner's scheduler-owned approach canceled,
+    -- then a CoopCanceled echo for the initiator. Neither is a refusal.
+    before, queued = #notices, {}
+    local key = invite(partnerId, bedId)
+    local refusals = #refusalEffects
+    manager.GetCurrentSiteEvent = function(_, member)
+        assert(member.Value == partnerId)
+        return {SiteEventId = {CityId = "TestCity", Value = 71}, EventDtId = "TestEvent",
+            EventType = 1, CurrentState = 3, CustomEventName = "PrivateTitle"}
+    end
+    cancelNativeApproach(INVITE, acceptCoop, partnerId, false, "SocialEventAction")
+    clock = clock + 15
+    expectOne(before)
+    assert(#refusalEffects == refusals and #queued == 1)
+    local row = historyRow(key, social, "participant=" .. partnerId)
+    assert(row:find("bag=ClickMove_Self") and row:find("reason=SocialEventAction")
+        and row:find("site_event_lookup=present") and row:find("site_event_id=71") and row:find("site_event_city=TestCity")
+        and row:find("site_event_dt=TestEvent") and row:find("site_event_type=1") and row:find("site_event_state=3"))
+    assert(not historyFile:find("PrivateTitle"))
+
+    -- ClickMove_Self is also Move Here. A reused bag and even a repeated
+    -- scheduler cannot transfer ownership to a different queue item.
+    local function beginApproach(rowId, startId)
+        queued = {}
+        local requestKey = invite(partnerId, bedId)
+        fire("started", ownerId, INVITE, partnerId)
+        fire("finished", ownerId, INVITE, partnerId)
+        local coop = {OriginInteractionBagId = INVITE, HostId = entity(ownerId), MainTargetId = entity(partnerId),
+            GetEntityId = function() return entity(501) end}
+        nativeSchedulers = {coop}
+        local actions = partner:GetComponent()
+        actions.InteractionQueue = {{InteractionBagId = COOP_WALK, InteractionQueueId = rowId, CoopSchedulerId = entity(501)}}
+        if rowId then
+            fire("started", partnerId, COOP_WALK, -1, nil, nil, 902)
+            assert(not coop.bSuppressNextCancelToast, "A stale start cannot claim the queued approach")
+        end
+        fire("started", partnerId, COOP_WALK, -1, nil, nil, startId)
+        assert(coop.bSuppressNextCancelToast)
+        actions.InteractionQueue[1].InteractionQueueId = 902
+        fire("started", partnerId, COOP_WALK, -1, nil, nil, 902)
+        actions.InteractionQueue = {}
+        nativeSchedulers = {}
+        return requestKey
+    end
+    for _, case in ipairs({{row=901}, {start=901, terminal=901}, {row=901, start=901, terminal=901}}) do
+        before = #notices
+        local owned = beginApproach(case.row, case.start)
+        fire("canceled", partnerId, COOP_WALK, -1, "SocialEventAction", nil, 902)
+        fire("finished", partnerId, COOP_WALK, -1, nil, nil, 900)
+        assert(#notices == before, "An unrelated cancellation cannot end the invitation")
+        fire("canceled", partnerId, COOP_WALK, -1, "SocialEventAction", nil, case.terminal)
+        expectOne(before)
+        historyRow(owned, "conversation_walk_ignored", "expected_queue_id=901")
+        historyRow(owned, social, "queue_id=901")
+    end
+    for _, value in ipairs({inzoi.EB1InteractionCancelReason.User, inzoi.EB1InteractionCancelReason.CharacterOverlap,
+            inzoi.EB1InteractionCancelReason.FailedMoveOver}) do
+        before = #notices
+        beginApproach(901, 901)
+        fire("failed", partnerId, COOP_WALK, -1, nil, value, 901)
+        clock = clock + 3
+        tick()
+        assert(#notices == before and #queued == 1, "Failure numbers cannot trigger cancellation or overlap recovery")
+        fire("canceled", ownerId, INVITE, partnerId, "User")
+    end
+
+    -- The other reported path reached the venue walks after acceptance.
+    manager.GetCurrentSiteEvent = function() return nil end
+    before = #notices
+    local first, second, walkKey = prepareOverlap()
+    -- The live game omitted the queue ID from both callbacks. Recover it
+    -- from the matching row at start, before cancellation removes the row.
+    partner:GetComponent().InteractionQueue = {{InteractionBagId = WALK, InteractionQueueId = 680}}
+    fire("started", partnerId, WALK, -1)
+    partner:GetComponent().InteractionQueue = {}
+    fire("canceled", partnerId, WALK, -1, "SocialEventAction", nil, 679)
+    fire("finished", partnerId, WALK, -1, nil, nil, 679)
+    fire("canceled", partnerId, "ClickMove_Self", -1, "SocialEventAction")
+    assert(#notices == before, "Ignore unrelated native movement")
+    fire("canceled", partnerId, WALK, -1, "SocialEventAction")
+    fire("canceled", ownerId, WALK, -1, "CoopCanceled")
+    expectOne(before)
+    historyRow(walkKey, "venue_walk_ignored", "expected_queue_id=680")
+    assert(historyRow(walkKey, social, "site_event_lookup=absent"):find("queue_id=680"))
+    historyRow(walkKey, "failed", "code=" .. social)
+
+    manager.GetCurrentSiteEvent = function() error("released userdata") end
+    before = #notices
+    first, second, walkKey = prepareOverlap()
+    fire("canceled", partnerId, WALK, -1, "CharacterOverlap")
+    finishWalk(owner, ownerId, first)
+    tick()
+    assert(#queued == 4 and queued[4].bag == RETRY)
+    fire("canceled", partnerId, RETRY, -1, nil, 69)
+    expectOne(before)
+    historyRow(walkKey, social, "site_event_lookup=unavailable")
+    assert(not historyFile:find("released userdata"))
+    manager.GetCurrentSiteEvent = nil
+
+    before = #notices
+    first, second, walkKey = prepareOverlap()
+    finishWalk(owner, ownerId, first)
+    finishWalk(partner, partnerId, second)
+    tick()
+    reply("validate_start", {valid = true, scene_id = "hzoi.bed"})
+    recoveryAction(partner, "MeetingAction", 33)
+    confirmPrivacy()
+    expectOne(before)
+    historyRow(walkKey, social, "bag=MeetingAction")
+    assert(partner:GetComponent():GetCurrentInteractionBagId() == "MeetingAction")
+    recoveryAction(partner)
+
+    -- A new action can also start while SceneZOI's arrival reply is in flight.
+    before = #notices
+    first, second, walkKey = prepareOverlap()
+    finishWalk(owner, ownerId, first)
+    finishWalk(partner, partnerId, second)
+    tick()
+    inzoi.FB2SiteEventManager = {StaticGetCurrentSiteEvent = function() return {EventDtId = "Fallback"} end}
+    callbacks["interaction.started"]({entity_id = entity(partnerId), interaction_bag_id = "MeetingAction",
+        play_reason = "SocialEventAction"})
+    reply("validate_start", {valid = true, scene_id = "hzoi.bed"})
+    expectOne(before)
+    historyRow(walkKey, social, "site_event_dt=Fallback")
+    assert(#privacyQueries == 0)
+    inzoi.FB2SiteEventManager = nil
+
+    before = #notices
+    prepareOverlap()
+    fire("failed", partnerId, WALK, -1, nil, 69)
+    assert(#notices == before + 1 and notices[#notices] == "walk_failed",
+        "Numeric failure 69 is InvalidComponents, unrelated to cancellation 69")
+    line("Social event checks passed: native entries, invitation approach, walk, retry and arrival.")
 end
 
 local ownerSpot, overlapSpot = prepareOverlap()

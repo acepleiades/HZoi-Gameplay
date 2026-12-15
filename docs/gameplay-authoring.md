@@ -115,7 +115,16 @@ intimate action. Test an open door, a closed door and the game's cutaway
 camera. Both simple and complex collision must leave a clear ray on
 `Visibility` and `WorldStatic`. If the ray hits a door's invisible movement
 blocker, check the door panels and other geometry before tracing beyond it.
+Some wall display modes remove collision on solid partitions. B1 sends
+each observer's eye position, the head-height target points and a bit per
+participant whose ray cleared the physical checks. B2 checks those rays
+against the current site's wall segments and openings before deciding who
+is visible. A sightline can pass through an open door or over a low wall,
+then hit another partition. A missing floor plan leaves the B1 result in
+place. The plan is shared only within one sample.
+
 [`WitnessTrace.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B1/WitnessTrace.lua)
+· [`WitnessWalls.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessWalls.lua)
 · [`ArrivalPrivacy.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/ArrivalPrivacy.lua)
 · [`EncounterWitness.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterWitness.lua)
 
@@ -126,6 +135,7 @@ B2 can skip a ghost or retry an unresolved check for a living Zoi.
 an incident to the native game. The `Adult` body-age check gates both types
 of witness speech. It doesn't decide who can see the pair or walk away.
 [Arrival tests](../prototype/queen-bed/test-arrival-privacy.lua) ·
+[Wall tests](../prototype/queen-bed/test-witness-walls.lua) ·
 [Witness tests](../prototype/queen-bed/test-witness.lua) ·
 [Reading the privacy log](../CONTRIBUTING.md#report-a-problem)
 
@@ -153,6 +163,7 @@ where it can try the change in game.
 | Stage selection, interruptions and recovery | [Invitation and playback fixture](../prototype/queen-bed/test.lua) and [SceneZOI API reference](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md) |
 | Witnesses and relationship changes | [Witness tests](../prototype/queen-bed/test-witness.lua), [trace tests](../prototype/queen-bed/test-witness-trace.lua) and [relationship tests](../prototype/queen-bed/test-relationship.lua) |
 | Game text or packaging | [Source and localization notes](../prototype/queen-bed/README.md) and [build guide](release-build.md) |
+| Invitation history | [Simulation records](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/GameplayDiagnostics.lua), [client file writer](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B1/GameplayHistory.lua), [delivery tests](../prototype/queen-bed/test-gameplay-diagnostics.lua) and [file tests](../prototype/queen-bed/test-gameplay-history.lua) |
 
 Try refusal, acceptance, a failed start and an immediate retry. Switch control
 during the approach, then Exit a running session and check that both Zois can

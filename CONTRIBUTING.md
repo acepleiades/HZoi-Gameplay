@@ -19,8 +19,51 @@ Say what you clicked, which Zois and venue you chose, what you expected, and
 what happened. For example, say whether the picker opened, the invitation
 finished, both Zois arrived or playback actually began.
 
-On Windows, copy the `[HZoiGameplay]` lines for the attempt from
-`%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log` before restarting the game.
+Let the game run for a few seconds after the problem. Copy this file while
+the attempt is still recent. Include the approximate time, time zone, which
+Zoi you controlled and whether you switched control during the invitation.
+
+    Documents\inZOI\Mods\InGame\HZoiGameplay_4BD2AC16\gameplay_runtime\history.cfg
+
+The file keeps up to 512 recent entries or 128 KiB, whichever fills first.
+It can include previous runs, other encounters, in-game IDs, coordinates,
+relationship checks, needs and outcomes. Review it before sharing. If the
+file is missing or the build predates this feature, copy the relevant
+`[HZoiGameplay]` lines from `%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log`
+before restarting inZOI.
+
+### Reading an invitation history
+
+Start at `event=attempt_started` and follow the same `run` and `attempt`.
+Simulation records have a sequence number and elapsed seconds. Client records
+can arrive in a different order. Match them by time, click ID or notice code
+and recipient. For an invitation that never started, look for
+`furniture_click`, `invitation_entry`, `entry_dropped` or `invitation_entry_denied`.
+
+| Last step | What to check next |
+| --- | --- |
+| `social_event_interrupted` | Check `participant`, `phase`, `bag`, `status`, `reason` and the optional `queue_id`. The game took over an action before playback. The invitation ended without a refusal or a movement retry. |
+| `accepted` | The Zois agreed. Check each `walk_queued`, native action, retry and `walk_arrived`. A `participant_state` at failure records the active action and distance from the destination when available. |
+| `both_arrived` | Find the `api_reply` with `step=arrival` for the second validation. Check `valid`, `result_code` and the selected scene. Look for a venue change, a displaced Zoi or a privacy check. |
+| `arrival_privacy_requested` | Distinguish `arrival_privacy_denied` from unresolved traces, expired replies and retries. A confirmed check should lead to a start request. |
+| `arrival_wall_check` or `witness_wall_check` | `blocked_rays` counts physical sightlines that a structural wall cut off. The first example includes the wall key, observer, target and endpoints. Another target can still be visible. `wall_error` means the game could only use the physical result for an affected ray. Playback logs the first block and first error per encounter. |
+| `start_accepted` | SceneZOI accepted the request. Look for `session_start_failed`, cancellation, timeout, or verified playback in `session_started`. |
+| `session_started` | Check `session_focus` and `control_changed`. An unfocused session can play in the background. Focus alone cannot prove the panel rendered. |
+| `session_ended` | Check playback duration, the stop reason and source, cleanup, completion counts and whether gameplay outcomes applied. |
+
+For an unexpected stop, read `failed` and `failure_context` together. Check
+`notice_suppressed` or match `notice_requested` with a `client_notice`. A sent
+toast means the client issued the command. A gap in sequence numbers or a
+`dropped` count can indicate missing evidence.
+
+For a social event, `ClickMove_Self` can be the approach to the invitation
+conversation. A later walk takes the pair to the venue. Match the queue IDs
+when available. A `conversation_walk_ignored` or `venue_walk_ignored` record means the callback
+belonged to another move. A `site_event_lookup` of `present` can include
+the event ID, city, definition, type and state. `absent` or `unavailable`
+means we could not identify a current event. The action's native
+`SocialEventAction` reason still explains the interruption.
+
 For **They need more privacy**, include `arrival_privacy_denied` and any
 nearby `arrival_ghosts_ignored` or `arrival_privacy_unresolved` entries.
 The denial records the observer, the first visible arrival point and the
@@ -28,7 +71,8 @@ relationship checks that ran. A screenshot of the walls and doors helps
 us compare the recorded sightline with the room. Review the excerpt for
 anything you want to keep private before posting.
 
-If playback started or failed to start, include the `scenezoi_runtime`
+If playback started, the framework reported a start error or the panel
+was missing during a focused session, include the `scenezoi_runtime`
 diagnostics too.
 [Where to find SceneZOI's logs](https://github.com/acepleiades/SceneZOI/blob/main/docs/playing.md#report-a-problem)
 

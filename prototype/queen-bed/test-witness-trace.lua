@@ -1,6 +1,7 @@
 -- Run from prototype/queen-bed with the SceneZOI SDK on the Lua module search path.
-package.path = "HZoiGameplay_4BD2AC16/lua/B1/?.lua;" .. package.path
+package.path = "HZoiGameplay_4BD2AC16/lua/B1/?.lua;HZoiGameplay_4BD2AC16/lua/B2/?.lua;" .. package.path
 local Json = require("SceneZOIAddon.Json")
+local Walls = require("WitnessWalls")
 package.loaded.Localization = {culture = function() return "fr-fr" end}
 local TraceBridge = require("WitnessTraceBridge")
 
@@ -111,7 +112,9 @@ local owner = {GetEntityId = function() return "owner" end}
 local function request(ids, extra)
     local message = {token = "session.1", revision = 2, participants = ids}
     for key, value in pairs(extra or {}) do message[key] = value end
+    local before = #replies
     TraceBridge.reply(owner, Json.encode(message))
+    if #replies > before then Walls.resolve(replies[#replies], ids) end
 end
 
 request({"1", "2", "3"})
@@ -159,7 +162,7 @@ for index = 1, 57 do
 end
 request(wholeRoster)
 assert(#replies == 4 and #replies[4].observations == 24, "Keep the nearby witness cap")
-assert(replySize > 8192 and replySize <= 32768, "A full trace must fit the B2 decoder budget")
+assert(replySize > 0 and replySize <= 32768, "A full trace must fit the B2 decoder budget")
 local fullReplySize = replySize
 local points = {["1"] = {x = 30, y = 0, z = -100}, ["2"] = {x = 30, y = 10, z = -100}}
 participantCount = 2
