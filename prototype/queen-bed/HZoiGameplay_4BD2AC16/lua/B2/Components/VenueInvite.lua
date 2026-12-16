@@ -33,11 +33,11 @@ local DIALOGUE = {
     refuse = "HZoiGameplay_InviteDialogue_Fail",
 }
 local FEATURES = {
-    "partner_picker", "autonomous_scenes", "autonomous_stages", "autonomous_stage_progress",
+    "autonomous_scenes", "autonomous_stages", "autonomous_stage_progress",
     "autonomous_stage_priorities", "autonomous_auto_restrictions", "autonomous_joint_goal_routes",
     "autonomous_post_completion_stay", "autonomous_manual_completion_exit", "session_results",
-    "preflight_start_distance", "partner_picker_candidate_filter", "autonomous_auto_speed_minimum",
-    "shared_interaction_menu",
+    "preflight_start_distance", "autonomous_auto_speed_minimum",
+    "shared_interaction_menu", "preserve_groups_by_default",
 }
 local client, pollNpc, rememberDate
 local attempts, participants, invitationEntries = {}, {}, {}
@@ -414,10 +414,12 @@ local function canPreserveGroup(attempt, group)
     return attempt.preserveGroup
 end
 
--- Re-read both memberships after the conversation and after the privacy reply.
-local function eventBlocked(attempt, initiator, partner, first, second)
-    first = first or Events.inspect(initiator, attempt.npc)
-    second = second or (partner and Events.inspect(partner, attempt.npc))
+-- Keep the initiating action's origin even if control changes during a walk.
+-- A native cancellation of our own queue entry is still handled separately.
+local function eventBlocked(attempt, initiator, partner)
+    if attempt.invitationOrigin == "player" then return end
+    local first = Events.inspect(initiator)
+    local second = partner and Events.inspect(partner)
     local code, affected, group = Events.check(first, second, attempt.eventGroup)
     if code == "social_event_group" then
         affected.block = affected.group_unavailable and "group_unavailable"
@@ -652,7 +654,7 @@ local function runEntry(entry)
         end
         return
     end
-    -- The native partner picker requires its owner to be controlled. Keep this
+    -- The participant picker requires its owner to be controlled. Keep this
     -- exact User action and venue while the player controls another Zoi.
     if entry.bag ~= FIND_VENUE and entry.who ~= controlledId() then
         if not entry.loggedWait then
@@ -859,7 +861,7 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
         History.record("native_action", {participant = who, action = bag, status = kind, target = target,
             queue_id = queueId, reason = reason and tostring(reason)}, attempt)
     end
-    if kind == "started" and not attempt.encounter and attempt.partner then
+    if kind == "started" and attempt.invitationOrigin ~= "player" and not attempt.encounter and attempt.partner then
         -- Native starts may arrive before the row becomes current. Use only
         -- the event's own play reason or the matching incoming queue row.
         local playReason = event.play_reason or event.PlayReason or reason
@@ -1081,30 +1083,16 @@ local function selectSofaSeats(attempt, rows)
     end
 end
 
-local function inGameplayGroup(person)
-    if not person then return false end
-    local ok, grouped = pcall(function()
-        return person:GetZoiGroupId().Value ~= inzoi.FB1ZoiGroupId().Value
-    end)
-    return ok and grouped
-end
-
 local pickerFailureNotices = {
     initiator_not_controlled = true,
     partner_ineligible = true,
     picker_busy = true,
-    picker_grouped = true,
     session_already_running = true,
     transport_timeout = true,
 }
 
-local function pickerFailureNotice(attempt, code)
-    if pickerFailureNotices[code] then return code end
-    -- SceneZOI can acknowledge the request before the simulation checks the group.
-    if code == "picker_unavailable" and inGameplayGroup(actor(attempt.initiator)) then
-        return "picker_grouped"
-    end
-    return "picker_unavailable"
+local function pickerFailureNotice(code)
+    return pickerFailureNotices[code] and code or "picker_unavailable"
 end
 
 local function waitForResume(attempt, resume)
@@ -1149,61 +1137,37 @@ local function openPicker(attempt)
         waitForResume(attempt, openPicker)
         return
     end
-    local owner = actor(attempt.initiator)
-    local first = Events.inspect(owner, false)
-    if eventBlocked(attempt, owner, nil, first) then return end
-    if not Eligibility.moodAllowsInvitation(owner) then
-        fail(attempt, "The initiator's mood does not allow an invitation", "mood_blocked")
-        return
-    end
-    local groupedDate = first.date and first.group
-    if first.group and not groupedDate then
-        fail(attempt, "The initiator is in a gameplay group", "picker_grouped")
-        return
-    end
-    local candidates = Json.array({})
-    local blocked, reason
-    local actors = manager()
+    local actors, owner = manager(), actor(attempt.initiator)
+    local candidates = Json.array({attempt.initiator})
+    local disabled, selectable = {}, 0
+    -- SceneZOI locks the first slot. Evaluate invitation and event rules on confirmation.
     for _, current in pairs(actors:GetAllEntities(inzoi.EB2EntityType.Character)) do
         local nativeId = current:GetEntityId()
-        if id(nativeId) ~= attempt.initiator and current:IsSpawned() then
+        local who = id(nativeId)
+        if who ~= attempt.initiator and current:IsSpawned() then
             local candidate = actors:FindCharacter(nativeId)
-            if Eligibility.canSelect(owner, candidate) then
-                local other = Events.inspect(candidate, false)
-                -- Without an explicit selection, never guess from group membership.
-                if not groupedDate or Events.sharedDateKey(first, other) then
-                    local code, affected = Events.check(first, other, attempt.eventGroup)
-                    if not code then
-                        candidates[#candidates + 1] = id(nativeId)
-                    elseif not blocked then
-                        blocked, reason = affected, code
-                    end
+            if Eligibility.meetsRelationshipThreshold(owner, candidate) then
+                candidates[#candidates + 1] = who
+                if WitnessNative.isGhost(candidate) then
+                    disabled[who] = "Ghosts cannot be invited."
+                else
+                    selectable = selectable + 1
                 end
             end
         end
     end
-    if #candidates == 0 then
-        if blocked then
-            History.record("social_event_denied", blocked, attempt)
-            fail(attempt, "No free event partner", reason)
-            return
-        end
+    if selectable == 0 then
         fail(attempt, "No eligible partners are loaded", "no_eligible_partners")
-        return
-    end
-    -- A native date already identifies the pair. The game's picker would
-    -- require breaking the group, so only accept one unambiguous match.
-    if groupedDate then
-        if #candidates ~= 1 then fail(attempt, "Ambiguous date partner", "picker_unavailable"); return end
-        History.record("date_partner", {selected=candidates[1], group=first.group}, attempt)
-        selectPartner(attempt, candidates[1])
         return
     end
     attempt.phase, attempt.deadline = "picking", os.time() + PICKER_TIMEOUT_SECONDS
     attempt.pickerCount = (attempt.pickerCount or 0) + 1
     attempt.pickerControlChanged = nil
     attempt.pickerStep = attempt.pickerCount == 1 and "picker" or "picker-" .. attempt.pickerCount
-    request(attempt, attempt.pickerStep, "open_partner_picker", {candidate_ids = candidates})
+    request(attempt, attempt.pickerStep, "open_participant_picker", {
+        mode = "roster", self = "required", min = 2, max = 2, nearby = true,
+        candidate_ids = candidates, disabled = next(disabled) and disabled or nil,
+    })
 end
 
 local function recoverDisplacedZoi(attempt, who, walk, other, initiator, partner)
@@ -1349,6 +1313,12 @@ local function observeSession(attempt, snapshot)
             evidence = snapshot.name or snapshot.phase, revision = snapshot.revision, focused = snapshot.focused})
         local onPlaybackStarted = attempt.onPlaybackStarted
         attempt.onPlaybackStarted = nil
+        if attempt.invitationOrigin == "player" and rememberDate then
+            -- Account for a shared date only once playback is confirmed. A
+            -- missing or expired event cannot veto a player invitation.
+            local ok, key = pcall(Events.playingDateKey, entity(attempt.initiator), entity(attempt.partner))
+            if ok then attempt.dateKey = key end
+        end
         if attempt.dateKey and rememberDate then
             rememberDate(attempt.initiator, attempt.partner, attempt.dateKey)
             log(attempt, "date_playback", {date_key = attempt.dateKey})
@@ -1780,7 +1750,7 @@ local function onResponse(attempt, reply)
         return
     end
     if not reply.ok then
-        local notice = isPicker and pickerFailureNotice(attempt, reply.code) or reply.code
+        local notice = isPicker and pickerFailureNotice(reply.code) or reply.code
         fail(attempt, step .. ": " .. tostring(reply.code) .. " " .. tostring(reply.message or ""),
             notice, step .. ":" .. tostring(reply.code))
         return
@@ -1789,6 +1759,11 @@ local function onResponse(attempt, reply)
     if step == "features" then
         for _, key in ipairs(FEATURES) do
             if result.features[key] ~= 1 then fail(attempt, "Missing SceneZOI feature " .. key, "update_scenezoi"); return end
+        end
+        if not attempt.searchVenue then
+            for _, key in ipairs({"participant_picker", "participant_picker_proximity"}) do
+                if result.features[key] ~= 1 then fail(attempt, "Missing SceneZOI feature " .. key, "update_scenezoi"); return end
+            end
         end
         attempt.sessionSpeech = result.features.session_speech == 1
         attempt.preserveGroup = result.features.preserve_gameplay_group == 1
@@ -1813,8 +1788,8 @@ local function onResponse(attempt, reply)
     elseif step == "venue-" .. tostring(attempt.candidateIndex) then
         considerVenue(attempt, result)
     elseif isPicker then
-        if not result or not result.opened then
-            fail(attempt, "The native partner picker did not acknowledge opening", pickerFailureNotice(attempt, "picker_unavailable"))
+        if not result or not result.accepted then
+            fail(attempt, "The participant picker did not acknowledge opening", "picker_unavailable")
         end
     elseif step == "venue" then
         local selected
@@ -1874,20 +1849,24 @@ local function onResponse(attempt, reply)
 end
 
 local function onSessionEvent(attempt, event)
-    if event.name == "partner_picker_finished" and attempt.phase == "picking"
+    if event.name == "participant_picker_finished" and attempt.phase == "picking"
         and event.request_id == requestId(attempt, attempt.pickerStep) then
-        History.record("picker_result", {code = event.code, selected = event.partner_id, request = event.request_id}, attempt)
-        if event.code == "cancelled" then
+        local roster = event.participants
+        local chosen = roster and roster[2]
+        History.record("picker_result", {code = event.outcome, selected = chosen, request = event.request_id}, attempt)
+        if event.outcome == "cancelled" then
             log(attempt, "picker_cancelled")
             release(attempt)
-        elseif event.code == "selected" and type(event.partner_id) == "string"
-            and event.partner_id:match("^%d+$") and event.partner_id ~= attempt.initiator then
-            selectPartner(attempt, event.partner_id)
-        elseif event.code == "picker_unavailable"
+        elseif event.outcome == "confirmed" and type(chosen) == "string" and chosen:match("^%d+$")
+            and #roster == 2 and roster[1] == attempt.initiator and chosen ~= attempt.initiator then
+            selectPartner(attempt, chosen)
+        elseif event.outcome == "unavailable" and event.code == "no_candidates" then
+            fail(attempt, "No eligible partners are nearby", "no_eligible_partners")
+        elseif event.outcome == "unavailable"
             and (attempt.pickerControlChanged or controlledId() ~= attempt.initiator) then
             waitForControl(attempt, openPicker)
         else
-            fail(attempt, "Partner picker finished: " .. tostring(event.code), pickerFailureNotice(attempt, event.code))
+            fail(attempt, "Participant picker finished: " .. tostring(event.outcome), "picker_unavailable")
         end
         return
     end
@@ -2057,12 +2036,6 @@ function M.on_lua_message(self, component, kind, content)
             notify(who, "furniture_unavailable")
             return
         end
-        local info = Events.inspect(owner, false)
-        if info.block then
-            History.record("social_event_denied", info)
-            notify(who, Events.denial(info))
-            return
-        end
         if not queueFurniture(owner, furniture, nil, nonce) then notify(who, "queue_failed") end
         return
     end
@@ -2215,7 +2188,15 @@ local function tickAttempt(attempt)
         askWhenAvailable(attempt, initiator, partner, attempt.pendingInvitationResult)
         return
     end
-    if now >= attempt.deadline then fail(attempt, "Timed out", "timeout"); return end
+    if now >= attempt.deadline then
+        if attempt.phase == "picking" then
+            request(attempt, "cancel-picker", "cancel_participant_picker", {
+                picker_request_id = requestId(attempt, attempt.pickerStep),
+            })
+        end
+        fail(attempt, "Timed out", "timeout")
+        return
+    end
     if attempt.phase == "arrival_privacy" then
         local privacy = attempt.arrivalPrivacy
         if privacy.pending then

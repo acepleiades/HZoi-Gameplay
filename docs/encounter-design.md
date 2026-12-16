@@ -13,10 +13,13 @@ Animation packs supply the scenes for each pair and venue.
 ## Player interaction
 
 Click a supported bed, sofa, or clear spot on the ground and choose **Have Sex
-Here**. Select one partner in the game's picker and click **Invite**. If nobody
-qualifies, the picker stays closed. If the selected Zoi becomes ineligible
-while the picker is open, the invitation stops there. The game also requires
-the initiator to leave their group and close any other open picker first.
+Here**. Your Zoi stays selected in SceneZOI's picker. Select one partner
+and click **Choose**. The picker uses the same proximity rule as SceneZOI's
+debug picker. It includes nearby Zois, visitors at the current property and
+members of your current group. The same relationship score thresholds as
+**Have Sex** apply to everyone on the list. Qualifying ghosts appear
+dimmed. With no selectable partner, a notice appears and the picker stays
+closed. Confirming a choice checks the pair's current invitation rules.
 If a venue is occupied or an invitation cannot start, the keyboard returns to
 gameplay without another click.
 
@@ -99,12 +102,16 @@ that reservation. See the [invitation and arrival tests](../prototype/queen-bed/
 
 ### Social events during invitations
 
-Check [each participant's event and role](social-events.md) before offering
-a partner or approaching for the conversation. Check again before sending
-the pair to the venue and at the handoff. The NPC scan skips unavailable
-pairs before spending a chance roll. A free Zoi on a date can invite
-someone else if both are ungrouped or share a native group. Only the
-date couple counts toward the limit on repeat invitations for that date.
+Both player invitations work across events and native groups. HZoi
+Gameplay leaves **Scripted Actions** alone. An invitation waits its turn
+in the queue, even if you switch control to a different Zoi.
+
+The NPC scan checks [both Zois' events and roles](social-events.md)
+before rolling for an autonomous invitation. HZoi Gameplay rechecks
+before the conversation, venue walk, retries and playback. A free
+Zoi on a date can invite someone else if both Zois are ungrouped or share
+a group. Only the date couple counts toward the limit on repeat
+autonomous invitations for that date.
 
 When inZOI interrupts an invitation for a social event, HZoi Gameplay
 releases the invitation and stops its own pending walks. It leaves the

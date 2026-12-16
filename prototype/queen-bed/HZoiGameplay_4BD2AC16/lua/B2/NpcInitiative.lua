@@ -132,8 +132,8 @@ function M.new(beginNpc, canInvite, isReserved)
                     if firstAllowed or secondAllowed then
                         -- One snapshot per eligible Zoi in this scan. Blocked pairs
                         -- consume neither a chance roll nor the 15-minute retry.
-                        first.event = first.event or Events.inspect(first.person, true)
-                        second.event = second.event or Events.inspect(second.person, true)
+                        first.event = first.event or Events.inspect(first.person)
+                        second.event = second.event or Events.inspect(second.person)
                     end
                     if (firstAllowed or secondAllowed) and not Events.check(first.event, second.event) then
                         if playedDates[key] and playedDates[key] ~= Events.sharedDateKey(first.event, second.event) then

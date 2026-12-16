@@ -264,11 +264,11 @@ package.loaded.NpcInitiative = {
 }
 package.loaded.InvitationEligibility = {
     moodAllowsInvitation = function(who) return who ~= nil and initiatorMood end,
-    canSelect = function(first, second) return first ~= nil and second ~= nil and pairEligible end,
+    meetsRelationshipThreshold = function(first, second) return first ~= nil and second ~= nil and pairEligible end,
     canInvite = function(first, second) return first ~= nil and second ~= nil and pairEligible and initiatorMood end,
 }
 package.loaded.WitnessNative = {
-    isGhost = function() return false end,
+    isGhost = function(person) return person.testGhost == true end,
     say = function(...) speech[#speech + 1] = {...} end,
     relationshipScore = function(witness, target, stat)
         assert(witness == observer, "Read the score from the observer's side")
@@ -369,16 +369,18 @@ local function invite(partner, bed, bedStatus, rejection, cancelPicker, prefligh
         assert(#pending == 0 and notices[#notices] == "no_eligible_partners")
         return
     end
-    local picker = reply("open_partner_picker", {opened = true})
-    assert(#picker.args.candidate_ids == 1 and picker.args.candidate_ids[1] == tostring(partner))
-    clientCallbacks.event({name = "partner_picker_finished", request_id = "unrelated", code = "selected", partner_id = "999"})
+    local picker = reply("open_participant_picker", {accepted = true})
+    assert(picker.args.nearby == true and picker.args.mode == "roster" and picker.args.self == "required" and picker.args.min == 2 and picker.args.max == 2)
+    assert(#picker.args.candidate_ids == 2 and picker.args.candidate_ids[1] == tostring(controlled)
+        and picker.args.candidate_ids[2] == tostring(partner) and picker.args.disabled == nil)
+    clientCallbacks.event({name = "participant_picker_finished", request_id = "unrelated", outcome = "confirmed", participants = {tostring(controlled), "999"}})
     assert(#queued == before and #pending == 0)
     if cancelPicker then
-        clientCallbacks.event({name = "partner_picker_finished", request_id = picker.key, code = "cancelled"})
+        clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key, outcome = "cancelled"})
         return
     end
-    clientCallbacks.event({name = "partner_picker_finished", request_id = picker.key,
-        code = "selected", partner_id = tostring(partner)})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key,
+        outcome = "confirmed", participants = {tostring(controlled), tostring(partner)}})
     reply("get_definitions", {actions = {
         handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},
         vaginal_sex = {sexual_activity = "coital", content_rating = "EXPLICIT"},
@@ -1010,17 +1012,17 @@ tick()
 reply("get_version", {features = features(1)})
 assert(pending[1].op == "find_furniture", "Resume the saved furniture selection")
 reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
-local pausedPicker = request("open_partner_picker")
+local pausedPicker = request("open_participant_picker")
 simulationRunning = false
 clientCallbacks.response({request_id = pausedPicker.key, ok = false, code = "game_paused", message = "Game paused"})
 tick()
 assert(#pending == 0 and #queued == 0 and #notices == ordinaryNotices)
 simulationRunning = true
 tick()
-local resumedPicker = reply("open_partner_picker", {opened = true})
+local resumedPicker = reply("open_participant_picker", {accepted = true})
 assert(resumedPicker.key ~= pausedPicker.key, "Retry a raced picker request under a fresh ID")
-clientCallbacks.event({name = "partner_picker_finished", request_id = pausedPicker.key, code = "cancelled"})
-clientCallbacks.event({name = "partner_picker_finished", request_id = resumedPicker.key, code = "cancelled"})
+clientCallbacks.event({name = "participant_picker_finished", request_id = pausedPicker.key, outcome = "cancelled"})
+clientCallbacks.event({name = "participant_picker_finished", request_id = resumedPicker.key, outcome = "cancelled"})
 assert(logs[#logs]:find("picker_cancelled"))
 clock = pauseStart
 invite(partnerId, bedId, nil, nil, true)
@@ -1074,25 +1076,24 @@ do
     assert(#pending == 0 and #notices == noticesBefore, "Waiting for control does not consume the preflight deadline")
     controlled = ownerId
     tick()
-    local raced = request("open_partner_picker")
+    local raced = request("open_participant_picker")
     controlled = observerId
     clientCallbacks.response({request_id = raced.key, ok = false, code = "initiator_not_controlled"})
     tick()
     controlled = ownerId
     tick()
-    local opened = reply("open_partner_picker", {opened = true})
+    local opened = reply("open_participant_picker", {accepted = true})
     assert(opened.key ~= raced.key, "A raced picker retry uses a new request ID")
     controlled = observerId
     tick()
-    clientCallbacks.event({name = "partner_picker_finished", request_id = opened.key, code = "picker_unavailable"})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = opened.key, outcome = "unavailable"})
     controlled = ownerId
     tick()
-    local resumed = reply("open_partner_picker", {opened = true})
-    clientCallbacks.event({name = "partner_picker_finished", request_id = opened.key, code = "selected",
-        partner_id = tostring(partnerId)})
+    local resumed = reply("open_participant_picker", {accepted = true})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = opened.key, outcome = "confirmed", participants = {tostring(controlled), tostring(partnerId)}})
     assert(#pending == 0 and #queued == 0, "A replaced picker's late selection cannot choose a partner")
     controlled = observerId
-    clientCallbacks.event({name = "partner_picker_finished", request_id = resumed.key, code = "cancelled"})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = resumed.key, outcome = "cancelled"})
     assert(#pending == 0 and #queued == 0 and #notices == noticesBefore,
         "Canceling the current picker while another Zoi is controlled releases the original marker")
     owner:SetOrdinaryAction()
@@ -1107,8 +1108,8 @@ do
     controlled = ownerId
     tick()
     reply("get_version", {features = features(1)})
-    local groundPicker = reply("open_partner_picker", {opened = true})
-    clientCallbacks.event({name = "partner_picker_finished", request_id = groundPicker.key, code = "cancelled"})
+    local groundPicker = reply("open_participant_picker", {accepted = true})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = groundPicker.key, outcome = "cancelled"})
     assert(#pending == 0 and logs[#logs]:find("picker_cancelled"), "The deferred ground picker can be canceled normally")
 
     marker = owner:ClickVenue(bedId)
@@ -1130,109 +1131,103 @@ do
         reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
     end
 
-    -- The same partner may become unavailable before the picker opens or
-    -- while it is waiting for a choice. Neither case should queue an invite.
-    local before = #notices
-    local duty = {CurrentState = 3, EventDtId = "CompanyEvent_JobPromotion"}
-    local events = {[ownerId] = duty}
-    inzoi.EB1SiteEventState = {Playing = 3, Closing = 4}
-    manager.GetCurrentSiteEvent = function(_, member) return events[member.Value] end
-    assert(not selectFurniture(bedId, true) and #notices == before + 1 and notices[#notices] == "social_event_busy",
-        "A busy owner should not enqueue a furniture marker")
-    events[ownerId], events[partnerId] = nil, duty
-    preparePicker()
-    assert(#pending == 0 and #queued == 0 and #notices == before + 2 and notices[#notices] == "social_event_busy",
-        "Explain why the only eligible partner is unavailable before opening the picker")
-    events[partnerId] = nil
-    preparePicker()
-    local stale = reply("open_partner_picker", {opened = true})
-    events[partnerId] = duty
-    clientCallbacks.event({name = "partner_picker_finished", request_id = stale.key,
-        code = "selected", partner_id = tostring(partnerId)})
-    assert(#pending == 0 and #queued == 0 and #notices == before + 3 and notices[#notices] == "social_event_busy",
-        "Recheck event duties on the selected partner before preflight")
-    tick()
-    historyRow(stale.key, "social_event_denied", "participant=" .. partnerId)
-    -- A native date is already a group. Opening the usual Create Group
-    -- picker would break it, so only its actual partner can be selected.
-    local playing = true
-    inzoi.FB2ScriptContext = function(member) return member end
-    inzoi.FB1Condition = function() return {} end
-    inzoi.EB1ScriptReason, inzoi.EB1ConditionType = {Coop = 2}, {IsPlayingSocialEventScenario = 240}
-    inzoi.EB1BaseObject, inzoi.EB1CompareType = {Self = 1}, {Equal = 1}
-    inzoi.B2Script_SiteEvent = {Condition_IsPlayingSocialEventScenario = function() return playing end}
-    owner:GetComponent().IsHoldingHand = function() return false end
-    partner:GetComponent().IsHoldingHand = owner:GetComponent().IsHoldingHand
-    local date = {CurrentState = 3, EventDtId = "Date", SiteEventId = {CityId = "TestCity", Value = 71},
-        MemberRoleInfos = {[ownerId] = "DateCouple", [partnerId] = "DateCouple"}}
-    events[ownerId], events[partnerId] = date, date
-    gameplayGroups[ownerId], gameplayGroups[partnerId] = 42, 42
-    assert(not selectFurniture(bedId, true) and notices[#notices] == "social_event_scripted")
-    playing = false
-    selectFurniture(bedId)
-    reply("get_version", {features = features(1, "preserve_gameplay_group")})
-    assert(#pending == 0 and #queued == 0 and notices[#notices] == "update_scenezoi",
-        "A host without group support cannot start a grouped date")
+    local function pick()
+        local picker = reply("open_participant_picker", {accepted = true})
+        assert(picker.args.candidate_ids[2] == tostring(partnerId))
+        clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key,
+            outcome = "confirmed", participants = {tostring(ownerId), tostring(partnerId)}})
+        return picker
+    end
 
-    events[partnerId] = nil
+    local function cancel()
+        local picker = reply("open_participant_picker", {accepted = true})
+        clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key, outcome = "cancelled"})
+        return picker.args
+    end
+
+    -- Only partners who reach the score threshold belong in the roster.
+    local beforeEmpty = #notices
     preparePicker()
-    assert(#pending == 0 and #queued == 0 and notices[#notices] == "no_eligible_partners",
-        "Sharing a group alone does not identify the date partner")
-    gameplayGroups[ownerId], gameplayGroups[partnerId] = nil, nil
-    selectFurniture(bedId)
-    reply("get_version", {features = features(1, "require_ungrouped")})
-    assert(#pending == 0 and #queued == 0 and notices[#notices] == "update_scenezoi",
-        "An older host must never fall back to automatic group departure for an ungrouped date")
-    invite(partnerId, bedId)
-    assert(#queued == 1 and queued[1].target == partnerId, "An ungrouped date can pick another free Zoi")
-    conversation(true)
-    queued = {}
+    local distant = reply("open_participant_picker", {accepted = true})
+    assert(distant.args.nearby and distant.args.self == "required")
+    clientCallbacks.event({name = "participant_picker_finished", request_id = distant.key,
+        outcome = "unavailable", code = "no_candidates"})
+    assert(#pending == 0 and #queued == 0 and #notices == beforeEmpty + 1 and notices[#notices] == "no_eligible_partners",
+        "No nearby selectable partner gives the usual empty-list notice")
+    local previous = manager.GetAllEntities
+    partner.testGhost = true
+    local noticeCount = #notices
     preparePicker()
-    local picked = reply("open_partner_picker", {opened = true})
-    gameplayGroups[partnerId] = 47
-    clientCallbacks.event({name = "partner_picker_finished", request_id = picked.key,
-        code = "selected", partner_id = tostring(partnerId)})
-    assert(#pending == 0 and #queued == 0 and notices[#notices] == "social_event_group",
-        "A partner who joined a group while the picker was open must stay in that group")
-    gameplayGroups[ownerId], gameplayGroups[partnerId] = 42, 42
-    events[partnerId] = date
+    assert(#pending == 0 and #queued == 0 and #notices == noticeCount + 1 and notices[#notices] == "no_eligible_partners",
+        "A ghost alone cannot fill the second slot")
+    manager.GetAllEntities = function(self, kind)
+        if kind == inzoi.EB2EntityType.Character then return {owner, partner, observer} end
+        return previous(self, kind)
+    end
     preparePicker()
-    reply("get_definitions", {actions = {
-        handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},
-    }})
-    local check = reply("validate_start", {valid = true})
-    assert(check.args.expected_group_id == "42" and #queued == 1 and queued[1].bag == INVITE
-        and queued[1].target == partnerId and #pending == 0,
-        "A paused date must preflight the same group and invite its partner without the picker")
-    tick()
-    historyRow(check.key, "date_partner", "selected=" .. partnerId)
-    conversation(true)
-    assert(gameplayGroups[ownerId] == 42 and gameplayGroups[partnerId] == 42)
-    queued, gameplayGroups[partnerId] = {}, nil
-    manager.GetCurrentSiteEvent = nil
+    local mixed = cancel()
+    assert(#mixed.candidate_ids == 3 and mixed.disabled[tostring(partnerId)] and not mixed.disabled[tostring(observerId)],
+        "A qualifying ghost stays visible but disabled beside a selectable partner")
+    partner.testGhost, manager.GetAllEntities = nil, previous
+
+    -- Manual venue entry is independent of events, even when a new one
+    -- starts while choosing a partner. Neither Zoi must leave a group.
+    local duty = {CurrentState = 3, EventDtId = "CompanyEvent_JobPromotion"}
+    local date = {CurrentState = 3, EventDtId = "Date", SiteEventId = {CityId = "TestCity", Value = 71}}
+    local events, reads = {}, 0
+    inzoi.EB1SiteEventState = {Playing = 3, Closing = 4}
+    manager.GetCurrentSiteEvent = function(_, member)
+        reads = reads + 1
+        return events[member.Value]
+    end
+    for _, case in ipairs({{owner=duty}, {partner=duty}, {owner=date, partner=date}, {changed=true}}) do
+        local before = #notices
+        events[ownerId], events[partnerId] = case.owner, case.partner
+        gameplayGroups[ownerId], gameplayGroups[partnerId] = 42, 47
+        preparePicker()
+        if case.changed then
+            events[partnerId] = duty
+            gameplayGroups[partnerId] = 48
+        end
+        pick()
+        reply("get_definitions", {actions = {
+            handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},
+        }})
+        local check = reply("validate_start", {valid = true})
+        assert(not check.args.expected_group_id and #queued == 1 and queued[1].bag == INVITE
+            and queued[1].target == partnerId and #pending == 0 and #notices == before,
+            "A player can invite the selected partner regardless of either Zoi's event or group")
+        tick()
+        historyRow(check.key, "picker_result", "selected=" .. partnerId)
+        conversation(true)
+        assert(gameplayGroups[ownerId] == 42 and gameplayGroups[partnerId] == (case.changed and 48 or 47))
+        queued = {}
+    end
+    assert(reads == 0, "Manual preflight and a refusal have no reason to query event policy")
+    manager.GetCurrentSiteEvent, gameplayGroups[partnerId] = nil, nil
 
     gameplayGroups[ownerId] = 42
     preparePicker()
-    assert(#pending == 0 and #queued == 0 and notices[#notices] == "picker_grouped",
-        "Say why a grouped initiator cannot open the picker, before requesting it")
+    assert(cancel().self == "required" and #pending == 0 and #queued == 0,
+        "An ordinary gameplay group does not prevent browsing partners")
     assert(gameplayGroups[ownerId] == 42, "Opening an invitation must leave the gameplay group intact")
     gameplayGroups[ownerId] = nil
 
     for _, replyCase in ipairs({{"picker_busy", "picker_busy"}, {"invalid_request", "picker_unavailable"}}) do
         preparePicker()
-        local picker = request("open_partner_picker")
+        local picker = request("open_participant_picker")
         clientCallbacks.response({request_id = picker.key, ok = false, code = replyCase[1]})
         assert(#pending == 0 and #queued == 0 and notices[#notices] == replyCase[2],
-            "Distinguish an open native picker from an unexpected failure")
+            "Distinguish an open participant picker from an unexpected failure")
     end
 
-    for _, finishCase in ipairs({{false, "picker_unavailable"}, {42, "picker_grouped"}}) do
+    for _, finishCase in ipairs({{false, "picker_unavailable"}, {42, "picker_unavailable"}}) do
         preparePicker()
-        local picker = reply("open_partner_picker", {opened = true})
+        local picker = reply("open_participant_picker", {accepted = true})
         gameplayGroups[ownerId] = finishCase[1] or nil
-        clientCallbacks.event({name = "partner_picker_finished", request_id = picker.key, code = "picker_unavailable"})
+        clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key, outcome = "unavailable"})
         assert(#pending == 0 and #queued == 0 and notices[#notices] == finishCase[2],
-            "Recheck the initiator's group after a native failure to open")
+            "A picker failure does not ask the player to leave a group")
         gameplayGroups[ownerId] = nil
     end
 
@@ -1250,7 +1245,7 @@ do
     historyRow(offline.key, "failed", "last_step=features")
     assert(not historyFile:find("UntrustedDetail"), "Only save classified API errors")
 end
-for _, missing in ipairs({"autonomous_auto_speed_minimum", "shared_interaction_menu"}) do
+for _, missing in ipairs({"autonomous_auto_speed_minimum", "shared_interaction_menu", "preserve_groups_by_default", "participant_picker", "participant_picker_proximity"}) do
     local noticeCountBeforeOldHost = #notices
     selectFurniture(bedId)
     local outdated = reply("get_version", {features = features(1, missing), runtime_build = "test.previous"})
@@ -1265,7 +1260,7 @@ invite(partnerId, bedId, nil, nil, true)
 selectFurniture(bedId)
 reply("get_version", {features = features(1)})
 reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
-local lostPicker = reply("open_partner_picker", {opened = true})
+local lostPicker = reply("open_participant_picker", {accepted = true})
 clock = clock + 60
 tick()
 selectFurniture(bedId)
@@ -1273,8 +1268,9 @@ assert(#pending == 0 and notices[#notices] == "picker_busy", "A repeated request
 clock = clock + 241
 tick()
 assert(notices[#notices] == "timeout", "Recover a picker without a completion event")
-clientCallbacks.event({name = "partner_picker_finished", request_id = lostPicker.key,
-    code = "selected", partner_id = tostring(partnerId)})
+assert(request("cancel_participant_picker").args.picker_request_id == lostPicker.key)
+clientCallbacks.event({name = "participant_picker_finished", request_id = lostPicker.key,
+    outcome = "confirmed", participants = {tostring(controlled), tostring(partnerId)}})
 assert(#pending == 0, "Ignore a selection for an expired invitation")
 invite(partnerId, bedId, nil, nil, true)
 
@@ -1300,9 +1296,9 @@ local function sofaInvite(available)
     reply("get_version", {features = setmetatable({}, {__index = function() return 1 end})})
     local discovery = reply("find_furniture", {furniture = {sofaRow(false, false), sofaRow(true, false)}})
     assert(discovery.args.furniture_id == tostring(sofaId), "Inspect only the selected sofa before the picker")
-    local picker = reply("open_partner_picker", {opened = true})
-    clientCallbacks.event({name = "partner_picker_finished", request_id = picker.key,
-        code = "selected", partner_id = tostring(partnerId)})
+    local picker = reply("open_participant_picker", {accepted = true})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key,
+        outcome = "confirmed", participants = {tostring(controlled), tostring(partnerId)}})
     local search = reply("find_furniture", {furniture = {
         sofaRow(false, true, sofaId + 1), sofaRow(false, false), sofaRow(true, available),
     }})
@@ -1392,9 +1388,9 @@ end
 local function groundInvite()
     selectGround(controlled == ownerId)
     reply("get_version", {features = features()})
-    local picker = reply("open_partner_picker", {opened = true})
-    clientCallbacks.event({name = "partner_picker_finished", request_id = picker.key,
-        code = "selected", partner_id = tostring(controlled == ownerId and partnerId or ownerId)})
+    local picker = reply("open_participant_picker", {accepted = true})
+    clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key,
+        outcome = "confirmed", participants = {tostring(controlled), tostring(controlled == ownerId and partnerId or ownerId)}})
     reply("get_definitions", {actions = {
         handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},
         vaginal_sex = {sexual_activity = "coital", content_rating = "EXPLICIT"},
@@ -1791,25 +1787,29 @@ do
     reply("validate_start", {valid = true, scene_id = "hzoi.bed"})
     recoveryAction(partner, "MeetingAction", 33)
     confirmPrivacy()
-    expectOne(before)
-    historyRow(walkKey, social, "bag=MeetingAction")
+    local manual = reply("start_autonomous_scene", {accepted = true})
+    assert(#notices == before and manual.args.expected_group_id == nil,
+        "An event action after arrival cannot veto a manual start")
     assert(partner:GetComponent():GetCurrentInteractionBagId() == "MeetingAction")
+    clientCallbacks.event({name = "session_start_failed", request_id = manual.key, addon_id = "hzoi.gameplay",
+        code = "start_failed", message = "Test cleanup"})
     recoveryAction(partner)
 
-    -- A new action can also start while SceneZOI's arrival reply is in flight.
+    -- Starting another event action isn't proof our own action was canceled.
     before = #notices
     first, second, walkKey = prepareOverlap()
     finishWalk(owner, ownerId, first)
     finishWalk(partner, partnerId, second)
     tick()
-    inzoi.FB2SiteEventManager = {StaticGetCurrentSiteEvent = function() return {EventDtId = "Fallback"} end}
     callbacks["interaction.started"]({entity_id = entity(partnerId), interaction_bag_id = "MeetingAction",
         play_reason = "SocialEventAction"})
     reply("validate_start", {valid = true, scene_id = "hzoi.bed"})
-    expectOne(before)
-    historyRow(walkKey, social, "site_event_dt=Fallback")
-    assert(#privacyQueries == 0)
-    inzoi.FB2SiteEventManager = nil
+    assert(#notices == before and #privacyQueries == 1, "Manual invitations still require privacy")
+    confirmPrivacy()
+    local started = reply("start_autonomous_scene", {accepted = true})
+    assert(#notices == before and #privacyQueries == 0)
+    clientCallbacks.event({name = "session_start_failed", request_id = started.key, addon_id = "hzoi.gameplay",
+        code = "start_failed", message = "Test cleanup"})
 
     before = #notices
     prepareOverlap()
@@ -1935,10 +1935,10 @@ pairEligible = true
 selectFurniture(bedId)
 reply("get_version", {features = features(1)})
 reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
-local stalePicker = reply("open_partner_picker", {opened = true})
+local stalePicker = reply("open_participant_picker", {accepted = true})
 pairEligible = false
-clientCallbacks.event({name = "partner_picker_finished", request_id = stalePicker.key,
-    code = "selected", partner_id = tostring(partnerId)})
+clientCallbacks.event({name = "participant_picker_finished", request_id = stalePicker.key,
+    outcome = "confirmed", participants = {tostring(controlled), tostring(partnerId)}})
 assert(#pending == 0 and #queued == beforeCompatibility and notices[#notices] == "not_eligible",
     "A change in the chosen pair while the picker was open blocks the invitation")
 pairEligible = true

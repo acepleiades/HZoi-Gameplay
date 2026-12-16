@@ -27,7 +27,7 @@
   "configure": "{1:İlerleme hızını ayarlayın.} Cinsel yakınlaşmaların hızını değiştirmek için oyun içindeki SceneZOI panelinde {2:Sahne ayarları} bölümünü açın ve görev ilerleme hızlarını ayarlayın.",
   "start": "Yakınlaşma başlatma",
   "startHere": "Desteklenen bir yatağa, kanepeye veya yerdeki boş bir noktaya tıklayıp {1:Burada seks yap} seçeneğini seçin.",
-  "choosePartner": "Bir partner seçip {1:Davet et} düğmesine tıklayın. Davet kabul edilirse iki Zoi de seçilen yere yürür ve başlamadan önce yalnız kalabilecekleri bir ortam olup olmadığını kontrol eder.",
+  "choosePartner": "Bir partner seçip {1:Seç} düğmesine tıklayın. Davet kabul edilirse iki Zoi de seçilen yere yürür ve başlamadan önce yalnız kalabilecekleri bir ortam olup olmadığını kontrol eder.",
   "startRomance": "Çiftin uygun yeri kendi bulması için başka bir Zoi’ye tıklayın ve {2:Romantizm} menüsünden {1:Seks yap} seçeneğini seçin.",
   "exampleAlt": "Minimalist çift kişilik yatağın etkileşim menüsünde Burada seks yap seçeneği vurgulanmış",
   "exampleCaption": "Minimalist çift kişilik yatakta Burada seks yap seçeneği.",

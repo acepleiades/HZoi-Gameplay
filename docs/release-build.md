@@ -2,7 +2,7 @@
 
 To test a source change in game, build a ZIP in an isolated Windows ModKit
 project. Use the same SceneZOI checkout for the SDK and the framework build.
-For integration checks, use the latest SceneZOI release.
+For integration checks, use a SceneZOI build with `preserve_groups_by_default`.
 [`VenueInvite.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua)
 checks the full `FEATURES` list against `get_version` for every invitation.
 Autonomous invitations also require `background_sessions`. Test shared
@@ -64,7 +64,7 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.3.0 release these versions are SceneZOI 1.12.0 and
+player pack. For the 1.4.0 release these versions are SceneZOI 1.13.0 and
 HZoi 1.7.0. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
@@ -74,13 +74,15 @@ ordinary interactions for these checks.
    A compatible pair should see
    **Have Sex Here** with a burning heart on beds, sofas and walkable ground. Confirm the
    action has no gold **MOD** badge and other mod actions keep their badges.
-   Confirm each opens the native one-partner picker when someone qualifies
-   and blocks an ineligible selection on **Invite**.
+   Confirm each opens SceneZOI's picker with the controlled Zoi locked in
+   and one partner slot. Check score boundaries, dimmed ghosts and a notice
+   if nobody is selectable. Repeat in a group and confirm that opening and
+   cancelling leave the membership intact.
    Compare it with **Have Sex** under Romance. Check the score thresholds,
    native compatibility, remote-city status, and initiator mood restrictions.
    Verify that both Zois need the `Adult` body age and the pair must pass
    `IsLovable`. Change a partner's eligibility with the picker open and
-   verify **Invite** rechecks it.
+   verify **Choose** rechecks it.
    Repeat with the clock paused, first with an empty queue and then with
    ordinary tasks before and after the invitation. Hover over the waiting
    burning-heart speech bubble and check for **Invite to Have Sex**. Verify
@@ -110,7 +112,9 @@ ordinary interactions for these checks.
    Switch control before arrival, then check focus or notice suppression.
    Restart inZOI and verify that earlier entries survive the next invitation.
    Run the [social event checks](social-events.md#regression-checks) with
-   a date, a guest and a Zoi on duty. Check the original event after Exit.
+   a date, a guest and a Zoi on duty. Compare both player entry points
+   with autonomous invitations. Check both groups' IDs, leaders and members
+   before selection, during playback and after Exit.
 3. With autonomy enabled, run the [NPC venue checks](../prototype/queen-bed/npc-venues.md#test-the-venue-search).
    Verify a native bed assignment, the fallback without an assignment, both
    search passes, and independent claims. Test the controlled Zoi as both

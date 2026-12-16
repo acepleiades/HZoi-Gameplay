@@ -38,8 +38,8 @@ local function join(i, dt, role, playlist)
     data[i]=e
     return e
 end
-local function result(npc)
-    return M.check(M.inspect(people[1], npc), M.inspect(people[2], npc))
+local function result()
+    return M.check(M.inspect(people[1]), M.inspect(people[2]))
 end
 local busy, group, script = "social_event_busy", "social_event_group", "social_event_scripted"
 join(3,"CompanyEvent_JobInterview")
@@ -52,7 +52,7 @@ for _,dt in ipairs({"CompanyEvent_JobInterview","CompanyEvent_JobPromotion","Soc
     "SchoolEvent_StudentInterview_Assault",
     "FireEvent","NewUnreviewedEvent"}) do
     local e=join(2,dt)
-    assert(result()==busy and result(true)==busy,dt)
+    assert(result()==busy,dt)
     e.CurrentState=4; assert(result()==busy)
     for _,s in ipairs({1,2,5}) do e.CurrentState=s; assert(not result()) end
 end
@@ -63,7 +63,7 @@ for _,dt in ipairs({"SocialEvent_Graduation","SocialEvent_School_Prom","HighScho
     "GroupContext_Visit_HighTeen_ExLover"}) do
     local e = join(2, dt, nil, true)
     people[2].InteractionQueue = {{InteractionBagId="Dance", PlayReason=33}}
-    assert(not result() and not result(true), dt)
+    assert(not result(), dt)
     e.CurrentState = 4
     assert(not result(), dt .. " closing")
     for _, bag in ipairs({"Bag_AutoFind_Chair_Sit_TakeExam_OnSeat", "Go_School_HighCounselling_Dowon"}) do
@@ -78,29 +78,34 @@ end
 for _,k in ipairs({"Date","GroupContext_NightDate","RandomEvent_RomanceMeeting","RandomEvent_RomanceMeeting_Cahaya",
     "SocialEvent_Cahaya_NightMarketDate"}) do
     local a,b=join(1,k,"DateCouple"),join(2,k,"DateCouple")
-    assert(not result() and not result(true))
+    assert(not result())
     local notice = k == "Date" and script or busy
-    a.playlist=true;assert(result()==notice and result(true)==notice)
+    a.playlist=true;assert(result()==notice)
+    local function playback() return M.playingDateKey(people[1]:GetEntityId(), people[2]:GetEntityId()) end
+    people[1].group,people[2].group=42,47
+    assert(playback()=="City:"..k..":51", "A manual start still counts for the date even with separate groups")
+    people[1].group,people[2].group=-1,-1
+    b.CurrentState=4;assert(not playback());b.CurrentState=3
     a.playlist=false;people[1].hold=true;assert(result()==busy);people[1].hold=false
     assert(shared() == "City:" .. k .. ":51")
-    b.SiteEventId.CityId="Other";assert(not result() and not shared())
-    b.SiteEventId.CityId="City";b.SiteEventId.Value=2;assert(not result(true) and not shared())
-    b.SiteEventId=nil;assert(not result() and not shared())
+    b.SiteEventId.CityId="Other";assert(not result() and not shared() and not playback())
+    b.SiteEventId.CityId="City";b.SiteEventId.Value=2;assert(not result() and not shared())
+    b.SiteEventId=nil;assert(not result() and not shared() and not playback())
     data[2]=nil
-    assert(not result() and not result(true) and not shared() and select(3,result())=="none")
+    assert(not result() and not shared() and select(3,result())=="none")
     data[1]=nil
     join(2,k,"DateCouple")
-    assert(not result() and not result(true) and not shared(), "A date is not exclusive in either direction")
+    assert(not result() and not shared(), "A date is not exclusive in either direction")
 end
 -- The invited Zoi may belong to a group without having any calendar event.
 data[1],data[2]=nil,nil
 join(1,"Date","DateCouple")
-people[2].group=60; assert(result()==group and result(true)==group)
+people[2].group=60; assert(result()==group)
 people[2].group=nil; assert(result()==group, "Unreadable membership must never imply ungrouped")
 people[1].group,people[2].group=60,-1;assert(result()==group)
 people[2].group=61; assert(result()==group)
 people[2].group=60
-assert(not result() and select(3,result())=="60" and not shared(), "A direct invite can preserve a shared group")
+assert(not result() and select(3,result())=="60" and not shared(), "An autonomous invitation can preserve a shared group")
 join(2,"Date","DateCouple")
 assert(not result() and shared())
 assert(M.check(M.inspect(people[1]), M.inspect(people[2]), "none")==group)
@@ -117,7 +122,7 @@ for _,case in ipairs({
     {"Business_Event_Retirement","Retirement_Guest","Retirement_Main",true}
 }) do
     join(2,case[1],case[2])
-    assert(not result() and (result(true)==busy)==(case[4]==true),case[1])
+    assert((result()==busy)==(case[4]==true),case[1])
     join(2,case[1],case[3]);assert(result()==busy)
     join(2,case[1],nil);assert(result()==busy,"Missing role cannot release staff")
 end

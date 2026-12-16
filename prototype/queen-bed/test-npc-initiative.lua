@@ -290,6 +290,26 @@ do
     assert(#calls == 3, "After the date only ordinary cooldowns apply")
 end
 
+-- A player can issue a manual invitation during a ceremony. A controlled
+-- Zoi choosing for themselves still follows the autonomous event policy.
+do
+    start = scheduler()
+    calls, allowed = {}, {}
+    people[1].localAutonomy = true
+    people[2].x, people[2].group = 200, nil
+    allow(1, 2)
+    local wedding = {CurrentState = 3, EventDtId = "Wedding", MemberRoleInfos = {[1]="WeddingGuest"}}
+    managers.FB2SiteEventManager = {GetCurrentSiteEvent = function(_, member)
+        if member.Value == 1 then return wedding end
+    end}
+    scan(5, 0)
+    assert(#calls == 0, "Never select the controlled Zoi autonomously during a wedding")
+    wedding = nil
+    scan(5, 0, {12, 1})
+    assert(#calls == 1 and calls[1][1] == "1", "A blocked scan spends neither a roll nor a retry")
+    managers.FB2SiteEventManager = nil
+end
+
 math.random, os.time = realRandom, realTime
 
 print("NPC initiative passed: eligibility, cadence, directed fairness, sender-only playback cooldown, pair retry and world rewind.")

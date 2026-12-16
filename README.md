@@ -10,7 +10,7 @@ invitations, moodlets and relationship changes.
 ### Install
 
 **[Download HZoi Gameplay and follow the install guide](https://acepleiades.github.io/HZoi-Gameplay/).**
-Install the Windows ZIP alongside the latest SceneZOI release and a compatible
+Install the Windows ZIP alongside SceneZOI **1.13.0 or later** and a compatible
 content pack. HZoi supplies standing, bed and sofa scenes. Close inZOI, extract
 each ZIP to `Documents/inZOI/Mods`, and enable the mods in the game.
 [HZoi Gameplay releases](https://github.com/acepleiades/HZoi-Gameplay/releases/latest) ·
@@ -19,6 +19,11 @@ each ZIP to `Documents/inZOI/Mods`, and enable the mods in the game.
 
 Choose **Have Sex** under **Romance** to let the pair find a place, or click
 supported furniture or clear ground and choose **Have Sex Here**.
+SceneZOI keeps your Zoi selected and lets you choose one nearby partner.
+Visitors at your current property and members of your group can appear
+even at a distance. The list uses the same relationship scores as
+**Have Sex**. Ghosts appear dimmed.
+If nobody is selectable, a notice appears instead of an empty picker.
 Both options check the pair's eligibility and require a route that lets
 both Zois complete their Excitement goals. A solo animation alone won't work.
 [Who can invite whom](docs/encounter-design.md#who-can-invite-whom) ·
@@ -30,17 +35,15 @@ participants in an intimate action. Ghosts don't count in either check.
 [Privacy rules](docs/encounter-design.md#arrival-privacy-check) ·
 [Witness reactions](docs/encounter-design.md#witnesses-and-cheating)
 
-**On a date?** Pause **Scripted Actions** in the event panel and wait for
-both Zois to finish what they're doing. You can invite someone else through
-**Romance** if both Zois are free and either ungrouped or in the same group.
-If inZOI grouped you with your date, **Have Sex Here** invites your date
-directly. You can resume the date afterward.
+**On a date or at a party?** You can invite any eligible Zoi through
+**Romance** or **Have Sex Here**, even someone in a different group.
+Each Zoi keeps their group. You can leave **Scripted Actions** on.
+If inZOI calls a Zoi away and cancels the invitation, it doesn't count
+as a refusal.
 
-**At a party?** Guests can slip away when free. Staff, Zois on a job and
-the couple getting married have duties to finish first. Guests at a
-wedding or retirement party need a player invitation. If an event calls
-someone away during the approach, the invitation ends without a refusal.
-[Which events allow invitations?](docs/social-events.md)
+**When Zois take the initiative**, event duties still matter. A free guest
+at a pool party might invite someone. The DJ stays on duty.
+[When Zois can invite each other during events](docs/social-events.md)
 
 ### Optional add-ons
 

@@ -27,7 +27,10 @@ explain the gameplay checks before this handoff.
 Set up the [SceneZOI SDK](https://github.com/acepleiades/SceneZOI/blob/main/docs/addon-authoring.md#wire-the-sdk)
 and negotiate `get_version` first. Use a matching SceneZOI build with the
 [autonomous plan features](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md#autonomous-scenes).
-Call `get_definitions` to read its registered actions and tasks.
+Check for `features.preserve_groups_by_default == 1` so the two Zois can
+stay in their own groups. See [when an autonomous invitation requires a
+shared group](social-events.md#how-the-checks-work).
+Call `get_definitions` to read the registered actions and tasks.
 
 The [request builder](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterArguments.lua)
 is HZoi Gameplay code, separate from the SDK. Copy or adapt that module into

@@ -68,30 +68,36 @@ inzoi = {
 
 local eligibility = require("InvitationEligibility")
 local canInvite = eligibility.canInvite
+local function visible()
+    return eligibility.meetsRelationshipThreshold(first, second)
+end
+assert(visible(), "At Romance 30 the partner appears")
 assert(canInvite(first, second), "An ordinary pair at Romance 30 can initiate")
 model.moodBlocked = true
 assert(eligibility.canSelect(first, second) and not canInvite(first, second),
     "Only the initiator's native mood blocks a compatible invitation")
 model.moodBlocked = false
-model.romance = 29
-assert(not canInvite(first, second))
+model.romance = 29.99
+assert(not visible() and not canInvite(first, second))
 for _, named in ipairs({"Youth_Lover", "engagement"}) do
     model.named, model.romance = {{Id = named}}, -30
-    assert(canInvite(first, second), "A named partner can ask even when refusal is likely")
+    assert(visible() and canInvite(first, second), "A named partner can ask even when refusal is likely")
     model.romance = -31
-    assert(not canInvite(first, second))
+    assert(not visible() and not canInvite(first, second))
 end
 model.isFamily, model.spouse = true, false
-assert(not canInvite(first, second), "Only spouses qualify through the family branch")
+assert(not visible() and not canInvite(first, second), "Only spouses qualify through the family branch")
 model.spouse, model.family = true, -30
-assert(canInvite(first, second))
+assert(visible() and canInvite(first, second))
 model.family = -31
-assert(not canInvite(first, second))
+assert(not visible() and not canInvite(first, second))
 model.family, model.remote = 30, "Target"
+assert(visible(), "A remote-city check must not filter picker candidates")
 assert(not canInvite(first, second))
 model.remote = "Self"
 assert(not canInvite(first, second))
 model.remote, model.incompatible = nil, true
+assert(visible(), "Native compatibility is evaluated at invitation time")
 assert(not canInvite(first, second))
 model.incompatible = false
 assert(canInvite(first, second), "Adult bodies and native IsLovable qualify without growth stages")

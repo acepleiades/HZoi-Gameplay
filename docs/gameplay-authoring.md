@@ -25,12 +25,26 @@ the [OStim/SceneZOI Community Discord](https://discord.gg/RECvhVaRcU).
 
 ## Add the interaction and get an answer
 
-Our furniture and ground options normally open the SceneZOI partner picker.
-The picker requires an ungrouped initiator. For a grouped date we can
-[identify the date partner directly](social-events.md) instead. The Romance
-menu already has a target, so it goes straight to checking the pair.
-Autonomous invitations use the same venue search and invitation. The three ways
-in meet in one place, [`VenueInvite.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua).
+For furniture and ground invitations, check for `participant_picker` and
+`participant_picker_proximity` and use SceneZOI's [participant picker](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md#choosing-participants).
+Send `open_participant_picker` in roster mode with `self = "required"` and
+`min = 2, max = 2, nearby = true`. SceneZOI applies the Basic group radius
+and its visitor and group exceptions. Include the initiator first, then loaded Zois who pass
+`meetsRelationshipThreshold`. Mark ghosts in `disabled` and show the
+no-partners notice if nobody is selectable, including when SceneZOI
+returns `no_candidates` after applying proximity. A confirmed
+`participant_picker_finished` supplies the chosen partner in `participants[2]`.
+Recheck the pair's eligibility. The Romance menu already has a target,
+so it goes straight to that check. Only autonomous invitations apply the
+[social event rules](social-events.md). All three paths meet in
+[`VenueInvite.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua).
+
+Require `get_version` to report `features.preserve_groups_by_default == 1`.
+Omit `expected_group_id` for a player invitation so each participant can
+stay in a different group. Both player and autonomous invitations use
+`start_autonomous_scene` to run the animation plan. The invitation's
+origin determines whether to check event duties.
+
 SceneZOI supplies the furniture profiles and shared menu, so an add-on can
 support mod-added furniture without maintaining a second list of sofa IDs.
 [Shared controls and picker](https://github.com/acepleiades/SceneZOI/blob/main/docs/addon-controls.md)

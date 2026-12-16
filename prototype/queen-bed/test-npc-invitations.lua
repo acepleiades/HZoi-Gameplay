@@ -675,9 +675,7 @@ assert(not wire["encounter." .. nonce .. ".cancel-start"], "An already-playing s
 actors[11]:autonomyAllowed(true)
 invite.shutdown()
 
--- The native event may reserve a participant even between assigned actions.
--- The first check is before issuing any SDK request. The last check before
--- leaving is after the invitation conversation has completed.
+-- The same two Zois can be invited manually even when the NPC scan must skip them.
 do
     invite.on_begin()
     controlled, wire, queued, notices = 11, {}, {}, {}
@@ -687,20 +685,12 @@ do
     sites.GetCurrentSiteEvent = function(_, member)
         if member.Value == occupied then return duty end
     end
-
-    local marker = startRomance(11, 12)
-    assert(not next(wire) and #queued == 0 and #notices == 1
-        and notices[1].owner == 11 and notices[1].code == "social_event_busy",
-        "Check the invited Zoi before searching for a venue or queuing the conversation")
-    assert(markerEffects[#markerEffects].kind == "finished"
-        and markerEffects[#markerEffects].id == marker.InteractionQueueId,
-        "A denied invitation must retire the native Romance marker")
-    assert(not invite.beginNpc(11, 12) and #notices == 1 and not next(wire),
-        "An autonomous start must check again after the scan without notifying the player")
+    assert(not invite.beginNpc(11, 12) and #notices == 0 and not next(wire),
+        "An autonomous start must recheck the partner after the scan before any venue work")
 
     occupied = 31
-    startRomance(11, 12)
-    local key = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+    local accepted, key = invite.beginNpc(11, 12)
+    assert(accepted)
     preflight(key, 11, 12)
     reply(key, "venue-1", "validate_start", valid(11, 12))
     assert(#queued == 1 and queued[1].bag == "HZoiGameplay_Invite",
@@ -708,10 +698,59 @@ do
     occupied = 11
     nativeConversation(11, 12)
     tick()
-    assert(#queued == 1 and not next(wire) and #notices == 2 and notices[2].code == "social_event_busy",
-        "An event starting during the conversation must prevent both venue walks")
+    assert(#queued == 1 and not next(wire) and #notices == 0,
+        "A new duty during an autonomous conversation must silently prevent both venue walks")
     assert(historyRow(key, "accepted") and historyRow(key, "social_event_denied", "participant=11")
         and not historyRow(key, "refused"), "An accepted invitation interrupted by a new duty is not a refusal")
+
+    -- Direct invites need the same host guarantee as the custom picker.
+    startRomance(11, 12)
+    local outdated = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+    reply(outdated, "features", "get_version", {
+        features = setmetatable({preserve_groups_by_default = 0}, {__index = knownFeatures})})
+    assert(not next(wire) and #notices == 1 and notices[1].code == "update_scenezoi",
+        "Do not start a manual encounter on a host that may eject group members")
+    notices = {}
+
+    local function manualInvite()
+        queued, notices = {}, {}
+        local marker = startRomance(11, 12)
+        local id = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+        preflight(id, 11, 12)
+        local args = reply(id, "venue-1", "validate_start", valid(11, 12))
+        assert(args.expected_group_id == nil and #queued == 1 and queued[1].target == 12
+            and queued[1].reason == inzoi.EB1InteractionPlayReason.User)
+        assert(markerEffects[#markerEffects].kind == "finished"
+            and markerEffects[#markerEffects].id == marker.InteractionQueueId,
+            "A manual invitation must retire its Romance marker when the conversation is queued")
+        return id
+    end
+    local function manualPlayback(id, session)
+        nativeConversation(11, 12)
+        tick()
+        assert(walkFor(11) and walkFor(12) and #notices == 0)
+        arrived(11, WALK, inzoi.EB1InteractionPlayReason.User)
+        arrived(12, WALK, inzoi.EB1InteractionPlayReason.User)
+        tick()
+        assert(reply(id, "arrival", "validate_start", valid(11, 12)).expected_group_id == nil)
+        confirmPrivacy(id)
+        local args = reply(id, "start", "start_autonomous_scene", {accepted=true})
+        assert(args.expected_group_id == nil and args.context["hzoi.gameplay"].invitation_origin == "player",
+            "A manual invitation stays manual even after changing control")
+        observers.event(snapshot(id, session, 11, 12, "playing", "session_started"))
+        tick()
+        assert(historyRow(id, "session_started") and not historyRow(id, "social_event_denied"))
+        invite.shutdown()
+    end
+
+    occupied = 12
+    local direct = manualInvite()
+    occupied = 11
+    controlled = 1
+    manualPlayback(direct, "during-interview")
+    assert(#datePlaybacks == 0, "An unrelated event cannot spend a shared date opportunity")
+    controlled, notices = 11, {}
+    invite.on_begin()
     local date = {CurrentState = 3, EventDtId = "Date", SiteEventId = {CityId="Dowon", Value=5}}
     sites.GetCurrentSiteEvent = function(_, member)
         if member.Value == 11 then return date end
@@ -720,62 +759,39 @@ do
     inzoi.EB1BaseObject, inzoi.EB1CompareType = {}, {}
     inzoi.FB2ScriptContext, inzoi.FB1Condition = function() return {} end, function() return {} end
     inzoi.B2Script_SiteEvent = {Condition_IsPlayingSocialEventScenario=function() return false end}
-    local function inviteOther(expected)
-        queued, notices = {}, {}
-        startRomance(11, 12)
-        local id = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
-        preflight(id, 11, 12)
-        local args = reply(id, "venue-1", "validate_start", valid(11, 12))
-        assert(args.expected_group_id == expected and #queued == 1 and queued[1].target == 12)
-        return id
-    end
+    actors[11]:move(point(300))
+    actors[12]:move(point(300))
+    actors[11].group, actors[12].group = 57, 71
+    assert(not invite.beginNpc(11, 12) and not next(wire), "An automatic date invitation respects separate groups")
     actors[12].group = 57
-    queued, notices = {}, {}
-    startRomance(11, 12)
-    assert(not next(wire) and #queued == 0 and notices[1].code == "social_event_group")
-    actors[11].group = 57
-    inviteOther("57")
-    nativeConversation(11, 12, true)
-    tick()
-    assert(actors[12].group == 57 and actors[11].group == 57 and not next(wire))
-    actors[11].group, actors[12].group = nil, nil
-    local changed = inviteOther("none")
+    queued = {}
+    local ok, auto = invite.beginNpc(11, 12)
+    assert(ok)
+    preflight(auto, 11, 12)
+    assert(reply(auto, "venue-1", "validate_start", valid(11, 12)).expected_group_id == "57")
     nativeConversation(11, 12)
     actors[12].group = 71
     tick()
-    assert(#queued == 1 and not next(wire) and notices[1].code == "social_event_group"
-        and actors[12].group == 71, "Group change after acceptance must prevent both walks")
-    assert(historyRow(changed, "social_event_denied", "participant=12") and not historyRow(changed, "refused"))
-    actors[12].group = nil
-    local function playUngrouped(session)
-        local key = inviteOther("none")
-        nativeConversation(11, 12)
-        tick()
-        assert(walkFor(11) and walkFor(12) and #notices == 0)
-        arrived(11, WALK, inzoi.EB1InteractionPlayReason.User)
-        arrived(12, WALK, inzoi.EB1InteractionPlayReason.User)
-        tick()
-        assert(reply(key, "arrival", "validate_start", valid(11, 12)).expected_group_id == "none")
-        confirmPrivacy(key)
-        assert(reply(key, "start", "start_autonomous_scene", {accepted=true}).expected_group_id == "none")
-        observers.event(snapshot(key, session, 11, 12, "playing", "session_started"))
-        tick()
-        return key
-    end
-    local free = playUngrouped("free-date")
-    assert(historyRow(free, "session_started") and #datePlaybacks == 0 and not historyRow(free, "date_playback"),
-        "An outside invitation never counts as the date couple's encounter")
-    invite.shutdown()
+    assert(#queued == 1 and not next(wire) and #notices == 0 and historyRow(auto, "social_event_denied"),
+        "An autonomous invitation rechecks the date group before walking")
 
-    -- The same ungrouped launch still counts when the two Zois share a date.
+    local outside = manualInvite()
+    actors[12].group = 72
+    manualPlayback(outside, "outside-date")
+    assert(actors[11].group == 57 and actors[12].group == 72 and #datePlaybacks == 0
+        and not historyRow(outside, "date_playback"), "An outside invitation keeps both groups and the date opportunity")
+
+    -- Even if a date has scripted actions, the player's choice still counts toward automatic pacing.
     invite.on_begin()
     sites.GetCurrentSiteEvent = function() return date end
+    inzoi.B2Script_SiteEvent.Condition_IsPlayingSocialEventScenario = function() return true end
+    actors[11].group, actors[12].group = nil, nil
     actors[11]:move(point(300))
     actors[12]:move(point(300))
-    local together = playUngrouped("shared-date")
+    local together = manualInvite()
+    manualPlayback(together, "shared-date")
     assert(#datePlaybacks == 1 and datePlaybacks[1][3] == "Dowon:Date:5" and historyRow(together, "date_playback"))
     sites.GetCurrentSiteEvent = nil
-    invite.shutdown()
 end
 
 local registryFeatures = setmetatable({session_registry = 1}, {__index = knownFeatures})

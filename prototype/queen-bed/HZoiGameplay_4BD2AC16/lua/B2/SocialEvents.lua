@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: GPL-3.0-only
--- Per-member policy. A party on a lot says nothing about its other residents.
+-- Per-member policy for autonomous invitations. A party on a lot says nothing about its other residents.
 -- See docs/social-events.md for the native templates and their obligations.
 local M = {}
 local leisure, date, optional = {}, {date = true}, {noPlaylist = true}
 -- Hidden story events have no panel where a player can pause the sequence.
 local calendarPanel = {Date=true, Party=true, BirthdayParty=true, BirthdayParty_2=true,
-    SocialEvent_GenderReveal=true, Wedding=true}
+    SocialEvent_GenderReveal=true}
 local rules = {
     Date = date, GroupContext_NightDate = date,
     SocialEvent_Cahaya_NightMarketDate = date,
@@ -29,10 +29,7 @@ local rules = {
         roles = {SocialEvent_Cahaya_PrivateSpa_Applicant=true, SocialEvent_Cahaya_PrivateSpa_Guest=true}},
     -- A separate invitation to the after-party isn't the award ceremony.
     SocialEvent_Awards_After_02 = {roles = {Velvet_Party_Host=true, Velvet_Party_Guest=true, Velvet_Party_Attendee=true}},
-    -- Only an off-duty guest can step away. The actual ceremony and staff
-    -- remain protected. Neither sequence has a distinct reception phase.
-    Wedding = {manual = true, roles = {WeddingGuest=true}},
-    Business_Event_Retirement = {manual = true, roles = {Retirement_Guest=true}},
+    -- Wedding and retirement ceremonies reserve everyone for autonomy.
 }
 local schoolDuties = {
     HighSchool_Test01 = true,
@@ -136,7 +133,7 @@ local function groupId(person)
     return tostring(id)
 end
 
-local function inspectEvent(person, member, event, info, npc)
+local function inspectEvent(person, member, event, info)
     local dt, state = tostring(event.EventDtId), event.CurrentState
     info.site_event_dt, info.site_event_state, info.site_event_type = dt, state, event.EventType
     local id = event.SiteEventId
@@ -154,7 +151,6 @@ local function inspectEvent(person, member, event, info, npc)
     if role then info.role = tostring(role) end
     if schoolDuties[dt] or not rule then info.block = "reserved_event"; return end
     if rule.roles and not rule.roles[info.role] then info.block = "event_duty"; return end
-    if npc and rule.manual then info.block = "manual_only"; return end
     info.date = rule.date
     -- Dates also protect an initially ungrouped pair. Another participant
     -- can belong to a native group without having an event of their own.
@@ -171,14 +167,14 @@ local function inspectEvent(person, member, event, info, npc)
 end
 
 -- Plain snapshots only. Never retain native event objects across a tick.
-function M.inspect(person, npc)
+function M.inspect(person)
     local member = person:GetEntityId()
     local info = {participant = tostring(member.Value)}
     local readable, group = pcall(groupId, person)
     if readable then info.group = group else info.group_unavailable = true end
     local ok, event = pcall(M.current, member)
     if ok and event then
-        local read = pcall(inspectEvent, person, member, event, info, npc)
+        local read = pcall(inspectEvent, person, member, event, info)
         if not read then info.block = "event_data_unavailable" end
     elseif not ok then
         info.site_event_lookup = "unavailable"
@@ -197,7 +193,24 @@ function M.denial(info)
     if info.block then return "social_event_busy" end
 end
 
--- Date identity is for automatic partner selection and repeat pacing only.
+-- Manual playback needs only date identity for autonomous repeat pacing.
+-- Never inspect group, posture, script state or queues for this lookup.
+local function playingDate(member)
+    local event = M.current(member)
+    if not event or event.CurrentState ~= inzoi.EB1SiteEventState.Playing then return end
+    local dt = tostring(event.EventDtId)
+    if rules[dt] ~= date then return end
+    local id = event.SiteEventId
+    if id then
+        return {date=true, site_event_dt=dt, site_event_id=id.Value, site_event_city=tostring(id.CityId)}
+    end
+end
+
+function M.playingDateKey(first, second)
+    local a = playingDate(first)
+    if a then return M.sharedDateKey(a, playingDate(second)) end
+end
+
 function M.sharedDateKey(a, b)
     if a.date and b and b.date and a.site_event_id and a.site_event_id == b.site_event_id
         and a.site_event_city == b.site_event_city and a.site_event_dt == b.site_event_dt then
