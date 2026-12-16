@@ -91,9 +91,7 @@ async function loadRelease() {
     releaseTag.textContent = release.tag_name + " · ";
     releaseLink.href = repository + "/releases/tag/" + tag;
     download.href = asset ? asset.browser_download_url : releaseLink.href;
-    if (asset) {
-      setSiteMessage(label, "downloadZip", "Download HZoi Gameplay ZIP");
-    } else {
+    if (!asset) {
       setSiteMessage(label, "viewRelease", "View release on GitHub");
     }
     if (asset && Number.isFinite(asset.size)) {
