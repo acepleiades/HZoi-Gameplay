@@ -6,6 +6,7 @@ local function candidate(id, x)
     local person = {id = id, x = x, spawned = true, dead = false, busy = false,
         rabbitHole = false, localAutonomy = true}
     function person:GetEntityId() return {Value = self.id} end
+    function person:GetZoiGroupId() return {Value = self.group or -1} end
     function person:GetLocation() return {X = self.x, Y = 0, Z = 0} end
     function person:IsSpawned() return self.spawned end
     function person:IsDeath() return self.dead end
@@ -19,6 +20,7 @@ local function candidate(id, x)
             IsPendingCoop = function() return self.pendingCoop end,
             IsCurrentInteractionCoop = function() return self.currentCoop end,
             GetCurrentInteractionPlayReason = function() return self.reason end,
+            GetCurrentInteractionBagId = function() return "RoutineTask" end,
             IsCurrentInteractionInfinite = function() return false end,
             IsCurrentInteractionAlmostFinished = function() return self.finishing end,
         }
@@ -40,6 +42,7 @@ local managers = {
     },
 }
 inzoi = {
+    FB1ZoiGroupId = function() return {Value=-1} end,
     FB2TimeManager = {StaticGetCurrentTicks = function() return ticks end},
     FB2ControllerSystem = {GetPossessEntityId = function() return {Value = 1} end,
         IsBuildMode = function() return building end},
@@ -217,6 +220,75 @@ allow(2, 3)
 scan(5, 5, {12, 1})
 assert(#calls == 1 and calls[1][1] == "2" and calls[1][2] == "3",
     "A local pair can start well away from the controlled Zoi")
+
+-- Two eligible pairs share one participant with a duty. No random draws
+-- or pair retry deadlines should be consumed while the event is active.
+do
+    start = scheduler()
+    calls, allowed = {}, {}
+    people[4].x = 15500
+    allow(2, 3)
+    allow(3, 4)
+    local reads = {}
+    local duty = {CurrentState = 3, EventDtId = "SocialEvent_Film_Shooting"}
+    inzoi.EB1SiteEventState = {Playing = 3, Closing = 4}
+    managers.FB2SiteEventManager = {GetCurrentSiteEvent = function(_, member)
+        local id = member.Value
+        reads[id] = (reads[id] or 0) + 1
+        if id == 3 then return duty end
+    end}
+    scan(5, 0)
+    assert(#calls == 0 and reads[2] == 1 and reads[3] == 1 and reads[4] == 1,
+        "Check each eligible participant once per scan, regardless of invitation direction")
+    duty = nil
+    scan(5, 0, {12, 1}, {12, 12})
+    assert(#calls == 1 and calls[1][1] == "2" and calls[1][2] == "3" and reads[3] == 2,
+        "Once the duty ends, the very next scan can roll without waiting 15 game minutes")
+    managers.FB2SiteEventManager = nil
+end
+
+-- A player-directed encounter also consumes this date's opportunity. Other
+-- dates in the same city and invitations after the date remain eligible.
+do
+    local rememberDate
+    start, rememberDate = scheduler()
+    calls, allowed = {}, {}
+    allow(2, 3)
+    inzoi.EB2ComponentType.Posture = "Posture"
+    inzoi.EB1ScriptReason, inzoi.EB1ConditionType = {}, {}
+    inzoi.EB1BaseObject, inzoi.EB1CompareType = {}, {}
+    inzoi.FB2ScriptContext, inzoi.FB1Condition = function() return {} end, function() return {} end
+    inzoi.B2Script_SiteEvent = {Condition_IsPlayingSocialEventScenario=function() return false end}
+    local date = {EventDtId="Date", CurrentState=3, SiteEventId={CityId="Dowon", Value=5}}
+    local together = true
+    managers.FB2SiteEventManager = {GetCurrentSiteEvent=function(_, member)
+        if together or member.Value==2 then return date end
+    end}
+    for _, who in ipairs({people[2], people[3]}) do
+        local get = who.GetComponent
+        function who:GetComponent(name)
+            if name == "Posture" then return {IsHoldingHand=function() return false end} end
+            return get(self, name)
+        end
+        who.group = 60
+    end
+    rememberDate("3", "2", "Dowon:Date:5")
+    scan(5, 20)
+    assert(#calls == 0, "The opposite direction must not immediately invite again on this date")
+    date.SiteEventId.Value = 6
+    scan(5, 0, {12, 1})
+    assert(#calls == 1, "A new date has a new opportunity")
+    rememberDate("2", "3", "Dowon:Date:6")
+    together, people[2].group = false, nil
+    scan(5, 16)
+    assert(#calls == 1, "An outsider's native group must be protected before rolling")
+    people[3].group = nil
+    scan(5, 0, {12, 1})
+    assert(#calls == 2, "One Zoi still on the date cannot impose the shared-date limit on another")
+    date = nil
+    scan(5, 16, {12, 1})
+    assert(#calls == 3, "After the date only ordinary cooldowns apply")
+end
 
 math.random, os.time = realRandom, realTime
 

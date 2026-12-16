@@ -93,6 +93,7 @@ for _, number in ipairs({1, 11, 12, 21, 22, 31}) do
         end,
         cancelMarker = function(_, row) endMarker(row, "canceled", inzoi.EB1InteractionCancelReason.User) end,
         GetEntityId = function() return entity(number) end,
+        GetZoiGroupId = function(self) return entity(self.group) end,
         GetGrowthStep = function() return 32 end,
         GetGenderType = function() return number % 2 == 0 and 2 or 1 end,
         GetComponent = function(_, kind) if kind == 1 then return interaction end end,
@@ -155,7 +156,7 @@ local nativeClock = {
 }
 
 inzoi = {
-    FB1EntityId = entity, FB1NavigationQueryParams = function() return {} end,
+    FB1ZoiGroupId = entity, FB1EntityId = entity, FB1NavigationQueryParams = function() return {} end,
     getB2Manager = function(name)
         if name == "FB2TimeManager" then return nativeClock end
         return name == "FB2EntityManager" and manager or sites
@@ -235,7 +236,12 @@ package.loaded["EncounterConsequences"] = {
 }
 
 local Initiative = require("NpcInitiative")
-Initiative.new = function() end
+local datePlaybacks = {}
+Initiative.new = function()
+    return nil, function(first, second, key)
+        datePlaybacks[#datePlaybacks + 1] = {first, second, key}
+    end
+end
 Initiative.canAct = function(person) return person:autonomyAllowed() end
 package.loaded.InvitationEligibility = {
     canInvite = function() return true end,
@@ -668,6 +674,109 @@ tick()
 assert(not wire["encounter." .. nonce .. ".cancel-start"], "An already-playing session can finish")
 actors[11]:autonomyAllowed(true)
 invite.shutdown()
+
+-- The native event may reserve a participant even between assigned actions.
+-- The first check is before issuing any SDK request. The last check before
+-- leaving is after the invitation conversation has completed.
+do
+    invite.on_begin()
+    controlled, wire, queued, notices = 11, {}, {}, {}
+    inzoi.EB1SiteEventState = {Playing = 3, Closing = 4}
+    local duty = {CurrentState = 3, EventDtId = "CompanyEvent_JobInterview"}
+    local occupied = 12
+    sites.GetCurrentSiteEvent = function(_, member)
+        if member.Value == occupied then return duty end
+    end
+
+    local marker = startRomance(11, 12)
+    assert(not next(wire) and #queued == 0 and #notices == 1
+        and notices[1].owner == 11 and notices[1].code == "social_event_busy",
+        "Check the invited Zoi before searching for a venue or queuing the conversation")
+    assert(markerEffects[#markerEffects].kind == "finished"
+        and markerEffects[#markerEffects].id == marker.InteractionQueueId,
+        "A denied invitation must retire the native Romance marker")
+    assert(not invite.beginNpc(11, 12) and #notices == 1 and not next(wire),
+        "An autonomous start must check again after the scan without notifying the player")
+
+    occupied = 31
+    startRomance(11, 12)
+    local key = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+    preflight(key, 11, 12)
+    reply(key, "venue-1", "validate_start", valid(11, 12))
+    assert(#queued == 1 and queued[1].bag == "HZoiGameplay_Invite",
+        "A bystander's obligations should not prevent the same pair from trying again")
+    occupied = 11
+    nativeConversation(11, 12)
+    tick()
+    assert(#queued == 1 and not next(wire) and #notices == 2 and notices[2].code == "social_event_busy",
+        "An event starting during the conversation must prevent both venue walks")
+    assert(historyRow(key, "accepted") and historyRow(key, "social_event_denied", "participant=11")
+        and not historyRow(key, "refused"), "An accepted invitation interrupted by a new duty is not a refusal")
+    local date = {CurrentState = 3, EventDtId = "Date", SiteEventId = {CityId="Dowon", Value=5}}
+    sites.GetCurrentSiteEvent = function(_, member)
+        if member.Value == 11 then return date end
+    end
+    inzoi.EB1ScriptReason, inzoi.EB1ConditionType = {}, {}
+    inzoi.EB1BaseObject, inzoi.EB1CompareType = {}, {}
+    inzoi.FB2ScriptContext, inzoi.FB1Condition = function() return {} end, function() return {} end
+    inzoi.B2Script_SiteEvent = {Condition_IsPlayingSocialEventScenario=function() return false end}
+    local function inviteOther(expected)
+        queued, notices = {}, {}
+        startRomance(11, 12)
+        local id = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+        preflight(id, 11, 12)
+        local args = reply(id, "venue-1", "validate_start", valid(11, 12))
+        assert(args.expected_group_id == expected and #queued == 1 and queued[1].target == 12)
+        return id
+    end
+    actors[12].group = 57
+    queued, notices = {}, {}
+    startRomance(11, 12)
+    assert(not next(wire) and #queued == 0 and notices[1].code == "social_event_group")
+    actors[11].group = 57
+    inviteOther("57")
+    nativeConversation(11, 12, true)
+    tick()
+    assert(actors[12].group == 57 and actors[11].group == 57 and not next(wire))
+    actors[11].group, actors[12].group = nil, nil
+    local changed = inviteOther("none")
+    nativeConversation(11, 12)
+    actors[12].group = 71
+    tick()
+    assert(#queued == 1 and not next(wire) and notices[1].code == "social_event_group"
+        and actors[12].group == 71, "Group change after acceptance must prevent both walks")
+    assert(historyRow(changed, "social_event_denied", "participant=12") and not historyRow(changed, "refused"))
+    actors[12].group = nil
+    local function playUngrouped(session)
+        local key = inviteOther("none")
+        nativeConversation(11, 12)
+        tick()
+        assert(walkFor(11) and walkFor(12) and #notices == 0)
+        arrived(11, WALK, inzoi.EB1InteractionPlayReason.User)
+        arrived(12, WALK, inzoi.EB1InteractionPlayReason.User)
+        tick()
+        assert(reply(key, "arrival", "validate_start", valid(11, 12)).expected_group_id == "none")
+        confirmPrivacy(key)
+        assert(reply(key, "start", "start_autonomous_scene", {accepted=true}).expected_group_id == "none")
+        observers.event(snapshot(key, session, 11, 12, "playing", "session_started"))
+        tick()
+        return key
+    end
+    local free = playUngrouped("free-date")
+    assert(historyRow(free, "session_started") and #datePlaybacks == 0 and not historyRow(free, "date_playback"),
+        "An outside invitation never counts as the date couple's encounter")
+    invite.shutdown()
+
+    -- The same ungrouped launch still counts when the two Zois share a date.
+    invite.on_begin()
+    sites.GetCurrentSiteEvent = function() return date end
+    actors[11]:move(point(300))
+    actors[12]:move(point(300))
+    local together = playUngrouped("shared-date")
+    assert(#datePlaybacks == 1 and datePlaybacks[1][3] == "Dowon:Date:5" and historyRow(together, "date_playback"))
+    sites.GetCurrentSiteEvent = nil
+    invite.shutdown()
+end
 
 local registryFeatures = setmetatable({session_registry = 1}, {__index = knownFeatures})
 for _, case in ipairs({

@@ -17,6 +17,7 @@ local Relationship = require("EncounterRelationship")
 local NpcVenue = require("NpcVenue")
 local Initiative = require("NpcInitiative")
 local Eligibility = require("InvitationEligibility")
+local Events = require("SocialEvents")
 
 local M = {}
 local ADDON_ID = "hzoi.gameplay"
@@ -38,7 +39,7 @@ local FEATURES = {
     "preflight_start_distance", "partner_picker_candidate_filter", "autonomous_auto_speed_minimum",
     "shared_interaction_menu",
 }
-local client, pollNpc
+local client, pollNpc, rememberDate
 local attempts, participants, invitationEntries = {}, {}, {}
 local OBSERVATION_INTERVAL = 8
 local INVITATION_AVAILABILITY_SECONDS = 10
@@ -148,6 +149,7 @@ local function release(attempt)
 end
 
 local function notify(who, code, attempt)
+    if code == "gameplay_group_changed" then code = "social_event_group" end
     History.record("notice_requested", {recipient = who, code = code}, attempt)
     if inzoi.message.send_to_client(entity(who), "HZoiGameplay.Notice", code) == false then
         History.record("notice_send_failed", {recipient = who, code = code}, attempt)
@@ -401,27 +403,48 @@ local function socialCancel(kind, reason)
         or kind == "failed" and tostring(reason) == "SocialEventAction"
 end
 
-local function socialPlay(value)
-    return value ~= nil and (tostring(value) == "SocialEventAction"
-        or value == inzoi.EB1InteractionPlayReason.SocialEventAction)
-end
-
 local function socialInterruption(attempt, who, bag, status, queueId)
     History.socialInterruption(attempt, who, bag, status, queueId)
     fail(attempt, "SocialEventAction interrupted " .. bag .. " for " .. who, "social_event_interrupted")
 end
 
--- A social event can take over between two owned actions, with no canceled
--- walk to report. Check current activity at handoffs, not every frame.
-local function socialActionActive(attempt, initiator, partner)
-    for _, person in ipairs({initiator, partner}) do
-        local actions = interaction(person)
-        if actions:IsPlayingInteraction() and socialPlay(actions:GetCurrentInteractionPlayReason()) then
-            socialInterruption(attempt, id(person:GetEntityId()), tostring(actions:GetCurrentInteractionBagId()),
-                "current", actions:GetCurrentInteractionQueueId())
-            return true
-        end
+local function canPreserveGroup(attempt, group)
+    if not group or attempt.preserveGroup == nil then return true end
+    if group == "none" then return attempt.requireUngrouped end
+    return attempt.preserveGroup
+end
+
+-- Re-read both memberships after the conversation and after the privacy reply.
+local function eventBlocked(attempt, initiator, partner, first, second)
+    first = first or Events.inspect(initiator, attempt.npc)
+    second = second or (partner and Events.inspect(partner, attempt.npc))
+    local code, affected, group = Events.check(first, second, attempt.eventGroup)
+    if code == "social_event_group" then
+        affected.block = affected.group_unavailable and "group_unavailable"
+            or (attempt.eventGroup and "group_changed" or "group_mismatch")
+        affected.expected_group = attempt.eventGroup
+        affected.initiator_group = first.group or "none"
+        affected.partner_group = second and (second.group or "none")
     end
+    if not code and not canPreserveGroup(attempt, group) then
+        code, affected = "update_scenezoi", first
+        affected.block = "group_preservation_unavailable"
+    end
+    if code then
+        History.record("social_event_denied", affected, attempt)
+        if affected.status == "current" and attempt.phase ~= "preflight" then
+            socialInterruption(attempt, affected.participant, affected.bag, affected.status, affected.queue_id)
+        else
+            fail(attempt, "Event unavailable", code, affected.block or code)
+        end
+        return true
+    end
+    if first.site_event_dt or (second and second.site_event_dt) then
+        History.record("social_event_allowed", {first=first, second=second}, attempt)
+    end
+    attempt.eventGroup = group
+    attempt.dateKey = Events.sharedDateKey(first, second)
+    if attempt.args then attempt.args.expected_group_id = group end
 end
 
 local function overlapRecovery(bag, reason)
@@ -460,7 +483,7 @@ local function retryWalk(attempt)
         return
     end
     local initiator, partner = confirmPair(attempt)
-    if socialActionActive(attempt, initiator, partner) then return end
+    if eventBlocked(attempt, initiator, partner) then return end
     local person, otherPerson = actor(who), actor(otherId)
     if walk.userAction then
         fail(attempt, "A player action superseded the walk for " .. who, "walk_cancelled")
@@ -505,7 +528,7 @@ end
 
 local function beginWalking(attempt)
     local initiator, partner = confirmPair(attempt)
-    if socialActionActive(attempt, initiator, partner) then return end
+    if eventBlocked(attempt, initiator, partner) then return end
     if attempt.npc and (hasPlayerAction(initiator) or hasPlayerAction(partner)) then
         fail(attempt, "A player action superseded the autonomous approach", "busy")
         return
@@ -847,7 +870,7 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
                 playReason = row.PlayReason
             end
         end
-        if socialPlay(playReason) then
+        if Events.isAction(playReason) then
             socialInterruption(attempt, who, bag, kind, event.interaction_queue_id)
             return
         end
@@ -1095,6 +1118,28 @@ local function waitForControl(attempt, resume)
     log(attempt, "waiting_for_initiator_control")
 end
 
+local function selectPartner(attempt, chosen)
+    local owner, partner = actor(attempt.initiator), actor(chosen)
+    if not Eligibility.canInvite(owner, partner) then
+        fail(attempt, "The selected pair no longer meets the native invitation rules", "not_eligible")
+        return
+    end
+    if participants[chosen] then
+        fail(attempt, "The selected partner is already preparing another encounter", "busy")
+        return
+    end
+    if eventBlocked(attempt, owner, partner) then return end
+    attempt.partner = chosen
+    attempt.controlWaitStarted, attempt.pickerControlChanged = nil, nil
+    participants[chosen] = attempt
+    attempt.phase, attempt.deadline = "preflight", os.time() + 45
+    if attempt.kind == "sofa.pair" then
+        discoverVenue(attempt, "sofa_seats", {attempt.initiator, chosen})
+    else
+        request(attempt, "definitions", "get_definitions")
+    end
+end
+
 local function openPicker(attempt)
     if controlledId() ~= attempt.initiator then
         waitForControl(attempt, openPicker)
@@ -1105,25 +1150,53 @@ local function openPicker(attempt)
         return
     end
     local owner = actor(attempt.initiator)
+    local first = Events.inspect(owner, false)
+    if eventBlocked(attempt, owner, nil, first) then return end
     if not Eligibility.moodAllowsInvitation(owner) then
         fail(attempt, "The initiator's mood does not allow an invitation", "mood_blocked")
         return
     end
-    if inGameplayGroup(owner) then
+    local groupedDate = first.date and first.group
+    if first.group and not groupedDate then
         fail(attempt, "The initiator is in a gameplay group", "picker_grouped")
         return
     end
     local candidates = Json.array({})
+    local blocked, reason
     local actors = manager()
     for _, current in pairs(actors:GetAllEntities(inzoi.EB2EntityType.Character)) do
         local nativeId = current:GetEntityId()
         if id(nativeId) ~= attempt.initiator and current:IsSpawned() then
             local candidate = actors:FindCharacter(nativeId)
-            if Eligibility.canSelect(owner, candidate) then candidates[#candidates + 1] = id(nativeId) end
+            if Eligibility.canSelect(owner, candidate) then
+                local other = Events.inspect(candidate, false)
+                -- Without an explicit selection, never guess from group membership.
+                if not groupedDate or Events.sharedDateKey(first, other) then
+                    local code, affected = Events.check(first, other, attempt.eventGroup)
+                    if not code then
+                        candidates[#candidates + 1] = id(nativeId)
+                    elseif not blocked then
+                        blocked, reason = affected, code
+                    end
+                end
+            end
         end
     end
     if #candidates == 0 then
+        if blocked then
+            History.record("social_event_denied", blocked, attempt)
+            fail(attempt, "No free event partner", reason)
+            return
+        end
         fail(attempt, "No eligible partners are loaded", "no_eligible_partners")
+        return
+    end
+    -- A native date already identifies the pair. The game's picker would
+    -- require breaking the group, so only accept one unambiguous match.
+    if groupedDate then
+        if #candidates ~= 1 then fail(attempt, "Ambiguous date partner", "picker_unavailable"); return end
+        History.record("date_partner", {selected=candidates[1], group=first.group}, attempt)
+        selectPartner(attempt, candidates[1])
         return
     end
     attempt.phase, attempt.deadline = "picking", os.time() + PICKER_TIMEOUT_SECONDS
@@ -1137,7 +1210,7 @@ local function recoverDisplacedZoi(attempt, who, walk, other, initiator, partner
     if attempt.phase ~= "walking" or attempt.reapproachUsed
         or not walk.reported or walk.hadOverlap
         or (attempt.npc and not other.hadOverlap) then return false end
-    if socialActionActive(attempt, initiator, partner) then return true end
+    if eventBlocked(attempt, initiator, partner) then return true end
     local person = actor(who)
     if walk.userAction then
         log(attempt, "walk_recovery_blocked", {participant = who, reason = "player_action", action = walk.userAction})
@@ -1276,6 +1349,10 @@ local function observeSession(attempt, snapshot)
             evidence = snapshot.name or snapshot.phase, revision = snapshot.revision, focused = snapshot.focused})
         local onPlaybackStarted = attempt.onPlaybackStarted
         attempt.onPlaybackStarted = nil
+        if attempt.dateKey and rememberDate then
+            rememberDate(attempt.initiator, attempt.partner, attempt.dateKey)
+            log(attempt, "date_playback", {date_key = attempt.dateKey})
+        end
         if onPlaybackStarted then
             local cooldown = onPlaybackStarted()
             if cooldown then log(attempt, "initiative_cooldown", cooldown) end
@@ -1361,6 +1438,7 @@ local function prepareArguments(attempt, initiator, partner)
         initiator:GetGenderType() == male and partner:GetGenderType() == male)
     if not args then fail(attempt, reason, reason); return false end
     if attempt.npc then args.background = true end
+    args.expected_group_id = attempt.eventGroup
     attempt.args, attempt.stageIntent = args, stageIntent
     return true
 end
@@ -1407,7 +1485,7 @@ local function collectVenues(attempt, rows)
 end
 
 local function queueInvitation(attempt, initiator, partner)
-    if socialActionActive(attempt, initiator, partner) then return end
+    if eventBlocked(attempt, initiator, partner) then return end
     if not Eligibility.canInvite(initiator, partner) then
         fail(attempt, "The pair no longer meets the native invitation rules", "not_eligible")
         return
@@ -1499,7 +1577,7 @@ end
 
 local function arrivalReady(attempt)
     local initiator, partner = confirmPair(attempt)
-    if socialActionActive(attempt, initiator, partner) then return end
+    if eventBlocked(attempt, initiator, partner) then return end
     if not arrived(attempt) then
         if attempts[attempt.nonce] == attempt then
             fail(attempt, "Could not confirm both arrivals", "walk_failed")
@@ -1713,6 +1791,12 @@ local function onResponse(attempt, reply)
             if result.features[key] ~= 1 then fail(attempt, "Missing SceneZOI feature " .. key, "update_scenezoi"); return end
         end
         attempt.sessionSpeech = result.features.session_speech == 1
+        attempt.preserveGroup = result.features.preserve_gameplay_group == 1
+        attempt.requireUngrouped = result.features.require_ungrouped == 1
+        if not canPreserveGroup(attempt, attempt.eventGroup) then
+            fail(attempt, "Cannot preserve gameplay group", "update_scenezoi")
+            return
+        end
         attempt.stopDisplayReason = result.features.stop_session_display_reason == 1
         attempt.exactFurnitureSearch = result.features.exact_furniture_search == 1
         if attempt.npc and result.features.background_sessions ~= 1 then
@@ -1798,24 +1882,7 @@ local function onSessionEvent(attempt, event)
             release(attempt)
         elseif event.code == "selected" and type(event.partner_id) == "string"
             and event.partner_id:match("^%d+$") and event.partner_id ~= attempt.initiator then
-            if not Eligibility.canInvite(actor(attempt.initiator), actor(event.partner_id)) then
-                fail(attempt, "The selected pair no longer meets the native invitation rules", "not_eligible")
-                return
-            end
-            if participants[event.partner_id] then
-                fail(attempt, "The selected partner is already preparing another encounter", "busy")
-                return
-            end
-            attempt.partner = event.partner_id
-            attempt.controlWaitStarted, attempt.pickerControlChanged = nil, nil
-            participants[attempt.partner] = attempt
-            attempt.phase, attempt.deadline = "preflight", os.time() + 45
-            confirmPair(attempt)
-            if attempt.kind == "sofa.pair" then
-                discoverVenue(attempt, "sofa_seats", {attempt.initiator, attempt.partner})
-            else
-                request(attempt, "definitions", "get_definitions")
-            end
+            selectPartner(attempt, event.partner_id)
         elseif event.code == "picker_unavailable"
             and (attempt.pickerControlChanged or controlledId() ~= attempt.initiator) then
             waitForControl(attempt, openPicker)
@@ -1866,7 +1933,7 @@ function M.on_begin()
         local name = "interaction." .. kind
         subscriptions[name] = inzoi.event.on(name, function(info) onNativeEvent(kind, info) end)
     end
-    pollNpc = Initiative.new(M.beginNpc, Eligibility.canInvite, function(who)
+    pollNpc, rememberDate = Initiative.new(M.beginNpc, Eligibility.canInvite, function(who)
         return participants[who] ~= nil or invitationEntries[who] ~= nil
     end)
     History.begin(client.client_id)
@@ -1912,6 +1979,7 @@ beginAttempt = function(who, nonce, furniture, ground, entry)
     recordStart(attempt, ground and "ground" or "furniture")
     guarded(attempt, function(active)
         local owner = actor(active.initiator)
+        if eventBlocked(active, owner) then return end
         if not Eligibility.moodAllowsInvitation(owner) then
             fail(active, "The initiator's mood does not allow an invitation", "mood_blocked")
             return
@@ -1949,6 +2017,7 @@ beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted, entr
         attempt.entry, entry.attempt = entry, attempt
     end
     recordStart(attempt, npc and "npc" or "romance")
+    if eventBlocked(attempt, initiator, partner) then return false end
     if npc then log(attempt, "initiative_selected") end
     guarded(attempt, request, "features", "get_version")
     -- The attempt already reported any synchronous failure.
@@ -1986,6 +2055,12 @@ function M.on_lua_message(self, component, kind, content)
         end
         if not owner or not manager():FindGameObject(entity(furniture)) then
             notify(who, "furniture_unavailable")
+            return
+        end
+        local info = Events.inspect(owner, false)
+        if info.block then
+            History.record("social_event_denied", info)
+            notify(who, Events.denial(info))
             return
         end
         if not queueFurniture(owner, furniture, nil, nonce) then notify(who, "queue_failed") end
@@ -2030,7 +2105,7 @@ local function retryConversation(attempt, retry, now)
     if retry.walking or now < retry.earliest or now == retry.lastCheck then return end
     retry.lastCheck = now
     local initiator, partner = confirmPair(attempt)
-    if socialActionActive(attempt, initiator, partner) then return end
+    if eventBlocked(attempt, initiator, partner) then return end
     local first, second = interaction(initiator), interaction(partner)
     if conversationBusy(first) or conversationBusy(second) or first:IsPlayingInteraction()
         or second:IsPlayingInteraction() or not first:IsQueueEmpty() or not second:IsQueueEmpty() then return end
@@ -2262,7 +2337,7 @@ function M.shutdown()
     end
     History.record("simulation_stopped")
     History.flush(true)
-    subscriptions, client, pollNpc = {}, nil, nil
+    subscriptions, client, pollNpc, rememberDate = {}, nil, nil, nil
     invitationEntries = {}
     attempts, participants = {}, {}
 end

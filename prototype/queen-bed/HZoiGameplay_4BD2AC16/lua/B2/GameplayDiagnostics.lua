@@ -112,16 +112,12 @@ function M.inspect(event, read, attempt)
     M.record(event, ok and fields or {unavailable=M.errorCode(fields)}, attempt)
 end
 
--- Only query event membership after a native interruption. Membership alone
--- does not tell us which action interrupted a walk. Avoid custom event names.
+-- Snapshot the event again when the game reports an interruption. Avoid
+-- custom event names and never infer the cause from membership alone.
 local function currentSiteEvent(who)
     local member = inzoi.FB1EntityId()
     member.Value = tonumber(who)
-    local ok, current = pcall(function()
-        return inzoi.getB2Manager("FB2SiteEventManager"):GetCurrentSiteEvent(member)
-    end)
-    if ok then return current end
-    return inzoi.FB2SiteEventManager.StaticGetCurrentSiteEvent(member)
+    return require("SocialEvents").current(member)
 end
 
 local function describeSiteEvent(who, fields)

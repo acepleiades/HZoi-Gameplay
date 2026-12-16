@@ -57,9 +57,14 @@ for _, notice in ipairs({
     {"picker_grouped", "Leave your group before choosing a partner."},
     {"picker_busy", "Close the open picker before choosing a partner."},
     {"picker_unavailable", "The partner picker could not open."},
-    {"social_event_interrupted", "A social event interrupted the invitation. Try again when it ends."},
+    {"social_event_interrupted", "An event interrupted the invitation. Try again when both Zois are free."},
+    {"social_event_busy", "One or both Zois have event duties. Try again when both are free."},
+    {"social_event_group", "This invitation could interrupt a group activity."},
+    {"social_event_scripted", "Pause Scripted Actions in the event panel and wait for both Zois to finish their current actions."},
 }) do
+    local before = #toasts
     deliver(notice[1])
+    assert(#toasts == before + 1, notice[1])
     assert(toasts[#toasts] == "toast.show immediate=true message=" .. string.format('%q', notice[2]))
 end
 

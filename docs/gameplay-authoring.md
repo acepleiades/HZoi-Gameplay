@@ -25,8 +25,10 @@ the [OStim/SceneZOI Community Discord](https://discord.gg/RECvhVaRcU).
 
 ## Add the interaction and get an answer
 
-Our furniture and ground options open the shared SceneZOI partner picker. The
-Romance menu already has a target, so it goes straight to checking the pair.
+Our furniture and ground options normally open the SceneZOI partner picker.
+The picker requires an ungrouped initiator. For a grouped date we can
+[identify the date partner directly](social-events.md) instead. The Romance
+menu already has a target, so it goes straight to checking the pair.
 Autonomous invitations use the same venue search and invitation. The three ways
 in meet in one place, [`VenueInvite.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua).
 SceneZOI supplies the furniture profiles and shared menu, so an add-on can
@@ -159,6 +161,7 @@ where it can try the change in game.
 | To work on | Read first |
 | --- | --- |
 | Menu entries and partner eligibility | [Native interaction tests](../prototype/queen-bed/test-invitation-rules.js) and [picker tests](../prototype/queen-bed/test-furniture-click.lua) |
+| Social events and dates | [Event policy and native evidence](social-events.md) and [role tests](../prototype/queen-bed/test-social-events.lua) |
 | Venue search and native movement | [Venue tests](../prototype/queen-bed/test-npc-venues.lua) and [approach tests](../prototype/queen-bed/test-venue-approach.lua) |
 | Stage selection, interruptions and recovery | [Invitation and playback fixture](../prototype/queen-bed/test.lua) and [SceneZOI API reference](https://github.com/acepleiades/SceneZOI/blob/main/docs/addons.md) |
 | Witnesses and relationship changes | [Witness tests](../prototype/queen-bed/test-witness.lua), [trace tests](../prototype/queen-bed/test-witness-trace.lua) and [relationship tests](../prototype/queen-bed/test-relationship.lua) |

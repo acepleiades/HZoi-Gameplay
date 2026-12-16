@@ -1130,6 +1130,87 @@ do
         reply("find_furniture", {furniture = {{furniture_id = tostring(bedId), profile = {kind = "bed.queen"}}}})
     end
 
+    -- The same partner may become unavailable before the picker opens or
+    -- while it is waiting for a choice. Neither case should queue an invite.
+    local before = #notices
+    local duty = {CurrentState = 3, EventDtId = "CompanyEvent_JobPromotion"}
+    local events = {[ownerId] = duty}
+    inzoi.EB1SiteEventState = {Playing = 3, Closing = 4}
+    manager.GetCurrentSiteEvent = function(_, member) return events[member.Value] end
+    assert(not selectFurniture(bedId, true) and #notices == before + 1 and notices[#notices] == "social_event_busy",
+        "A busy owner should not enqueue a furniture marker")
+    events[ownerId], events[partnerId] = nil, duty
+    preparePicker()
+    assert(#pending == 0 and #queued == 0 and #notices == before + 2 and notices[#notices] == "social_event_busy",
+        "Explain why the only eligible partner is unavailable before opening the picker")
+    events[partnerId] = nil
+    preparePicker()
+    local stale = reply("open_partner_picker", {opened = true})
+    events[partnerId] = duty
+    clientCallbacks.event({name = "partner_picker_finished", request_id = stale.key,
+        code = "selected", partner_id = tostring(partnerId)})
+    assert(#pending == 0 and #queued == 0 and #notices == before + 3 and notices[#notices] == "social_event_busy",
+        "Recheck event duties on the selected partner before preflight")
+    tick()
+    historyRow(stale.key, "social_event_denied", "participant=" .. partnerId)
+    -- A native date is already a group. Opening the usual Create Group
+    -- picker would break it, so only its actual partner can be selected.
+    local playing = true
+    inzoi.FB2ScriptContext = function(member) return member end
+    inzoi.FB1Condition = function() return {} end
+    inzoi.EB1ScriptReason, inzoi.EB1ConditionType = {Coop = 2}, {IsPlayingSocialEventScenario = 240}
+    inzoi.EB1BaseObject, inzoi.EB1CompareType = {Self = 1}, {Equal = 1}
+    inzoi.B2Script_SiteEvent = {Condition_IsPlayingSocialEventScenario = function() return playing end}
+    owner:GetComponent().IsHoldingHand = function() return false end
+    partner:GetComponent().IsHoldingHand = owner:GetComponent().IsHoldingHand
+    local date = {CurrentState = 3, EventDtId = "Date", SiteEventId = {CityId = "TestCity", Value = 71},
+        MemberRoleInfos = {[ownerId] = "DateCouple", [partnerId] = "DateCouple"}}
+    events[ownerId], events[partnerId] = date, date
+    gameplayGroups[ownerId], gameplayGroups[partnerId] = 42, 42
+    assert(not selectFurniture(bedId, true) and notices[#notices] == "social_event_scripted")
+    playing = false
+    selectFurniture(bedId)
+    reply("get_version", {features = features(1, "preserve_gameplay_group")})
+    assert(#pending == 0 and #queued == 0 and notices[#notices] == "update_scenezoi",
+        "A host without group support cannot start a grouped date")
+
+    events[partnerId] = nil
+    preparePicker()
+    assert(#pending == 0 and #queued == 0 and notices[#notices] == "no_eligible_partners",
+        "Sharing a group alone does not identify the date partner")
+    gameplayGroups[ownerId], gameplayGroups[partnerId] = nil, nil
+    selectFurniture(bedId)
+    reply("get_version", {features = features(1, "require_ungrouped")})
+    assert(#pending == 0 and #queued == 0 and notices[#notices] == "update_scenezoi",
+        "An older host must never fall back to automatic group departure for an ungrouped date")
+    invite(partnerId, bedId)
+    assert(#queued == 1 and queued[1].target == partnerId, "An ungrouped date can pick another free Zoi")
+    conversation(true)
+    queued = {}
+    preparePicker()
+    local picked = reply("open_partner_picker", {opened = true})
+    gameplayGroups[partnerId] = 47
+    clientCallbacks.event({name = "partner_picker_finished", request_id = picked.key,
+        code = "selected", partner_id = tostring(partnerId)})
+    assert(#pending == 0 and #queued == 0 and notices[#notices] == "social_event_group",
+        "A partner who joined a group while the picker was open must stay in that group")
+    gameplayGroups[ownerId], gameplayGroups[partnerId] = 42, 42
+    events[partnerId] = date
+    preparePicker()
+    reply("get_definitions", {actions = {
+        handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},
+    }})
+    local check = reply("validate_start", {valid = true})
+    assert(check.args.expected_group_id == "42" and #queued == 1 and queued[1].bag == INVITE
+        and queued[1].target == partnerId and #pending == 0,
+        "A paused date must preflight the same group and invite its partner without the picker")
+    tick()
+    historyRow(check.key, "date_partner", "selected=" .. partnerId)
+    conversation(true)
+    assert(gameplayGroups[ownerId] == 42 and gameplayGroups[partnerId] == 42)
+    queued, gameplayGroups[partnerId] = {}, nil
+    manager.GetCurrentSiteEvent = nil
+
     gameplayGroups[ownerId] = 42
     preparePicker()
     assert(#pending == 0 and #queued == 0 and notices[#notices] == "picker_grouped",
@@ -1621,6 +1702,7 @@ do
         and row:find("site_event_lookup=present") and row:find("site_event_id=71") and row:find("site_event_city=TestCity")
         and row:find("site_event_dt=TestEvent") and row:find("site_event_type=1") and row:find("site_event_state=3"))
     assert(not historyFile:find("PrivateTitle"))
+    manager.GetCurrentSiteEvent = function() return nil end
 
     -- ClickMove_Self is also Move Here. A reused bag and even a repeated
     -- scheduler cannot transfer ownership to a different queue item.

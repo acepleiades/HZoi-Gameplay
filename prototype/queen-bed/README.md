@@ -64,6 +64,8 @@ $modLua = "./HZoiGameplay_4BD2AC16/lua"
 $env:LUA_PATH = "$modLua/B2/?.lua;$modLua/B2/Components/?.lua;$modLua/B1/?.lua;$modLua/B1/Components/?.lua;C:/repos/SceneZOI/sdk/lua/?.lua;;"
 lua test.lua
 lua test-npc-invitations.lua
+lua test-npc-initiative.lua
+lua test-social-events.lua
 lua test-gameplay-diagnostics.lua
 lua test-gameplay-history.lua
 lua test-npc-invitation-eligibility.lua

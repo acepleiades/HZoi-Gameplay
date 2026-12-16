@@ -64,7 +64,7 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.2.2 release these versions are SceneZOI 1.11.4 and
+player pack. For the 1.3.0 release these versions are SceneZOI 1.12.0 and
 HZoi 1.6.1. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
@@ -109,6 +109,8 @@ ordinary interactions for these checks.
    for the packaged version and a distinct attempt for each invitation.
    Switch control before arrival, then check focus or notice suppression.
    Restart inZOI and verify that earlier entries survive the next invitation.
+   Run the [social event checks](social-events.md#regression-checks) with
+   a date, a guest and a Zoi on duty. Check the original event after Exit.
 3. With autonomy enabled, run the [NPC venue checks](../prototype/queen-bed/npc-venues.md#test-the-venue-search).
    Verify a native bed assignment, the fallback without an assignment, both
    search passes, and independent claims. Test the controlled Zoi as both

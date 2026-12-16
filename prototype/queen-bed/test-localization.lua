@@ -19,13 +19,20 @@ time, setting = 7, false
 assert(Localization.culture() == "pt-br", "A transient settings error preserves the last language")
 time, setting = 10, "unknown"
 assert(Localization.text("Your Zoi cannot ask in this mood.") == "Your Zoi cannot ask in this mood.")
-local interruption = "A social event interrupted the invitation. Try again when it ends."
+local eventNotices = {
+    "An event interrupted the invitation. Try again when both Zois are free.",
+    "One or both Zois have event duties. Try again when both are free.",
+    "This invitation could interrupt a group activity.",
+    "Pause Scripted Actions in the event panel and wait for both Zois to finish their current actions.",
+}
 local count = 0
 for culture, messages in pairs(require("Translations")) do
     time, setting = time + 3, culture .. "_mod"
-    assert(messages[interruption] and Localization.text(interruption) == messages[interruption], culture)
-    assert((culture == "en-us") == (messages[interruption] == interruption), culture)
+    for _, notice in ipairs(eventNotices) do
+        assert(messages[notice] and Localization.text(notice) == messages[notice], culture)
+        assert((culture == "en-us") == (messages[notice] == notice), culture)
+    end
     count = count + 1
 end
-assert(count == 15, "The social event notice must cover all game languages")
+assert(count == 15, "All social event notices must cover every game language")
 print("Retail language selection, native language-pack aliases, translated toasts and fallback passed.")

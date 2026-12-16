@@ -1,4 +1,5 @@
 local History = require("GameplayDiagnostics")
+local Events = require("SocialEvents")
 local M = {}
 local TICKS_PER_MINUTE = 600000000
 local SCAN_INTERVAL_SECONDS = 5
@@ -90,7 +91,14 @@ end
 -- Candidate distance is measured between the pair.
 function M.new(beginNpc, canInvite, isReserved)
     local lastPoll, lastGameTick, lastError, hasScanned
-    local retries, cooldowns = {}, {}
+    local retries, cooldowns, playedDates = {}, {}, {}
+
+    -- Candidates are sorted by their string ID. Match either invitation direction
+    -- even when the player started the first session.
+    local function rememberDate(a, b, dateKey)
+        if a > b then a, b = b, a end
+        playedDates[a .. "|" .. b] = dateKey
+    end
 
     local function scan(now, current)
         if not hasScanned then
@@ -121,11 +129,22 @@ function M.new(beginNpc, canInvite, isReserved)
                 if not retries[key] and closeEnough(first, second) then
                     local firstAllowed = first.canInitiate and canInvite(first.person, second.person)
                     local secondAllowed = second.canInitiate and canInvite(second.person, first.person)
-                    if (firstAllowed or secondAllowed) and math.random(OPPORTUNITY_ROLL) == 1 then
-                        pool[#pool + 1] = {
-                            first = first, second = second, key = key,
-                            firstAllowed = firstAllowed, secondAllowed = secondAllowed,
-                        }
+                    if firstAllowed or secondAllowed then
+                        -- One snapshot per eligible Zoi in this scan. Blocked pairs
+                        -- consume neither a chance roll nor the 15-minute retry.
+                        first.event = first.event or Events.inspect(first.person, true)
+                        second.event = second.event or Events.inspect(second.person, true)
+                    end
+                    if (firstAllowed or secondAllowed) and not Events.check(first.event, second.event) then
+                        if playedDates[key] and playedDates[key] ~= Events.sharedDateKey(first.event, second.event) then
+                            playedDates[key] = nil
+                        end
+                        if not playedDates[key] and math.random(OPPORTUNITY_ROLL) == 1 then
+                            pool[#pool + 1] = {
+                                first = first, second = second, key = key,
+                                firstAllowed = firstAllowed, secondAllowed = secondAllowed,
+                            }
+                        end
                     end
                 end
             end
@@ -156,13 +175,13 @@ function M.new(beginNpc, canInvite, isReserved)
         return beginNpc(first.id, second.id, onPlaybackStarted)
     end
 
-    return function()
+    local function poll()
         local now = inzoi.FB2TimeManager.StaticGetCurrentTicks()
         if type(now) ~= "number" or not (now > 0 and now < math.huge) then return end
         -- Observe rewinds between polls so stale callbacks and game-time deadlines
         -- cannot survive a world reload even when the real-time throttle is active.
         if lastGameTick and now < lastGameTick then
-            retries, cooldowns, lastPoll = {}, {}, nil
+            retries, cooldowns, playedDates, lastPoll = {}, {}, {}, nil
         end
         lastGameTick = now
 
@@ -186,6 +205,7 @@ function M.new(beginNpc, canInvite, isReserved)
             print("[HZoiGameplay] NPC initiative scan failed: " .. tostring(started))
         end
     end
+    return poll, rememberDate
 end
 
 return M

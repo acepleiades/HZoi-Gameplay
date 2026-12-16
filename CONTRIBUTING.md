@@ -42,6 +42,9 @@ and recipient. For an invitation that never started, look for
 
 | Last step | What to check next |
 | --- | --- |
+| `social_event_denied` | Check the participant, template (`site_event_dt`), role and `block`. A running playlist, event duty, queued action or unavailable partner can prevent the walk. For a group conflict, compare `initiator_group`, `partner_group` and `expected_group`. A different date ID alone allows an invitation. See [event rules](docs/social-events.md). |
+| `social_event_allowed` or `date_partner` | Event participants passed a check or the date group supplied the partner. Follow the same attempt to the conversation and arrival. Either Zoi's obligations can change. |
+| `date_playback` | The pair reached playback. The same date cannot trigger another autonomous invitation between the two Zois. A player can still invite manually. |
 | `social_event_interrupted` | Check `participant`, `phase`, `bag`, `status`, `reason` and the optional `queue_id`. The game took over an action before playback. The invitation ended without a refusal or a movement retry. |
 | `accepted` | The Zois agreed. Check each `walk_queued`, native action, retry and `walk_arrived`. A `participant_state` at failure records the active action and distance from the destination when available. |
 | `both_arrived` | Find the `api_reply` with `step=arrival` for the second validation. Check `valid`, `result_code` and the selected scene. Look for a venue change, a displaced Zoi or a privacy check. |

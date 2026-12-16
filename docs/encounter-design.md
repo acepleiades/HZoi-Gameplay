@@ -99,12 +99,19 @@ that reservation. See the [invitation and arrival tests](../prototype/queen-bed/
 
 ### Social events during invitations
 
+Check [each participant's event and role](social-events.md) before offering
+a partner or approaching for the conversation. Check again before sending
+the pair to the venue and at the handoff. The NPC scan skips unavailable
+pairs before spending a chance roll. A free Zoi on a date can invite
+someone else if both are ungrouped or share a native group. Only the
+date couple counts toward the limit on repeat invitations for that date.
+
 When inZOI interrupts an invitation for a social event, HZoi Gameplay
 releases the invitation and stops its own pending walks. It leaves the
 game's event action in place. A player invitation shows a notice once.
 Autonomous attempts end quietly. This applies before handing the pair
 to SceneZOI, including the approach to the conversation and the trip
-to the venue. Merely attending an event doesn't block an invitation.
+to the venue. A bystander's event has no effect on the pair's eligibility.
 
 ## NPC initiative
 

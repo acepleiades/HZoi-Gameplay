@@ -30,10 +30,17 @@ participants in an intimate action. Ghosts don't count in either check.
 [Privacy rules](docs/encounter-design.md#arrival-privacy-check) ·
 [Witness reactions](docs/encounter-design.md#witnesses-and-cheating)
 
-**A social event interrupted the invitation.** If inZOI calls either Zoi
-away during the invitation or the walk, HZoi Gameplay leaves the event
-alone. You can invite the Zoi again when the event ends. This interruption
-doesn't count as a refusal.
+**On a date?** Pause **Scripted Actions** in the event panel and wait for
+both Zois to finish what they're doing. You can invite someone else through
+**Romance** if both Zois are free and either ungrouped or in the same group.
+If inZOI grouped you with your date, **Have Sex Here** invites your date
+directly. You can resume the date afterward.
+
+**At a party?** Guests can slip away when free. Staff, Zois on a job and
+the couple getting married have duties to finish first. Guests at a
+wedding or retirement party need a player invitation. If an event calls
+someone away during the approach, the invitation ends without a refusal.
+[Which events allow invitations?](docs/social-events.md)
 
 ### Optional add-ons
 
