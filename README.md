@@ -50,11 +50,11 @@ at a pool party might invite someone. The DJ stays on duty.
 - **SceneZOI Barrier Protection** adds visible condoms and per-pair protection
   controls in explicit scenes. It requires HZoi even if you use a different
   pack for the animations. [Requirements](https://github.com/acepleiades/SceneZOI-Barrier-Protection#installation) ·
-  [Download on Nexus Mods](https://www.nexusmods.com/inzoi/mods/1991)
+  [Download Barrier Protection](https://acepleiades.github.io/SceneZOI-Barrier-Protection/)
 - **SceneZOI Pregnancy** uses those protection choices and can use HZoi
   Gameplay 1.2.0 or newer to time conversations during staged encounters.
   Follow its requirements for SceneZOI, Barrier Protection and HZoi.
-  [Download on Nexus Mods](https://www.nexusmods.com/inzoi/mods/1999) ·
+  [Download SceneZOI Pregnancy](https://acepleiades.github.io/SceneZOI-Pregnancy/) ·
   [Setup and requirements](https://github.com/acepleiades/SceneZOI-Pregnancy#install-and-play)
 
 For help or to share what happens in your game, join the
