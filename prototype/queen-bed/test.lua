@@ -73,7 +73,7 @@ local function actor(i)
         end,
         InteractionQueue = {},
         AddInteractionQueueByParam = function(_, target, destination, bag, _, front)
-            if bag == SELECT_VENUE or bag == QUEUED_FURNITURE then
+            if bag == SELECT_VENUE or bag == QUEUED_FURNITURE or bag == "HZoiGameplay_WaitForPartner" then
                 if queueResult ~= "Success" then return queueResult end
                 enqueueMarker(bag, target.Value, destination, front)
                 return "Success"
@@ -91,6 +91,10 @@ local function actor(i)
         TryCancelInteraction = function(_, queueId, reason)
             if activeMarker and activeMarker.InteractionQueueId == queueId then
                 endMarker(activeMarker, "canceled", reason)
+                return
+            end
+            for _, row in ipairs(component.InteractionQueue) do
+                if row.InteractionQueueId == queueId then endMarker(row, "canceled", reason); return end
             end
         end,
     }
@@ -1643,6 +1647,108 @@ local function finishWalk(who, id, position, bag)
 end
 
 do
+    local WAIT = "HZoiGameplay_WaitForPartner"
+    local function arriveFirst(who, id, destination)
+        finishWalk(who, id, destination)
+        tick()
+        local actions = who:GetComponent()
+        assert(#actions.InteractionQueue == 1 and #pending == 0)
+        local row = actions.InteractionQueue[1]
+        assert(row.InteractionBagId == WAIT)
+        return actions, row
+    end
+
+    local first, second, key = prepareOverlap()
+    local actions, row = arriveFirst(owner, ownerId, first)
+    owner:StartVenue(row)
+    clock = clock + 8
+    tick()
+    assert(actions:GetCurrentInteractionBagId() == WAIT and #actions.InteractionQueue == 0 and #pending == 0)
+    finishWalk(partner, partnerId, second)
+    tick()
+    assert(actions:GetCurrentInteractionQueueId() == -1 and #actions.InteractionQueue == 0)
+    historyRow(key, "partner_wait_queued", "participant=" .. ownerId)
+    historyRow(key, "partner_wait_released", "result=finished")
+    reply("validate_start", {valid = false, code = "furniture_unavailable"})
+
+    first, second, key = prepareOverlap()
+    actions, row = arriveFirst(partner, partnerId, second)
+    partner:StartVenue(row)
+    local before = #notices
+    partner:CancelVenue(row)
+    tick()
+    assert(#notices == before + 1 and notices[#notices] == "walk_cancelled" and #pending == 0)
+    assert(actions:GetCurrentInteractionQueueId() == -1 and #actions.InteractionQueue == 0)
+
+    first, second, key = prepareOverlap()
+    actions, row = arriveFirst(owner, ownerId, first)
+    owner:StartVenue(row)
+    before = #notices
+    owner:CancelVenue(row, "Clear")
+    finishWalk(partner, partnerId, second)
+    tick()
+    assert(#notices == before + 1 and notices[#notices] == "walk_cancelled" and #pending == 0,
+        "Clearing an active wait must prevent a late arrival from starting the encounter")
+    assert(actions:GetCurrentInteractionQueueId() == -1 and #actions.InteractionQueue == 0)
+
+    first, second, key = prepareOverlap()
+    actions, row = arriveFirst(owner, ownerId, first)
+    owner:StartVenue(row)
+    local command = {InteractionBagId = "ClickMove_Self", InteractionQueueId = 901, PlayReason = "User"}
+    actions.InteractionQueue[1] = command
+    before = #notices
+    tick()
+    assert(#notices == before + 1 and notices[#notices] == "walk_cancelled" and #pending == 0)
+    assert(actions:GetCurrentInteractionQueueId() == -1 and #actions.InteractionQueue == 1
+        and actions.InteractionQueue[1] == command, "A player command must survive wait cleanup")
+
+    first, second, key = prepareOverlap()
+    actions.InteractionQueue[1] = command
+    finishWalk(owner, ownerId, first)
+    tick()
+    historyRow(key, "partner_wait_skipped", "reason=queued")
+    assert(#actions.InteractionQueue == 1 and actions.InteractionQueue[1] == command)
+    clock = clock + 61
+    tick()
+    assert(#actions.InteractionQueue == 1 and actions.InteractionQueue[1] == command)
+
+    first, second, key = prepareOverlap()
+    queueResult = "Busy"
+    finishWalk(owner, ownerId, first)
+    tick()
+    queueResult = "Success"
+    historyRow(key, "partner_wait_skipped", "reason=Busy")
+    finishWalk(partner, partnerId, second)
+    tick()
+    reply("validate_start", {valid = false, code = "furniture_unavailable"})
+
+    first, second, key = prepareOverlap()
+    actions, row = arriveFirst(partner, partnerId, second)
+    callbacks["interaction.canceled"]({entity_id = entity(partnerId), interaction_bag_id = WAIT,
+        interaction_queue_id = row.InteractionQueueId - 1, reason = "Clear"})
+    finishWalk(owner, ownerId, first)
+    tick()
+    historyRow(key, "partner_wait_released", "result=withdrawn")
+    assert(#actions.InteractionQueue == 0, "Withdraw the queued wait even if it never started")
+    reply("validate_start", {valid = false, code = "furniture_unavailable"})
+
+    first, second, key = prepareOverlap()
+    actions = arriveFirst(owner, ownerId, first)
+    clock = clock + 61
+    tick()
+    assert(#actions.InteractionQueue == 0 and #pending == 0)
+    historyRow(key, "partner_wait_released", "result=withdrawn")
+
+    first, second, key = prepareOverlap()
+    finishWalk(owner, ownerId, first)
+    finishWalk(partner, partnerId, second)
+    tick()
+    assert(#owner:GetComponent().InteractionQueue == 0 and #partner:GetComponent().InteractionQueue == 0)
+    reply("validate_start", {valid = false, code = "furniture_unavailable"})
+    line("Arrival waits passed: either Zoi, release, player cancel, new command, timeout, simultaneous arrival.")
+end
+
+do
     local social = "social_event_interrupted"
     local function expectOne(before)
         tick()
@@ -2026,8 +2132,8 @@ do
     displaceFirst("ground", 123.7, 90, function()
         fire("started", ownerId, "ClickMove_Self", -1, "User")
     end)
-    assert(#queued == 3 and #pending == 0 and notices[#notices] == "ground_walk_failed",
-        "An explicit player action supersedes a manual venue return")
+    assert(#queued == 3 and #pending == 0 and notices[#notices] == "walk_cancelled",
+        "An explicit player action supersedes the wait before any manual venue return")
 
     displaceFirst("sofa", 123.7, 90, function()
         recoveryAction(owner, "Eat", "Autonomy")

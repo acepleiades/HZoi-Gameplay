@@ -7,6 +7,7 @@ local Bed = require("BedArrival")
 local Sofa = require("SofaArrival")
 local Ground = require("GroundArrival")
 local Approach = require("VenueApproach")
+local PartnerWait = require("PartnerWait")
 local Witness = require("EncounterWitness")
 local WitnessNative = require("WitnessNative")
 local Walls = require("WitnessWalls")
@@ -144,6 +145,7 @@ local function release(attempt)
     if attempt.searchVenue then NpcVenue.release(attempt.nonce) end
     participants[attempt.initiator] = nil
     if attempt.partner then participants[attempt.partner] = nil end
+    PartnerWait.release(attempt, actor, "attempt_ended")
     finishEntry(attempt.entry)
     attempt.entry = nil
 end
@@ -861,6 +863,21 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
         History.record("native_action", {participant = who, action = bag, status = kind, target = target,
             queue_id = queueId, reason = reason and tostring(reason)}, attempt)
     end
+    if bag == PartnerWait.bag then
+        local wait = attempt.partnerWait
+        if not wait or wait.who ~= who or (queueId and wait.id and wait.id ~= queueId) then return end
+        wait.id = wait.id or queueId
+        if kind ~= "started" then
+            attempt.partnerWait = nil
+            if socialCancel(kind, reason) then
+                socialInterruption(attempt, who, bag, kind, queueId)
+            -- inZOI can report Clear when the current wait is stopped directly.
+            elseif kind == "canceled" and (cancelReason(reason, "User") or cancelReason(reason, "Clear")) then
+                fail(attempt, "Partner wait canceled for " .. who, "walk_cancelled")
+            end
+        end
+        return
+    end
     if kind == "started" and attempt.invitationOrigin ~= "player" and not attempt.encounter and attempt.partner then
         -- Native starts may arrive before the row becomes current. Use only
         -- the event's own play reason or the matching incoming queue row.
@@ -967,6 +984,10 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
             local playReason = event.play_reason or reason
             if tostring(playReason) == "User" or (playReason ~= nil and playReason == inzoi.EB1InteractionPlayReason.User) then
                 walk.userAction = bag
+                if attempt.partnerWait and attempt.partnerWait.who == who then
+                    fail(attempt, "A player command superseded the wait for " .. who, "walk_cancelled")
+                    return
+                end
             end
         end
         if walk.finished then return end
@@ -1212,6 +1233,15 @@ local function arrived(attempt)
     local initiator, partner = confirmPair(attempt)
     local first, second = attempt.walks[attempt.initiator], attempt.walks[attempt.partner]
     local bothFinished = first and second and first.finished and second.finished
+    local wait = attempt.partnerWait
+    if wait then
+        if PartnerWait.playerQueued(interaction(wait.who == attempt.initiator and initiator or partner)) then
+            fail(attempt, "A player command superseded the wait for " .. wait.who, "walk_cancelled")
+            return false
+        end
+        -- A displaced Zoi may need the existing return walk. Free our slot first.
+        if bothFinished then PartnerWait.release(attempt, actor, "partner_arrived") end
+    end
     local floor = attempt.ground and inzoi.getB2Subsystem("FB2PathFindSystem")
     local displaced
     for _, who in ipairs({attempt.initiator, attempt.partner}) do
@@ -1231,6 +1261,11 @@ local function arrived(attempt)
                 if not walk.reported then
                     walk.reported = true
                     log(attempt, "walk_arrived", {participant = who, horizontal_cm = horizontal, height_cm = height})
+                    if not bothFinished and not walk.userAction and not attempt.partnerWait then
+                        PartnerWait.begin(attempt, who, interaction(person), walk, function()
+                            return queue(attempt, person, entity(), walk.point, PartnerWait.bag, false)
+                        end)
+                    end
                 end
             elseif bothFinished then
                 local problem = string.format("Walk ended away from the target for %s (%.1f cm across, %.1f cm in height)",

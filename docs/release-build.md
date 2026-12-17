@@ -64,8 +64,8 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.4.0 release these versions are SceneZOI 1.13.0 and
-HZoi 1.7.0. Also check a compatible third-party pack with HZoi and its
+player pack. For the 1.5.0 release, the local test builds are SceneZOI 1.14.0
+and HZoi 1.7.1. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
 ordinary interactions for these checks.

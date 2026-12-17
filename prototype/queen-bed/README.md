@@ -89,6 +89,13 @@ over and confirm the invitation ends without leaving anyone stuck. Try
 switching the controlled Zoi during a conversation and again while the pair
 walks to the venue.
 
+Choose a spot one Zoi can reach a few seconds before the other. Check for
+one `partner_wait_queued` and a release when the partner arrives. Repeat
+and cancel the wait. Expect `walk_cancelled` and no start, even if the
+partner arrives later. A player command queued during the wait must survive.
+If both arrive together or the first Zoi already has another action queued,
+the game can skip the wait.
+
 For an eligible refusal case, use an uncommitted pair with Romance 30–60 and
 a target with a negative emotional tendency. The native branch refuses about
 70% of the time. Check that the dialogue finishes and neither Zoi walks to

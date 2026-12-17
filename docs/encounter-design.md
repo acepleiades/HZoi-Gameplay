@@ -97,6 +97,11 @@ They can approach a bed from the same side or use the aisle between two beds.
 For player-directed attempts, HZoi Gameplay can try nearby points or send a
 Zoi back after being displaced while waiting for a partner. Arrival checks
 keep the pair on the intended floor and, indoors, in the intended room.
+When one Zoi arrives first and their queue is free, they wait at the venue
+until their partner arrives. Cancelling that wait or giving the waiting Zoi
+a new command ends the attempt and leaves the new command in the queue.
+If both arrive together, they can proceed immediately.
+
 SceneZOI reserves the selected sofa seat pair and leaves spare seats out of
 that reservation. See the [invitation and arrival tests](../prototype/queen-bed/README.md#test-in-game).
 

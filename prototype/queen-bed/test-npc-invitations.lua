@@ -63,6 +63,14 @@ for _, number in ipairs({1, 11, 12, 21, 22, 31}) do
         IsCurrentInteractionCoop = function() return false end,
         IsPendingCoop = function() return false end,
         AddInteractionQueueByParam = function(_, target, destination, bag, reason, front)
+            if bag == "HZoiGameplay_WaitForPartner" then
+                assert(not front and reason == inzoi.EB1InteractionPlayReason.Autonomy)
+                markerSequence = markerSequence + 1
+                interaction.InteractionQueue = interaction.InteractionQueue or {}
+                table.insert(interaction.InteractionQueue, {InteractionBagId = bag, InteractionQueueId = markerSequence,
+                    PlayReason = reason, PickedEntityId = entity()})
+                return 1
+            end
             queued[#queued + 1] = {who = number, target = target.Value, point = destination, bag = bag, reason = reason}
             if activeMarker and bag == "HZoiGameplay_Invite" then
                 markerEffects[#markerEffects + 1] = {kind = "invitation", id = activeMarker.InteractionQueueId, front = front}
@@ -72,7 +80,13 @@ for _, number in ipairs({1, 11, 12, 21, 22, 31}) do
         TryCancelInteractionByBagId = function(_, bag)
             canceled[#canceled + 1] = {who = number, bag = bag}
         end,
-        TryCancelInteraction = function(_, queueId)
+        TryCancelInteraction = function(_, queueId, reason)
+            for _, row in ipairs(interaction.InteractionQueue or {}) do
+                if row.InteractionQueueId == queueId and row.InteractionBagId == "HZoiGameplay_WaitForPartner" then
+                    endMarker(row, "canceled", reason)
+                    return
+                end
+            end
             canceled[#canceled + 1] = {who = number, queue = queueId}
         end,
     }
@@ -531,6 +545,7 @@ event("canceled", 12, -1, WALK, "CharacterOverlap")
 actors[12]:setRunning("ClickMove_Self", "MoveOver")
 arrived(11)
 tick()
+assert(actors[11]:GetComponent(1).InteractionQueue[1].InteractionBagId == "HZoiGameplay_WaitForPartner")
 pushAside(destination)
 tick()
 assert(#queued == 3, "Do not fail the first arrival while the partner's native overlap is still active")

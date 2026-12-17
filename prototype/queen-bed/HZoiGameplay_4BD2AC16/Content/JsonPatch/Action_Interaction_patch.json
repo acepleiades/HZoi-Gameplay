@@ -20,6 +20,24 @@
         ]
       },
       "Enabled": true
+    },
+    {
+      "Method": "Append",
+      "Query": "Action_Interaction",
+      "Value": {
+        "id": "HZoiGameplay_WaitForPartner",
+        "actions": [
+          {
+            "duration": 0,
+            "isWaitFinishAction": true,
+            "bEnableInsertAutoMove": false,
+            "baseObject": "Self",
+            "command": "Delay",
+            "f1": 60
+          }
+        ]
+      },
+      "Enabled": true
     }
   ]
 }

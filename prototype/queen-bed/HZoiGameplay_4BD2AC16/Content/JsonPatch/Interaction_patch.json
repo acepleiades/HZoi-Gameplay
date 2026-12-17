@@ -16,6 +16,20 @@
         "InteractionSlotUsage": "None"
       },
       "Enabled": true
+    },
+    {
+      "Method": "Append",
+      "Query": "Interaction",
+      "Value": {
+        "NoneTargetPlayable": true,
+        "bCheckCanMoveToSlot": false,
+        "ActionIdList": [
+          "HZoiGameplay_WaitForPartner"
+        ],
+        "ID": "HZoiGameplay_WaitForPartner",
+        "InteractionSlotUsage": "None"
+      },
+      "Enabled": true
     }
   ]
 }

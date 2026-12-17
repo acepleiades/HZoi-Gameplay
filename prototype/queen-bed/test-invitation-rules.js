@@ -210,6 +210,17 @@ assert.deepEqual(marker.actions, [{
     command: 'Delay',
     f1: 1440,
 }]);
+const wait = 'HZoiGameplay_WaitForPartner';
+const waitBag = bags.get(wait);
+assert.equal(waitBag.bUniqueInQueue, true);
+assert.equal(waitBag.bAddSameInteractionToGroupMember, false);
+assert.deepEqual(waitBag.InteractionSequence[0].InteractionInfos, [{InteractionId: wait, Label: 'A'}]);
+const waitInteraction = rows('Interaction').get(wait);
+assert.equal(waitInteraction.InteractionSlotUsage, 'None');
+assert.equal(waitInteraction.NoneTargetPlayable, true);
+assert.equal(waitInteraction.bCheckCanMoveToSlot, false);
+assert.deepEqual(waitInteraction.ActionIdList, [wait]);
+assert.deepEqual(rows('Action_Interaction').get(wait).actions, [{...marker.actions[0], f1: 60}]);
 async function checkFurnitureTriggerFocus() {
     let activate;
     let possessed = {entity_id: 17};

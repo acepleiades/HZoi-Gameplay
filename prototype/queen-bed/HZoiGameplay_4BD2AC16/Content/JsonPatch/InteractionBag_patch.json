@@ -526,6 +526,39 @@
         "ActionHintTextForSLM": "Making Mood Before Love"
       },
       "Enabled": true
+    },
+    {
+      "Method": "Append",
+      "Query": "InteractionBag",
+      "Value": {
+        "ID": "HZoiGameplay_WaitForPartner",
+        "PostureGroupId": "AllGroup",
+        "AgingConditionFlags": 511,
+        "bUniqueInQueue": true,
+        "bAddSameInteractionToGroupMember": false,
+        "DisplayInfo": {
+          "DisplayTextId": "InteractionBag_DisplayInfo_Co_Errand_Wait_Sub_DisplayTextId",
+          "DisplayCategoryTextId": "InteractionBag_DisplayInfo_ClickMove_Self_DisplayCategoryTextId",
+          "OverrideQueueTextId": "InteractionBag_DisplayInfo_Co_Errand_Wait_Sub_DisplayTextId",
+          "Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
+          "InteractionQueueIcon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Mood.Action_Talk_Mood'",
+          "PanelIconId": "Conversation_Icon_Mood",
+          "bHideUI": false
+        },
+        "InteractionSequence": [
+          {
+            "Probability": 1,
+            "bSequencial": true,
+            "InteractionInfos": [
+              {
+                "InteractionId": "HZoiGameplay_WaitForPartner",
+                "Label": "A"
+              }
+            ]
+          }
+        ]
+      },
+      "Enabled": true
     }
   ]
 }

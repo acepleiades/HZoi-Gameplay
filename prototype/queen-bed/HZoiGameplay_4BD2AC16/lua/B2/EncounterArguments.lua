@@ -4,7 +4,7 @@ local openingPolicy = {
     penile_licking = true, vulval_licking = true,
 }
 local supportingPolicy = {
-    holding_penis_at_base = true, groping_breast = true, groping_butt = true,
+    holding_testicles = true, groping_breast = true, groping_butt = true,
     licking_nipple = true, sucking_nipple = true,
 }
 local excludedPolicy = {

@@ -96,7 +96,13 @@ example, two Zois can reach a single bed from different points along one narrow
 aisle. Requiring both to hit exact coordinates would reject a usable bed.
 For a walk canceled by overlap, the add-on waits for the native movement to
 settle and retries once where it can preserve the same venue. Respect
-ordinary player cancellation. See
+ordinary player cancellation.
+
+[`PartnerWait.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/PartnerWait.lua)
+adds one cancellable delay after the first verified arrival if the queue is
+free. Finish it before checking whether either Zoi needs to return to the spot.
+On interruption or timeout, release only this attempt's wait. The pair keep
+their autonomy and group settings. See
 [`VenuePath.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/VenuePath.lua),
 [`BedArrival.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/BedArrival.lua)
 and [`VenueApproach.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/VenueApproach.lua).

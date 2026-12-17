@@ -216,7 +216,7 @@ The builder reads each registered action's `sexual_activity` and
 | --- | --- |
 | Opening activity | `handjob`, `fellatio`, `cunnilingus`, `vaginal_fingering`, `vulval_rubbing`, `penile_licking`, `vulval_licking` |
 | Intercourse | `vaginal_sex`; `anal_sex` only for the current male/male invitation rule |
-| Supporting activity | `holding_penis_at_base`, `groping_breast`, `groping_butt`, `licking_nipple`, `sucking_nipple` |
+| Supporting activity | `holding_testicles`, `groping_breast`, `groping_butt`, `licking_nipple`, `sucking_nipple` |
 
 Opening actions must also have the expected non-penetrative or penetrative
 non-coital classification. Classification alone does not approve an action.
