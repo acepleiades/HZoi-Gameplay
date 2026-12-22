@@ -109,6 +109,10 @@ ordinary interactions for these checks.
    verify its toast is distinct from an unreachable venue. Repeat on a bed,
    sofa, shower booth and walkable ground. Check [history.cfg](../CONTRIBUTING.md#reading-an-invitation-history)
    for the packaged version and a distinct attempt for each invitation.
+   For HZoi 1.9.0, start a shower activity without visiting the idle.
+   Repeat with everyday clothes and then with swimwear and accessories.
+   Both Zois should remove ordinary clothes and keep swimwear and accessories.
+   Verify the booth effects stop and both outfits return on Exit.
    Switch control before arrival, then check focus or notice suppression.
    Restart inZOI and verify that earlier entries survive the next invitation.
    Run the [social event checks](social-events.md#regression-checks) with
@@ -121,7 +125,10 @@ ordinary interactions for these checks.
    initiator and invited partner. Check that an available partner can respond
    with autonomy off and that a player-queued action takes priority during
    preparation. An uninvolved controlled Zoi can keep playing during a
-   background session.
+   background session. With SceneZOI 1.15.0 or later, switch first to
+   a nearby household member and then to one far enough away for the game
+   to unload a participant. Expect continued playback nearby and a quiet
+   end on unload.
 4. Switch to a non-English modded language and repeat after a fresh launch.
    Check the menu and picker, one moodlet, an overhead line and the
    session-ending reason.

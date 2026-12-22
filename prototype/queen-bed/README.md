@@ -56,25 +56,17 @@ python prepare-localization.py --check
 
 The Lua fixtures need the mod's Lua folder and SceneZOI's `sdk/lua/` on the
 Lua search path. With a Lua interpreter and a SceneZOI checkout at
-`C:/repos/SceneZOI`, run the invitation, eligibility and privacy checks
+`C:/repos/SceneZOI`, run all the Lua checks
 from this directory. Run each fixture in its own process.
 
 ```powershell
 $modLua = "./HZoiGameplay_4BD2AC16/lua"
 $env:LUA_PATH = "$modLua/B2/?.lua;$modLua/B2/Components/?.lua;$modLua/B1/?.lua;$modLua/B1/Components/?.lua;C:/repos/SceneZOI/sdk/lua/?.lua;;"
-lua test.lua
-lua test-npc-invitations.lua
-lua test-npc-initiative.lua
-lua test-npc-venues.lua
-lua test-venue-approach.lua
-lua test-social-events.lua
-lua test-gameplay-diagnostics.lua
-lua test-gameplay-history.lua
-lua test-npc-invitation-eligibility.lua
-lua test-arrival-privacy.lua
-lua test-witness-trace.lua
-lua test-witness.lua
-lua test-witness-walk.lua
+$fixtures = Get-ChildItem -File -Filter 'test*.lua' | Sort-Object Name
+foreach ($fixture in $fixtures) {
+    lua $fixture.Name
+    if ($LASTEXITCODE -ne 0) { throw "Failed $($fixture.Name)" }
+}
 ```
 
 Use the [authoring walkthrough](../../docs/gameplay-authoring.md#give-an-ai-agent-the-part-you-want-to-work-on)
@@ -89,8 +81,12 @@ check is a bed flush against a wall and a pair of single beds with only one
 narrow aisle. For a sofa, take one of the selected seats while the Zois walk
 over and confirm the invitation ends without leaving anyone stuck. Test a
 booth in a small bathroom, then block the entrance or occupy it mid-walk.
-Check [venue rotation](npc-venues.md#test-the-venue-search). Try switching the controlled Zoi during a conversation and again while the pair
-walks to the venue.
+With HZoi 1.9.0, compare the outfits when an activity starts directly
+and when you enter through Shower Idle. Both paths should keep swimwear
+and accessories. Exit should stop the water and restore both outfits.
+Check [venue rotation](npc-venues.md#test-the-venue-search). Try switching
+the controlled Zoi during a conversation and again while the pair walks
+to the venue.
 
 Choose a spot one Zoi can reach a few seconds before the other. Check for
 one `partner_wait_queued` and a release when the partner arrives. Repeat

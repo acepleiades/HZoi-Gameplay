@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://acepleiades.github.io/HZoi-Gameplay/">
   <link rel="icon" href="site-assets/icon.png">
   <link rel="stylesheet" href="site-assets/site.css?v=3">
-  <script src="site-assets/language.js?v=5" defer></script>
+  <script src="site-assets/language.js?v=6" defer></script>
   <script src="site-assets/releases.js?v=3" defer></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
       <div class="install-grid">
         <div>
           <h3 data-i18n="installGameplay">Install HZoi Gameplay</h3>
-          <p data-i18n="requirements">You need the latest release of <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> and a compatible content pack. <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi</a> is recommended for standing, bed, sofa and shower booth scenes.</p>
+          <p data-i18n="requirements">Install <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> 1.13.0 or later and a compatible content pack. Shower booths require SceneZOI 1.15.0 or later and a pack with shower scenes, such as <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi</a> 1.9.0 or later.</p>
           <ol class="steps">
             <li data-i18n="downloadPackages"><strong>Download the packaged ZIPs.</strong> Get HZoi Gameplay above and download SceneZOI and your content pack separately.</li>
             <li data-i18n="extract"><strong>Extract the ZIPs.</strong> Close inZOI and extract each mod to <code>Documents\inZOI\Mods</code>. Check that <code>mod_manifest.json</code> sits directly inside <code>HZoiGameplay_4BD2AC16</code>. If you’re updating from 1.0.0, remove <code>HZoiGameplayPrototype_4BD2AC16</code> before extracting the new ZIP.</li>
@@ -71,6 +71,7 @@
             <li data-i18n="choosePartner">Select a partner and click <strong>Choose</strong>. If the partner accepts, both Zois walk to the spot and check for privacy before the encounter starts.</li>
             <li data-i18n="startRomance">To let the pair find a place, click another Zoi and choose <strong>Have Sex</strong> under <strong>Romance</strong>.</li>
           </ol>
+          <p data-i18n="wait">If one Zoi arrives first, they can wait for their partner. Cancel the wait or give that Zoi another command to end the attempt.</p>
           <figure class="example">
             <a href="site-assets/gameplay-option.webp"><img src="site-assets/gameplay-option.webp" alt="Have Sex Here highlighted in the Minimalist Queen Bed’s interaction menu" width="500" height="500" loading="lazy" data-i18n="exampleAlt" data-i18n-attribute="alt"></a>
             <figcaption data-i18n="exampleCaption">Have Sex Here on the Minimalist Queen Bed.</figcaption>
@@ -103,7 +104,7 @@
       <dl class="features">
         <div><dt data-i18n="invitations">Invite to have sex</dt><dd data-i18n="invitationsDesc">Both Zois need the Adult body type, and inZOI must allow romance between them. Mood and the Romance score affect the answer. Spouses use the Family score.</dd></div>
         <div><dt data-i18n="autonomy">Autonomous encounters</dt><dd data-i18n="autonomyDesc">Zois with autonomy enabled can make an invitation on their own. The invited Zoi can respond with autonomy off.</dd></div>
-        <div><dt data-i18n="venues">Venue selection &amp; privacy</dt><dd data-i18n="venuesDesc">For Romance and autonomous invitations, Zois check empty rooms first. They favor beds but try to avoid repeating the inviter’s last choice. After a bed, they might try a sofa, a shower booth or a spot to stand.</dd></div>
+        <div><dt data-i18n="venues">Venue selection &amp; privacy</dt><dd data-i18n="venuesDesc">Zois look for an empty room first. Romance and autonomous invitations both consider the last type of venue the inviter used. After a bed, they try a sofa, a shower or, less often, a standing spot. Choosing a spot yourself leaves that history unchanged.</dd></div>
         <div><dt data-i18n="witnesses">Walk-ins &amp; cheating reactions</dt><dd data-i18n="witnessesDesc">A nearby Zoi who sees either arrival spot can stop an encounter before it starts. During playback, witnesses must see both Zois. Ghosts don’t count. Familiarity and personality affect whether the pair stops. An official partner can trigger inZOI’s cheating reactions.</dd></div>
         <div><dt data-i18n="outcomes">Auto mode &amp; outcomes</dt><dd data-i18n="outcomesDesc">Auto advances the encounter. Turn it off to choose scenes yourself, or use <strong>Exit</strong> to return to normal play. The outcome can affect needs, moodlets and relationship scores. Spouses use Family for relationship changes. Other pairs use Romance.</dd></div>
         <div><dt data-i18n="gameLanguages">15 in-game languages</dt><dd data-i18n="gameLanguagesDesc">Menus follow the game’s language. Choose the modded language entry in Game Options for translated overhead dialogue and moodlet tooltips.</dd></div>

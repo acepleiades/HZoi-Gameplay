@@ -31,11 +31,20 @@ both Zois complete their Excitement goals. A solo animation alone won't work.
 [Who can invite whom](docs/encounter-design.md#who-can-invite-whom) ·
 [How Auto chooses scenes](docs/autonomous-scene-start.md#what-auto-mode-does)
 
-**Where will they go?** Romance and autonomous invitations look for empty
-rooms first. Zois usually prefer a bed, especially their own. After using
-one, the same inviter will try a sofa, a shower booth or, less often,
-a clear spot to stand. **Have Sex Here** always sticks to your chosen spot.
+**Where will they go?** **Have Sex** and autonomous invitations look for
+an empty room first. Zois usually prefer a bed, especially their own.
+After using one, the same inviter tries a sofa, a shower booth or, less
+often, a standing spot. An empty bedroom can still win over a busy bathroom.
+
+Single and double beds count as one type. The two invitation methods share
+a memory of the last venue type for each inviter until you reload the world.
+Only encounters that start count. **Have Sex Here** uses your chosen spot
+and leaves that history alone.
 [How venue selection works](docs/encounter-design.md#automatic-venue-selection)
+
+**One Zoi got there first?** If their queue is free, they wait for their
+partner. Cancel the wait or give the waiting Zoi a new command to end
+the attempt. The new command stays in the queue.
 
 **They need more privacy.** A nearby Zoi who can see either arrival spot can
 stop the encounter before playback. Once it starts, a walk-in must see both
@@ -109,7 +118,7 @@ checked it.
 Check the [existing issues](https://github.com/acepleiades/HZoi-Gameplay/issues)
 and then [open an issue](https://github.com/acepleiades/HZoi-Gameplay/issues/new/choose).
 Include your versions, what you clicked and how far the encounter got.
-If both Zois reach the bed and the SceneZOI panel never opens, let the game
+If both Zois arrive and the SceneZOI panel never opens, let the game
 run for a few more seconds. Attach **HZoi Gameplay's `history.cfg`** from
 the folder below and mention which Zoi you controlled.
 

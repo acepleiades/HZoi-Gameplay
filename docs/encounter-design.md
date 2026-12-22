@@ -275,6 +275,11 @@ ends early or the other Zoi hasn't finished.
 
 ### Player feedback when a session ends
 
+Switching control to another Zoi leaves a background encounter running
+while the participants and venue stay loaded. If inZOI unloads a participant
+or the furniture, [SceneZOI 1.15.0](https://github.com/acepleiades/SceneZOI/blob/main/docs/playing.md)
+ends that session quietly. Switching back won't resume it.
+
 If a walk-in ends the session, SceneZOI can show **Session ended** with a short
 localized explanation. The player must control a participant both when HZoi
 requests the stop and when cleanup finishes. **Dismiss** counts down from ten
