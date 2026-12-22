@@ -57,6 +57,7 @@ local calls, mayStart, allowed = {}, true, {}
 local function allow(first, second)
     allowed[first .. "|" .. second] = true
 end
+local rewinds = 0
 local function scheduler()
     return require("NpcInitiative").new(function(first, second, started)
         assert(type(started) == "function")
@@ -66,7 +67,7 @@ local function scheduler()
         return allowed[first.id .. "|" .. second.id] == true
     end, function(id)
         return reserved[id] == true
-    end)
+    end, function() rewinds = rewinds + 1 end)
 end
 
 local realRandom, realTime, expected, seen = math.random, os.time, {}, {}
@@ -155,11 +156,13 @@ scan(5, 1, {12, 12}, {12, 1})
 assert(#calls == 5 and calls[5][1] == "2" and calls[5][2] == "4",
     "At the deadline the sender can start with a different partner")
 
+assert(rewinds == 0, "Wall-clock changes leave venue history alone")
 local obsolete = calls[5].started
 scan(1, 10)
 ticks = ticks - 5 * minute
 assert(obsolete() == nil and #seen == 0, "Reject an old-world start arriving before the rewind poll")
 scan(1, 0, {12, 12}, {12, 1})
+assert(rewinds == 1, "A game-clock rewind resets venue history even between scans")
 assert(#calls == 6 and calls[6][2] == "4", "Read game-clock rewinds even between real-time scans")
 ticks = ticks + 1000 * minute
 assert(obsolete() == nil)

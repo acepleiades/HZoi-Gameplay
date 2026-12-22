@@ -1,17 +1,53 @@
 local FurnitureKind = require("VenueFurnitureKind")
 local M = {}
-local ranks = {["bed.queen"] = 2, ["bed.single"] = 3, ["sofa.pair"] = 4, ground = 5}
+local alternatives = {
+    {group = "sofas", weight = 9},
+    {group = "showers", weight = 9},
+    {group = "standing", weight = 2},
+}
 
--- Placing occupied candidates after all vacant candidates lets invitations
--- exhaust the first pass before trying the second.
-function M.candidates(furniture, anchors, inspect, standingPreferences)
-    local ranked, roomDistances = {}, {}
+-- Draw once per search, without replacement. Extra booths, seat pairs or
+-- standing anchors never buy extra chances. Failed probes use the same order.
+local function groupOrder(present, previous)
+    local pool, total, order = {}, 0, {beds = 0}
+    for _, entry in ipairs(alternatives) do
+        if present[entry.group] and entry.group ~= previous then
+            pool[#pool + 1] = entry
+            total = total + entry.weight
+        end
+    end
+    local priority = 1
+    while #pool > 0 do
+        local draw = #pool == 1 and 1 or math.random(total)
+        for i, entry in ipairs(pool) do
+            draw = draw - entry.weight
+            if draw <= 0 then
+                order[entry.group] = priority
+                priority = priority + 1
+                total = total - entry.weight
+                table.remove(pool, i)
+                break
+            end
+        end
+    end
+    if previous then order[previous] = priority end
+    return order
+end
+
+-- Exhaust vacant rooms before occupied ones. In either pass the last
+-- successful type is a fallback, including both bed sizes together.
+function M.candidates(furniture, anchors, inspect, standingPreferences, previous)
+    local ranked, roomDistances, present = {}, {}, {}
     local function consider(option)
         local occupied, distance, points = inspect(option)
         if type(occupied) == "boolean" and type(distance) == "number" and distance >= 0 and distance < math.huge
             and type(points) == "table" and #points == 2 then
             option.occupied, option.distance, option.arrival_points = occupied, distance, points
-            option.priority = option.assigned and 1 or ranks[option.kind]
+            option.group = FurnitureKind.group(option.kind)
+            present[option.group] = true
+            if option.group == "beds" then
+                option.priority = option.assigned and 1 or option.kind == "bed.queen" and 2 or 3
+            end
             local preference = standingPreferences and standingPreferences[option.point]
             if preference then
                 option.standing_preference = preference
@@ -29,8 +65,10 @@ function M.candidates(furniture, anchors, inspect, standingPreferences)
     end
     for _, point in ipairs(anchors or {}) do consider({kind = "ground", point = point}) end
 
+    local order = groupOrder(present, previous)
     table.sort(ranked, function(first, second)
         if first.occupied ~= second.occupied then return not first.occupied end
+        if first.group ~= second.group then return order[first.group] < order[second.group] end
         if first.priority ~= second.priority then return first.priority < second.priority end
         local a, b = first.standing_preference, second.standing_preference
         local firstRoom = a and roomDistances[a.room] or first.distance

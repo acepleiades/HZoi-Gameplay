@@ -1,7 +1,7 @@
 # HZoi Gameplay source and tests
 
 This directory holds the shipped HZoi Gameplay project, including ground,
-bed and sofa invitations, the Romance menu and autonomous invitations.
+bed, sofa and shower booth invitations, the Romance menu and autonomous invitations.
 The directory name comes from the first queen-bed test.
 
 - [Follow an encounter through the source](../../docs/gameplay-authoring.md).
@@ -65,6 +65,8 @@ $env:LUA_PATH = "$modLua/B2/?.lua;$modLua/B2/Components/?.lua;$modLua/B1/?.lua;$
 lua test.lua
 lua test-npc-invitations.lua
 lua test-npc-initiative.lua
+lua test-npc-venues.lua
+lua test-venue-approach.lua
 lua test-social-events.lua
 lua test-gameplay-diagnostics.lua
 lua test-gameplay-history.lua
@@ -85,8 +87,9 @@ Use a disposable household at Normal speed. Start at the actual interaction menu
 Try refusal and acceptance, then check movement after Exit. A good routing
 check is a bed flush against a wall and a pair of single beds with only one
 narrow aisle. For a sofa, take one of the selected seats while the Zois walk
-over and confirm the invitation ends without leaving anyone stuck. Try
-switching the controlled Zoi during a conversation and again while the pair
+over and confirm the invitation ends without leaving anyone stuck. Test a
+booth in a small bathroom, then block the entrance or occupy it mid-walk.
+Check [venue rotation](npc-venues.md#test-the-venue-search). Try switching the controlled Zoi during a conversation and again while the pair
 walks to the venue.
 
 Choose a spot one Zoi can reach a few seconds before the other. Check for

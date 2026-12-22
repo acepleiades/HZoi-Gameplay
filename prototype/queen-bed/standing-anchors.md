@@ -1,7 +1,7 @@
 # Find standing spots inside a room
 
-If beds and sofas are unavailable, HZoi Gameplay can use a clear area of
-floor. It looks farther into each room so the Zois don't start in the
+HZoi Gameplay can choose standing even when furniture is available.
+It looks farther into each room so the Zois don't start in the
 doorway just because that was the first reachable point. If the center
 is blocked, it tries other spots with room to stand.
 

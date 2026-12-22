@@ -15,7 +15,7 @@
       "target": "object",
       "label_key": "Have Sex Here",
       "icon": "/Game/UI/Icon/Conversation/Conversation_Icon_Mood.Conversation_Icon_Mood",
-      "filter": {"objectCategory": ["Bed", "Sofa"]}
+      "filter": {"objectCategory": ["Bed", "Sofa", "ShowerBooth"]}
     }
   ]
 }

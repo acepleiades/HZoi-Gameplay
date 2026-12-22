@@ -3,9 +3,8 @@ local FurnitureKind = require("VenueFurnitureKind")
 local M = {}
 
 local RETRY_OFFSET_CM = 110
-local BED_RANGE_CM = 290
+local FURNITURE_RANGE_CM = 290
 local GROUND_RANGE_CM = 250
-local MIN_SEPARATION_CM = 150
 local CONVERSATION_OFFSET_CM = 140
 local CONVERSATION_MIN_SEPARATION_CM = 125
 local CONVERSATION_RANGE_CM = 250
@@ -32,15 +31,16 @@ local function venueCheck(reference, floor, person)
     end
 end
 
--- Retry a native walk near the chosen approach, without changing the bed,
+-- Retry a native walk near the chosen approach, without changing the furniture,
 -- seat pair or clicked ground anchor. The ordinary walk still owns arrival.
 function M.retryPoint(original, partnerPoint, partnerLocation, furniture, floor, person, kind, groundAnchor)
     if groundAnchor and horizontalSquared(original, groundAnchor) == 0 and original.Z == groundAnchor.Z then
         return original
     end
-    local bed = furniture and FurnitureKind.isBed(kind)
-    local center = bed and furniture:GetLocation() or groundAnchor
-    local range = bed and BED_RANGE_CM or GROUND_RANGE_CM
+    local whole = furniture and FurnitureKind.wholeObject(kind)
+    local minSeparationSq = FurnitureKind.minimumSeparation(kind)^2
+    local center = whole and furniture:GetLocation() or groundAnchor
+    local range = whole and FURNITURE_RANGE_CM or GROUND_RANGE_CM
     local validVenue = venueCheck(groundAnchor or original, floor, person)
     local angle = math.atan(original.Y - partnerPoint.Y, original.X - partnerPoint.X)
     for _, turn in ipairs(alternatives) do
@@ -49,8 +49,8 @@ function M.retryPoint(original, partnerPoint, partnerLocation, furniture, floor,
         local point = UE.FVector(original.X + dx, original.Y + dy, original.Z)
         local midpoint = UE.FVector(original.X + dx / 2, original.Y + dy / 2, original.Z)
         if (not center or horizontalSquared(point, center) + (point.Z - center.Z)^2 <= range^2)
-            and horizontalSquared(point, partnerPoint) >= MIN_SEPARATION_CM^2
-            and horizontalSquared(point, partnerLocation) >= MIN_SEPARATION_CM^2
+            and horizontalSquared(point, partnerPoint) >= minSeparationSq
+            and horizontalSquared(point, partnerLocation) >= minSeparationSq
             and floor:IsOnWalkableGrid(point) == true and floor:IsOnWalkableGrid(midpoint) == true
             and validVenue(point, midpoint) then
             return point

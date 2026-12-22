@@ -63,7 +63,7 @@ if phase == "before_walk" then preflight.check_start_distance = false end
 client:request(carrier, validateId, "validate_start", preflight)
 ```
 
-For a bed, pass its `furniture_id`. For a sofa, also pass the
+For a bed or shower booth, pass its `furniture_id`. For a sofa, also pass the
 `furniture_pair_id` returned by `find_furniture`. Omit both for ground scenes.
 Use preflight's role bindings when placing the Zois. A role name such as
 `male` does not mean the initiator or the message carrier. For a standing

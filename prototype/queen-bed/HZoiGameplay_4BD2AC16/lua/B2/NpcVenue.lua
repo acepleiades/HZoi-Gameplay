@@ -146,7 +146,7 @@ local function routesFrom(world, site)
 end
 
 local function eligiblePoints(world, site, option, arrivalPoints, routes)
-    local minimumSeparation = option.kind == "sofa.pair" and 100 or 150
+    local minimumSeparation = FurnitureKind.minimumSeparation(option.kind)
     if type(arrivalPoints) ~= "table" or #arrivalPoints ~= 2
         or distanceSquared(arrivalPoints[1], arrivalPoints[2]) < minimumSeparation^2 then
         return false, "arrival_points_unavailable"
@@ -196,7 +196,7 @@ end
 
 -- The adapters are intentionally read-only. Confirm playback compatibility
 -- with SceneZOI before claiming one of the ranked candidates.
-function M.candidates(initiator, partner, rows, groundAnchors, arrivalPoints)
+function M.candidates(initiator, partner, rows, groundAnchors, arrivalPoints, previousGroup)
     local world = scope(initiator, partner, true)
     if not world then return {}, "site_unavailable" end
     local furniture = {}
@@ -265,7 +265,7 @@ function M.candidates(initiator, partner, rows, groundAnchors, arrivalPoints)
         option.site_id, option.room_purpose = checked.site, checked.purpose
         option.ground, option.groundAnchor = option.point, checked.anchor
         return checked.occupied, checked.distance, checked.points
-    end, preferences)
+    end, preferences, previousGroup)
     return ranked, nil, #ranked == 0 and rejected or nil
 end
 

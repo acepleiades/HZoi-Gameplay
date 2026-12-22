@@ -89,7 +89,7 @@ end
 
 -- The controlled Zoi supplies the message endpoint.
 -- Candidate distance is measured between the pair.
-function M.new(beginNpc, canInvite, isReserved)
+function M.new(beginNpc, canInvite, isReserved, onRewind)
     local lastPoll, lastGameTick, lastError, hasScanned
     local retries, cooldowns, playedDates = {}, {}, {}
 
@@ -182,6 +182,7 @@ function M.new(beginNpc, canInvite, isReserved)
         -- cannot survive a world reload even when the real-time throttle is active.
         if lastGameTick and now < lastGameTick then
             retries, cooldowns, playedDates, lastPoll = {}, {}, {}, nil
+            if onRewind then onRewind() end
         end
         lastGameTick = now
 

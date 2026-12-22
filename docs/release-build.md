@@ -64,15 +64,15 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.5.0 release, the local test builds are SceneZOI 1.14.0
-and HZoi 1.7.1. Also check a compatible third-party pack with HZoi and its
+player pack. For the 1.6.0 release, the local test builds are SceneZOI 1.15.0
+and HZoi 1.9.0. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
 ordinary interactions for these checks.
 
 1. Confirm SceneZOI, HZoi Gameplay and the animation pack appear enabled.
    A compatible pair should see
-   **Have Sex Here** with a burning heart on beds, sofas and walkable ground. Confirm the
+   **Have Sex Here** with a burning heart on beds, sofas, shower booths and walkable ground. Confirm the
    action has no gold **MOD** badge and other mod actions keep their badges.
    Confirm each opens SceneZOI's picker with the controlled Zoi locked in
    and one partner slot. Check score boundaries, dimmed ghosts and a notice
@@ -107,7 +107,7 @@ ordinary interactions for these checks.
    refusal. After acceptance, watch both Zois walk to the venue and verify
    **Exit** restores normal movement. Cancel the walk after acceptance and
    verify its toast is distinct from an unreachable venue. Repeat on a bed,
-   sofa and walkable ground. Check [history.cfg](../CONTRIBUTING.md#reading-an-invitation-history)
+   sofa, shower booth and walkable ground. Check [history.cfg](../CONTRIBUTING.md#reading-an-invitation-history)
    for the packaged version and a distinct attempt for each invitation.
    Switch control before arrival, then check focus or notice suppression.
    Restart inZOI and verify that earlier entries survive the next invitation.

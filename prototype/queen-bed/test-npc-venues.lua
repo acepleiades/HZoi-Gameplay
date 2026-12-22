@@ -1,4 +1,7 @@
 local Venue = require("NpcVenue")
+-- Existing approach/claim checks use the sofa-first draw.
+local realRandom = math.random
+math.random = function() return 1 end
 
 local function point(x, y, z)
     return {X = x, Y = y or 0, Z = z or 0}
@@ -109,7 +112,7 @@ local furniture = {
 local anchors = {point(4200), point(6200)}
 local function arrivalPoints(candidate)
     local p = candidate.point
-    local width = candidate.kind == "sofa.pair" and 110 or 150
+    local width = (candidate.kind == "sofa.pair" or candidate.kind == "shower.booth") and 110 or 150
     return {p, point(p.X + width, p.Y, p.Z)}
 end
 local function rank()
@@ -262,9 +265,9 @@ local expectedOrder = {
     {kind = "bed.queen", id = "20", priority = 2},
     {kind = "bed.queen", id = "15", priority = 2},
     {kind = "bed.single", id = "80", priority = 3},
-    {kind = "sofa.pair", id = "30", pair = "left", priority = 4},
-    {kind = "sofa.pair", id = "30", pair = "right", priority = 4},
-    {kind = "ground", priority = 5},
+    {kind = "sofa.pair", id = "30", pair = "left"},
+    {kind = "sofa.pair", id = "30", pair = "right"},
+    {kind = "ground"},
 }
 
 for _, occupiedPass in ipairs({false, true}) do
@@ -307,4 +310,65 @@ for _, occupiedPass in ipairs({false, true}) do
     assert(#none == 0, "No available furniture, exact sofa pair or standing spot leaves no venue")
 end
 
-print("NPC venue checks passed: all venue tiers in both passes, nearest double bed, exact sofa pairs, no venue, access and reservations.")
+-- Exercise every possible first draw with several sofa pairs and anchors,
+-- one available booth, a blocked booth and both bed sizes.
+objects[60], objects[61] = point(6300), point(6310)
+local options = {
+    row(20, "bed.queen", true), row(50, "bed.single", true),
+    row(30, "sofa.pair", true, "right"), row(30, "sofa.pair", true, "left"),
+    row(60, "shower.booth", true), row(61, "shower.booth", false),
+}
+local spots = {point(4200), point(4250), point(4300)}
+local function rotate(previous, list, standing)
+    return Venue.candidates(initiator, partner, list or options, standing or spots, arrivalPoints, previous)
+end
+for _, occupiedPass in ipairs({false, true}) do
+    active = {initiator, partner}
+    if occupiedPass then
+        for room = 1, 6 do active[#active + 1] = character(room + 2, point(room * 1000 + 100)) end
+    end
+    local counts = {sofas = 0, showers = 0, standing = 0}
+    for ticket = 1, 20 do
+        local draws = 0
+        math.random = function(total)
+            draws = draws + 1
+            if draws == 1 then assert(total == 20); return ticket end
+            assert(draws == 2 and total == (ticket <= 18 and 11 or 18))
+            return total
+        end
+        local list = rotate("beds")
+        assert(#list == 8 and draws == 2 and list[1].occupied == occupiedPass)
+        counts[list[1].group] = counts[list[1].group] + 1
+        assert(list[7].assigned and list[7].kind == "bed.single" and list[8].kind == "bed.queen"
+            and list[7].group == "beds" and list[8].group == "beds", "Repeat both bed sizes last, respecting ownership")
+        if list[1].group == "showers" then
+            assert(list[1].furniture_id == "60" and not list[1].furniture_pair_id)
+            assert(Venue.claim("shower", list[1], initiator, partner))
+            assert(Venue.recheck("shower", initiator, partner, list[1].arrival_points))
+            Venue.release("shower")
+        end
+    end
+    assert(counts.sofas == 9 and counts.showers == 9 and counts.standing == 2,
+        "Each type gets its weight once regardless of object, seat or anchor count")
+end
+active = {initiator, partner}
+for _, previous in ipairs({"sofas", "showers", "standing"}) do
+    math.random = function(total)
+        assert(total == (previous == "standing" and 18 or 11))
+        return 1
+    end
+    local list = rotate(previous)
+    assert(list[1].assigned and list[2].kind == "bed.queen" and list[#list].group == previous)
+    local withoutBeds = rotate(previous, {options[3], options[5]}, {spots[1]})
+    assert(withoutBeds[1].group ~= previous and withoutBeds[3].group == previous)
+end
+math.random = function() error("A single alternative needs no draw") end
+active[3] = character(3, point(6450))
+local mixed = rotate("beds", {options[1], options[5]}, {})
+assert(mixed[1].group == "beds" and not mixed[1].occupied and mixed[2].occupied,
+    "A private repeat wins over moving to an occupied bathroom")
+assert(rotate("beds", {options[1]}, {})[1].kind == "bed.queen", "A single usable venue still works")
+assert(rotate(nil, {options[5]}, {})[1].group == "showers")
+assert(#rotate(nil, {options[6]}, {}) == 0, "An occupied booth cannot be selected")
+math.random = realRandom
+print("NPC venue checks passed: privacy passes, venue rotation, weighted draws, exact pairs, access and reservations.")

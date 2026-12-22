@@ -32,7 +32,7 @@ const [furnitureMenu, groundMenu, romanceMenu] = menu.data.entries;
 const trigger = readJson(path.join(patchFolder, '../../ui/venue-invitation/uimod_manifest.json'))
     .triggers.find(({type}) => type === 'interaction_menu');
 assert.equal(furnitureMenu.id, '_UIMod_HZoiGameplay_4BD2AC16/venue-invitation~' + trigger.id);
-assert.deepEqual(trigger.filter.objectCategory, ['Bed', 'Sofa']);
+assert.deepEqual(trigger.filter.objectCategory, ['Bed', 'Sofa', 'ShowerBooth']);
 assert.equal(furnitureMenu.icon, trigger.icon);
 assert.equal(furnitureMenu.label, trigger.label_key);
 assert.equal(romanceMenu.id, romance.Id);
@@ -179,7 +179,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(patchFolder, '..', '..', '
 assert.deepEqual(manifest.triggers.filter(({type}) => type === 'interaction_menu'), [{
     id: 'scenezoi_furniture', type: 'interaction_menu', target: 'object', label_key: 'Have Sex Here',
     icon: '/Game/UI/Icon/Conversation/Conversation_Icon_Mood.Conversation_Icon_Mood',
-    filter: {objectCategory: ['Bed', 'Sofa']},
+    filter: {objectCategory: ['Bed', 'Sofa', 'ShowerBooth']},
 }]);
 assert.equal(manifest.display.input_policy, 'passthrough');
 

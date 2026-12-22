@@ -3,7 +3,7 @@ local Json = require("SceneZOIAddon.Json")
 local History = require("GameplayDiagnostics")
 local makeArguments = require("EncounterArguments")
 local FurnitureKind = require("VenueFurnitureKind")
-local Bed = require("BedArrival")
+local WholeObject = require("BedArrival")
 local Sofa = require("SofaArrival")
 local Ground = require("GroundArrival")
 local Approach = require("VenueApproach")
@@ -41,6 +41,12 @@ local FEATURES = {
     "shared_interaction_menu", "preserve_groups_by_default",
 }
 local client, pollNpc, rememberDate
+-- Shared by direct and autonomous searches for this loaded world. Pending
+-- invitations retain their original table so late replies cannot seed a reload.
+local lastVenueByInviter = {}
+local function resetVenueHistory()
+    lastVenueByInviter = {}
+end
 local attempts, participants, invitationEntries = {}, {}, {}
 local OBSERVATION_INTERVAL = 8
 local INVITATION_AVAILABILITY_SECONDS = 10
@@ -268,6 +274,9 @@ local function fail(attempt, reason, notice, diagnosticReason)
     if attempt.kind == "sofa.pair" then
         if notice == "furniture_unavailable" then notice = "sofa_unavailable" end
         if notice == "walk_failed" then notice = "sofa_walk_failed" end
+    elseif attempt.kind == "shower.booth" then
+        if notice == "furniture_unavailable" then notice = "shower_unavailable" end
+        if notice == "walk_failed" then notice = "shower_walk_failed" end
     elseif attempt.ground and notice == "walk_failed" then
         notice = "ground_walk_failed"
     end
@@ -350,7 +359,7 @@ local function arrivalPoints(venue, initiator, partner, floor)
     end
     local furniture = manager():FindGameObject(entity(venue.furniture))
     if not furniture then return nil, nil, "furniture_unavailable" end
-    if not venue.seats then return Bed.points(furniture, floor, initiator, partner), furniture end
+    if not venue.seats then return WholeObject.points(furniture, floor, initiator, partner, venue.kind), furniture end
     local points = Sofa.points(venue.seats, furniture, floor)
     if points and distanceSquared(initiator:GetLocation(), points[1]) + distanceSquared(partner:GetLocation(), points[2]) >
         distanceSquared(initiator:GetLocation(), points[2]) + distanceSquared(partner:GetLocation(), points[1]) then
@@ -1343,6 +1352,9 @@ local function observeSession(attempt, snapshot)
         end, attempt)
     end
     if record.started and not wasStarted then
+        if attempt.searchVenue then
+            attempt.venueHistory[attempt.initiator] = attempt.candidate.group
+        end
         if snapshot.phase == "playing" then record.arrivalPlaybackRevision = snapshot.revision end
         log(attempt, "session_started", {scene = snapshot.node_id, session = record.session_id,
             evidence = snapshot.name or snapshot.phase, revision = snapshot.revision, focused = snapshot.focused})
@@ -1479,9 +1491,10 @@ local function collectVenues(attempt, rows)
         local points, furniture = arrivalPoints(option, initiator, partner, floor)
         if furniture then option.furniture_yaw = furniture:GetRotation().Yaw end
         return points
-    end)
+    end, attempt.venueHistory[attempt.initiator])
     attempt.candidates = candidates
-    log(attempt, "venues_ranked", {count = #candidates, reason = reason, rejected = rejected, furniture_rows = #rows})
+    log(attempt, "venues_ranked", {count = #candidates, reason = reason, rejected = rejected, furniture_rows = #rows,
+        previous_group = attempt.venueHistory[attempt.initiator], first_group = candidates[1] and candidates[1].group})
     if #candidates == 0 then
         fail(attempt, reason or "No reachable venue", "no_reachable_venue")
         return
@@ -1572,6 +1585,7 @@ local function considerVenue(attempt, result)
     end
     log(attempt, "venue_claimed", {site = candidate.site_id, room = candidate.room_purpose,
         kind = candidate.kind, furniture_id = candidate.furniture_id, assigned_bed = candidate.assigned,
+        venue_group = candidate.group, repeat_fallback = candidate.group == attempt.venueHistory[attempt.initiator],
         occupied_room_fallback = candidate.occupied})
     if attempt.npc then
         askWhenAvailable(attempt, initiator, partner, result)
@@ -1838,8 +1852,8 @@ local function onResponse(attempt, reply)
         if not selected then fail(attempt, "Selected object has no supported furniture profile", "unsupported_venue"); return end
         attempt.kind = selected.profile.kind
         -- A sofa pair can be usable if one of its occupants is chosen in the picker.
-        if FurnitureKind.isBed(attempt.kind) and selected.status == "occupied" then
-            fail(attempt, "Selected bed is occupied", "furniture_unavailable")
+        if FurnitureKind.wholeObject(attempt.kind) and selected.status == "occupied" then
+            fail(attempt, "Selected furniture is occupied", "furniture_unavailable")
             return
         end
         openPicker(attempt)
@@ -1949,7 +1963,7 @@ function M.on_begin()
     end
     pollNpc, rememberDate = Initiative.new(M.beginNpc, Eligibility.canInvite, function(who)
         return participants[who] ~= nil or invitationEntries[who] ~= nil
-    end)
+    end, resetVenueHistory)
     History.begin(client.client_id)
     log(nil, "simulation_ready", {history_schema = 1, gameplay_build = History.build})
 end
@@ -2026,6 +2040,7 @@ beginVenueSearch = function(initiatorId, partnerId, npc, onPlaybackStarted, entr
     local attempt = newAttempt(first, nonce, second, origin)
     if not attempt then return false, invitationBusy(participants[first], first) end
     attempt.searchVenue, attempt.npc = true, npc
+    attempt.venueHistory = lastVenueByInviter
     attempt.onPlaybackStarted = onPlaybackStarted
     if entry then
         attempt.entry, entry.attempt = entry, attempt
@@ -2351,6 +2366,7 @@ function M.shutdown()
     for name, handle in pairs(subscriptions) do
         if handle and handle ~= 0 then inzoi.event.off(name, handle) end
     end
+    resetVenueHistory()
     History.record("simulation_stopped")
     History.flush(true)
     subscriptions, client, pollNpc, rememberDate = {}, nil, nil, nil

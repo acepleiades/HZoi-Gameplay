@@ -1,6 +1,6 @@
 local callbacks, clientCallbacks, pending, queued, logs = {}, nil, {}, {}, {}
 local clock, ownerId, partnerId, bedId, alternateBedId = 100, 20522, 20524, 21166, 21167
-local sofaId, sofaLocation = 21168, {X = 900, Y = 500, Z = 0}
+local showerId, sofaId, sofaLocation = 21169, 21168, {X = 900, Y = 500, Z = 0}
 local controlled, blockedSide, queueResult = ownerId, false, "Success"
 local notices, privacyQueries, speech = {}, {}, {}
 local simulationRunning = true
@@ -155,7 +155,7 @@ local manager = {
         if i.Value == observerId then return observer end
     end,
     FindGameObject = function(_, i)
-        if i.Value == bedId then return bed end
+        if i.Value == bedId or i.Value == showerId then return bed end
         if i.Value == sofaId then
             return {GetLocation = function() return sofaLocation end, GetRotation = bed.GetRotation}
         end
@@ -214,6 +214,7 @@ inzoi = {
             notices[#notices + 1] = value
         end
     end},
+    FB2TargetSlotParam = function() return {} end, EB1SlotType = {Interaction = 7},
     EB1ActionType = {Delay = 33},
     EB2InteractionFailReason = {None = 0},
     EB2ComponentType = {Interaction = 1, Slot = 2}, EB1InteractionPlayReason = {User = 1, SocialEventAction = 33},
@@ -1376,6 +1377,74 @@ assert(recovered.args.session_id == "sofa" and logs[#logs]:find("session_ended")
 assert(#completions == 4 and #outcomes == 2 and outcomes[2].record.furniture_pair == "side")
 line("Sofa invitations passed: actual roster, exact pair across start checks, occupied or moved sofa, refusal, rotated corner sofa approach and cleanup.")
 
+
+do
+    local function showerInvite(status)
+        queued = {}
+        selectFurniture(showerId)
+        reply("get_version", {features = features()})
+        local discovery = reply("find_furniture", {furniture = {
+            {furniture_id = tostring(bedId), profile = {kind = "bed.queen"}, status = "available"},
+            {furniture_id = tostring(showerId), profile = {kind = "shower.booth"}, status = status},
+        }})
+        assert(discovery.args.furniture_id == tostring(showerId) and discovery.args.include_unavailable)
+        if status == "occupied" then return end
+        local picker = reply("open_participant_picker", {accepted = true})
+        clientCallbacks.event({name = "participant_picker_finished", request_id = picker.key,
+            outcome = "confirmed", participants = {tostring(ownerId), tostring(partnerId)}})
+        reply("get_definitions", {actions = {
+            handjob = {sexual_activity = "non_penetrative", content_rating = "EXPLICIT"},
+            vaginal_sex = {sexual_activity = "coital", content_rating = "EXPLICIT"},
+        }})
+        local preflight = reply("validate_start", {valid = true})
+        assert(preflight.args.furniture_id == tostring(showerId) and not preflight.args.furniture_pair_id)
+        assert(preflight.args.check_start_distance == false and #queued == 1)
+        conversation(false)
+    end
+
+    showerInvite("occupied")
+    assert(#pending == 0 and #queued == 0 and notices[#notices] == "shower_unavailable",
+        "An occupied booth rejects before opening the picker")
+    walkable = function() return false end
+    showerInvite("available")
+    assert(#pending == 0 and #queued == 1 and notices[#notices] == "shower_walk_failed")
+    walkable = function() return true end
+
+    local entrance = {ComponentName = "Custom", SlotName = "Door"}
+    bedSlots = {
+        SlotStateInfos = {{ComponentName = "Custom", SlotName = "Water"}, entrance},
+        FindSlotStateInfoBySlotParam = function(_, kind, param)
+            assert(kind == inzoi.EB1SlotType.Interaction)
+            if param.SlotName == "Door" then return entrance end
+        end,
+        GetSlotLocationBySlotStateInfo = function(_, state)
+            assert(state == entrance, "Never route to a shower effect slot")
+            return true, point(390, 300, 0)
+        end,
+    }
+    showerInvite("available")
+    assert(#queued == 3 and queued[2].bag == WALK and queued[3].bag == WALK)
+    local first, second = queued[2].destination, queued[3].destination
+    assert(first.X == 390 and second.X == 390 and math.abs(first.Y - second.Y) == 110)
+    owner:MoveTo(point(first.X, first.Y, first.Z + 90))
+    fire("finished", ownerId, WALK, -1)
+    partner:MoveTo(point(second.X, second.Y, second.Z + 90))
+    fire("finished", partnerId, WALK, -1)
+    tick()
+    local arrival = reply("validate_start", {valid = true, scene_id = "hzoi.shower",
+        bindings = {male = tostring(ownerId), female = tostring(partnerId)}})
+    assert(arrival.args.furniture_id == tostring(showerId) and arrival.args.check_start_distance == nil)
+    confirmPrivacy()
+    local start = reply("start_autonomous_scene", {accepted = true, stages = 4})
+    assert(start.args.furniture_id == tostring(showerId) and not start.args.furniture_pair_id
+        and start.args.scene_id == "hzoi.shower")
+    clientCallbacks.event({name = "session_start_failed", addon_id = "hzoi.gameplay",
+        request_id = start.key, code = "furniture_unavailable"})
+    assert(#pending == 0 and notices[#notices] == "shower_unavailable",
+        "An occupied booth at start must never redirect a manual invitation")
+    bedSlots = nil
+    line("Shower invitations passed: occupied booth, blocked walk, native entrance, exact booth through start.")
+end
 
 local clickedFloor = point(900, 650, 340)
 local standing = {valid = true, scene_id = "hzoi.standing", anchor_participant_id = tostring(ownerId),

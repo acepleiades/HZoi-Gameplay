@@ -12,8 +12,8 @@ Animation packs supply the scenes for each pair and venue.
 
 ## Player interaction
 
-Click a supported bed, sofa, or clear spot on the ground and choose **Have Sex
-Here**. Your Zoi stays selected in SceneZOI's picker. Select one partner
+Click a supported bed, sofa, shower booth or clear spot on the ground and
+choose **Have Sex Here**. Your Zoi stays selected in SceneZOI's picker. Select one partner
 and click **Choose**. The picker uses the same proximity rule as SceneZOI's
 debug picker. It includes nearby Zois, visitors at the current property and
 members of your current group. The same relationship score thresholds as
@@ -103,7 +103,9 @@ a new command ends the attempt and leaves the new command in the queue.
 If both arrive together, they can proceed immediately.
 
 SceneZOI reserves the selected sofa seat pair and leaves spare seats out of
-that reservation. See the [invitation and arrival tests](../prototype/queen-bed/README.md#test-in-game).
+that reservation. A shower uses the whole booth. The pair tries to meet
+near the entrance. A blocked or occupied booth never sends a **Have Sex
+Here** invitation elsewhere. See the [invitation and arrival tests](../prototype/queen-bed/README.md#test-in-game).
 
 ### Social events during invitations
 
@@ -152,14 +154,25 @@ eligibility rules throughout.
 
 For autonomous invitations and **Have Sex**, the pair searches reachable indoor
 rooms. It checks vacant rooms first, then considers occupied rooms if no vacant
-room works. Within each pass, the search prefers the nearest suitable venue in
-each tier, in this order.
+room works. Within each pass, the inviter tries to vary the venue.
 
-1. The initiator's assigned bed.
-2. A double bed.
-3. A single bed.
-4. A sofa with two available adjacent seats.
-5. Two walkable standing spots, favoring open space near the center of a room.
+1. Set aside the last type this Zoi used as the inviter. Single and double
+   beds count as one type. The other types are sofas, shower booths and standing.
+2. If beds are in the running, try the inviter's assigned bed, then double
+   beds, then single beds. Prefer the nearest suitable option in each tier.
+3. Draw among the remaining types. With all three available, a sofa has a
+   **45%** chance, a shower booth **45%** and standing **10%**. The odds
+   scale with the types available. Three sofas count the same as one.
+   Try the nearest suitable furniture of the chosen type. For standing,
+   favor open space near the center of the room.
+4. If the type has no compatible spot, move to the next type. Repeat the
+   last type only when every other option in this pass fails. For example,
+   a pair can use the same empty bedroom twice if the bathroom is occupied.
+
+The two invitation methods share a history for each inviter until the world
+reloads. Only confirmed playback updates it. Changing partners or switching
+control keeps it intact. **Have Sex Here** uses the clicked venue and leaves
+this history alone.
 
 A vacant room with standing space can win over a free bed in an occupied room.
 Residential rooms can have any purpose. At commercial sites, the search needs
@@ -365,8 +378,9 @@ condition at a time so you can tell what caused the result.
 
 1. Try acceptance and refusal from the venue picker and the Romance menu.
    Test a wall-side bed, a narrow single-bed aisle, a sofa with a spare seat,
-   and standing on clear ground. Switch control during the conversation and
-   again during the walk. Try a pair that has no compatible animation route.
+   a shower booth in a small bathroom and standing on clear ground. Switch
+   control during the conversation and again during the walk. Try a pair
+   that has no compatible animation route.
 2. Compare a private room with an occupied room, a closed door with an open
    one, and a familiar witness with a stranger. Check a tied walk-in vote
    and confirm that the participant can speak while playback continues.

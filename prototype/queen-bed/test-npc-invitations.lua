@@ -251,7 +251,9 @@ package.loaded["EncounterConsequences"] = {
 
 local Initiative = require("NpcInitiative")
 local datePlaybacks = {}
-Initiative.new = function()
+local rewind
+Initiative.new = function(_, _, _, onRewind)
+    rewind = onRewind
     return nil, function(first, second, key)
         datePlaybacks[#datePlaybacks + 1] = {first, second, key}
     end
@@ -448,7 +450,12 @@ local recoveredStarts = 0
 local success, retry = invite.beginNpc(21, 22, function() recoveredStarts = recoveredStarts + 1 end)
 assert(success, "A confirmed privacy denial releases the participants and room")
 standing = {point(3320)}
-preflight(retry, 21, 22, rows)
+do
+    local random = math.random
+    math.random = function(total) assert(total == 11); return 1 end
+    preflight(retry, 21, 22, rows)
+    math.random = random
+end
 standing = nil
 -- The active encounter claims the first room. Try standing after the sofa fails preflight.
 local sofa = reply(retry, "venue-1", "validate_start", {valid = false, code = "no_matching_scenes"})
@@ -1126,4 +1133,76 @@ do
     site.IsCharacterAllowedInRoom, site.IsExistInternalPath = originalPermission, originalPath
 end
 
-emit("NPC invitation checks passed: concurrent sessions, privacy, venue fallback, and one-time return after native overlap.")
+-- A player invitation and an autonomous one share the inviter's history.
+-- Exercise real claims and playback evidence across several searches.
+do
+    invite.on_begin()
+    objects[431] = furniture(3425)
+    local venues = {rows[1], {furniture_id = "431", profile = {kind = "shower.booth"}, available = true}}
+    local function choose(first, second, manual, expected, rejectBooth)
+        for _, person in pairs(actors) do
+            person:move(point(300))
+            person:setRunning()
+        end
+        controlled, wire, queued, notices = first, {}, {}, {}
+        local id
+        if manual then
+            startRomance(first, second)
+            id = assert(assert(next(wire)):match("^encounter%.(romance%-[^.]+)%.features$"))
+        else
+            local ok
+            ok, id = invite.beginNpc(first, second)
+            assert(ok, id)
+        end
+        preflight(id, first, second, venues)
+        if rejectBooth then
+            local rejected = reply(id, "venue-1", "validate_start", {valid = false, code = "no_matching_scenes"})
+            assert(rejected.furniture_id == "431", "Try the booth before repeating the bed")
+        end
+        local args = reply(id, rejectBooth and "venue-2" or "venue-1", "validate_start", valid(first, second))
+        assert(args.furniture_id == expected and not args.furniture_pair_id, "Unexpected venue " .. tostring(args.furniture_id))
+        return id
+    end
+    local function play(first, second, manual, expected)
+        local id = choose(first, second, manual, expected)
+        nativeConversation(first, second)
+        tick()
+        local reason = manual and inzoi.EB1InteractionPlayReason.User or inzoi.EB1InteractionPlayReason.Autonomy
+        arrived(first, WALK, reason)
+        arrived(second, WALK, reason)
+        tick()
+        assert(reply(id, "arrival", "validate_start", valid(first, second)).furniture_id == expected)
+        confirmPrivacy(id)
+        local args = reply(id, "start", "start_autonomous_scene", {accepted = true})
+        assert(args.furniture_id == expected and not args.furniture_pair_id)
+        local sid = "rotation-" .. id
+        observers.event(snapshot(id, sid, first, second, "playing", "session_started"))
+        observers.event(snapshot(id, sid, first, second, "ended", "session_ended",
+            {cleanup_complete = true, stop_reason = "ok", stop_origin = {source = "framework"}, playing_seconds = 3}))
+        tick()
+        return id
+    end
+    play(11, 12, false, "411")
+    choose(12, 11, true, "411") -- being invited does not spend the partner's turn
+    nativeConversation(12, 11, true)
+    tick()
+    local fallback = choose(11, 12, true, "411", true)
+    nativeConversation(11, 12, true)
+    tick()
+    assert(historyRow(fallback, "venue_claimed", "repeat_fallback=true"))
+    choose(11, 12, false, "431")
+    nativeConversation(11, 12, true)
+    tick()
+    local booth = play(11, 22, true, "431") -- refusal and a change of partner preserve the last venue
+    assert(historyRow(booth, "venues_ranked", "previous_group=beds"))
+    local back = play(11, 12, false, "411")
+    assert(historyRow(back, "venues_ranked", "previous_group=showers"))
+    rewind()
+    play(11, 12, false, "411")
+    invite.shutdown()
+    invite.on_begin()
+    choose(11, 12, true, "411")
+    invite.shutdown()
+end
+
+emit("NPC invitation checks passed: concurrent sessions, privacy, venue rotation, and one-time return after native overlap.")

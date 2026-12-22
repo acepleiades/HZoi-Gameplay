@@ -42,6 +42,8 @@ and recipient. For an invitation that never started, look for
 
 | Last step | What to check next |
 | --- | --- |
+| `venues_ranked` | Compare `previous_group` (if present) with `first_group`. Look at the next preflight replies to see why a venue was skipped. |
+| `venue_claimed` | Check `venue_group`, `repeat_fallback` and `occupied_room_fallback`. A claim changes the inviter's history only when playback starts. |
 | `social_event_denied` | An autonomous attempt (`origin=npc`) failed an [event check](docs/social-events.md). Compare the participant, template (`site_event_dt`), role and `block`. For a group conflict, compare `initiator_group`, `partner_group` and `expected_group`. Pairs excluded before the initial roll have no attempt ID. |
 | `social_event_allowed` | An autonomous attempt passed an event check. Either Zoi's obligations can change before arrival. |
 | `date_playback` | The pair reached playback. The same date cannot trigger another autonomous invitation between the two Zois. A player can still invite manually. |

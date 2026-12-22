@@ -46,13 +46,16 @@ stay in a different group. Both player and autonomous invitations use
 origin determines whether to check event duties.
 
 SceneZOI supplies the furniture profiles and shared menu, so an add-on can
-support mod-added furniture without maintaining a second list of sofa IDs.
+support mod-added furniture without maintaining its own list of furniture IDs.
 [Shared controls and picker](https://github.com/acepleiades/SceneZOI/blob/main/docs/addon-controls.md)
 
 Pass the object ID to `find_furniture` when SceneZOI advertises
-`exact_furniture_search`. We use it when the player clicks a bed or sofa and
-again after the player chooses a partner for a sofa. The wider search is for
-invitations that need to find their own venue.
+`exact_furniture_search`. We use it when the player clicks a bed, sofa or
+shower booth and again after the player chooses a partner for a sofa.
+SceneZOI identifies `shower.booth` from the furniture profile. HZoi Gameplay
+looks for approach points near its entrance and passes the whole booth ID.
+The wider search is for invitations that need to find their own venue.
+[How room priority and venue rotation work](../prototype/queen-bed/npc-venues.md)
 
 Start from a native interaction close to what you're making. For HZoi Gameplay
 that was **Set the Mood**. We use its conversation and answer rules in our

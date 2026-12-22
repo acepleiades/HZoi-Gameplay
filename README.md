@@ -1,7 +1,7 @@
 # HZoi Gameplay
 
-Invite another Zoi to have sex through inZOI's Romance menu, pick a bed, sofa
-or spot on the ground, or let your Zois look for somewhere on their own.
+Invite another Zoi to have sex through inZOI's Romance menu, choose a bed,
+sofa, shower booth or spot on the ground, or let your Zois find a place.
 HZoi Gameplay uses SceneZOI to play the encounter and inZOI's systems for
 invitations, moodlets and relationship changes.
 
@@ -11,8 +11,10 @@ invitations, moodlets and relationship changes.
 
 **[Download HZoi Gameplay and follow the install guide](https://acepleiades.github.io/HZoi-Gameplay/).**
 Install the Windows ZIP alongside SceneZOI **1.13.0 or later** and a compatible
-content pack. HZoi supplies standing, bed and sofa scenes. Close inZOI, extract
-each ZIP to `Documents/inZOI/Mods`, and enable the mods in the game.
+content pack. For shower booths, use SceneZOI **1.15.0 or later** with
+HZoi **1.9.0 or later** or another pack with compatible shower scenes.
+Close inZOI, extract each ZIP to `Documents/inZOI/Mods`, and enable the mods
+in the game.
 [HZoi Gameplay releases](https://github.com/acepleiades/HZoi-Gameplay/releases/latest) ·
 [Get SceneZOI](https://github.com/acepleiades/SceneZOI/releases/latest) ·
 [Get HZoi](https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155)
@@ -28,6 +30,12 @@ Both options check the pair's eligibility and require a route that lets
 both Zois complete their Excitement goals. A solo animation alone won't work.
 [Who can invite whom](docs/encounter-design.md#who-can-invite-whom) ·
 [How Auto chooses scenes](docs/autonomous-scene-start.md#what-auto-mode-does)
+
+**Where will they go?** Romance and autonomous invitations look for empty
+rooms first. Zois usually prefer a bed, especially their own. After using
+one, the same inviter will try a sofa, a shower booth or, less often,
+a clear spot to stand. **Have Sex Here** always sticks to your chosen spot.
+[How venue selection works](docs/encounter-design.md#automatic-venue-selection)
 
 **They need more privacy.** A nearby Zoi who can see either arrival spot can
 stop the encounter before playback. Once it starts, a walk-in must see both

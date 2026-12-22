@@ -39,10 +39,20 @@ inzoi = {
 
 local bed = {GetLocation = function() return point(40, 0, 0) end}
 local original, partner = point(150, 0, 0), point(0, 0, 0)
-for _, kind in ipairs({"bed.queen", "bed.single"}) do
+for _, kind in ipairs({"bed.queen", "bed.single", "shower.booth"}) do
     local alternate = Approach.retryPoint(original, partner, partner, bed, floor, actor, kind)
-    assert(alternate.X == 260 and alternate.Y == 0 and alternate.Z == 0, "Keep the tested bed alternatives")
+    assert(alternate.X == 260 and alternate.Y == 0 and alternate.Z == 0, "Keep the tested whole-furniture alternatives")
 end
+
+-- The only route around the booth is about 106 cm from the other Zoi.
+walkable = function(target) return target.X < original.X - 1 end
+local narrow = Approach.retryPoint(original, partner, partner, bed, floor, actor, "shower.booth")
+assert(narrow ~= original and narrow.X^2 + narrow.Y^2 >= 100^2)
+assert(Approach.retryPoint(original, partner, partner, bed, floor, actor, "bed.single") == original)
+walkable = function() return true end
+
+local beyond = Approach.retryPoint(point(250, 0, 0), partner, partner, bed, floor, actor, "shower.booth")
+assert((beyond.X - 40)^2 + beyond.Y^2 <= 290^2, "A retry cannot leave the selected booth's range")
 
 inside = function(target) return target.X < 250 end
 local alternate = Approach.retryPoint(original, partner, partner, bed, floor, actor, "bed.single")
