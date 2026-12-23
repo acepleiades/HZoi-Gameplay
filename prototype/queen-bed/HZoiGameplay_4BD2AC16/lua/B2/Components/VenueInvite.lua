@@ -22,10 +22,9 @@ local Eligibility = require("InvitationEligibility")
 local Events = require("SocialEvents")
 
 local M = {}
-local Writing
-if require("WritingPreviewEnabled").enabled then
-    Writing = require("EncounterWriting")
-end
+-- inZOI validates even unreachable imports. Only the preview build's
+-- binding can require the optional writing modules.
+local Writing = require("WritingPreviewEnabled").writing
 
 -- Presentation failures must never fail a pending invitation or scene.
 local function preview(step, ...)

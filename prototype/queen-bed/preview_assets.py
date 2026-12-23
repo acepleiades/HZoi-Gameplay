@@ -104,7 +104,8 @@ def stage(mod):
     preview_phone_assets.stage(mod)
     preview_text_menu.stage_menu(mod)
     (mod / "lua/B2/WritingPreviewEnabled.lua").write_text(
-        "return {enabled = true}\n", encoding="utf-8", newline="\n")
+        'return {enabled = true, writing = require("EncounterWriting")}\n',
+        encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

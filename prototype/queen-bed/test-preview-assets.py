@@ -3,6 +3,7 @@
 
 import csv
 import json
+import re
 from pathlib import Path
 import runpy
 import subprocess
@@ -32,9 +33,17 @@ def stage(folder, sdk, preview):
     files = RELEASE["non_assets"](folder / "Mods" / MOD)
     flag = files["lua/B2/WritingPreviewEnabled.lua"].read_text(encoding="utf-8")
     assert ("enabled = true" in flag) == preview
+    assert ('require("EncounterWriting")' in flag) == preview
+    # The game's Lua check scans imports before it evaluates conditions.
+    imports = set()
+    for key, path in files.items():
+        if key.startswith("lua/") and key.endswith(".lua"):
+            imports.update(re.findall(r"""\brequire\s*\(?\s*["']([^"']+)["']""",
+                                      path.read_text(encoding="utf-8")))
     for name in ("EncounterWriting", "EncounterMemory", "EncounterPhone",
                  "MemoryCatalog", "TextAutonomy", "TextPersonality"):
         assert (f"lua/B2/{name}.lua" in files) == preview, name
+        assert (name in imports) == preview, name
     menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
     assert ("HZoiGameplay_TextPreview" in menu) == preview
     return files
