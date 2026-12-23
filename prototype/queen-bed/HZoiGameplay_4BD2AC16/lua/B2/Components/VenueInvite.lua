@@ -1482,13 +1482,12 @@ local function onObservation(attempt, reply)
     end
 end
 
-local function prepareArguments(attempt, initiator, partner)
-    local male = inzoi.EB1GenderType.Male
-    -- Iteration 1 uses the native two-Zoi invitation and approach.
+local function prepareArguments(attempt)
+    confirmPair(attempt)
+    -- SceneZOI preflights the roster against authored roles and joint goals.
     local roster = {attempt.initiator, attempt.partner}
     local args, reason, stageIntent = makeArguments(attempt.actionDefinitions, attempt.initiator, roster, attempt.furniture,
-        attempt.seats and attempt.seats.id,
-        initiator:GetGenderType() == male and partner:GetGenderType() == male)
+        attempt.seats and attempt.seats.id)
     if not args then fail(attempt, reason, reason); return false end
     if attempt.npc then args.background = true end
     args.expected_group_id = attempt.eventGroup
@@ -1506,8 +1505,7 @@ local function nextVenue(attempt)
     attempt.candidate = candidate
     attempt.kind, attempt.furniture, attempt.seats = candidate.kind, candidate.furniture_id, candidate.seats
     attempt.ground, attempt.groundAnchor = candidate.ground, candidate.groundAnchor
-    local initiator, partner = confirmPair(attempt)
-    if prepareArguments(attempt, initiator, partner) then
+    if prepareArguments(attempt) then
         validation(attempt, "venue-" .. attempt.candidateIndex)
     end
 end
@@ -1905,8 +1903,7 @@ local function onResponse(attempt, reply)
         if attempt.searchVenue then
             nextVenue(attempt)
         else
-            local initiator, partner = confirmPair(attempt)
-            if prepareArguments(attempt, initiator, partner) then validation(attempt, "invitation") end
+            if prepareArguments(attempt) then validation(attempt, "invitation") end
         end
     elseif step == "invitation" then
         if not validated(attempt, step, result) then return end

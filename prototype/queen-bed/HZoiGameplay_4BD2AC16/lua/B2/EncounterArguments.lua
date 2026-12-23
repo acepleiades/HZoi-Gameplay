@@ -1,7 +1,9 @@
 local openingPolicy = {
     handjob = true, fellatio = true, cunnilingus = true,
     vaginal_fingering = true, vulval_rubbing = true,
-    penile_licking = true, vulval_licking = true,
+    penile_licking = true, vulval_licking = true, deep_throating = true,
+    breast_job = true, tribadism = true, penis_to_penis_rubbing = true,
+    anal_fingering = true, anilingus = true, anal_licking = true,
 }
 local supportingPolicy = {
     holding_testicles = true, groping_breast = true, groping_butt = true,
@@ -20,7 +22,7 @@ local function matchesInOrder(first, second)
     return matches
 end
 
-local function makeEncounterArguments(actions, initiatorId, participantIds, furnitureId, furniturePairId, allowAnalIntercourse)
+local function makeEncounterArguments(actions, initiatorId, participantIds, furnitureId, furniturePairId)
     local opening, intercourse, entry, excluded, intercourseOnly = {}, {}, {}, {}, {}
     local contactAction
     for id, action in pairs(actions) do
@@ -30,7 +32,7 @@ local function makeEncounterArguments(actions, initiatorId, participantIds, furn
         )
         local isVaginal = id == "vaginal_sex" and activity == "coital"
         local isIntercourse = isVaginal
-            or (allowAnalIntercourse and id == "anal_sex" and activity == "penetrative_non_coital")
+            or (id == "anal_sex" and activity == "penetrative_non_coital")
         if isOpening then opening[#opening + 1] = id end
         if isIntercourse then intercourse[#intercourse + 1] = id end
         if isVaginal then contactAction = id end

@@ -6,10 +6,10 @@ AwkwardTiming,default,,,ordinary_stop_none,Recall the awkwardness of the walk-in
 UnfinishedMoment,default,,,none_manual_exit,Name the unfinished feeling after we ended early. Leave who pressed Exit open.
 OutOfOrder,nature,Perfectionist,Perfectionist,mismatch,Dwell on the uneven result and the adjustment I wish I could make. Leave the identity of the finisher open.
 FoundABetterRhythm,nature,Activist,Innovator,all_completed,Credit what I learned about coordination. Let curiosity survive the successful ending.
-NowhereToHide,nature,Helper,Recluse,seen,Contrast one private detail with my impulse to disappear when seen.
+NowhereToHide,nature,Helper,Recluse,seen,I wanted to disappear when we were seen. Keep the private act and the sighting distinct.
 PlayedItCool,nature,Popular,Socialite,ordinary,Acknowledge the interruption through the effort it took me to stay composed. Do not imply playback stopped.
 UnfinishedBusiness,nature,Achiever,Go-Getter,none_manual_exit,Focus on what I wanted to see through when we stopped early. Do not assign blame for Exit.
-PerfectImprovisation,nature,Artist,Visionary,all_completed,Revisit how improvisation surprised me. Avoid claiming a change of position.
+PerfectImprovisation,nature,Artist,Visionary,all_completed,Recall how a touch caught me by surprise and made me enjoy the spontaneity. No invented change of position.
 AtMyOwnPace,nature,Independent,Individualist,self_completed,Recall the relief of being able to take my time. Keep the other outcome open.
 SomethingToThinkAbout,nature,Observer,Explorer,self_completed,Pick the detail that sparked my curiosity about my own preferences.
 AQuestionOfTiming,nature,Intellect,Intellectual,other_partial,Wonder how our timing diverged and leave my own disappointment unresolved.
@@ -20,14 +20,14 @@ WorthTheRush,nature,Adventurer,Adventurer,all_completed,Revisit what I found une
 WhoLetThemIn,nature,Arrogant,Authoritarian,seen,"Focus my irritation on losing privacy, without inventing an entrance or a culprit."
 KeptItTogether,nature,Leader,Leader,ordinary_stop,Remember how I regained composure as the walk-in ended things.
 MixedFeelings,nature,Peacemaker,Pacifist,other_partial,Let care for the partner and my own disappointment coexist without speaking for them.
-TheWorldWentQuiet,nature,Dreamer,Idealist,all_completed,Remember how one small detail narrowed my attention and what lingered afterward.
+TheWorldWentQuiet,nature,Dreamer,Idealist,all_completed,Recall the detail that absorbed me. It says nothing about the sound in the room.
 LetsLaughAboutIt,characteristic,Extrovert,Extroverted,ordinary,Find a way to defuse being seen with humor without assuming they joined in.
 TooManyEyes,characteristic,Introvert,Introverted,seen,Describe wanting a quiet space again after being seen.
 ALittleLetDown,characteristic,Cheerful,Cheerful,other_partial,Hold on to one good detail while admitting disappointment that I did not finish.
 ALittleLight,characteristic,Gloomy,Depressed,all_completed,Remember a brief lift in my own mood without promising a lasting change.
 ThatWasAwkward,characteristic,Clumsy,Clumsy,ordinary_stop,"Focus on my embarrassment after we stopped, without fabricating a physical mishap."
 AChapterWorthKeeping,characteristic,Bookworm,Bookworm,all_completed,Choose the one precise detail I would want to remember later.
-StayClose,characteristic,Needy,Emotionally Needy,other_partial,"Admit I wanted reassurance after an uneven outcome, without assuming they gave it."
+StayClose,characteristic,Needy,Emotionally Needy,other_partial,I still wanted their attention after only they finished. Leave open whether I got it.
 FoundOurPace,characteristic,Active,Fitness Enthusiast,all_completed,Emphasize the rhythm I felt and the energy I took away from it.
 StillBuzzing,characteristic,Energetic,Lively,self_partial,Balance my leftover energy with recognition that only I finished.
 CouldUseAShower,characteristic,CleanFreak,Neat Freak,low_hygiene,Recall the contrast between my own satisfaction and wanting to feel clean. Avoid implying where or how I washed.
@@ -35,7 +35,7 @@ CouldntKeepAStraightFace,characteristic,Childish,Childish,ordinary,Let my nervou
 MissingPiece,characteristic,Genius,Genius,other_partial,Revisit the detail I keep puzzling over because I did not finish. Do not diagnose a cause.
 GoodEnoughForMe,characteristic,Lazy,Slacker,self_partial,Own how ready I was to relax even though the outcome was uneven.
 ALittleLuxury,characteristic,Snob,Materialistic,all_furniture,Remember the comfort I associate with the setting. Avoid naming furniture unless the row supplies it.
-IGotMine,characteristic,Mean,Malicious,self_partial,Let a self-satisfied edge come through without insulting the partner or assuming their feelings.
+IGotMine,characteristic,Mean,Malicious,self_partial,Own the selfish pleasure of having finished when they didn't. Only my enjoyment is known.
 ABreakWellSpent,characteristic,Workaholic,Workaholic,all_completed,Frame the action as a welcome break without inventing a shift or appointment.
 CoolUnderPressure,characteristic,Flirt,Wandering Heart,ordinary,Treat being noticed with breezy self-assurance. Avoid saying the witness stayed or left.
 WhatHaveIDone,characteristic,Faithful,Devoted,own_partner,Express regret about my own partner seeing me without asserting their reaction.

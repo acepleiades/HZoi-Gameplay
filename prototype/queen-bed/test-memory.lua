@@ -56,7 +56,7 @@ local function session(kind)
         local memory = Memory.finish(e, final, result)
         assert(Memory.finish(e, final, result) == memory, "Repeated terminal snapshots must be stable")
         assert(not Memory.visit(e) and not Memory.live(e, "1", true))
-        return memory
+        return memory and memory[1]
     end
     return e, visit, finish
 end
@@ -115,12 +115,58 @@ do
     assert(finish().logs["2"] == "log.handjob.target.return")
 end
 
+-- A simultaneous second action must neither erase an earlier return
+-- nor count as a separate intervening visit. Row order is immaterial.
+for _, rows in ipairs({{hand, intercourse}, {intercourse, hand}}) do
+    for _, intervening in ipairs({true, false}) do
+        local _, visit, finish = session()
+        visit("one", {hand}, 12)
+        if intervening then visit("two", {intercourse}, 2) end
+        visit("together", rows, 4)
+        local label = intervening and "return" or "Dreamer"
+        assert(finish().logs["2"] == "log.handjob.target." .. label)
+    end
+end
+
 do
     local e, visit, finish = session()
     visit("one", {hand}, 12, {missed = true, tags = {"eye_contact"}})
     visit("two", {intercourse}, 2)
     visit("one", {hand}, 4, {missed = true, tags = {"eye_contact"}})
     assert(finish(nil, true).logs["2"] == "log.handjob.target.Dreamer")
+end
+
+-- A trait can change the moodlet while using the same action-level writing.
+-- Both sides must still resolve when the sofa and both gestures are known.
+for _, focus in ipairs({"Satisfied", "OutOfSync", "OutOfOrder", "StayClose", "AQuestionOfTiming",
+    "MixedFeelings", "ALittleLetDown", "MissingPiece", "StillBuzzing", "GoodEnoughForMe",
+    "IGotMine", "WellNowIKnow", "APleasantBuzz"}) do
+    local finished = {Satisfied=true, StillBuzzing=true, GoodEnoughForMe=true, IGotMine=true,
+        WellNowIKnow=true, APleasantBuzz=true}
+    local shared = finished[focus] and "Satisfied" or focus == "OutOfOrder" and "OutOfOrder" or "OutOfSync"
+    for who, side in pairs({["1"]="actor", ["2"]="target"}) do
+        local e, visit, finish = session()
+        visit("one", {hand, hold}, 8, {tags={"eye_contact"}})
+        e.voices[who] = "plain"
+        e.memoryOutcomes = {[who]={outcome="HZoiGameplay_" .. focus}}
+        local m = finish()
+        local suffix = "handjob." .. side .. "." .. shared
+        assert(m.logs[who] == "log." .. suffix, focus)
+        assert(m.after[who] == "after.send." .. suffix and Memory.validPhone(m.after[who]), focus)
+        assert(not Memory.validPhone("after.send.sofa_handjob." .. side .. "." .. focus))
+        assert(Memory.validPhone("after.send.handjob." .. side .. "." .. focus) == (focus == shared))
+    end
+end
+
+do
+    -- A completion on one visit can be followed by the other Zoi finishing later.
+    local e, visit, finish = session()
+    visit("one", {hand}, 10, {who="2"})
+    visit("two", {intercourse}, 4, {who="1"})
+    e.memoryOutcomes = {["1"]={outcome="HZoiGameplay_InSync"}, ["2"]={outcome="HZoiGameplay_InSync"}}
+    local m = finish()
+    assert(m.logs["1"] == "log.handjob.actor.linked_partner")
+    assert(m.after["2"] == "after.send.handjob.target.linked_self")
 end
 
 for _, why in ipairs({"witness_sighting", "caught_by_partner", "continuing"}) do
@@ -168,4 +214,148 @@ for _, sheet in ipairs({"before", "after"}) do
         assert(id == "id" or Memory.validPhone(id), id)
     end
 end
+-- The speech catalog covers both directions, including mutual actions.
+-- For one nature and one characteristic, each direction has four possible
+-- exchanges and two standalone lines when no extra gesture was established.
+do
+    local catalog, expected, count = require("MemoryCatalog"), {}, 0
+    for row in io.lines("../../docs/encounter-writing/speech.csv") do
+        local id = row:match("^([^,]+)")
+        if id:find(".characteristic_", 1, true) then expected[id] = true end
+    end
+    for action in pairs(catalog.contexts) do
+        defs[action] = {sexual_activity = "non_penetrative"}
+        for _, trait in ipairs(catalog.characteristics) do
+            local e, visit = session()
+            e.characteristics = {["1"]={trait}, ["2"]={trait}}
+            visit("one", {{type=action, actor="a", target="b", performer="a"}}, 8)
+            local seen = {}
+            for _, speaker in ipairs({"1", "2"}) do
+                for i=1,6 do
+                    local lines = assert(Memory.live(e, speaker, i <= 4))
+                    local key = lines[1].id .. (lines[2] and lines[2].id or "")
+                    assert(not seen[key], "Repeated a combination before using all eligible ones")
+                    seen[key] = true
+                    for _, line in ipairs(lines) do
+                        if line.characteristic then
+                            assert(line.characteristic == trait and not Memory.validPhone(line.id))
+                            if expected[line.id] then expected[line.id], count = nil, count + 1 end
+                        end
+                        Memory.delivered(line)
+                    end
+                end
+            end
+        end
+    end
+    assert(count == 1512 and not next(expected))
+    assert(Memory.voice(function(key) return key == "Mean" end) == "plain")
+end
+
+do
+    local e, visit = session()
+    e.characteristics = {["1"]={"Introvert", "Active", "Lazy", "Genius"}}
+    visit("one", {hand, hold}, 8)
+    local heard = {}
+    for i=1,6 do
+        local line = Memory.live(e, "1", false)[1]
+        assert(not heard[line.id])
+        heard[line.id] = true
+        Memory.delivered(line)
+    end
+    visit("two", {intercourse}, 9)
+    local act = e.memory.live.acts[1]
+    assert(Memory.live(e, "1", false)[1].id:match("^live%.remark%.vaginal_sex%.target%."))
+    act.actor, act.pair = "3", "1:3"
+    assert(not Memory.live(e, "1", false)[1].characteristic)
+    Memory.reset()
+    assert(not Memory.live(e, "1", false)[1].characteristic)
+end
+
+do
+    local e, visit = session()
+    e.voices = {["1"]="Helper", ["2"]="Leader"}
+    e.characteristics = {["1"]={"Mean", "Needy"}, ["2"]={"Lazy"}}
+    visit("one", {hand, hold}, 8, {tags={"eye_contact"}})
+    local needy, lazy = false, false
+    for i=1,12 do
+        local lines = Memory.live(e, "2", true)
+        assert(not lines[1].characteristic and lines[2].characteristic ~= "Mean")
+        if lines[2].characteristic == "Needy" then needy = true end
+        for _, line in ipairs(lines) do Memory.delivered(line) end
+        local remark = Memory.live(e, "2", false)[1]
+        if remark.characteristic == "Lazy" then lazy = true end
+        Memory.delivered(remark)
+    end
+    assert(needy and lazy)
+end
+
+-- A supporting gesture cannot replace a primary. Adapt only evidence with
+-- the same anatomical direction and avoid double-counting mirrored actions.
+for _, rule in ipairs({
+    {"anal_licking", "anilingus"}, {"deep_throating", "fellatio"},
+    {"tribadism", "tribadism"}, {"penis_to_penis_rubbing", "penis_to_penis_rubbing"},
+}) do
+    local name, family = rule[1], rule[2]
+    defs[name] = {sexual_activity="non_penetrative"}
+    local e, visit, finish = session()
+    local rows = {{type=name,actor="b",target="a",performer="b"}}
+    if name == family then rows[2] = {type=name,actor="a",target="b",performer="a"} end
+    visit("same", rows, 3, {who="1"})
+    assert(#e.memory.live.acts == 1)
+    local v = finish()
+    assert(v.action == family and v.logs["1"]:find(".linked_self",1,true))
+    assert(v.actor == (name == family and "1" or "2"))
+end
+
+do
+    local e, visit, finish = session("shower.booth")
+    defs.groping_breast = {sexual_activity="non_penetrative"}
+    local cue = {type="groping_breast",actor="b",target="a",performer="b"}
+    visit("one",{cue,intercourse},5,{who="2",participant_tags={b={"behind_partner"}}})
+    assert(#e.memory.live.acts == 1)
+    assert(Memory.live(e,"2",false)[1].id:find("shower_rear",1,true))
+    assert(finish().logs["2"] == "log.vaginal_sex.actor.linked_self")
+end
+
+do
+    local e, visit, finish = session()
+    defs.unknown = {sexual_activity="non_penetrative"}
+    visit("one",{hand,{type="unknown",actor="a",target="b",performer="a"}},5,{who="1"})
+    assert(not finish().logs["1"]:find("linked",1,true))
+end
+
+do
+    local e, visit, finish = session()
+    local inverse = {type="handjob",actor="b",target="a",performer="b"}
+    visit("one",{hand,inverse},5,{who="2"})
+    local first = Memory.live(e,"1",true)
+    for _, line in ipairs(first) do Memory.delivered(line) end
+    local second = Memory.live(e,"1",true)
+    assert(first[1].action ~= second[1].action)
+    assert(first[1].action == first[2].action and second[1].action == second[2].action)
+    assert(not finish().logs["2"]:find("linked",1,true))
+end
+
+-- An eligible follow-up can revisit another verified act with its own
+-- direction. The recipient's three choices stay on the same action.
+do
+    local actions = {}
+    for seed = 1,32 do
+        local e, visit, finish = session()
+        Memory.reset(seed)
+        visit("one", {hand}, 15)
+        visit("two", {intercourse}, 4)
+        local m = finish()
+        assert(m.action == "handjob" and m.actor == "1")
+        local f = m.follow or m
+        actions[f.action] = true
+        local partner = f.action == "handjob" and "target" or "actor"
+        assert(Memory.baseAction(f.after["1"]:match("^after%.send%.([%w_]+)%.")) == f.action)
+        for _, turn in ipairs({"after.echo","after.ask","after.end"}) do
+            assert(Memory.phone(turn, "Dreamer", f, "2") == turn.."."..f.action.."."..partner..".Dreamer")
+        end
+    end
+    assert(actions.handjob and actions.vaginal_sex)
+end
+
 print("Encounter memory evidence, perspective, speech, interruptions and phone IDs passed.")

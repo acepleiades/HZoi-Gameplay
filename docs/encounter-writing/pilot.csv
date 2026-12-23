@@ -1,10 +1,10 @@
 id,exercise
 log.sofa_handjob.actor.PerfectImprovisation,"Both finished, Visionary actor"
 log.sofa_handjob.target.TheWorldWentQuiet,"Both finished, Idealist target"
-log.sofa_handjob.actor.StayClose,"Only partner finished, Emotionally Needy actor"
-log.sofa_handjob.target.OutOfOrder,"Uneven outcome, Perfectionist target"
-log.handjob.actor.NowhereToHide,Recluse seen by someone unfamiliar
-log.handjob.target.seen_stop,Partner perspective when the encounter stops
+log.handjob.actor.OutOfSync,Only partner finished from the giver’s perspective
+log.handjob.target.OutOfOrder,"Uneven outcome, Perfectionist target"
+live.ask.handjob.actor.characteristic_Mean,"Malicious, giving a handjob and asking what they want"
+live.reply.handjob.target.characteristic_Needy,"Emotionally Needy, receiving and asking for attention"
 live.ask.sofa_handjob.actor.Artist,"Present action, specific cue"
 live.reply.sofa_handjob.target.Dreamer,Partner response
 live.ask.sofa_handjob.target.Perfectionist,Change the speaker
@@ -18,8 +18,8 @@ after.send.sofa_handjob.actor.PerfectImprovisation,Act-specific follow-up
 after.echo.handjob.target.Dreamer,Alternative response one
 after.ask.handjob.target.Dreamer,Alternative response two
 after.end.handjob.target.Dreamer,Alternative response three
-live.remark.sofa_handjob.target.Dreamer,Standalone remark without a question
-log.bed_mounted.target.Artist,Performer differs from directed actor
-log.sofa_rear.actor.Leader,"Two performer rows, one action"
-log.shower_rear.actor.Adventurer,Concurrent supporting action
-log.handjob.actor.plain,No tags or venue known
+live.remark.handjob.target.characteristic_Introvert,"Introverted, standalone admission"
+live.ask.vaginal_sex.target.characteristic_Active,"Fitness Enthusiast, asking from the receiving side"
+live.reply.vaginal_sex.actor.characteristic_Lazy,"Slacker, responding from the other side"
+live.remark.fellatio.target.characteristic_Flirt,"Wandering Heart, standalone flirt"
+live.remark.vulval_rubbing.actor.characteristic_Cheerful,"Cheerful, standalone reaction"

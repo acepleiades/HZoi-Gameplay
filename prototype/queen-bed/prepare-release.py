@@ -158,7 +158,7 @@ def stage(args):
     # Keep the disabled switch used by VenueInvite, but ship neither the
     # unfinished catalog nor the optional writing and phone implementations.
     preview_only = shutil.ignore_patterns(
-        "EncounterWriting.lua", "EncounterMemory.lua", "EncounterPhone.lua",
+        "EncounterWriting.lua", "EncounterMemory.lua", "EncounterPhone.lua", "DialogueSelection.lua",
         "MemoryCatalog.lua", "TextAutonomy.lua", "TextPersonality.lua",
     )
     shutil.copytree(source, mod, ignore=None if args.id_preview else preview_only)

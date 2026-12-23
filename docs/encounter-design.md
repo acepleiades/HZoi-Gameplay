@@ -310,6 +310,8 @@ were present from the start.
 
 Auto mode starts a SceneZOI session with an **Excitement** goal for each Zoi.
 The first two stages favor opening activities. The last two favor intercourse.
+Auto can select anal intercourse for any pairing with a compatible animation
+and reachable goals. Only vaginal intercourse is the planned pregnancy contact.
 As the leading Zoi reaches 25%, 50%, and 75%, SceneZOI considers the next stage.
 The four playback speeds are 1×, 1×, 1.5×, and 2×. The planner can keep an
 eligible loop or use fewer scenes when the pack has fewer choices. It follows
@@ -337,10 +339,17 @@ autonomously. A SceneZOI debug start bypasses this system.
 
 **During playback**, control either participant and stay on an activity
 for at least three seconds. A Zoi can comment on the current action or
-ask a question the partner answers. Each encounter allows up to two
+ask a question the partner answers. Each two-Zoi encounter allows up to two
 speech requests, in separate visits at least 20 seconds apart. A pause,
 change of focus, walk-in or higher-priority conversation can leave a
 request unused. This is separate from witness reactions.
+
+Each pair has a shuffled order of speakers and conversation types. The
+first delivered line from each Zoi uses their nature. Later requests
+mix matching scene details, nature lines and compatible characteristics.
+The selector prefers unfamiliar exchanges and avoids recently heard lines.
+A canceled reply stays available. The [selection rules](encounter-memories.md#characteristic-selection-for-live-speech)
+keep the speaker and respondent on opposite sides of the same action.
 
 **In the Relationship Log**, each partner can remember the same moment
 from a different perspective. The mod checks SceneZOI's playback history
@@ -350,18 +359,25 @@ action, then the most recent qualifying visit. Each visit contributes at
 most 30 seconds. Visits under two seconds need a linked completion.
 Without a verified action for the pair, there is no entry or follow-up.
 
-The IDs use `actor` for the Zoi who performed the action and `target` for
-the other partner, regardless of who sent the invitation. For example,
-if Xinyu performs the action after Jaewoo invites her, Xinyu gets the
-`actor` perspective. Personality, outcome moodlets and what each partner
-experienced can give them different accounts.
+For directed actions, `actor` and `target` follow the pack’s declared
+roles, regardless of who sent the invitation or drove the animation.
+For example, if the pack assigns Xinyu the `actor` role after Jaewoo
+invites her, Xinyu gets that perspective. Mutual actions use stable
+viewpoints without implying a leader. Personality, outcome moodlets and
+what each partner experienced can give them different accounts.
+
+The [larger-roster preview](encounter-memories.md#pair-evidence-in-a-larger-roster)
+groups observed actions by pair. Each verified pair gets separate logs,
+speech and phone history. Invitations still start with two Zois.
 
 **Afterward**, either partner can send the pending follow-up through the
 same Romance menu. Otherwise the invited partner can send it after 30–90
 in-game minutes with autonomy enabled and at least three metres between
 them. Temporary phone failures get another check after 15 minutes. The
 draft expires after six hours. Dispatch starts a 24-hour wait for another
-follow-up or automatic opener between these Zois. Follow-up replies have
+follow-up or automatic opener between these Zois. A follow-up can recall
+a different verified action from the log. All three reply options refer
+to that action from the recipient’s perspective. Follow-up replies have
 no effect on invitation odds.
 
 A witness stop or a partner catching the pair can change their memories
@@ -596,6 +612,9 @@ A participant can get one completion or Exit moodlet and one separate witness
 moodlet. More specific triggers win within each category. Ties favor nature,
 then characteristic, then aptitude, in the order listed in
 [`TraitOutcomes.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/TraitOutcomes.lua).
+When only one Zoi finishes, the [writing catalog](encounter-writing/README.md#how-the-list-is-sized)
+shares action-specific log and follow-up lines across moodlets with the same
+outcome. Each Zoi still gets the moodlet chosen by the personality rules.
 For example, a Perfectionist can get **Out of Order** when only one Zoi
 finishes. A Recluse can get **Nowhere to Hide** after a stranger walks in.
 Charmer can strengthen **In Sync**, **Satisfied** and positive completion

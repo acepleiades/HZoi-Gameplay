@@ -37,8 +37,13 @@ def render():
     # Cases with the same grammar share the action-only pools. No table per ID.
     data = {
         "contexts": contexts,
+        "mutual": {key: True for key in catalog.mutual},
         "voices": [v for v in catalog.voices if v != "plain"],
-        "moodlets": {k: v["trigger"] for k, v in catalog.outcomes.items()},
+        "characteristics": list(catalog.characteristics),
+        "characteristicPrefix": catalog.characteristic_prefix,
+        "liveConflicts": catalog.live_conflicts,
+        "moodlets": {k: v["trigger"] for k, v in catalog.writing_outcomes.items()},
+        "shared": catalog.shared,
         "special": {k: v["outcomes"].split() for k, v in catalog.spotlights.items()},
     }
     return ("-- SPDX-License-Identifier: GPL-3.0-only\n"

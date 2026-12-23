@@ -28,7 +28,27 @@ def index(name):
 moments, actions, voices, turns, outcomes, events, spotlights = map(
     index, "moments actions voices turns outcomes events spotlights".split()
 )
+characteristics = index("characteristics")
+mutual = {key for key, row in actions.items() if row["contact"] == "mutual"}
 sides = ("actor", "target")
+live_styles = {"live.ask": "live", "live.reply": "live_reply", "live.remark": "remark"}
+characteristic_prefix = "characteristic_"
+# Only skip a direction that would reverse the speaker's own role in the
+# writing brief. Never test a partner's personality or a gameplay condition.
+live_conflicts = {
+    "Helper": {"Mean": list(live_styles)},
+    "Leader": {"Lazy": ["live.ask"]},
+    "Arrogant": {"Lazy": ["live.ask"]},
+}
+phone_replies = {"before.ack", "before.yes", "before.later", "before.no",
+                 "after.echo", "after.ask", "after.end"}
+
+# Preserve the gameplay moodlets. Writing for a partial ending shares one
+# action-level entry per perspective, independent of venue or trait.
+PARTIAL = {"self_partial": "Satisfied", "other_partial": "OutOfSync", "mismatch": "OutOfOrder"}
+shared = {key: PARTIAL[row["trigger"]] for key, row in outcomes.items()
+          if row["trigger"] in PARTIAL and key != PARTIAL[row["trigger"]]}
+writing_outcomes = {key: row for key, row in outcomes.items() if key not in shared}
 
 
 def slot(turn, moment, view, *, voice="", moodlet="", event=""):
@@ -41,7 +61,9 @@ def slot(turn, moment, view, *, voice="", moodlet="", event=""):
 def slots():
     for key, moment in moments.items():
         base = moment["example"] == "action"
-        selected = outcomes if base else spotlights[key]["outcomes"].split()
+        selected = writing_outcomes if base else spotlights[key]["outcomes"].split()
+        if not base and any(outcomes[name]["trigger"] in PARTIAL for name in selected):
+            raise ValueError(f"Partial endings use action-only writing in {key}")
         for view in sides:
             for voice in voices:
                 for turn in ("log", "live.ask", "live.reply", "live.remark", "after.send"):
@@ -59,6 +81,13 @@ def slots():
                     yield slot("log", key, view, event=event)
                     if event == "return" or event.startswith("linked_"):
                         yield slot("after.send", key, view, event=event)
+    # These are action-only alternatives for speech. Keep nature, memory,
+    # outcome and phone namespaces unchanged.
+    for action in actions:
+        for view in sides:
+            for turn in live_styles:
+                for trait in characteristics:
+                    yield slot(turn, action, view, voice=characteristic_prefix + trait)
     for turn in turns:
         if turn.startswith("before.") and turn != "before.callback":
             view = "recipient" if turn in ("before.yes", "before.later", "before.no") else "sender"
@@ -67,6 +96,22 @@ def slots():
 
 
 def inventory():
+    for key, action in actions.items():
+        base = moments.get(key)
+        if not base or base["example"] != "action" or base["action"] != key:
+            raise ValueError(f"Missing action-only moment for {key}")
+        if action["contact"] not in ("directed", "mutual") or not all(
+                action[side + "_role"] for side in sides):
+            raise ValueError(f"Invalid contact roles for {key}")
+        if key in mutual and action["actor_role"] != action["target_role"]:
+            raise ValueError(f"Mutual contact needs interchangeable roles for {key}")
+    for trigger, key in PARTIAL.items():
+        if writing_outcomes[key]["trigger"] != trigger:
+            raise ValueError(f"Invalid shared outcome for {trigger}")
+    for nature, rules in live_conflicts.items():
+        for trait, excluded in rules.items():
+            if nature not in voices or trait not in characteristics or not set(excluded) <= live_styles.keys():
+                raise ValueError(f"Unknown live writing rule for {nature} / {trait}")
     grouped = {channel: [] for channel in CHANNELS}
     ids = set()
     for row in slots():
@@ -110,14 +155,32 @@ def brief(row):
         request.update(action=m["action"], my_role=a[view + "_role"],
                        partner_role=a[("actor" if view == "target" else "target") + "_role"],
                        venue=m["venue"], detail=m[view + "_detail"])
-    if row["voice"]:
+        if m["action"] in mutual:
+            request["assignment"] += (
+                " Mutual contact. Either person can have this ID. Keep my perspective"
+                " without inferring a pose, who led or which partner moved."
+            )
+    if row["voice"].startswith(characteristic_prefix):
+        trait = row["voice"][len(characteristic_prefix):]
+        v = characteristics[trait]
+        if turn not in live_styles or moment not in actions:
+            raise ValueError(f"Invalid characteristic assignment {row['id']}")
+        request.update(source="characteristic", trait=trait, label=v["label"], style=v[live_styles[turn]])
+    elif row["voice"]:
         v = voices[row["voice"]]
-        is_reply = turn in ("live.reply", "before.ack", "before.yes", "before.later",
-                            "before.no", "after.echo", "after.ask", "after.end")
-        style = "reply" if is_reply else "remark" if turn == "live.remark" else channel
+        style = "phone_reply" if turn in phone_replies else live_styles.get(turn, channel)
         request.update(voice=v["label"], style=v[style])
     elif row["moodlet"]:
-        request.update(outcomes[row["moodlet"]])
+        outcome = outcomes[row["moodlet"]]
+        request.update(outcome)
+        # The winning moodlet proves only its own trait. Do not infer a
+        # second trait or restore a discarded partial-outcome distinction.
+        source = {"nature": voices, "characteristic": characteristics}.get(outcome["source"])
+        if source is not None:
+            profile = source[outcome["trait"]]
+            if profile["label"] != outcome["label"]:
+                raise ValueError(f"Trait label mismatch for {row['moodlet']}")
+            request["style"] = profile[channel]
     else:
         request.update(events[row["event"]])
     return request

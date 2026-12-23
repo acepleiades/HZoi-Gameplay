@@ -41,7 +41,7 @@ def stage(folder, sdk, preview):
             imports.update(re.findall(r"""\brequire\s*\(?\s*["']([^"']+)["']""",
                                       path.read_text(encoding="utf-8")))
     for name in ("EncounterWriting", "EncounterMemory", "EncounterPhone",
-                 "MemoryCatalog", "TextAutonomy", "TextPersonality"):
+                 "MemoryCatalog", "DialogueSelection", "TextAutonomy", "TextPersonality"):
         assert (f"lua/B2/{name}.lua" in files) == preview, name
         assert (name in imports) == preview, name
     menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
@@ -76,6 +76,54 @@ def check_table(files, table, sheet, data, field, original=()):
         assert strings["Entries"][token] == strings["Texts"][token]["en"]
 
 
+def check_writing_sets():
+    # Every family has the complete action-only set for each side, even
+    # when actor and target describe the same kind of mutual contact.
+    actions = {r["action"]: r for r in read_rows(CATALOG / "actions.csv")}
+    assert {"breast_job", "tribadism", "penis_to_penis_rubbing", "anal_fingering", "anilingus"} <= actions.keys()
+    assert {"tribadism", "penis_to_penis_rubbing"} <= {k for k, v in actions.items() if v["contact"] == "mutual"}
+    assert set(actions).isdisjoint({"frot", "frottage"}), "Aliases must not create writing families"
+    mutual = actions["penis_to_penis_rubbing"]
+    assert mutual["actor_role"] == mutual["target_role"] == "penis"
+    slots = {(key, side): set() for key in actions for side in ("actor", "target")}
+    for sheet in ("speech", "relationship-log", "before", "after"):
+        for row in read_rows(CATALOG / f"{sheet}.csv"):
+            assert not row["text"]
+            if row["moment"] in actions:
+                pool = slots[row["moment"], row["view"]]
+                key = (row["turn"], row["voice"], row["moodlet"], row["event"])
+                assert key not in pool
+                pool.add(key)
+    reference = slots["handjob", "actor"]
+    assert len(reference) == 313
+    for side, assignments in slots.items():
+        assert assignments == reference, side
+
+
+def check_phone(files):
+    # Each native reply set must keep one action, one viewpoint and one voice.
+    table = RELEASE["load"](files["non_ufs/JsonPatch/CustomMobileMessage_patch.json"])
+    strings = RELEASE["load"](files["non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json"])
+    rows = {p["Value"]["Id"]: p["Value"] for p in table["PatchList"]}
+    assert len(rows) == len(table["PatchList"])
+    expected = set()
+    for phase, branches in (("before", ("yes", "later", "no")), ("after", ("echo", "ask", "end"))):
+        for r in read_rows(CATALOG / f"{phase}.csv"):
+            if r["turn"] != f"{phase}.{branches[0]}":
+                continue
+            suffix = f"{r['moment']}.{r['view']}.{r['voice']}"
+            template = "HZoiGameplay_" + phase + "_" + suffix.replace(".", "_")
+            expected.add(template)
+            row = rows[template]
+            for slot, branch in zip(("Positive", "Normal", "Negative"), branches):
+                option = f"{phase}.{branch}.{suffix}"
+                label = row[f"{slot}AnswerButtonStrId"]
+                key = row["MessageData"][f"{slot}AnswerStrId"]
+                for text_id in (label, key):
+                    assert strings["Entries"][text_id] == strings["Texts"][text_id]["en"] == option
+    assert expected == rows.keys()
+
+
 def check_menu(files):
     bag = "HZoiGameplay_TextPreview"
 
@@ -105,6 +153,7 @@ def check_menu(files):
 
 
 def test():
+    check_writing_sets()
     with TemporaryDirectory(prefix="hzg-preview-test-") as tmp:
         base = Path(tmp)
         # The stage step copies the SDK. This fixture never runs any Lua.
@@ -124,7 +173,7 @@ def test():
         original = RELEASE["load"](normal[speech])["PatchList"]
         check_table(preview, "SpeechBubble", "speech.csv", "SpeechBubbleData", "MessageTextId", original)
         check_table(preview, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId")
-        assert "non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json" in preview
+        check_phone(preview)
         check_menu(preview)
 
 

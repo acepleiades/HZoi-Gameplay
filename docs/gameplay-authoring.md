@@ -114,9 +114,10 @@ and [`VenueApproach.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Ve
 
 Give each participant a scene task and a completion goal. HZoi Gameplay asks
 for one Excitement completion per Zoi and lets SceneZOI advance through four
-stages as progress builds. For a male and female pair, the early stages
-prefer foreplay and the later stages prefer vaginal sex. A pack with limited
-variety can still work if its scenes give both Zois a way to finish. Use
+stages as progress builds. The early stages prefer foreplay. The later
+stages give vaginal and anal sex equal priority whenever the pack offers
+compatible scenes for the pair. A pack with limited variety can still
+work if its scenes give both Zois a way to finish. Use
 `stage_priorities` to express a preference and
 `validate_start` to find out whether the installed scenes can satisfy the
 whole request. [Worked Lua example and fallback behavior](autonomous-scene-start.md)

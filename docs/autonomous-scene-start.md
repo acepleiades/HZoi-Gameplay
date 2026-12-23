@@ -42,7 +42,6 @@ Here, `client` is your SDK client and `definitions` is the successful
 `get_definitions` result. Use the selected Zois' decimal string IDs and a new
 `nonce` for each attempt. The native `carrier` owns the SDK messages; it does
 not have to be one of the participants.
-Set `allowAnalIntercourse` from the selected pair's male/male eligibility.
 The example uses a `phase` of `"before_walk"` or `"arrival"` so that each
 preflight has its own request ID. A reused request ID would ask for the
 original reply again.
@@ -51,7 +50,7 @@ original reply again.
 local makeArguments = require("EncounterArguments")
 local arguments, reason = makeArguments(
     definitions.actions, initiatorId, {initiatorId, partnerId},
-    furnitureId, furniturePairId, allowAnalIntercourse
+    furnitureId, furniturePairId
 )
 if not arguments then return nil, reason end
 
@@ -214,14 +213,23 @@ The builder reads each registered action's `sexual_activity` and
 
 | Role in the encounter | Approved actions |
 | --- | --- |
-| Opening activity | `handjob`, `fellatio`, `cunnilingus`, `vaginal_fingering`, `vulval_rubbing`, `penile_licking`, `vulval_licking` |
-| Intercourse | `vaginal_sex`; `anal_sex` only for the current male/male invitation rule |
+| Opening activity | `handjob`, `fellatio`, `deep_throating`, `cunnilingus`, `vaginal_fingering`, `vulval_rubbing`, `penile_licking`, `vulval_licking`, `breast_job`, `tribadism`, `penis_to_penis_rubbing`, `anal_fingering`, `anilingus`, `anal_licking` |
+| Intercourse | `vaginal_sex` classified as `coital` and `anal_sex` classified as `penetrative_non_coital` |
 | Supporting activity | `holding_testicles`, `groping_breast`, `groping_butt`, `licking_nipple`, `sucking_nipple` |
 
 Opening actions must also have the expected non-penetrative or penetrative
 non-coital classification. Classification alone does not approve an action.
-Supporting actions may accompany an eligible activity; they do not qualify a
-scene as an entry by themselves.
+Supporting actions may accompany an eligible activity. Only an opening
+activity or intercourse qualifies a scene for entry.
+
+Both intercourse actions share the same priority for every pair. SceneZOI
+checks whether the selected Zois fit the roles and can complete their
+goals. If a pack provides compatible anal sex for a mixed-sex pair, Auto
+can now choose it. An anal-only plan leaves `contact_action` unset.
+SceneZOI resolves the alias `frot` to `penis_to_penis_rubbing`.
+The builder uses the canonical ID once for this mutual opening activity.
+It skips the action when the installed framework lacks its definition.
+A content pack still needs to supply a compatible scene.
 
 Other explicit actions, plus the listed companion exclusions in the builder,
 are excluded through `auto_restrictions`. Turning Auto off removes that

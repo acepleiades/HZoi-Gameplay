@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: GPL-3.0-only
--- One small evidence cache per ledger record. No entity handles, random draws,
+-- One small evidence cache per ledger record. No entity handles, gameplay rolls,
 -- native writes, polling or session control. All responses contain catalog IDs.
 local Client = require("SceneZOIAddon.Client")
 local Catalog = require("MemoryCatalog")
+local Selection = require("DialogueSelection")
 local M = {}
 
 local voices = {}
@@ -13,6 +14,15 @@ function M.voice(hasTrait)
         if hasTrait(trait) then return trait end
     end
     return "plain"
+end
+
+-- Capture once per participant. Phone and retrospective voices stay nature-only.
+function M.characteristics(hasTrait)
+    local traits = {}
+    for _, key in ipairs(Catalog.characteristics) do
+        if hasTrait(key) then traits[#traits + 1] = key end
+    end
+    return traits
 end
 
 local function tone(voice)
@@ -36,6 +46,13 @@ local function matches(facts, required)
     return true
 end
 
+-- These poses point at an unspecified partner. In a larger roster the
+-- speaker can be facing one person while sharing an action with another.
+local relativePose = {
+    behind_partner=true, facing_partner=true, facing_away=true, lap=true, on_top=true,
+    hand_over_partner_hand=true, leg_over_partner_leg=true, straddling_partner=true,
+}
+
 -- Actor and target are the direction of the action. A performer, inviter,
 -- speaker or controlled participant need not occupy either particular role.
 local function moments(act, node, kind)
@@ -47,7 +64,9 @@ local function moments(act, node, kind)
     for role, tags in pairs(node.participant_tags or {}) do
         local side = sides[node.roles[role]]
         if side then
-            for _, tag in ipairs(tags) do facts[side .. ":" .. tag] = true end
+            for _, tag in ipairs(tags) do
+                if not node.group or not relativePose[tag] then facts[side .. ":" .. tag] = true end
+            end
         end
     end
     for _, row in ipairs(node.actions) do
@@ -70,25 +89,41 @@ local function moments(act, node, kind)
 end
 
 local activities = {coital = true, penetrative_non_coital = true, non_penetrative = true}
+local aliases = {deep_throating = "fellatio", anal_licking = "anilingus"}
+local cues = {groping_breast = true, groping_butt = true, groping_testicles = true,
+    sucking_nipple = true, licking_nipple = true}
 local function describe(record, snapshot, definitions)
     local node = {
         roles = Client.roles(snapshot), actions = Client.actions(snapshot),
         tags = snapshot.tags, participant_tags = snapshot.participant_tags,
+        group = #record.participants > 2,
     }
-    local acts, distinct = {}, {}
+    local acts, distinct, involved = {}, {}, {}
+    -- Scene-wide cues like eye contact do not identify a pair in a group.
+    if node.group then node.tags = nil end
     for _, row in ipairs(node.actions) do
         local def = definitions[row.type]
-        if Catalog.contexts[row.type] and def and activities[def.sexual_activity]
-            and row.actor ~= row.target and record.completions[row.actor] and record.completions[row.target] then
-            local key = row.type .. ":" .. row.actor .. ":" .. row.target
-            if not distinct[key] then
-                local act = {action = row.type, actor = row.actor, target = row.target, key = key}
-                act.moments = moments(act, node, venue(record))
-                acts[#acts + 1], distinct[key] = act, true
+        local a, b = row.actor, row.target
+        if def and activities[def.sexual_activity] and a ~= b
+            and record.completions[a] and record.completions[b] then
+            local action = aliases[row.type] or row.type
+            if Catalog.mutual[action] and b < a then a, b = b, a end
+            local key = action .. ":" .. a .. ":" .. b
+            if not distinct[key] and not cues[action] then
+                distinct[key] = true
+                -- Even an unsupported primary act can make credit ambiguous.
+                involved[a], involved[b] = (involved[a] or 0) + 1, (involved[b] or 0) + 1
+                if Catalog.contexts[action] then
+                    local act = {action = action, actor = a, target = b, key = key, pair = Selection.key(a,b)}
+                    act.moments = moments(act, node, venue(record))
+                    acts[#acts + 1] = act
+                end
             end
         end
     end
-    if #acts > 1 then table.sort(acts, function(a, b) return a.key < b.key end) end
+    for _, act in ipairs(acts) do
+        act.unique = {[act.actor] = involved[act.actor] == 1, [act.target] = involved[act.target] == 1}
+    end
     return acts
 end
 
@@ -103,7 +138,7 @@ end
 
 -- Called only after EncounterLedger has checked session ownership and roster.
 function M.observe(record, snapshot, definitions)
-    if #record.participants ~= 2 or type(definitions) ~= "table"
+    if #record.participants < 2 or type(definitions) ~= "table"
         or record.session_id ~= (snapshot.session_id or snapshot.id) then return end
     local state = record.memory
     if not state then
@@ -124,7 +159,7 @@ function M.observe(record, snapshot, definitions)
     end
     if v.node ~= snapshot.node_id or #v.acts == 0 then return end
     state.live, state.speak = v, snapshot.focused ~= false and snapshot.game_scale ~= 0
-    if #v.acts == 1 and snapshot.name == "task_completed" and snapshot.task
+    if snapshot.name == "task_completed" and snapshot.task
         and snapshot.task.id == "excitement" and record.completions[snapshot.participant_id] then
         v.completed[snapshot.participant_id] = true
     end
@@ -137,11 +172,12 @@ end
 
 -- Keep the last three choices for a bounded number of speaker/partner pools.
 local recent, pools = {}, {}
-function M.reset()
+function M.reset(seed)
+    Selection.reset(seed)
     recent, pools = {}, {}
 end
 
-local function pick(channel, who, other, choices)
+local function history(channel, who, other)
     local key = channel .. ":" .. who .. ":" .. other
     local last = recent[key]
     if not last then
@@ -149,17 +185,32 @@ local function pick(channel, who, other, choices)
         recent[key], pools[#pools + 1] = last, key
         if #pools > 96 then recent[table.remove(pools, 1)] = nil end
     end
+    return last
+end
+
+local function ageIn(last, id)
+    for i, value in ipairs(last) do if value == id then return i end end
+end
+
+local function selectId(last, choices)
     local chosen, oldest = choices[1], 4
     for _, candidate in ipairs(choices) do
-        local age = 0
-        for i, value in ipairs(last) do if value == candidate then age = i end end
+        local age = ageIn(last, candidate) or 0
         if age < oldest then chosen, oldest = candidate, age end
         if age == 0 then break end
     end
-    if chosen then
-        last[#last + 1] = chosen
-        if #last > 3 then table.remove(last, 1) end
-    end
+    return chosen
+end
+
+local function rememberId(last, id)
+    last[#last + 1] = id
+    if #last > 3 then table.remove(last, 1) end
+end
+
+local function pick(channel, who, other, choices)
+    local last = history(channel, who, other)
+    local chosen = selectId(last, choices)
+    if chosen then rememberId(last, chosen) end
     return chosen
 end
 
@@ -167,24 +218,13 @@ local function lineId(turn, moment, side, focus)
     return turn .. "." .. moment .. "." .. side .. "." .. focus
 end
 
-local function liveLine(record, act, who, other, turn)
-    local side, moment = viewpoint(act, who), act.moments[who]
-    local voice = tone(record.voices and record.voices[who])
-    local choices = {lineId(turn, moment, side, voice)}
-    if moment ~= act.action then choices[2] = lineId(turn, act.action, side, voice) end
-    return {speaker_id = who, target_id = other, id = pick("live", who, other, choices)}
-end
-
-function M.live(record, speaker, exchange)
+function M.live(record, speaker, exchange, served)
     local state = record.memory
     if not state or not state.live or not state.speak or record.ended then return end
-    local act = state.live.acts[1]
-    if not viewpoint(act, speaker) then return end
-    local other = speaker == act.actor and act.target or act.actor
-    local lines = {liveLine(record, act, speaker, other, exchange and "live.ask" or "live.remark")}
-    if exchange then lines[2] = liveLine(record, act, other, speaker, "live.reply") end
-    return lines
+    return Selection.choose(record, state.live.acts, served, speaker, exchange)
 end
+
+M.delivered = Selection.delivered
 
 local function stronger(a, b)
     if not b then return true end
@@ -197,10 +237,10 @@ end
 -- Join by node for authored actions and by visit revision for timing and cues.
 -- A recovered final result can still identify an action, but cannot reconstruct
 -- tags, visit-linked completions or gestures from a different visit.
-local function selectVisit(record, snapshot)
+local function selectVisits(record, snapshot)
     local state = record.memory
     local facts = snapshot.result_facts or {}
-    local played, totals, previous = {}, {}, {}
+    local played, groups, ordered = {}, {}, {}
     for _, scene in ipairs(facts.played_scenes or {}) do
         played[scene.node_id] = scene
     end
@@ -211,45 +251,69 @@ local function selectVisit(record, snapshot)
             if v and v.node ~= visit.node_id then v = nil end
             local acts = describe(record, {actions = scene.actions, participants = snapshot.participants},
                 state.definitions)
-            local completed = v and #acts == 1 and #v.acts == 1 and acts[1].key == v.acts[1].key
-                and v.completed or {}
-            local linked = next(completed) ~= nil
-            if linked or seconds >= 2 then
-                for _, act in ipairs(acts) do
-                    local resolved = act
-                    if v then
-                        for _, observed in ipairs(v.acts) do
-                            if observed.key == act.key then resolved = observed; break end
+            local active = {}
+            for _, act in ipairs(acts) do
+                local resolved, completed = act, {}
+                if v then
+                    for _, observed in ipairs(v.acts) do
+                        if observed.key == act.key then
+                            resolved = observed
+                            for id in pairs(v.completed) do
+                                if act.unique[id] and observed.unique[id] then completed[id] = true end
+                            end
+                            break
                         end
                     end
-                    local total = totals[act.key] or {seconds = 0}
-                    totals[act.key] = total
+                end
+                local linked = next(completed) ~= nil
+                if linked or seconds >= 2 then
+                    local group = groups[act.pair]
+                    if not group then
+                        group = {totals = {}, options = {}}
+                        groups[act.pair], ordered[#ordered + 1] = group, group
+                    end
+                    local total = group.totals[act.key]
+                    if not total then
+                        total = {seconds = 0}
+                        group.totals[act.key], group.options[#group.options + 1] = total, total
+                    end
                     total.seconds = total.seconds + math.min(seconds, 30)
                     if not total.linked or linked then
                         total.act, total.completed = resolved, completed
                         total.linked, total.index = linked, index
-                        total.returned = not facts.history_truncated and total.last
-                            and total.last < (previous[act.action] or 0)
+                        total.returned = not facts.history_truncated and total.last and total.changed
+                            and total.last < total.changed and total.changed < index
                     end
                     total.last = index
+                    active[group] = active[group] or {}
+                    active[group][act.action] = true
                 end
-                for _, act in ipairs(acts) do
-                    for key in pairs(Catalog.contexts) do
-                        if key ~= act.action then previous[key] = index end
+            end
+            -- Finish reading the whole visit before marking an intervening
+            -- activity. Simultaneous actions may arrive in either order.
+            for group, names in pairs(active) do
+                local first = next(names)
+                local multiple = next(names, first) ~= nil
+                for _, prev in ipairs(group.options) do
+                    if prev.last ~= index and (multiple or first ~= prev.act.action) then
+                        prev.changed = index
                     end
                 end
             end
         end
     end
-    local best
-    for _, total in pairs(totals) do if stronger(total, best) then best = total end end
-    return best
+    for _, group in ipairs(ordered) do
+        for _, value in ipairs(group.options) do
+            if stronger(value, group.best) then group.best = value end
+        end
+    end
+    return ordered
 end
 
 local function moodlet(buff)
     if type(buff) ~= "string" then return end
     local key = buff:gsub("^HZoiGameplay_", ""):gsub("_Romantic$", "")
-    if Catalog.moodlets[key] then return key end
+    if Catalog.moodlets[key] or Catalog.shared[key] then return key end
 end
 
 local function special(moment, result)
@@ -265,7 +329,9 @@ local events = {linked_self = true, linked_partner = true, linked_both = true, [
 local function retrospect(turn, record, best, who, other, interruption)
     local act = best.act
     local side, moment = viewpoint(act, who), act.moments[who]
-    local chosen = record.memoryOutcomes and record.memoryOutcomes[who] or {}
+    -- Gameplay moodlets summarize the entire roster. Never project a third
+    -- participant's outcome onto a private conversation.
+    local chosen = #record.participants == 2 and record.memoryOutcomes and record.memoryOutcomes[who] or {}
     local witness, outcome = moodlet(chosen.witness), moodlet(chosen.outcome)
     local choices = {}
     local function add(focus, detail)
@@ -284,7 +350,10 @@ local function retrospect(turn, record, best, who, other, interruption)
         if result and blocked[Catalog.moodlets[result]] then result = nil end
         local ordinary = result == "InSync" or result == "Satisfied" or result == "OutOfSync"
             or result == "UnfinishedMoment"
-        if result and not ordinary then
+        if result and Catalog.shared[result] then
+            -- Preserve the winning trait's priority while sharing its writing.
+            add(Catalog.shared[result])
+        elseif result and not ordinary then
             add(result, special(moment, result))
         else
             if best.linked then
@@ -298,23 +367,26 @@ local function retrospect(turn, record, best, who, other, interruption)
             if voice == "plain" then add(voice, true) end
         end
     end
+    if turn == "after.send" then
+        -- Drafts can expire or never leave the phone. Commit recency only on send.
+        local last = history(turn, who, other)
+        if #last == 0 then return choices[1] end
+        local available = {}
+        for _, id in ipairs(choices) do
+            if not ageIn(last, id) then available[#available + 1] = id end
+        end
+        if #available > 0 then return available[Selection.draw(act.pair, #available)] end
+        return selectId(last, choices)
+    end
     return pick(turn, who, other, choices)
 end
 
-function M.finish(record, snapshot, result)
-    local state = record.memory
-    if not state or not result.apply_outcome or record.session_id ~= (snapshot.session_id or snapshot.id) then return end
-    if state.finished then return state.selection end
-    state.live, state.finished = nil, true
-    local best = selectVisit(record, snapshot)
-    if not best then return end
+local function memoryFor(record, best, reason, incidents)
     local act = best.act
     local memory = {action = act.action, actor = act.actor, target = act.target,
         moments = act.moments, logs = {}, after = {}, callback = {}}
-    local reason = (result.stop_origin or {}).reason
-    local incidents = record.witnessPolicy and record.witnessPolicy.incidents or {}
     local interrupted = reason == "witness_sighting" or reason == "caught_by_partner" or #incidents > 0
-    for _, who in ipairs(record.participants) do
+    for _, who in ipairs({act.actor, act.target}) do
         local other = who == act.actor and act.target or act.actor
         local interruption = reason == "witness_sighting" and "seen_stop" or nil
         for _, incident in ipairs(incidents) do
@@ -328,8 +400,43 @@ function M.finish(record, snapshot, result)
                 tone(record.voices and record.voices[who]))
         end
     end
-    state.selection = memory
     return memory
+end
+
+-- A phone thread can remember another real moment, but its three replies
+-- must all refer to the same action as the sender, from the opposite side.
+local function otherMoment(record, group)
+    if #group.options < 2 then return end
+    local key = group.best.act.pair
+    local i = Selection.draw(key, #group.options)
+    local choice = group.options[i]
+    if choice == group.best then return end
+    local act = choice.act
+    local thread = {action = act.action, actor = act.actor, target = act.target, after = {}}
+    thread.after[act.actor] = retrospect("after.send", record, choice, act.actor, act.target)
+    thread.after[act.target] = retrospect("after.send", record, choice, act.target, act.actor)
+    return thread
+end
+
+function M.finish(record, snapshot, result)
+    local state = record.memory
+    if not state or not result.apply_outcome or record.session_id ~= (snapshot.session_id or snapshot.id) then return end
+    if state.finished then return state.selection end
+    state.live, state.finished = nil, true
+    local reason = (result.stop_origin or {}).reason
+    local incidents = record.witnessPolicy and record.witnessPolicy.incidents or {}
+    local memories = {}
+    for _, group in ipairs(selectVisits(record, snapshot)) do
+        local memory = memoryFor(record, group.best, reason, incidents)
+        if next(memory.after) then memory.follow = otherMoment(record, group) end
+        memories[#memories + 1] = memory
+    end
+    if #memories > 0 then state.selection = memories end
+    return state.selection
+end
+
+function M.sent(who, other, id)
+    rememberId(history("after.send", who, other), id)
 end
 
 local free = {

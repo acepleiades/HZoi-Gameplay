@@ -11,7 +11,7 @@ local History = require("GameplayDiagnostics")
 local M = {bag = "HZoiGameplay_TextPreview"}
 local MINUTE, MAX_PAIRS = 600000000, 64
 local pairsById, order, lastTime, poll, pending = {}, {}, nil, 0, 0
-local serial = 0
+local Selection = require("DialogueSelection")
 
 local function adult(person)
     if not person then return false end
@@ -24,9 +24,11 @@ local function voice(person)
     return Memory.voice(function(trait) return Native.hasTrait(person, trait) end)
 end
 
-local function pairKey(a, b)
-    return a < b and a .. ":" .. b or b .. ":" .. a
+local function characteristics(person)
+    return Memory.characteristics(function(trait) return Native.hasTrait(person, trait) end)
 end
+
+local pairKey = Selection.key
 
 local function clearDue(pair)
     if pair and pair.due then
@@ -50,9 +52,9 @@ local function recent(a, b)
     return state
 end
 
-function M.reset()
-    pairsById, order, lastTime, poll, pending, serial = {}, {}, nil, 0, 0, 0
-    Memory.reset()
+function M.reset(seed)
+    pairsById, order, lastTime, poll, pending = {}, {}, nil, 0, 0
+    Memory.reset(seed)
     Texts.reset()
 end
 
@@ -68,53 +70,64 @@ local function nativeRow(key)
     return "HZoiGameplay_" .. key:gsub("[%.%-]", "_")
 end
 
+-- End an older exchange only for the people actually playing together.
+local function started(state, a, b)
+    local key = pairKey(a,b)
+    if state.started[key] then return end
+    state.started[key] = true
+    Texts.played(a,b,clock())
+    local prev = pairsById[key]
+    clearDue(prev)
+    if prev then prev.memory = nil end
+end
+
 function M.observe(attempt, snapshot, actor)
     local record = attempt.encounter
     if record.preview == false then return end
     if not record.preview then
         if not record.started then return end
         record.preview = false
-        if #record.participants ~= 2 then return end
-        Texts.played(record.initiator,record.partner,clock())
-        local a, b = actor(record.initiator), actor(record.partner)
-        if not adult(a) or not adult(b) then return end
-        record.voices = {[record.initiator] = voice(a), [record.partner] = voice(b)}
-        record.memoryOutcomes = {}
-        serial = serial + 1
-        record.preview = {time = 0, count = 0, seed = serial, keys = {}}
-        -- An older draft may never arrive during or after a newer encounter.
-        local prev = pairsById[pairKey(record.initiator, record.partner)]
-        clearDue(prev)
-        if prev then prev.memory = nil end
+        local n = #record.participants
+        if n < 2 then return end
+        local state = {time = 0, count = 0, keys = {}, started = {}, session = {}, visit = {},
+            limit = math.max(2, n * (n-1) / 2)}
+        if n == 2 then started(state, record.initiator, record.partner) end
+        record.voices, record.characteristics = {}, {}
+        for _, id in ipairs(record.participants) do
+            local person = actor(id)
+            if not adult(person) then return end
+            record.voices[id], record.characteristics[id] = voice(person), characteristics(person)
+        end
+        record.memoryOutcomes, record.preview = {}, state
     end
     Memory.observe(record, snapshot, attempt.actionDefinitions)
     local state = record.preview
     local visit = Memory.visit(record)
-    if visit and visit ~= state.visit then
-        state.visit, state.elapsed, state.used = visit, 0, false
+    if visit and visit ~= state.visitKey then
+        state.visitKey, state.elapsed, state.used, state.visit = visit, 0, false, {}
+        for _, act in ipairs(record.memory.live.acts) do started(state, act.actor, act.target) end
     end
 end
 
 function M.speak(attempt, dt, controlled, request)
     local record = attempt.encounter
     local state = record and record.preview
-    if not state or not attempt.sessionSpeech or state.count >= 2 or dt <= 0 then return end
+    if not state or not attempt.sessionSpeech or state.count >= state.limit or dt <= 0 then return end
     local snap = record.snapshot
     if not snap or snap.phase ~= "playing" or snap.game_scale == 0 or not Initiative.isSimulationRunning() then return end
     state.time = state.time + math.min(dt, 1)
-    if not state.visit or state.used then return end
+    if not state.visitKey or state.used then return end
     if not snap.focused or not record.voices[controlled] or (record.witnessPolicy and record.witnessPolicy.stopRequested) then
         state.used = true
         return
     end
     state.elapsed = state.elapsed + math.min(dt, 1)
     if state.elapsed < 3 or state.time < (state.ready or 0) then return end
-    state.used = true
-    local members = record.participants
-    local speaker = members[1 + ((state.seed - 1 + state.count) % 2)]
-    local exchange = state.count == 0 and state.seed % 3 ~= 0
-    local selected = Memory.live(record, speaker, exchange)
-    if not selected or not selected[1] then return end
+    local selected = Memory.live(record, nil, nil, state)
+    if not selected or not selected[1] then state.used = true; return end
+    local speaker, edge = selected[1].speaker_id, selected[1].pair
+    state.visit[edge], state.session[edge] = true, speaker
+    state.used = #record.participants == 2
     local lines = {}
     for i, item in ipairs(selected) do
         lines[i] = {speaker_id = item.speaker_id, target_id = item.target_id,
@@ -122,9 +135,9 @@ function M.speak(attempt, dt, controlled, request)
     end
     state.count, state.ready = state.count + 1, state.time + 20
     local key = "ambient." .. state.count
-    state.keys[key] = true
+    state.keys[key] = {lines = selected, delivered = 0}
     History.record("ambient_requested", {session=record.session_id, key=key, speaker=speaker,
-        template=selected[1].id, answer=selected[2] and selected[2].id}, attempt)
+        target=selected[1].target_id, template=selected[1].id, answer=selected[2] and selected[2].id}, attempt)
     request(attempt, "ambient-" .. state.count, "queue_speech", {
         session_id=record.session_id, revision=snap.revision, key=key,
         priority=10, expires_in=4, lines=lines})
@@ -135,7 +148,15 @@ function M.speechEvent(attempts, event)
     for _, attempt in pairs(attempts) do
         local record = attempt.encounter
         local state = record and record.preview
-        if state and record.session_id == (event.session_id or event.id) and state.keys[event.key] then
+        local pending = state and state.keys[event.key]
+        if pending and record.session_id == (event.session_id or event.id) then
+            if pending.ticket and pending.ticket ~= event.ticket then return end
+            pending.ticket = event.ticket
+            local count = tonumber(event.line_index) or 0
+            if count > pending.delivered and count <= #pending.lines and count % 1 == 0 then
+                for i = pending.delivered + 1, count do Memory.delivered(pending.lines[i]) end
+                pending.delivered = count
+            end
             History.record("ambient_status", {session=record.session_id, key=event.key,
                 ticket=event.ticket, status=event.state, delivered=event.line_index, reason=event.reason}, attempt)
             return
@@ -152,34 +173,45 @@ local function remember(actor, ownerId, partnerId, key)
     return ok == true and "added" or "declined"
 end
 
+local function publishMemory(attempt, r, moment, actor)
+    local a, b = moment.actor, moment.target
+    -- A recovered final snapshot can be the first verified evidence for a pair.
+    started(r.preview, a, b)
+    for _, who in ipairs({a, b}) do
+        local other = who == a and b or a
+        local key = moment.logs[who]
+        local ok, status = pcall(remember, actor, who, other, key)
+        History.record("memory_log", {session=r.session_id, owner=who, partner=other, template=key,
+            status=ok and status or History.errorCode(status)}, attempt)
+    end
+    if not next(moment.after) then return end
+    local now = clock()
+    if not now then return end
+    local pair = recent(a,b)
+    pair.memory = moment
+    if pair.cooldown and now < pair.cooldown then return end
+    -- Keep the invited Zoi as sender for the original pair. If neither
+    -- participant invited the group, let one of the two start the thread.
+    local key = pairKey(a,b)
+    local sender = a == r.initiator and b or b == r.initiator and a
+        or (Selection.draw(key, 2) == 1 and a or b)
+    local recipient = sender == a and b or a
+    local minutes = 29 + Selection.draw(key, 61)
+    pair.due = {sender=sender, recipient=recipient, at=now + minutes*MINUTE, expires=now + 360*MINUTE}
+    pending = pending + 1
+    History.record("text_scheduled", {session=r.session_id, delay=minutes, sender=sender, recipient=recipient}, attempt)
+end
+
 function M.finish(attempt, snapshot, result, actor)
     local r = attempt.encounter
     if not result.apply_outcome or not r.preview or r.preview.done then return end
     r.preview.done = true
-    local moment = Memory.finish(r, snapshot, result)
-    if not moment or not moment.logs[r.initiator] or not moment.logs[r.partner] then
+    local memories = Memory.finish(r, snapshot, result)
+    if not memories then
         History.record("memory_skipped", {session=r.session_id, reason="no_verified_pair"}, attempt)
         return
     end
-    for _, who in ipairs(r.participants) do
-        local other = who == r.initiator and r.partner or r.initiator
-        local key = moment.logs[who]
-        local ok, status = pcall(remember, actor, who, other, key)
-        History.record("memory_log", {session=r.session_id, owner=who, template=key,
-            status=ok and status or History.errorCode(status)}, attempt)
-    end
-    if not moment.after or not next(moment.after) then return end
-    local now = clock()
-    if not now then return end
-    local pair = recent(r.initiator, r.partner)
-    pair.memory = moment
-    if pair.cooldown and now < pair.cooldown then return end
-    -- During the ID preview the player can also send this draft from the
-    -- Romance menu without waiting. Automatic delivery requires separation.
-    local minutes = 30 + (r.preview.seed * 37 % 61)
-    pair.due = {sender=r.partner, recipient=r.initiator, at=now + minutes*MINUTE, expires=now + 360*MINUTE}
-    pending = pending + 1
-    History.record("text_scheduled", {session=r.session_id, delay=minutes, sender=r.partner}, attempt)
+    for _, moment in ipairs(memories) do publishMemory(attempt, r, moment, actor) end
 end
 
 local openings = {"before.hint", "before.play", "before.suggest", "before.close"}
@@ -188,6 +220,7 @@ local function dispatch(pair, now, who, other, a, b, after, origin)
     local sender, recipient, fact = voice(a), voice(b), pair.memory
     local id, choices, turn, opening
     if after then
+        fact = fact.follow or fact
         id = fact.after[who]
         choices = {
             positive=Memory.phone("after.echo", recipient, fact, other),
@@ -202,7 +235,15 @@ local function dispatch(pair, now, who, other, a, b, after, origin)
         elseif callback and turn % 2 == 1 then
             id = callback
         else
-            opening = (pair.opening or 0) % #openings + 1
+            -- Shuffle all four player-initiated styles without immediate repeats.
+            local remaining = pair.styles or {}
+            if #remaining == 0 then
+                for i = 1, #openings do remaining[i] = i end
+                pair.styles = remaining
+            end
+            local index = Selection.draw(pairKey(who, other), #remaining)
+            if #remaining > 1 and remaining[index] == pair.opening then index = index % #remaining + 1 end
+            opening = remaining[index]
             id = Memory.phone(openings[opening], sender, nil, who)
         end
         choices = {
@@ -217,11 +258,19 @@ local function dispatch(pair, now, who, other, a, b, after, origin)
     -- rotate past an unsent opener. Never retry an uncertain native dispatch.
     if result.attempted then
         if after then
+            if result.code == "sent" then Memory.sent(who,other,id) end
             clearDue(pair)
             pair.cooldown = now + 1440*MINUTE
         else
-            pair.turn, pair.opening = turn, opening or pair.opening
-            pair.lastOpener = id
+            if result.code == "sent" then
+                if opening then
+                    for i, style in ipairs(pair.styles) do
+                        if style == opening then table.remove(pair.styles, i); break end
+                    end
+                end
+                pair.turn, pair.opening = turn, opening or pair.opening
+                pair.lastOpener = id
+            end
             Texts.sent(who,other,now,result.ticket,origin == "autonomous")
         end
     end

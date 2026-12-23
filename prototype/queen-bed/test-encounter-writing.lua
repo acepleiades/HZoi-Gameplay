@@ -29,7 +29,10 @@ inzoi = {
     FB2TimeManager = {StaticGetCurrentTicks = function() return now end},
 }
 package.loaded.WitnessNative = {
-    hasTrait = function(p, trait) return p.nature == trait end,
+    hasTrait = function(p, trait)
+        p.traitCalls = (p.traitCalls or 0) + 1
+        return p.nature == trait or p.extra == trait
+    end,
     isGhost = function(p) return p.ghost == true end,
 }
 package.loaded.NpcInitiative = {
@@ -52,7 +55,7 @@ package.loaded.EncounterPhone = {
 
 local Writing = require("EncounterWriting")
 local function reset()
-    Writing.reset()
+    Writing.reset(4) -- Exercise partial delivery with actor 1 opening an exchange.
     actors = {["1"] = person("1", "Artist", 0), ["2"] = person("2", "Dreamer", 400)}
     sent, writes, diagnostics, bubbles, occupied = {}, {}, {}, {}, {}
     now, running, eligible, autonomous, phoneBlock, throwSend = 0, true, true, true, nil, false
@@ -155,8 +158,12 @@ do
     tick(95)
     assert(#sent == 1, "Manual follow-up consumed the pending draft")
     assert(manual() == "sent" and sent[2].id == "before.callback.handjob.actor.Artist")
-    for _, opening in ipairs({"hint", "play", "suggest", "close"}) do
-        assert(manual() == "sent" and sent[#sent].id == "before." .. opening .. ".free.sender.Artist")
+    local remaining = {hint=true, play=true, suggest=true, close=true}
+    for _ = 1,4 do
+        assert(manual() == "sent")
+        local name = sent[#sent].id:match("^before%.(%w+)%.free%.sender%.Artist$")
+        assert(remaining[name], "Use all four styles before repeating")
+        remaining[name] = nil
         assert(manual() == "sent" and sent[#sent].id == "before.callback.handjob.actor.Artist")
     end
 end
@@ -190,7 +197,7 @@ end
 
 reset()
 assert(manual() == "sent")
-assert(sent[1].id == "before.hint.free.sender.Artist")
+assert(sent[1].id:match("^before%.%w+%.free%.sender%.Artist$"))
 assert(sent[1].choices.positive == "before.yes.free.recipient.Dreamer")
 assert(sent[1].choices.normal == "before.later.free.recipient.Dreamer")
 assert(sent[1].choices.negative == "before.no.free.recipient.Dreamer")
@@ -285,5 +292,108 @@ reset()
 local _, _, _, failed = session()
 failed(false)
 assert(#writes == 0 and not diagnostics.text_scheduled)
+
+reset()
+do
+    actors["1"].extra = "Mean"
+    actors["2"].extra = "Needy"
+    local a, observe, speak, finish = session()
+    local calls = actors["1"].traitCalls
+    speak(3)
+    local first = bubbles[1]
+    local function status(attempt, key, ticket, index)
+        Writing.speechEvent({attempt}, {key=key, ticket=ticket, id="sid", line_index=index})
+    end
+    status(a, first.key, "one", 0)
+    status(a, first.key, "one", 1)
+    status(a, first.key, "one", 1)
+    status(a, first.key, "wrong", 2)
+    observe("visit")
+    speak(20)
+    assert(actors["1"].traitCalls == calls, "Never rescan traits during playback")
+    assert(not bubbles[2].lines[1].row:find("characteristic_"), "An undelivered reply cannot advance the recipient")
+    status(a, bubbles[2].key, "two", 1)
+    finish()
+    local second, again, talk, done = session()
+    actors["1"].extra = nil
+    talk(3)
+    local nextLines = bubbles[3].lines
+    for _, line in ipairs(nextLines) do
+        local name = line.row:match("characteristic_(%w+)$")
+        if name then assert(name == (line.speaker_id == "1" and "Mean" or "Needy")) end
+    end
+    status(second, bubbles[3].key, "three", #nextLines)
+    status(second, bubbles[3].key, "three", 1)
+    again("visit")
+    talk(20)
+    assert(#bubbles[4].lines == 1 and bubbles[4].lines[1].speaker_id ~= nextLines[1].speaker_id)
+    done()
+    -- Recency still varies the memory while preserving its outcome and perspective.
+    assert(writes[1].row == "HZoiGameplay_log_sofa_handjob_actor_PerfectImprovisation")
+    assert(writes[3].row == "HZoiGameplay_log_handjob_actor_PerfectImprovisation")
+    assert(manual() == "sent" and sent[1].choices.positive == "after.echo.handjob.target.Dreamer")
+end
+
+-- Exercise the running selector through real ledger snapshots and delivery
+-- events. The same pair gets four exchanges and two remarks per six starts.
+local function repeated(seed)
+    reset()
+    Writing.reset(seed)
+    actors["1"].extra, actors["2"].extra = "Cheerful", "Introvert"
+    local seq, seen, individual, turns = {}, {}, {}, {}
+    for i=1,24 do
+        local a, _, speak, finish = session()
+        speak(3)
+        local request = assert(bubbles[i])
+        local call = request.lines[1].speaker_id .. ":" .. #request.lines
+        assert(call ~= seq.previous)
+        turns[call] = (turns[call] or 0) + 1
+        seq.previous = call
+        if i % 6 == 0 then
+            assert(turns["1:2"] == 2 and turns["2:2"] == 2)
+            assert(turns["1:1"] == 1 and turns["2:1"] == 1)
+            turns = {}
+        end
+        local ids = {}
+        for _, line in ipairs(request.lines) do
+            ids[#ids+1], individual[line.row] = line.row, true
+        end
+        seq[i] = table.concat(ids, "/")
+        seen[seq[i]] = true
+        Writing.speechEvent({a}, {key=request.key,id="sid",ticket="r"..i,line_index=#request.lines})
+        finish()
+    end
+    local function count(t)
+        local n = 0
+        for _ in pairs(t) do n = n + 1 end
+        return n
+    end
+    assert(count(seen)==22 and count(individual)==18)
+    return table.concat(seq, "|")
+end
+local original = math.random
+math.random = function() error("Ambient dialogue must never draw gameplay randomness") end
+local sequence = repeated(1)
+assert(repeated(1) == sequence and repeated(2) ~= sequence)
+for seed=3,12 do repeated(seed) end
+math.random = original
+
+-- An unconfirmed delivery consumes the pending thread but cannot count as
+-- heard. The next delivered draft gets the best detail, then a fresh one.
+reset()
+do
+    local phone = require("EncounterPhone")
+    local send = phone.send
+    phone.send = function() return {attempted=true, code="unconfirmed"} end
+    schedule()
+    assert(manual() == "unconfirmed")
+    phone.send = send
+    tick(1441)
+    schedule()
+    assert(manual() == "sent" and sent[1].id == "after.send.sofa_handjob.actor.PerfectImprovisation")
+    tick(2882)
+    schedule()
+    assert(manual() == "sent" and sent[2].id == "after.send.handjob.actor.PerfectImprovisation")
+end
 
 print("Encounter writing timing, viewpoints, manual and automatic phone dispatch, cancellation and expiry passed.")

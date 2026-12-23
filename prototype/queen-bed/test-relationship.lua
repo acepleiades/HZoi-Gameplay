@@ -133,15 +133,51 @@ local actions = {
     vaginal_sex = {sexual_activity = "non_penetrative"},
     anal_sex = {sexual_activity = "penetrative_non_coital"},
 }
-local _, _, analIntent = makeArguments(actions, "1", {"1", "2"}, nil, nil, true)
+local _, _, analIntent = makeArguments(actions, "1", {"1", "2"})
 assert(analIntent.contact_action == nil, "Anal eligibility and a vaginal ID alone do not establish vaginal intent")
 actions.vaginal_sex.sexual_activity = "coital"
-local mixedPlan, _, mixedIntent = makeArguments(actions, "1", {"1", "2"}, nil, nil, true)
+local mixedPlan, _, mixedIntent = makeArguments(actions, "1", {"1", "2"})
 assert(mixedIntent.contact_action == "vaginal_sex")
 for stage = mixedIntent.preferred_contact_stage, mixedIntent.late_stage do
     local matches = mixedPlan.stage_priorities[stage].matches[1].any_actions
     assert(matches[1] == "anal_sex" and matches[2] == mixedIntent.contact_action,
         "The invitation's contact action remains in the preferred tier alongside other allowed intercourse")
+end
+do
+    local function explicit(activity)
+        return {content_rating = "EXPLICIT", sexual_activity = activity}
+    end
+
+    local anal = explicit("penetrative_non_coital")
+    local single, _, intent = makeArguments({anal_sex = anal}, "1", {"1","2"})
+    assert(single.search.any_actions[1] == "anal_sex" and not single.auto_restrictions)
+    assert(not intent.contact_action and #single.goals == 2)
+    for _, stage in ipairs(single.stage_priorities) do
+        assert(#stage.matches == 1 and stage.matches[1].any_actions[1] == "anal_sex")
+    end
+    assert(not makeArguments({anal_sex = explicit("non_penetrative")}, "1", {"1","2"}),
+        "An incorrectly classified action is not a valid entry")
+
+    local openings = {
+        breast_job = "non_penetrative", tribadism = "non_penetrative",
+        penis_to_penis_rubbing = "non_penetrative", anal_fingering = "penetrative_non_coital",
+        anilingus = "non_penetrative", anal_licking = "non_penetrative",
+        deep_throating = "penetrative_non_coital",
+    }
+    for id, activity in pairs(openings) do
+        local plan = makeArguments({
+            [id] = explicit(activity), anal_sex = anal,
+            groping_breast = explicit("non_penetrative"), unknown = explicit("non_penetrative"),
+        }, "1", {"1","2"})
+        assert(#plan.search.any_actions == 2, id)
+        assert(table.concat(plan.auto_restrictions.excluded_actions, ",") == "unknown", id)
+        for i, stage in ipairs(plan.stage_priorities) do
+            local opening, intercourse = i <= 2 and 1 or 2, i <= 2 and 2 or 1
+            assert(stage.matches[opening].any_actions[1] == id, id)
+            assert(stage.matches[opening].excluded_actions[1] == "anal_sex", id)
+            assert(stage.matches[intercourse].any_actions[1] == "anal_sex", id)
+        end
+    end
 end
 local startedEvent = {name = "session_started", session_id = "group-session", request_id = "group",
     addon_id = "hzoi.gameplay", addon_client_id = "test.client", phase = "playing"}

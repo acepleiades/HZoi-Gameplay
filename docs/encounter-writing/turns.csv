@@ -1,18 +1,18 @@
 turn,assignment,target_chars
-log,"Private first-person recollection. Name the action and one detail if supplied, then what I made of it. Avoid a transcript or a score report.",180
-live.ask,One present-tense check-in about the current action. Ask for the partner's own preference. No yes/no premise or prediction.,82
-live.reply,"One immediate answer about that same current action, giving my own preference. Works after any check-in. Do not ask another question.",82
-before.hint,Test mutual interest in a private moment. No shared history required.,125
-before.suggest,"Suggest a possibility for later, asking whether the timing suits them. Leave it unscheduled.",125
-before.play,Start a playful flirt with an easy way to pass. No claims about plans or past events.,125
-before.close,Seek closeness with a partner without presuming their mood or demanding a meeting.,125
-before.callback,Use a verified prior action from my real side to find out whether they want to revisit it. Make no claim about when or where.,145
-before.yes,Express interest in the sender's idea without arranging a meeting. Must work after every opener.,85
-before.later,Defer the conversation on my terms. Do not promise a reply. End the exchange.,85
-before.no,Decline unambiguously and respectfully. End the exchange.,85
-before.ack,Acknowledge interest once without claiming an agreement or making a plan. End the thread.,85
-after.send,"Privately revisit a specific action in the past. Include the supplied detail if present, then my own perspective. Leave room for their account.",160
-after.echo,"Reply from the opposite viewpoint. Name the shared action and offer something that stood out to me, without claiming agreement.",115
-after.ask,"Reply from the opposite viewpoint. Ask a considerate question about that specific action, with no conclusion about their experience.",115
-after.end,Acknowledge that specific past action briefly and close the thread with no invitation or pressure.,110
-live.remark,"A single present-tense remark about this action. No question, expectation of a reply or predicted result.",78
+log,Write a short private first-person record in past tense. Make the act and my part clear. Use my supplied detail and perspective. Refer to them in third person.,180
+live.ask,"Ask one open, sexually direct question about what they want during this act. They may answer about any part of it. No yes/no setup.",82
+live.reply,Say what I want during this act in one breath. Any compatible question can precede this. Use my own cue. No question back.,82
+before.hint,Let this person know I want them sexually through a pointed hint. No assumed history.,125
+before.suggest,Make a specific sexual proposition for later. Ask about timing without setting an appointment.,125
+before.play,"Open with a filthy joke, dare or flirt in my voice. No claim about a previous encounter.",125
+before.close,Ask for the intimate kind of contact I crave with them. Make the sexual interest clear.,125
+before.callback,Use my actual role in a verified past act to find out if they want to revisit it. Leave time and setting open.,145
+before.yes,Make my interest unmistakable from the first words. Fit any opener. No arrangement yet.,85
+before.later,Put it off clearly and end the conversation. No promise or invented excuse.,85
+before.no,Decline the opening text clearly in my own voice. Close the exchange.,85
+before.ack,"As the original sender, react once to their interest. End there. Nothing has been arranged.",85
+after.send,"Text them what the act and any supplied detail meant to me. Let personality, outcome and desire shape the admission.",160
+after.echo,Give my own take from the other side of the act. Make the act recognizable without assuming I agree with them.,115
+after.ask,Ask one candid question from my side of that particular act. Their experience is unknown. No scripted answer follows.,115
+after.end,Acknowledge the specific act and close naturally. End with a statement that needs no answer.,110
+live.remark,One spontaneous reaction to this act as it happens. Let my voice carry it. No question or reliance on a reply.,78

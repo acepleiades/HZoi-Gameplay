@@ -395,8 +395,9 @@ local function invite(partner, bed, bedStatus, rejection, cancelPicker, prefligh
     local preflight = reply("validate_start", preflightResult or {valid = true})
     queueResult = "Success"
     assert(preflight.args.check_start_distance == false and preflight.args.placement.max_start_distance_m == nil)
-    local actions = table.concat(preflight.args.search.any_actions, ",")
-    assert((actions:find("anal_sex", 1, true) ~= nil) == (ownerGender == 1 and partnerGender == 1))
+    assert(table.concat(preflight.args.search.any_actions, ",") == "anal_sex,handjob,vaginal_sex",
+        "Role bindings and feasible goals decide which scenes fit this pair, regardless of invitation direction")
+    assert(not preflight.args.auto_restrictions, "A compatible anal scene must remain available in Auto")
     assert(preflight.args.furniture_id == tostring(bed) and preflight.args.stages == 4)
     assert(#preflight.args.goals == 2 and preflight.args.start_mode == "start_autonomous_scene")
     assert(preflight.args.context == nil, "Invitation context belongs to the actual playback request")
