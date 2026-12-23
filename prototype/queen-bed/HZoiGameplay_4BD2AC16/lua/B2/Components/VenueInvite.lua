@@ -9,6 +9,7 @@ local Ground = require("GroundArrival")
 local Approach = require("VenueApproach")
 local PartnerWait = require("PartnerWait")
 local Witness = require("EncounterWitness")
+local Reaction = require("WitnessReaction")
 local WitnessNative = require("WitnessNative")
 local Walls = require("WitnessWalls")
 local ArrivalPrivacy = require("ArrivalPrivacy")
@@ -1023,6 +1024,7 @@ end
 local function onNativeEvent(kind, event)
     local who, target = id(event.entity_id), id(event.target_entity_id)
     local bag = tostring(event.interaction_bag_id)
+    if bag == Reaction.bag or bag == Reaction.walk then return Reaction.event(kind, who, target, event) end
     if bag == SELECT_VENUE or bag == FIND_VENUE or bag == QUEUED_FURNITURE then
         if not who then return end
         local entry = invitationEntries[who]
@@ -1311,6 +1313,10 @@ local function observeWitnesses(attempt, callback, ...)
     end
 end
 
+local function witnessBusy(who)
+    return participants[who] ~= nil or invitationEntries[who] ~= nil
+end
+
 local function onOrdinarySighting(attempt, who, seenParticipant, shouldWalkAway)
     local witness, nearbyParticipant = actor(who), actor(seenParticipant)
     local ok, requested = pcall(WitnessNative.addMoodlet, witness, "HZoiGameplay_SawEncounter", nearbyParticipant)
@@ -1319,9 +1325,10 @@ local function onOrdinarySighting(attempt, who, seenParticipant, shouldWalkAway)
     elseif requested then
         log(attempt, "witness_surprised", {witness = who})
     end
-    if not shouldWalkAway or who == controlledId() or participants[who] then return end
-    local result = WitnessNative.walkAway(witness, nearbyParticipant)
-    if result then log(attempt, "witness_walk", {witness = who, enqueue_result = tostring(result)}) end
+    -- The existing Close pool stays nearby without flinching.
+    if shouldWalkAway then
+        Reaction.begin(who, seenParticipant, attempt.encounter.session_id, actor, witnessBusy)
+    end
 end
 
 local function stopForWitness(attempt, reason, explanation)
@@ -1953,6 +1960,7 @@ function M.on_begin()
         response = function(reply) guarded(forRequest(reply.request_id), onResponse, reply) end,
         event = function(event) guarded(forRequest(event.request_id), onSessionEvent, event) end,
         instance_changed = function(previous, current)
+            Reaction.reset()
             History.record("host_changed", {previous = previous, current = current})
             for _, active in pairs(attempts) do guarded(active, fail, "SceneZOI restarted", "update_scenezoi") end
         end,
@@ -2330,6 +2338,7 @@ function M.tick(dt)
             end
         end
     end
+    Reaction.tick(dt, actor, witnessBusy, Initiative.isSimulationRunning)
     if pollNpc then pollNpc() end
     for _, active in pairs(attempts) do
         if hadAttempts then
@@ -2351,12 +2360,14 @@ end
 function M.on_end(self, component)
     local who = id(component:GetOwnerEntityId())
     local active = participants[who]
+    Reaction.unload(who)
     if active or invitationEntries[who] then History.record("participant_unloaded", {participant = who}, active) end
     if active and not active.encounter then guarded(active, fail, "Participant unloaded") end
     invitationEntries[who] = nil
 end
 
 function M.shutdown()
+    Reaction.reset()
     for _, active in pairs(attempts) do
         guarded(active, fail, "Gameplay mod unloaded")
     end

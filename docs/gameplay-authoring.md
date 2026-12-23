@@ -164,6 +164,14 @@ of witness speech. It doesn't decide who can see the pair or walk away.
 [Witness tests](../prototype/queen-bed/test-witness.lua) ·
 [Reading the privacy log](../CONTRIBUTING.md#report-a-problem)
 
+[`WitnessPolicy.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessPolicy.lua)
+decides whether an ordinary witness wants to leave.
+[`WitnessReaction.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessReaction.lua)
+handles the flinch, interruption, walk and cooldown. Compare the
+[walk-in rules and log examples](encounter-design.md#what-the-witness-does)
+with the [queue tests](../prototype/queen-bed/test-witness-walk.lua)
+and [interaction checks](../prototype/queen-bed/test-witness-walk.js).
+
 Keep the reaction to a sighting separate from the decision to stop. A Zoi
 can comment even if the other participant votes to continue. If an official
 partner catches the pair, remember the witness and both participant IDs.

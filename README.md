@@ -109,8 +109,8 @@ language entry in Game Options. English uses the standard English entry.
 ## For contributors
 
 [**Design proposal and to-do list**](docs/encounter-memories.md) · Explore
-how Zois could remember a specific encounter, text each other, speak during
-a scene and react to walking in on another pair.
+how Zois could remember a specific encounter in their Relationship Log,
+speak to each other during a scene and exchange private messages afterward.
 
 Want to improve this mod or its docs? Start with
 [Contributing](CONTRIBUTING.md) and the [build and test guide](docs/release-build.md).

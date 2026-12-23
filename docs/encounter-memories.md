@@ -1,9 +1,11 @@
-# Encounter memories, messages and witness reactions
+# Encounter memories, dialogue and messages
 
 **Design proposal and to-do list** · Based on HZoi Gameplay 1.6.0,
 SceneZOI 1.15.0, HZoi 1.9.0 and inZOI ModKit build 17819.
-These are proposed features. The native data and Lua bindings below have
-been inspected. The new behavior still needs a packaged game test.
+
+These three proposals use what happened during an encounter to write
+Relationship Log entries, dialogue between partners and private messages.
+For current gameplay, see [How HZoi Gameplay encounters work](encounter-design.md).
 
 ## What should the Zois remember?
 
@@ -37,87 +39,18 @@ changing how HZoi Gameplay decides who did what.
 
 | Order | Work item | What we already have | First proof |
 | --- | --- | --- | --- |
-| 1 | [Witness flinch](#1-reuse-the-bathroom-witness-animation) | Exact native reaction and a first-sighting callback | One flinch, then the existing choice to stay or leave |
-| 2 | [Relationship Log](#2-write-one-memory-from-two-points-of-view) | SceneZOI playback history and Pregnancy's tested native writer | Two perspectives on one real action, still present after reload |
-| 3 | [In-scene speech](#3-let-the-participants-speak) | Gameplay already queues witness reactions | One timely remark that yields to a protection conversation |
-| 4 | [Texts and sexting](#4-send-messages-through-the-phone) | Native message bindings and branching post-date messages | A normal two-Zoi thread that still accepts ordinary messages |
+| 1 | [Relationship Log](#1-write-one-memory-from-two-points-of-view) | SceneZOI playback history and Pregnancy's tested native writer | Two perspectives on one real action, still present after reload |
+| 2 | [In-scene speech](#2-let-the-participants-speak) | SceneZOI’s speech queue and priority rules | One timely remark that yields to a protection conversation |
+| 3 | [Texts and sexting](#3-send-messages-through-the-phone) | Native message bindings and branching post-date messages | A normal two-Zoi thread that still accepts ordinary messages |
 
-We can release the witness animation independently. Test phone delivery
-before writing the full sexting dialogue. For the other three features,
+Test phone delivery before writing the full sexting dialogue.
 HZoi Gameplay can read the actions, roles and tags that SceneZOI already
 exposes. Use the current scene for speech bubbles and the encounter’s
 playback history for memories and texts. Other content packs can supply
 the same actions. This design requires no new scene fields, HZoi dependency,
 SceneZOI changes or in-game text generation.
 
-## 1. Reuse the bathroom witness animation
-
-When a Zoi walks in on two Zois having sex, play the same startled
-animation inZOI uses when someone opens a bathroom door and sees another
-Zoi using the toilet. We want the animation of the Zoi **entering** the
-bathroom. These ModKit rows show how inZOI triggers it.
-
-| Table | Row | What it does |
-| --- | --- | --- |
-| `Howling` | `Howling_Use_Toilet_MoveAway` | Starts the bathroom witness response |
-| `HowlingEffect` | `Effect_Howling_Use_Toilet_MoveAway` | Routes the reaction to the witness |
-| `InteractionBag` | `Next_Self_Surprised_02` | Plays the surprise interaction, then chains to `Next_Self_MoveAway` |
-| `Interaction` | `Next_Self_Surprised_02` | Runs `Next_Self_Surprised` |
-| `Action_Interaction` | `Next_Self_Surprised` | `RotateTo`, then `PlayAnim` with `S1 = Self_Surprised` |
-| `AnimCharacter_Interaction` | `Self_Surprised` | Standing, both hands. The two animation tracks use `ANIM_F_GetSurprised_Interaction_Montage` and `ANIM_M_GetSurprised_Interaction_Montage` |
-
-The next bag runs `RunAway` with `F1 = 250`. The accompanying
-`Script_Howling.Script_Effect_Howling_Use_Toilet_MoveAway` also adds
-`Emotion_Surprised_By_Toilet`. Both would interfere with [our witness
-rules][witness-rules]. The similarly named `InteractionBag_Hide.Self_Surprised`
-belongs to another reaction.
-
-- [ ] Append a Gameplay-owned reaction bag such as
-  `HZoiGameplay_WitnessStartled` to [the native patches][patches]. First try
-  referencing the stock **interaction** from this bag without a next bag,
-  scripts, group propagation or a player menu entry. Target the participant
-  the witness saw. Check where `RotateTo` points. If it turns the witness
-  unnaturally, give the mod its own interaction and action containing only
-  the native, wait-for-finish `PlayAnim` step. Reference the installed animation.
-- [ ] Keep [WitnessPolicy][policy] as the sole judge of a first sighting.
-  In [VenueInvite][invite] call the reaction from `onOrdinarySighting` after
-  the moodlet and **before** the `not shouldWalkAway` return. A witness
-  in the `Close` pool can flinch and stay. Exclude arrival chatter, failed privacy
-  checks, ghosts and repeated traces. Leave official partners to
-  [NativeAffair][affair] so inZOI plays its cheating reaction only once.
-- [ ] For the first build, play the animation only for an idle, standing
-  witness outside the player’s control with an empty queue, no other encounter and no pending reaction.
-  Check `FB2PostureComponent:IsStanding()` and the same interaction checks as
-  [WitnessNative.walkAway][native]. Never clear a queue or interrupt a
-  player command. If animation is unavailable, keep today's behavior.
-- [ ] Register one pending reaction per witness **before** calling
-  `FB2InteractionComponent:AddInteractionQueueByParam` with play reason
-  `Reaction` and no front insertion. The call returns a
-  status such as `EB1AddInteractionQueueResult.Success`. Collect the queue
-  ID separately. Handle synchronous starts as [PartnerWait][wait] does.
-  Route the new bag at the top of
-  `onNativeEvent` using the witness ID, bag, expected target and queue ID
-  when supplied. Look up missing queue IDs via `InteractionQueue` or
-  `GetCurrentInteractionQueueId()`. Keep the owning session token locally.
-  Never let a later encounter consume an ambiguous callback.
-- [ ] On a matched start and finish, recheck the witness next tick. Call
-  `walkAway` once only if the original vote requested it and the witness
-  is still free. A definite enqueue refusal can fall back immediately.
-  Drop deferred work on interruption, timeout, possession, unload or
-  world reset. An empty queue cannot confirm the animation played. A session stop or
-  affair consequence must never wait for the flinch.
-
-**Acceptance test.** Compare the stock bathroom walk-in and the new reaction
-side by side. Check facing, foot sliding and return to idle. Try an ordinary
-witness below 30 Romance, one at 30–59, and one at 60 or above. Use the
-higher of the witness’s two Romance scores with the participants.
-Only the first two should try to leave. Repeat with a seated witness, a
-queued player command, an official partner, a closed door, and two sessions
-seen by one witness. Confirm no toilet moodlet, double retreat or stuck
-action. The current `witness_surprised` diagnostic only confirms a moodlet
-request. Record animation queued, started, finished or skipped separately.
-
-## 2. Write one memory from two points of view
+## 1. Write one memory from two points of view
 
 ### Collect facts once
 
@@ -213,7 +146,7 @@ Test one unavailable owner, a duplicate terminal event, recovery through
 `get_session_result` and two overlapping sessions. Pregnancy has already
 [verified the two-direction save path][preg-test] for its own rows.
 
-## 3. Let the participants speak
+## 2. Let the participants speak
 
 If the female Zoi says “Keep looking at me” during HZoi Sofa Handjob,
 the line depends on the scene’s `eye_contact` tag. If the player switches
@@ -238,7 +171,8 @@ can still appear in the Relationship Log after the encounter.
   `row`, `text_table` and `text_key` as in [EncounterWitness][witness].
   Put a reply in the same request. Omit task holds and handoff. Skip the
   remark if the feature is missing or the queue rejects it.
-- [ ] Keep witness reactions at 50 and Pregnancy decisions at 100.
+- [ ] Give ambient dialogue lower priority than witness speech (50) and
+  Pregnancy decisions (100).
   [SceneZOI's speech queue][speech] can let an active ambient line finish
   up to 4.5 seconds before yielding. Avoid starting chatter during an
   observed decision or a walk-in. Never stall tasks, Auto or Exit.
@@ -257,7 +191,7 @@ priority, uninterrupted replies, pause and fast-forward. Switch focus, change
 stage, take over manually and exit while a line is pending. No orphaned reply,
 task hold or speech from a previous session should survive.
 
-## 4. Send messages through the phone
+## 3. Send messages through the phone
 
 ### First prove delivery
 
@@ -387,7 +321,7 @@ invitation still happen through normal gameplay.
   the 15-language catalog. Test long lines and missing translations.
 - [ ] Isolate each optional handler with its own error boundary. The current
   invitation guard can turn an exception into a failed encounter. A failed
-  story, phone or reaction call must leave scores, moodlets, queue ownership,
+  story, phone or speech call must leave scores, moodlets, queue ownership,
   witness votes and cleanup unchanged. Never use the gameplay random stream
   for cosmetic variation.
 - [ ] Use [GameplayDiagnostics][diagnostics] to log compact reason codes,
@@ -397,18 +331,18 @@ invitation still happen through normal gameplay.
 - [ ] Add offline fixtures alongside [the current tests][tests] for each
   acceptance case, plus missing APIs, reordered snapshots, repeated visits,
   late callbacks and simultaneous sessions. Run a packaged test for each
-  native UI or animation claim before marking it complete. Verify with
+  native UI or speech change before marking it complete. Verify with
   Pregnancy both enabled and absent.
 
 ### Where to verify the native calls
 
 Paths below are relative to the ModKit project. Table IDs above are searchable
 in the ModKit data inspector. Generated Lua definitions document signatures.
-Only the running game can confirm delivery, animation playback and persistence.
+Only the running game can confirm delivery, speech timing and persistence.
 
 - `Content/Data/Lua/luals-defs/components/` contains
-  `FB2RelationshipComponent.lua`, `FB2MobileMessageComponent.lua`,
-  `FB2InteractionComponent.lua` and `FB2PostureComponent.lua`.
+  `FB2RelationshipComponent.lua`, `FB2MobileMessageComponent.lua`
+  and `FB2InteractionComponent.lua`.
 - Under `Content/Data/Lua/luals-defs/`, inspect
   `scripts/FB2Script_System.lua`, `structs/FB1MobileMessageCustomResponse.lua`
   and `structs/FB1MobileMessageList.lua`. Check optional argument defaults
@@ -421,13 +355,8 @@ Only the running game can confirm delivery, animation playback and persistence.
 [sofa]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/11_sofa_handjob.json
 [shower]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/16_shower_fellatio.json
 [rear]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/13_sofa_rear.json
-[witness-rules]: encounter-design.md#witnesses-and-cheating
-[patches]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/Content/JsonPatch/
 [policy]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessPolicy.lua
 [invite]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua
-[affair]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NativeAffair.lua
-[native]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessNative.lua
-[wait]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/PartnerWait.lua
 [ledger]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterLedger.lua
 [sdk]: https://github.com/acepleiades/SceneZOI/blob/v1.15.0/sdk/lua/SceneZOIAddon/Client.lua
 [facts]: https://github.com/acepleiades/SceneZOI/blob/v1.15.0/docs/addon-controls.md#observation-and-outcomes

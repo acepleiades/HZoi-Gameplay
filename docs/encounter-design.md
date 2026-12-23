@@ -10,6 +10,15 @@ SceneZOI chooses and plays compatible animations, tracks goals, and restores
 the Zois when the session ends. A session can play several scenes in sequence.
 Animation packs supply the scenes for each pair and venue.
 
+| Question | Where to look |
+| --- | --- |
+| How do I invite someone? | [Player actions](#player-interaction) · [Eligibility and scores](#who-can-invite-whom) · [Invitation and answer](#content-check-and-invitation) |
+| When do Zois take the initiative? | [Social events](#social-events-during-invitations) · [Autonomy and cooldowns](#npc-initiative) |
+| Where will the pair go? | [Venue selection](#automatic-venue-selection) · [Walking and waiting](#venue-arrival-and-pathfinding) · [Privacy](#arrival-privacy-check) |
+| What happens if someone walks in? | [Witness behavior](#what-the-witness-does) · [Stop votes](#how-the-participants-react) · [Cheating](#native-cheating-reaction) |
+| What carries over afterward? | [Playback and consequences](#playback-and-consequences) · [Moodlets](#outcome-moodlets-and-personality) |
+| How do I check a result? | [Witness diagnostics](#tracing-a-walk-in) · [Session results](#scenezoi-failure-signals) · [Acceptance checks](#acceptance-checks) |
+
 ## Player interaction
 
 Click a supported bed, sofa, shower booth or clear spot on the ground and
@@ -58,8 +67,8 @@ is read from the initiator toward the partner.
 The lower Romance threshold depends on a named partnership. A high score
 or a **Sweetheart** score label alone doesn't establish one. Spouses are
 the only eligible family relationship. Neither Zoi can be from a remote
-city. The initiator's mood can block the invitation, and the partner's mood
-and the relationship affect the answer. See the
+city. The initiator’s mood must allow the game’s `Positive_Talk` interactions.
+The partner’s mood and the relationship affect the answer. See the
 [native Set the Mood rules](inzoi-romance.md#set-the-mood-next-to-bed-menu-rules)
 and [the invitation checks](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/InvitationEligibility.lua).
 
@@ -109,52 +118,71 @@ Here** invitation elsewhere. See the [invitation and arrival tests](../prototype
 
 ### Social events during invitations
 
-Both player invitations work across events and native groups. HZoi
-Gameplay leaves **Scripted Actions** alone. An invitation waits its turn
-in the queue, even if you switch control to a different Zoi.
+Both player invitations work during any social event. You can invite a
+Zoi outside your group, even on a date. The picker and playback preserve
+each group’s leader and membership. The invitation waits its turn in the
+queue, even if you switch control. If the game keeps calling someone back
+to a date, you can pause **Scripted Actions** yourself.
 
 The NPC scan checks [both Zois' events and roles](social-events.md)
 before rolling for an autonomous invitation. HZoi Gameplay rechecks
-before the conversation, venue walk, retries and playback. A free
-Zoi on a date can invite someone else if both Zois are ungrouped or share
-a group. Only the date couple counts toward the limit on repeat
-autonomous invitations for that date.
+before the conversation, venue walk, retries and playback. Party guests
+can act during free time. On-duty staff, wedding guests and Zois at work
+wait. A Zoi on a date needs a break from scripted actions and hand-holding.
+They can invite someone else autonomously if both Zois are free and
+either ungrouped or in the same group.
+
+Once the date couple starts playback together, even through a
+player invitation, the pair won’t invite each other autonomously again on
+that date. You can still invite manually. An encounter with someone else
+doesn’t use up the date couple’s opportunity.
 
 When inZOI interrupts an invitation for a social event, HZoi Gameplay
 releases the invitation and stops its own pending walks. It leaves the
-game's event action in place. A player invitation shows a notice once.
+game's event action in place. This carries no refusal penalty. A player
+invitation shows a notice once.
 Autonomous attempts end quietly. This applies before handing the pair
 to SceneZOI, including the approach to the conversation and the trip
 to the venue. A bystander's event has no effect on the pair's eligibility.
 
 ## NPC initiative
 
-An autonomous invitation uses the same relationship rules, native conversation,
-and playback as a player invitation. A Zoi can initiate while under player
-control if their effective autonomy setting is enabled. An available partner
-can answer with autonomy disabled. These rules apply to loaded Zois within
-100 meters of each other. The pair can be away from the controlled Zoi and
-across a lot boundary.
+Autonomous invitations use the same relationship rules, conversation and
+playback as player invitations. Global autonomy and the initiator’s own
+autonomy must both be on. You can be controlling the initiator. The partner
+can answer with autonomy off.
 
-The scheduler checks every five real-time seconds while the simulation runs.
-Each eligible pair has a 1 in 12 chance per check, with up to one invitation
-started per check. A Zoi near the end of a routine autonomous task can be
-considered, and the invitation waits for that task to finish. Existing player
-actions, conversations, invitations, and sessions take priority. Turning off
-the initiator's autonomy during preparation can cancel the attempt.
+Every five real-time seconds while the simulation runs, HZoi Gameplay
+checks loaded Zois within 100 meters of **each other**. They can be far from
+the controlled Zoi or on opposite sides of a property boundary.
 
-An attempted invitation starts a 15-minute in-game retry window for the pair.
-Once an autonomous encounter actually starts playing, the sender gets a
-randomized 32–48 in-game-hour cooldown, weighted toward 40 hours. That Zoi can
-still receive invitations from other eligible Zois. A refusal or failed start
-uses the short retry window. Player-directed invitations follow the normal
-eligibility rules throughout.
+1. Both Zois need to be present, available for interactions and free of
+   other invitations, sessions, cooperative actions and queued orders. A
+   finite autonomous task with at most five seconds left can qualify. The
+   invitation waits for that task to finish.
+2. Check each invitation direction separately, including the sender’s
+   cooldown, mood and relationship score. Apply the event and group rules
+   before rolling. Turning off the sender’s autonomy during preparation
+   can still cancel the attempt.
+3. Each eligible pair gets **one chance in 12** per scan, even when either
+   Zoi could ask. If several pairs pass, pick one at random with equal
+   odds. If both directions are allowed, flip a coin to choose the sender.
+
+| When | Effect on future autonomous invitations |
+| --- | --- |
+| A pair is picked for an attempt | Both directions wait 15 in-game minutes before trying each other again, even after refusal or a failed start. Other pairs keep their chances. |
+| An autonomous encounter starts playing | The sender waits 32–48 in-game hours before initiating again, with results clustered around 40 hours. Other Zois can still invite them. |
+| A player invitation starts playing | The sender stays eligible for autonomous invitations subject to the [shared date rule](#social-events-during-invitations) and any existing cooldown. |
+
+Player invitations never consume an autonomous roll and can still be made
+during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NpcInitiative.lua).
 
 ## Automatic venue selection
 
 For autonomous invitations and **Have Sex**, the pair searches reachable indoor
 rooms. It checks vacant rooms first, then considers occupied rooms if no vacant
-room works. Within each pass, the inviter tries to vary the venue.
+room works. The search draws one order of venue types and uses that same
+order for both passes.
 
 1. Set aside the last type this Zoi used as the inviter. Single and double
    beds count as one type. The other types are sofas, shower booths and standing.
@@ -217,9 +245,12 @@ playback begins can make one short comment. Both here and during a walk-in,
 the witness needs the `Adult` body age to speak. An official partner skips
 this opening remark. The Troublemaker, Charmer, and Recluse
 have their own pools of five lines. Other Zois use the general pool. A bystander
-who stays in view is treated as already present. If they move away and come
-back into view, the walk-in rules apply. An official partner who sees an
-intimate action can still trigger the cheating reaction.
+who stays in view is treated as already present. A brief obstruction while
+they stand still won’t turn them into a new witness. Once they leave view
+and move at least 80 cm from their arrival position, or unload and disappear
+from the check, coming back can count as a walk-in. An official partner who
+sees an intimate action can still trigger the cheating reaction even if they
+were present from the start.
 
 ## Playback and consequences
 
@@ -290,57 +321,93 @@ and the [in-game language instructions](../README.md#play-in-another-language).
 
 ## Witnesses and cheating
 
-During playback, a walk-in needs a clear view of **both** Zois in the same
-intimate action. Opening a door can be enough. A ghost never triggers a
-witness reaction.
+At arrival, seeing **either spot** can block an invitation. During playback,
+a witness must see **both Zois at once** while they perform an intimate action
+together. A Zoi who opens a door can qualify without stepping inside. Seeing
+one participant, watching a solo action or walking past an idle pose won’t
+trigger a reaction. Ghosts never count.
 
 ### What the witness does
 
-An official partner's cheating reaction takes priority. For other witnesses,
-use the highest Romance score from the witness toward either participant.
+An official partner follows the [cheating rules](#native-cheating-reaction).
+For everyone else, take the **higher** of the witness’s two Romance scores
+toward the participants. This decides the witness’s own behavior.
 
-| Witness's highest Romance | Reaction |
-| --- | --- |
-| Below 30 | Surprised and prefers to leave |
-| 30 to below 60 | Surprised, comments with more familiarity, and prefers to leave |
-| 60 or higher | Surprised, makes a familiar remark, and can carry on in the room |
+| Highest Romance | Speech pool | Movement |
+| --- | --- | --- |
+| Below 30 | Unfamiliar | Flinch and try to step away |
+| 30 to below 60 | Familiar | Flinch and try to step away |
+| 60 or higher | Close | Keep doing what they were doing, with no flinch or forced walk |
 
-A walk-away action is queued for an idle NPC with a reachable place to go.
-The currently controlled Zoi and busy Zois keep their actions. The body-age
-check controls the witness's own speech. A silent witness can still react,
-walk away and prompt the pair to stop. With SceneZOI 1.9.0 or newer, HZoi
-Gameplay 1.2.0 and later queue dialogue for the focused session. An
-offscreen session can still register the sighting and its consequences.
-A pending reaction can wait for another add-on's higher-priority
-conversation. A reaction that no longer
-fits the scene or stage is dropped. Older compatible hosts use five-second
-native speech bubbles.
+All three groups can get **Unexpected Company** on their first sighting.
+A witness walking to a spare bed can stop in the doorway, turn toward one of
+the participants, play inZOI’s bathroom surprise animation and step about
+**1.8 meters** away. This can happen to the Zoi you control, whether you
+ordered them to sleep or they chose the bed themselves.
+
+**Give the order again if you want them to stay.** A new player order takes
+priority during the flinch or the walk. The animation may finish before the
+Zoi carries out your order. A Zoi with autonomy on can also choose the same
+bed again. The reaction doesn’t make the room off limits.
+
+- **Once per encounter.** Leaving and re-entering, changing positions and
+  switching control won’t trigger a second ordinary reaction to that session.
+- **60 seconds per witness across encounters.** A Zoi who just reacted gets
+  a break from further interruptions while the simulation runs. Pausing stops
+  the clock. Another witness can react immediately. In a second encounter
+  during cooldown, the sighting, moodlet, speech and vote can still happen.
+  There’s no delayed flinch when the timer runs out.
+- **Only interruptible actions.** The flinch requires a standing witness.
+  Ordinary player orders and autonomous actions can be interrupted. Cooperative
+  actions, protected tasks and Zois already busy with an HZoi Gameplay
+  invitation or encounter are left alone.
+- **A short step, when possible.** The witness needs an empty queue and a
+  reachable spot. HZoi Gameplay tries a spot directly away from the
+  participant, then four angled directions. If none works, the witness stays put. An idle
+  witness who can’t play the flinch can still try the step.
+
+The witness needs the `Adult` body age to speak. A silent witness can
+still react and prompt a vote. With SceneZOI 1.9.0 or newer, HZoi Gameplay
+1.2.0 and later queue dialogue for the focused session. A higher-priority
+conversation can delay a line. A change of scene or stage can make it
+expire. Background encounters still register sightings and consequences.
+Older compatible hosts use five-second native bubbles.
 [Witness speech details](gameplay-authoring.md#witness-conversations)
 
 ### How the participants react
 
-Each participant reacts to an ordinary walk-in according to personality. A
-witness with Romance 30 or higher toward a particular participant suppresses
-that participant's stop vote and their negative reaction to being seen. For
-example, if a stranger walks in on a Perfectionist and a Recluse, both normally
-vote to stop. If the witness has Romance 30 with the Recluse, only the
-Perfectionist votes to stop. The Perfectionist can still say a line about the
-distraction and the session continues after the tied vote.
+The couple votes immediately, even if the witness is still reacting.
+**Both Zois must vote to stop** in a two-Zoi encounter. A tie lets the
+encounter continue. The general rule is a strict majority for one sighting.
 
-The session stops if more than half the participants vote to stop over the
-same sighting. Each sighting gets its own vote. A Zoi who has a relevant speech
-line can say it even when the session continues. Perfectionists express
-distraction, Recluses express embarrassment, and the general pool expresses
-awkwardness. Each participant speaks at most once per session. See the
-[English speech lines](../prototype/queen-bed/speech-text.csv).
+1. A Rulebreaker (`Cooperator`) or a Zoi with `Flirt` always votes to
+   continue, including when caught by an official partner.
+2. For an official partner, everyone else votes to stop.
+3. For an ordinary witness, check Romance **toward each participant
+   separately**. A score of 30 or higher toward that participant suppresses
+   their stop vote and negative reaction to that sighting.
+4. Below 30, a participant votes to stop if they have at least one of the following traits
+   (inZOI IDs) — `Perfectionist`, `Helper` (Recluse), `Risk-averse`, `Arrogant`,
+   `Peacemaker`, `Introvert` or `Faithful`. Others continue.
 
-An official-partner sighting normally makes each participant vote to stop.
-A Rulebreaker or a Zoi with the Flirt characteristic prefers to continue.
-The cheating incident still counts even if the vote lets playback continue.
+For example, a witness has 65 Romance toward a Recluse and 10 toward a
+Perfectionist. The witness stays because the higher score is 65. The
+Recluse continues, the Perfectionist votes to stop, and the encounter
+continues on a tie. With a stranger below 30 toward both, the same pair
+would stop, assuming neither has a continue override.
+
+If several Zois walk in together, the largest vote total for any **one**
+ordinary sighting counts. Two separate one-vote sightings can’t force a
+stop. A new official-partner incident takes priority over ordinary sightings.
+
+Participants can speak even on a tie. Perfectionists have lines about
+distraction, Recluses about embarrassment. Other ordinary stop voters can
+use the general pool. Each participant speaks at most once per session.
+See the [English speech lines](../prototype/queen-bed/speech-text.csv).
 
 ### Native cheating reaction
 
-When a lover, fiancé, or spouse catches their official partner, HZoi Gameplay
+When a committed lover, fiancé or spouse catches their partner, HZoi Gameplay
 records the witness, both involved Zois, and the session. After SceneZOI
 confirms restoration, HZoi Gameplay checks that the witness is still a
 living, eligible partner and has no pending confrontation. It can then
@@ -348,31 +415,122 @@ request inZOI's native affair reaction once per witness and involved
 partner. The game handles the reaction and its relationship effects. See the
 [vanilla cheating test findings](inzoi-romance.md#conclusions-from-the-tests).
 
+An official incident still counts if the vote lets playback continue.
+It suppresses the usual completion and Exit moodlets for both participants.
+Their witness-specific reactions and the [relationship result](#romance-changes)
+are evaluated separately.
+
+### Tracing a walk-in
+
+In [`history.cfg`](../CONTRIBUTING.md#reading-an-invitation-history), match
+the session and witness IDs. A reaction can finish after the session ends.
+
+| Entry | What it confirms |
+| --- | --- |
+| `witness_sighting` | Who saw the action, how many votes it drew and any stop reason. |
+| `witness_surprised` | HZoi Gameplay requested **Unexpected Company**. Use `witness_shock` to check animation playback. |
+| `witness_shock` | `queued` means the game accepted the request. `interrupt_requested` identifies an interrupted order. Look for `started` and `finished` for playback. `skipped` can mean `cooldown`, `posture`, `protected_action` or `not_cancelable`. |
+| `witness_walk` | A separate step after the flinch or a fallback attempt. `busy` and `no_route` explain why a witness stayed put. `dropped` with `player_order` means a new instruction took priority. |
+| `witness_native_reaction` | The result of attempting the official partner’s native reaction after cleanup. |
+
+<details>
+<summary>How the game detects a sighting and plays the bathroom reaction</summary>
+
+[`EncounterWitness.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterWitness.lua)
+requests at most one sample per second during unpaused playback. Replies
+expire after two seconds and must still match the request and scene
+revision. [`WitnessTrace.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B1/WitnessTrace.lua)
+checks the nearest 24 potential observers within nine meters of either
+participant, and tracks observers already present at arrival beyond that
+limit. The [wall checks](gameplay-authoring.md#handle-witnesses-and-interruptions)
+still apply when walls are lowered.
+
+[`WitnessPolicy.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessPolicy.lua)
+uses actions between distinct participants in the session. The action
+definition’s `sexual_activity` must be `non_penetrative`,
+`penetrative_non_coital` or `coital`. Both sightlines must be clear in
+the same sample. Changing the name of a scene doesn’t change this test.
+
+The ModKit rows below trace the reaction of the Zoi **entering** an
+occupied bathroom.
+
+| Table | Row | What it does |
+| --- | --- | --- |
+| `Howling` | `Howling_Use_Toilet_MoveAway` | Starts the bathroom witness response |
+| `HowlingEffect` | `Effect_Howling_Use_Toilet_MoveAway` | Routes the reaction to the witness |
+| `InteractionBag` | `Next_Self_Surprised_02` | Plays the surprise interaction, then chains to `Next_Self_MoveAway` |
+| `Interaction` | `Next_Self_Surprised_02` | Runs `Next_Self_Surprised` |
+| `Action_Interaction` | `Next_Self_Surprised` | `RotateTo`, then `PlayAnim` with `S1 = Self_Surprised` |
+| `AnimCharacter_Interaction` | `Self_Surprised` | Standing, both hands. The two animation tracks use `ANIM_F_GetSurprised_Interaction_Montage` and `ANIM_M_GetSurprised_Interaction_Montage` |
+
+[`HZoiGameplay_WitnessStartled`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/Content/JsonPatch/InteractionBag_patch.json)
+calls the `Next_Self_Surprised_02` **interaction** directly. The stock
+bag would also chain into `RunAway` with `F1 = 250`, and the bathroom
+script would add `Emotion_Surprised_By_Toilet`. HZoi Gameplay supplies
+its own moodlet and a separate `HZoiGameplay_WitnessWalk` using `ClickMove`.
+
+[`WitnessReaction.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessReaction.lua)
+records existing orders and queues the surprise first. Only after the
+game accepts it can HZoi Gameplay cancel the original action by its exact
+queue ID. A refused flinch leaves the original order intact. The handler
+checks the witness, interaction bag, target for the flinch and available
+queue IDs before acting on a callback. It leaves unrelated orders queued.
+
+After the finish callback, [`WitnessNative.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessNative.lua)
+checks the queue and path again. A new player order makes the handler
+withdraw its own pending reaction. Each pending step times out after
+15 seconds of running simulation. Reloading the world clears pending
+reactions and cooldowns.
+
+</details>
+
 ## Outcome moodlets and personality
 
-Both Zois reaching their goals can earn **In Sync**. If only one finishes, that
-Zoi can get **Satisfied** while the other gets **Out of Sync**. When nobody
-finishes, a walk-in stop can lead to **Awkward Timing**, and a manual exit can
-lead to **Unfinished Moment**.
+HZoi Gameplay evaluates each participant separately after cleanup.
 
-Personality, characteristics, and aptitudes can change the moodlet. A
-Perfectionist can get **Out of Order** when only one Zoi finishes. A Recluse
-can get **Nowhere to Hide** after a stranger walks in. A Zoi can receive a
-completion moodlet and a separate witness moodlet from the same session. For
-the complete rules, see [`TraitOutcomes.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/TraitOutcomes.lua)
-and [`EncounterConsequences.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterConsequences.lua).
-The [English moodlet texts](../prototype/queen-bed/moodlet-text.csv) and
-[locale catalogs](../prototype/queen-bed/localization/) contain the wording.
+| Outcome | Default moodlet |
+| --- | --- |
+| Both finish | **In Sync** for both |
+| Only one finishes | **Satisfied** for the Zoi who finished and **Out of Sync** for the other |
+| Neither finishes before manual Exit | **Unfinished Moment** |
+| Neither finishes before an ordinary walk-in stops the session | **Awkward Timing** for a participant unfamiliar to that witness, unless a witness moodlet replaces it |
+| An official partner catches the pair | Only witness-specific moodlets can apply, even if the pair goes on to finish |
+
+A participant can get one completion or Exit moodlet and one separate witness
+moodlet. More specific triggers win within each category. Ties favor nature,
+then characteristic, then aptitude, in the order listed in
+[`TraitOutcomes.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/TraitOutcomes.lua).
+For example, a Perfectionist can get **Out of Order** when only one Zoi
+finishes. A Recluse can get **Nowhere to Hide** after a stranger walks in.
+Charmer can strengthen **In Sync**, **Satisfied** and positive completion
+replacements from a characteristic or aptitude.
+
+[Outcome rules](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterConsequences.lua) ·
+[English moodlet texts](../prototype/queen-bed/moodlet-text.csv) ·
+[Locale catalogs](../prototype/queen-bed/localization/)
 
 ### SceneZOI failure signals
 
-Use `session_started` to confirm playback. A request can be accepted and
-still fail during preparation. HZoi Gameplay settles an encounter from
-`session_start_failed` or `session_ended`. If it misses the end event, it can
-ask `get_session_result`. A missing result leaves unverified outcomes unknown.
-A technical stop grants no new outcome moodlet or relationship bonus. Verified
-need changes remain, and confirmed sightings can still be handled after
-restoration. Read the
+An accepted invitation, an accepted SceneZOI request and actual playback
+are three different milestones. Look for `session_started` to confirm
+playback. A request can still fail during preparation. HZoi Gameplay
+settles the attempt from `session_start_failed` or `session_ended` and
+can ask `get_session_result` if the end event goes missing.
+
+[`EncounterLedger.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterLedger.lua)
+keeps the highest confirmed completion count for each Zoi so repeated
+updates don’t apply a need change twice. Final relationship rewards and
+participant moodlets require all four conditions.
+
+- Playback actually started.
+- The framework finished normally or this HZoi Gameplay invitation
+  requested a stop for `witness_sighting` or `caught_by_partner`.
+- SceneZOI confirmed cleanup.
+- Every participant’s final task count is known.
+
+A missing result or technical stop leaves verified need changes in place.
+A confirmed cheating incident can still reach inZOI after restoration.
+Read the
 [SceneZOI outcomes and cleanup fields](https://github.com/acepleiades/SceneZOI/blob/main/docs/addon-controls.md#observation-and-outcomes)
 for the event fields and stop reasons.
 
@@ -397,6 +555,26 @@ condition at a time so you can tell what caused the result.
 4. Let a controlled Zoi with autonomy on invite an available partner. Check
    that the partner can answer with autonomy off. Compare the short retry
    after refusal with the sender cooldown after playback actually starts.
+5. Try a manual invitation on a date, then let the same pair resume
+   autonomy. Check that the date group stays together and the pair does
+   not repeat autonomously that date. Compare a manual venue choice
+   with an automatic search after the same inviter last used a bed.
+
+### Walk-in regression cases
+
+Use an active encounter and a spare bed in view of both participants.
+Begin each interruption test with a fresh encounter and a witness outside
+their cooldown, unless the case specifically tests a repeat.
+
+| Test | Expected result |
+| --- | --- |
+| A stranger autonomously chooses the spare bed | They stop on approach, turn, flinch once and try to step away. They can choose the bed again without another flinch. |
+| Order the controlled witness to sleep | The same interruption can occur. There is no toilet moodlet, second retreat or stuck task. |
+| Repeat the order during the flinch, then in a separate run during the walk | The new order wins both times. Existing unrelated orders survive. Check `player_order` in the reaction history. |
+| Compare highest Romance scores just below 30, at 30 and at 60 | The speech pool changes at 30. At 60 the witness stays without flinching. Check each participant’s vote separately. |
+| Watch a second encounter within 60 running seconds, then a fresh one after cooldown | The second sighting can still draw a vote. Only the fresh one after cooldown can interrupt that witness again. Another witness has an independent timer. |
+| Try a seated witness, a cooperative action and a blocked retreat | No standing flinch while seated, no canceled cooperative action and no forced movement through an obstruction. |
+| Compare a ghost, a closed door and an official partner with a clear view | The first two produce no sighting. The official partner follows the cheating path once after restoration. |
 
 For more cases, see the [in-game invitation tests](../prototype/queen-bed/README.md#test-in-game),
 [venue test matrix](../prototype/queen-bed/npc-venues.md#test-the-venue-search),

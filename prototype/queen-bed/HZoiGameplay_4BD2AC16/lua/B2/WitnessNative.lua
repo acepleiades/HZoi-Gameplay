@@ -66,21 +66,19 @@ function M.addMoodlet(character, buffId, initiator)
     return true
 end
 
--- Let an idle, non-possessed bystander move out of the encounter's way.
+-- Respect anything the player queued during the reaction, even on the controlled Zoi.
 function M.walkAway(witness, near)
-    if not witness or not near or id(witness) == tostring(inzoi.FB2ControllerSystem.GetPossessEntityId().Value) then
-        return
-    end
+    if not witness or not near then return nil, "unavailable" end
     local interaction = witness:GetComponent(inzoi.EB2ComponentType.Interaction)
-    if not interaction or interaction:IsQueueEmpty() ~= true or interaction:IsPlayingInteraction() ~= false then return end
+    if not interaction or interaction:IsQueueEmpty() ~= true or interaction:IsPlayingInteraction() ~= false then return nil, "busy" end
 
     local here, scene = witness:GetLocation(), near:GetLocation()
     local dx, dy = here.X - scene.X, here.Y - scene.Y
-    if dx * dx + dy * dy < 1 then return end
+    if dx * dx + dy * dy < 1 then return nil, "no_direction" end
     local siteManager = inzoi.getB2Manager("FB2SiteManager")
     local site = siteManager and siteManager:FindClosestSite(here, false)
     local grid = inzoi.getB2Subsystem("FB2PathFindSystem")
-    if not site or not grid or not siteManager:IsLocatedInSite(site:GetSiteId(), here) then return end
+    if not site or not grid or not siteManager:IsLocatedInSite(site:GetSiteId(), here) then return nil, "no_site" end
 
     local query = inzoi.FB1NavigationQueryParams()
     query.EntityId = witness:GetEntityId()
@@ -95,6 +93,7 @@ function M.walkAway(witness, near)
                 false, false, "HZoi Gameplay witness", true, false)
         end
     end
+    return nil, "no_route"
 end
 
 local function speechCommand(kind, bubble)

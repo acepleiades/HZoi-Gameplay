@@ -225,6 +225,37 @@
       "Method": "Append",
       "Query": "InteractionBag",
       "Value": {
+        "Id": "HZoiGameplay_WitnessStartled",
+        "PostureGroupId": "StandGroup",
+        "AgingConditionFlags": 508,
+        "bUniqueInQueue": true,
+        "bAddSameInteractionToGroupMember": false,
+        "bGhostAvailable": false,
+        "RepeatCount": 1,
+        "DisplayInfo": {
+          "DisplayCategoryTextId": "InteractionBag_DisplayInfo_Next_Self_Surprised_02_DisplayCategoryTextId",
+          "DisplayTextId": "InteractionBag_DisplayInfo_Next_Self_Surprised_02_DisplayTextId",
+          "Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Surprise01.Action_Surprise01'"
+        },
+        "InteractionSequence": [
+          {
+            "Probability": 1,
+            "bSequencial": false,
+            "InteractionInfos": [
+              {
+                "InteractionId": "Next_Self_Surprised_02",
+                "Label": "A"
+              }
+            ]
+          }
+        ]
+      },
+      "Enabled": true
+    },
+    {
+      "Method": "Append",
+      "Query": "InteractionBag",
+      "Value": {
         "Id": "HZoiGameplay_WitnessWalk",
         "AgingConditionFlags": 508,
         "DisplayInfo": {

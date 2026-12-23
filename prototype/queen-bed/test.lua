@@ -597,6 +597,33 @@ for _ = 1, 500 do
 end
 clientCallbacks.event(snapshot(start, "test", "playing", {name = "game_clock_changed", focused = true}))
 
+-- The policy decides whether to leave. VenueInvite must not ask a Close
+-- witness or another participant to play the startled animation.
+do
+    local witness, reaction = require("EncounterWitness"), require("WitnessReaction")
+    local replyBefore, beginBefore = witness.reply, reaction.begin
+    local onSight, calls = nil, {}
+    witness.reply = function(_, _, _, _, _, sight) onSight = sight end
+    module.on_lua_message(state, component, "HZoiGameplay.WitnessResult", json.encode({token = start.key .. ".1"}))
+    witness.reply = replyBefore
+    reaction.begin = function(who, target, session, actor, busy)
+        calls[#calls + 1] = {witness = actor(who), target = actor(target), session = session, busy = busy(who)}
+    end
+    local who, seen = tostring(observerId), tostring(partnerId)
+    assert(controlled == observerId)
+    onSight(who, seen, true)
+    assert(not calls[1].busy, "The selected witness can react to a first sighting")
+    controlled = ownerId
+    onSight(who, seen, false)
+    assert(#calls == 1, "The Close pool must not request a flinch")
+    onSight(seen, tostring(ownerId), true)
+    assert(calls[2].busy, "An active participant cannot react to another encounter")
+    onSight(who, seen, true)
+    assert(#calls == 3 and not calls[3].busy and calls[3].witness == observer
+        and calls[3].target == partner and calls[3].session == "test")
+    controlled, reaction.begin = observerId, beginBefore
+end
+
 local function reportWitnessStop(session, startCall, expectedDisplayReason)
     local json = require("SceneZOIAddon.Json")
     local witness = require("EncounterWitness")
