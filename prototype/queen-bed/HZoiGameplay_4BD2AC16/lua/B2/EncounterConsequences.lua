@@ -139,12 +139,15 @@ local function applyOutcomeFor(encounter, result, who, anyCompleted, allComplete
     })
 
     local outcome, reaction = selected.outcome, selected.witness
+    local memory = encounter.memoryOutcomes
+    if memory then memory[who] = {witness = reaction and reaction.buff_id} end
     if not official then
         local moodlet = Traits.buffId(outcome, hasTrait)
             or defaultMoodlet(own, anyCompleted, allCompleted, result, unfamiliarStop)
         if not outcome and (moodlet == MOODLET.all or moodlet == MOODLET.own) and hasTrait("Romantic") then
             moodlet = moodlet .. "_Romantic"
         end
+        if memory then memory[who].outcome = moodlet end
         if moodlet and (not reaction or moodlet ~= MOODLET.witnessed) then addMoodlet(encounter, who, person, moodlet) end
     end
     if reaction then addMoodlet(encounter, who, person, reaction.buff_id) end

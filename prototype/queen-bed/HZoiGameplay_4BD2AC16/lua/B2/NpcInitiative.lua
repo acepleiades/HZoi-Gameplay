@@ -10,6 +10,7 @@ local RETRY_DELAY = 15 * TICKS_PER_MINUTE
 local DEFAULT_TALK_RANGE_CM = 10000
 local FINISHING_SECONDS = 5
 local OPPORTUNITY_ROLL = 12
+local INTEREST_ROLL = 4
 
 local function distanceSquared(first, second)
     return (first.X - second.X)^2 + (first.Y - second.Y)^2 + (first.Z - second.Z)^2
@@ -62,7 +63,7 @@ local function world()
     local entities = inzoi.getB2Manager("FB2EntityManager")
     local player = entities and playerId and entities:FindCharacter(playerId)
     if not player then return end
-    return {entities = entities, autonomy = autonomy}
+    return {entities = entities, autonomy = autonomy, playerId = tostring(playerId.Value)}
 end
 
 local function candidates(current, isReserved)
@@ -74,8 +75,9 @@ local function candidates(current, isReserved)
             local location = M.isPresent(person) and person:GetLocation()
             if location then
                 local id = tostring(nativeId.Value)
+                local reserved = isReserved(id)
                 members[#members + 1] = {id = id, person = person, location = location,
-                    available = not isReserved(id) and M.readiness(person) ~= nil}
+                    reserved = reserved, available = not reserved and M.readiness(person) ~= nil}
             end
         end
     end
@@ -89,7 +91,7 @@ end
 
 -- The controlled Zoi supplies the message endpoint.
 -- Candidate distance is measured between the pair.
-function M.new(beginNpc, canInvite, isReserved, onRewind)
+function M.new(beginNpc, canInvite, isReserved, onRewind, interest, textOpportunity)
     local lastPoll, lastGameTick, lastError, hasScanned
     local retries, cooldowns, playedDates = {}, {}, {}
 
@@ -98,6 +100,23 @@ function M.new(beginNpc, canInvite, isReserved, onRewind)
     local function rememberDate(a, b, dateKey)
         if a > b then a, b = b, a end
         playedDates[a .. "|" .. b] = dateKey
+    end
+
+    -- The writing module owns the reply window and consumes it on playback.
+    -- Never clear a sender's cooldown to make one pair eligible.
+    local lastInterestError, lastTextError
+    local function opportunity(first, second, now)
+        local ok, response = pcall(interest, first.id, second.id, now)
+        if not ok then
+            local reason = History.errorCode(response)
+            if lastInterestError ~= reason then
+                History.record("initiative_interest_failed", {reason = reason})
+                lastInterestError = reason
+            end
+            return
+        end
+        if response == "wait" then return end
+        return response == "yes" and INTEREST_ROLL or OPPORTUNITY_ROLL
     end
 
     local function scan(now, current)
@@ -112,10 +131,28 @@ function M.new(beginNpc, canInvite, isReserved, onRewind)
             if deadline <= now then cooldowns[id] = nil end
         end
 
+        local members = candidates(current, isReserved)
+        local texted
+        if textOpportunity then
+            local ok, a, b = pcall(textOpportunity, now, current, members)
+            if not ok then
+                local reason = History.errorCode(a)
+                if lastTextError ~= reason then
+                    History.record("initiative_text_failed", {reason = reason})
+                    lastTextError = reason
+                end
+            elseif a and b then
+                a, b = tostring(a), tostring(b)
+                texted = a < b and a .. "|" .. b or b .. "|" .. a
+            end
+        end
+
         local ready = {}
-        for _, candidate in ipairs(candidates(current, isReserved)) do
+        for _, candidate in ipairs(members) do
             if candidate.available then
-                candidate.canInitiate = not cooldowns[candidate.id] and M.canAct(candidate.person, current.autonomy)
+                candidate.cooled = cooldowns[candidate.id]
+                candidate.canInitiate = (not candidate.cooled or interest ~= nil)
+                    and M.canAct(candidate.person, current.autonomy)
                 ready[#ready + 1] = candidate
             end
         end
@@ -126,9 +163,15 @@ function M.new(beginNpc, canInvite, isReserved, onRewind)
             for other = index + 1, #ready do
                 local second = ready[other]
                 local key = first.id .. "|" .. second.id
-                if not retries[key] and closeEnough(first, second) then
-                    local firstAllowed = first.canInitiate and canInvite(first.person, second.person)
-                    local secondAllowed = second.canInitiate and canInvite(second.person, first.person)
+                local roll = (first.canInitiate or second.canInitiate) and key ~= texted
+                    and not retries[key] and closeEnough(first, second)
+                    and (not interest and OPPORTUNITY_ROLL or opportunity(first, second, now))
+                if roll then
+                    local boosted = roll == INTEREST_ROLL
+                    local firstAllowed = first.canInitiate and (boosted or not first.cooled)
+                        and canInvite(first.person, second.person)
+                    local secondAllowed = second.canInitiate and (boosted or not second.cooled)
+                        and canInvite(second.person, first.person)
                     if firstAllowed or secondAllowed then
                         -- One snapshot per eligible Zoi in this scan. Blocked pairs
                         -- consume neither a chance roll nor the 15-minute retry.
@@ -139,10 +182,10 @@ function M.new(beginNpc, canInvite, isReserved, onRewind)
                         if playedDates[key] and playedDates[key] ~= Events.sharedDateKey(first.event, second.event) then
                             playedDates[key] = nil
                         end
-                        if not playedDates[key] and math.random(OPPORTUNITY_ROLL) == 1 then
+                        if not playedDates[key] and math.random(roll) == 1 then
                             pool[#pool + 1] = {
                                 first = first, second = second, key = key,
-                                firstAllowed = firstAllowed, secondAllowed = secondAllowed,
+                                firstAllowed = firstAllowed, secondAllowed = secondAllowed, boosted = boosted,
                             }
                         end
                     end
@@ -157,6 +200,10 @@ function M.new(beginNpc, canInvite, isReserved, onRewind)
             first, second = second, first
         end
         retries[choice.key] = now + RETRY_DELAY
+        if choice.boosted then
+            History.record("initiative_interest", {initiator = first.id, partner = second.id,
+                cooldown_bypassed = first.cooled ~= nil})
+        end
 
         local attemptWorld, started = retries, false
         local function onPlaybackStarted()
@@ -168,6 +215,11 @@ function M.new(beginNpc, canInvite, isReserved, onRewind)
             local minutes = MIN_COOLDOWN_MINUTES + math.random(COOLDOWN_HALF_SPREAD_MINUTES + 1)
                 + math.random(COOLDOWN_HALF_SPREAD_MINUTES + 1) - 2
             local deadline = startedAt + minutes * TICKS_PER_MINUTE
+            -- A new, shorter draw must not free this sender earlier for other partners.
+            if cooldowns[first.id] and deadline < cooldowns[first.id] then
+                deadline = cooldowns[first.id]
+                minutes = (deadline - startedAt) / TICKS_PER_MINUTE
+            end
             cooldowns[first.id] = deadline
             return {started_tick = startedAt, until_tick = deadline, duration_minutes = minutes}
         end

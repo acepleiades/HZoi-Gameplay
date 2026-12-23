@@ -1,0 +1,303 @@
+-- SPDX-License-Identifier: GPL-3.0-only
+-- Only loaded in a staged ID preview. Keep native writes independent of scoring,
+-- cleanup and the invitation queue. Never store live actors across ticks.
+local Memory = require("EncounterMemory")
+local Phone = require("EncounterPhone")
+local Texts = require("TextAutonomy")
+local Style = require("TextPersonality")
+local Native = require("WitnessNative")
+local Initiative = require("NpcInitiative")
+local History = require("GameplayDiagnostics")
+local M = {bag = "HZoiGameplay_TextPreview"}
+local MINUTE, MAX_PAIRS = 600000000, 64
+local pairsById, order, lastTime, poll, pending = {}, {}, nil, 0, 0
+local serial = 0
+
+local function adult(person)
+    if not person then return false end
+    local step, ages = person:GetGrowthStep(), inzoi.EB1GrowthStep
+    return step ~= nil and (step == ages.Youth or step == ages.Adult or step == ages.Old or step == ages.Elderly)
+        and not Native.isGhost(person)
+end
+
+local function voice(person)
+    return Memory.voice(function(trait) return Native.hasTrait(person, trait) end)
+end
+
+local function pairKey(a, b)
+    return a < b and a .. ":" .. b or b .. ":" .. a
+end
+
+local function clearDue(pair)
+    if pair and pair.due then
+        pending = pending - 1
+        pair.due = nil
+    end
+end
+
+local function recent(a, b)
+    local key = pairKey(a, b)
+    local state = pairsById[key]
+    if state then return state end
+    if #order >= MAX_PAIRS then
+        local oldest = table.remove(order, 1)
+        clearDue(pairsById[oldest])
+        pairsById[oldest] = nil
+    end
+    state = {turn = 0}
+    order[#order+1] = key
+    pairsById[key] = state
+    return state
+end
+
+function M.reset()
+    pairsById, order, lastTime, poll, pending, serial = {}, {}, nil, 0, 0, 0
+    Memory.reset()
+    Texts.reset()
+end
+
+local function clock()
+    local now = inzoi.FB2TimeManager.StaticGetCurrentTicks()
+    if type(now) ~= "number" then return end
+    if lastTime and now < lastTime then M.reset() end
+    lastTime = now
+    return now
+end
+
+local function nativeRow(key)
+    return "HZoiGameplay_" .. key:gsub("[%.%-]", "_")
+end
+
+function M.observe(attempt, snapshot, actor)
+    local record = attempt.encounter
+    if record.preview == false then return end
+    if not record.preview then
+        if not record.started then return end
+        record.preview = false
+        if #record.participants ~= 2 then return end
+        Texts.played(record.initiator,record.partner,clock())
+        local a, b = actor(record.initiator), actor(record.partner)
+        if not adult(a) or not adult(b) then return end
+        record.voices = {[record.initiator] = voice(a), [record.partner] = voice(b)}
+        record.memoryOutcomes = {}
+        serial = serial + 1
+        record.preview = {time = 0, count = 0, seed = serial, keys = {}}
+        -- An older draft may never arrive during or after a newer encounter.
+        local prev = pairsById[pairKey(record.initiator, record.partner)]
+        clearDue(prev)
+        if prev then prev.memory = nil end
+    end
+    Memory.observe(record, snapshot, attempt.actionDefinitions)
+    local state = record.preview
+    local visit = Memory.visit(record)
+    if visit and visit ~= state.visit then
+        state.visit, state.elapsed, state.used = visit, 0, false
+    end
+end
+
+function M.speak(attempt, dt, controlled, request)
+    local record = attempt.encounter
+    local state = record and record.preview
+    if not state or not attempt.sessionSpeech or state.count >= 2 or dt <= 0 then return end
+    local snap = record.snapshot
+    if not snap or snap.phase ~= "playing" or snap.game_scale == 0 or not Initiative.isSimulationRunning() then return end
+    state.time = state.time + math.min(dt, 1)
+    if not state.visit or state.used then return end
+    if not snap.focused or not record.voices[controlled] or (record.witnessPolicy and record.witnessPolicy.stopRequested) then
+        state.used = true
+        return
+    end
+    state.elapsed = state.elapsed + math.min(dt, 1)
+    if state.elapsed < 3 or state.time < (state.ready or 0) then return end
+    state.used = true
+    local members = record.participants
+    local speaker = members[1 + ((state.seed - 1 + state.count) % 2)]
+    local exchange = state.count == 0 and state.seed % 3 ~= 0
+    local selected = Memory.live(record, speaker, exchange)
+    if not selected or not selected[1] then return end
+    local lines = {}
+    for i, item in ipairs(selected) do
+        lines[i] = {speaker_id = item.speaker_id, target_id = item.target_id,
+            row = nativeRow(item.id), seconds = 4.5}
+    end
+    state.count, state.ready = state.count + 1, state.time + 20
+    local key = "ambient." .. state.count
+    state.keys[key] = true
+    History.record("ambient_requested", {session=record.session_id, key=key, speaker=speaker,
+        template=selected[1].id, answer=selected[2] and selected[2].id}, attempt)
+    request(attempt, "ambient-" .. state.count, "queue_speech", {
+        session_id=record.session_id, revision=snap.revision, key=key,
+        priority=10, expires_in=4, lines=lines})
+end
+
+function M.speechEvent(attempts, event)
+    if not event.key or not event.key:match("^ambient%.") then return end
+    for _, attempt in pairs(attempts) do
+        local record = attempt.encounter
+        local state = record and record.preview
+        if state and record.session_id == (event.session_id or event.id) and state.keys[event.key] then
+            History.record("ambient_status", {session=record.session_id, key=event.key,
+                ticket=event.ticket, status=event.state, delivered=event.line_index, reason=event.reason}, attempt)
+            return
+        end
+    end
+end
+
+local function remember(actor, ownerId, partnerId, key)
+    local owner, partner = actor(ownerId), actor(partnerId)
+    if not owner or not partner then return "unloaded" end
+    local relationship = owner:GetComponent(inzoi.EB2ComponentType.Relationship)
+    if not relationship then return "unavailable" end
+    local ok = relationship:TryAddRelationshipRecordData(partner:GetEntityId(), nativeRow(key))
+    return ok == true and "added" or "declined"
+end
+
+function M.finish(attempt, snapshot, result, actor)
+    local r = attempt.encounter
+    if not result.apply_outcome or not r.preview or r.preview.done then return end
+    r.preview.done = true
+    local moment = Memory.finish(r, snapshot, result)
+    if not moment or not moment.logs[r.initiator] or not moment.logs[r.partner] then
+        History.record("memory_skipped", {session=r.session_id, reason="no_verified_pair"}, attempt)
+        return
+    end
+    for _, who in ipairs(r.participants) do
+        local other = who == r.initiator and r.partner or r.initiator
+        local key = moment.logs[who]
+        local ok, status = pcall(remember, actor, who, other, key)
+        History.record("memory_log", {session=r.session_id, owner=who, template=key,
+            status=ok and status or History.errorCode(status)}, attempt)
+    end
+    if not moment.after or not next(moment.after) then return end
+    local now = clock()
+    if not now then return end
+    local pair = recent(r.initiator, r.partner)
+    pair.memory = moment
+    if pair.cooldown and now < pair.cooldown then return end
+    -- During the ID preview the player can also send this draft from the
+    -- Romance menu without waiting. Automatic delivery requires separation.
+    local minutes = 30 + (r.preview.seed * 37 % 61)
+    pair.due = {sender=r.partner, recipient=r.initiator, at=now + minutes*MINUTE, expires=now + 360*MINUTE}
+    pending = pending + 1
+    History.record("text_scheduled", {session=r.session_id, delay=minutes, sender=r.partner}, attempt)
+end
+
+local openings = {"before.hint", "before.play", "before.suggest", "before.close"}
+
+local function dispatch(pair, now, who, other, a, b, after, origin)
+    local sender, recipient, fact = voice(a), voice(b), pair.memory
+    local id, choices, turn, opening
+    if after then
+        id = fact.after[who]
+        choices = {
+            positive=Memory.phone("after.echo", recipient, fact, other),
+            normal=Memory.phone("after.ask", recipient, fact, other),
+            negative=Memory.phone("after.end", recipient, fact, other)}
+    else
+        turn = pair.turn + 1
+        local callback = fact and fact.callback and fact.callback[who]
+        if origin == "autonomous" then
+            local style = Style.opening(sender,Style.getMood(a),callback ~= nil,pair.lastOpener)
+            id = Memory.phone(style,sender,fact,who)
+        elseif callback and turn % 2 == 1 then
+            id = callback
+        else
+            opening = (pair.opening or 0) % #openings + 1
+            id = Memory.phone(openings[opening], sender, nil, who)
+        end
+        choices = {
+            positive=Memory.phone("before.yes", recipient, nil, other),
+            normal=Memory.phone("before.later", recipient, nil, other),
+            negative=Memory.phone("before.no", recipient, nil, other),
+            ack=Memory.phone("before.ack", sender, nil, who)}
+    end
+    if not id then return "no_template" end
+    local result = Phone.send(a,b,id,choices,origin)
+    -- Pending replies can block a manual preview. Do not lose the draft or
+    -- rotate past an unsent opener. Never retry an uncertain native dispatch.
+    if result.attempted then
+        if after then
+            clearDue(pair)
+            pair.cooldown = now + 1440*MINUTE
+        else
+            pair.turn, pair.opening = turn, opening or pair.opening
+            pair.lastOpener = id
+            Texts.sent(who,other,now,result.ticket,origin == "autonomous")
+        end
+    end
+    History.record("text_dispatch", {sender=who,recipient=other,template=id,status=result.code,
+        attempted=result.attempted, household=result.household, needs_response=result.needs_response, can_chat=result.can_chat,
+        sender_seen=result.sender_seen, recipient_seen=result.recipient_seen, method=result.method, step=result.step})
+    return result.code, result.attempted
+end
+
+M.interest = Texts.interest
+
+local function canOpen(a,b)
+    local pair = pairsById[pairKey(a,b)]
+    return not pair or (not pair.due and (not pair.cooldown or lastTime >= pair.cooldown))
+end
+
+local function sendOpener(a,b,now)
+    return dispatch(recent(a.id,b.id),now,a.id,b.id,a.person,b.person,false,"autonomous")
+end
+
+function M.opportunity(now,current,members)
+    if lastTime and now < lastTime then M.reset() end
+    lastTime = now
+    return Texts.scan(now,current,members,canOpen,adult,sendOpener)
+end
+
+function M.manual(who, other, actor, busy)
+    if not who or not other or who==other or busy(who) or busy(other) then return "unavailable" end
+    local a,b = actor(who),actor(other)
+    if not a or not b then return "unavailable" end
+    local now = clock()
+    if not now then return "unavailable" end
+    local pair = recent(who, other)
+    if pair.due and now >= pair.due.expires then clearDue(pair) end
+    return dispatch(pair,now,who,other,a,b,pair.due ~= nil,true)
+end
+
+local function due(pair, now, actor, busy)
+    local draft = pair.due
+    if now >= draft.expires then return clearDue(pair) end
+    if now < draft.at or busy(draft.sender) or busy(draft.recipient) then return end
+    local a, b = actor(draft.sender), actor(draft.recipient)
+    if not a or not b then return end
+    if not Initiative.canAct(a) then return end
+    local p,q = a:GetLocation(), b:GetLocation()
+    if (p.X-q.X)^2 + (p.Y-q.Y)^2 + (p.Z-q.Z)^2 < 300^2 then return end
+    local status, attempted = dispatch(pair, now, draft.sender, draft.recipient, a, b, true)
+    -- A temporarily unavailable phone gets another chance before expiry.
+    -- A block, a pending conversation or any actual send is terminal.
+    if not attempted and (status == "cannot_send" or status == "cannot_receive") then
+        draft.at = now + 15*MINUTE
+    else
+        clearDue(pair)
+    end
+    History.record("text_followup", {sender=draft.sender,recipient=draft.recipient,status=status})
+end
+
+function M.tick(dt, actor, busy, controlled)
+    if pending == 0 and not Texts.pending() then return end
+    poll = poll + math.min(dt, 1)
+    if poll < 1 then return end
+    poll = 0
+    if not Initiative.isSimulationRunning() then return end
+    local now = clock()
+    if not now then return end
+    if Texts.pending() then Texts.tick(now,actor,busy,controlled and controlled(),voice) end
+    if pending == 0 then return end
+    for _, pair in pairs(pairsById) do
+        if pair.due then
+            local ok, problem = pcall(due, pair, now, actor, busy)
+            if not ok then
+                clearDue(pair)
+                History.record("text_skipped", {reason=History.errorCode(problem)})
+            end
+        end
+    end
+end
+
+return M

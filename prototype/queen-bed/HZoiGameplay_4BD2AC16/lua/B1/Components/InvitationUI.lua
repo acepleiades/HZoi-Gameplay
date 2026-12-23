@@ -81,6 +81,14 @@ end
 
 function M.on_lua_message(self, component, kind, content)
     if kind == History.MESSAGE then return History.receive(content) end
+    if kind == "HZoiGameplay.TextStatus" then
+        local ok, recipient, controlled = pcall(noticeRecipients, self.actor)
+        if ok and controlled and controlled == recipient and type(content) == "string"
+            and content:match("^preview%.text%.[%w_]+$") then
+            inzoi.cli.execute("toast.show immediate=true message=" .. Json.encode(content))
+        end
+        return
+    end
     if kind == "HZoiGameplay.WitnessTrace" then
         if self.actor then WitnessTrace.reply(self.actor, content) end
         return

@@ -1,0 +1,31 @@
+moment,action,venue,actor_detail,target_detail,example
+standing_handjob,handjob,ground,A>T:hug T>A:hug,scene:eye_contact,core
+standing_kneeling,fellatio,ground,A:kneeling A:looking_up,T:standing scene:eye_contact,core
+standing_rear,vaginal_sex,ground,A:behind_partner A>T:holding_waist,A:behind_partner A>T:holding_wrist,core
+sofa_handjob,handjob,sofa.pair,T>A:holding_waist,scene:eye_contact,core
+sofa_kneeling,fellatio,sofa.pair,A:kneeling T:sitting,T>A:holding_head,core
+sofa_rear,vaginal_sex,sofa.pair,T>A:holding_hand T:hand_over_partner_hand,T:lap T:facing_away,core
+shower_handjob,handjob,shower.booth,A:facing_partner T:facing_partner,A>T:hug T>A:hug,core
+shower_kneeling,fellatio,shower.booth,A:kneeling A:looking_up,T:standing scene:eye_contact,core
+shower_rear,vaginal_sex,shower.booth,A:behind_partner A>T:groping_breast,T:facing_away A>T:holding_chest,core
+bed_handjob,handjob,bed,A:lying_on_side A:leg_over_partner_leg,T:lying_on_back scene:eye_contact,core
+bed_fellatio,fellatio,bed,A:lying_on_front A>T:holding_thigh,T:sitting T:torso_leaning_back,core
+bed_mounted,vaginal_sex,bed,T>A:kiss T:on_top,T:straddling_partner T>A:hug,core
+bed_kissing,vulval_rubbing,bed,A>T:kiss scene:eye_contact,A>T:kiss T:lying_on_side,core
+bed_lying,vulval_rubbing,bed,A>T:holding_shoulder,A>T:hug T:lying_on_back,core
+bed_spooning,vaginal_sex,bed,A>T:spooning A>T:holding_belly,A>T:spooning T:lying_on_side,core
+bed_rear,vaginal_sex,bed,A>T:holding_waist T:all_fours,T:all_fours T:torso_supported_by_hands,core
+bed_lowered,vaginal_sex,bed,A>T:holding_waist T:torso_supported_by_elbows,T:pelvis_raised T:torso_supported_by_elbows,core
+bed_wrists,vaginal_sex,bed,A>T:holding_wrist A:behind_partner,A>T:holding_wrist T:torso_leaning_forward,core
+bed_frontal,vaginal_sex,bed,scene:missionary scene:eye_contact,scene:missionary A>T:holding_belly,aal
+bed_prone,vaginal_sex,bed,A>T:holding_waist T:lying_on_front,T:lying_on_front A:behind_partner,aal
+bed_squatting,vaginal_sex,bed,A:squatting A>T:holding_back,A:squatting A>T:holding_shoulder,aal
+handjob,handjob,any,,,action
+fellatio,fellatio,any,,,action
+vulval_rubbing,vulval_rubbing,any,,,action
+vaginal_sex,vaginal_sex,any,,,action
+cunnilingus,cunnilingus,any,,,action
+vaginal_fingering,vaginal_fingering,any,,,action
+penile_licking,penile_licking,any,,,action
+vulval_licking,vulval_licking,any,,,action
+anal_sex,anal_sex,any,,,action

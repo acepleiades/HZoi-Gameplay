@@ -3,9 +3,108 @@
 **Design proposal and to-do list** · Based on HZoi Gameplay 1.6.0,
 SceneZOI 1.15.0, HZoi 1.9.0 and inZOI ModKit build 17819.
 
-These three proposals use what happened during an encounter to write
-Relationship Log entries, dialogue between partners and private messages.
-For current gameplay, see [How HZoi Gameplay encounters work](encounter-design.md).
+**One shared moment, two different accounts.** Choose an action both partners
+actually shared. Let each Zoi notice a different detail and interpret it
+through their own personality. A question during the encounter, a private
+memory and a message to a partner should each serve a different purpose.
+
+This is a writing and implementation plan. The [encounter guide](encounter-design.md)
+describes current gameplay. The catalog below contains writing assignments.
+All player-facing text fields are empty.
+
+## Play the ID preview
+
+The local build staged with `prepare-release.py stage --id-preview` uses
+the exact IDs in the four writing sheets. Standard builds leave the preview
+disabled. Use a test save. The phone and Relationship Log are real game
+records, so saving can keep placeholders in that save.
+
+1. Click an eligible partner and scroll to the bottom of **More → Romance**.
+   Choose **Text (HZoi ID preview)**.
+   Each Zoi needs the other's number. Switch to the recipient and open
+   **Messages** to try a reply. A positive answer to an opener can get one
+   acknowledgment. Leave the recipient uncontrolled with autonomy on
+   to try a delayed reply. Texting never books a venue or accepts an invitation.
+2. Start a regular HZoi Gameplay encounter. Stay with either participant
+   for a few seconds. A focused activity can get a question and answer or
+   a remark. There are at most two opportunities, in separate visits and
+   at least 20 seconds apart. A transition, pause, witness or higher-priority
+   conversation can leave an opportunity unused. Debug starts are outside
+   HZoi Gameplay.
+3. After a normal ending, compare the pair's **Relationship Log** from both
+   sides. The two IDs refer to one verified action. The action's performer
+   is `actor` and the other Zoi is `target`, regardless of who invited whom.
+   The last part can identify a personality, a moodlet or an event.
+4. Use **Text (HZoi ID preview)** again to try the pending follow-up right
+   away. Otherwise the invited partner can send it after 30–90 game minutes
+   if autonomy and phone availability allow, once the pair is at least
+   three metres apart. When both partners belong to the active household,
+   inZOI can decline NPC sends even when their phones work. The preview
+   then checks that both phones can receive messages. It still requires
+   sender autonomy, both numbers, no blocks and no pending replies.
+   A temporarily unavailable phone gets another check every 15 game
+   minutes until the draft expires six hours after the encounter. A block
+   or pending conversation cancels automatic delivery. The pair gets a
+   one-day wait after dispatch before the next follow-up or automatic
+   opener. A subsequent opener can refer back to that moment. A witness
+   stop or a partner catching the pair suppresses that follow-up and callback.
+
+The preview keeps draft and callback data in memory for this loaded game.
+Reloading clears them. For troubleshooting, check `gameplay_runtime/history.cfg`
+for `ambient_requested`, `ambient_status`, `memory_log`, `text_scheduled`,
+`text_dispatch` and `text_preview`. The remaining checklist describes the
+full design, including work for the eventual written version.
+
+### Autonomous texts in the preview
+
+Try two eligible partners with each other's numbers. Enable autonomy for
+the sender and keep them apart. Both must be loaded and awake. Try
+different properties or separate rooms at least eight metres apart. An
+ordinary activity can continue through the exchange. A restricted event,
+pending invitation, session, blocked number or unanswered thread can
+prevent it. A pending follow-up takes priority.
+
+- The first opportunity comes after 5–60 game minutes. Later checks are
+  spaced 45–120 minutes apart. These are opportunities, not appointments.
+  The scheduler uses the existing roster and checks at most four senders
+  per pass, at least five game minutes apart. Candidates on another property
+  get triple the weight of a candidate in another room.
+- An automatic opener gives its sender eight hours before another one.
+  An opener gives this pair 24 hours before another automatic opener.
+  The sender's personality and mood influence the opening. With a verified
+  memory there is a 35% chance of a callback unless the last opening
+  already used one.
+- The player chooses for the controlled recipient. After 5–30 game minutes,
+  an uncontrolled recipient with autonomy can answer according to their
+  personality, current mood and how the sender opened. The preview checks
+  again when either partner is busy. Automatic replies expire after six
+  hours. It watches for player replies for up to 24 hours, until a newer
+  exchange, shared playback or a reload. This applies to pre-encounter
+  texts only.
+- See [the reply rules](encounter-design.md#texting-before-an-encounter-local-id-preview)
+  for the one-use cooldown bypass and the two deferrals. Check
+  `text_opener`, `text_auto_reply`, `text_reply`, `initiative_interest`
+  and `text_interest_used` in the diagnostic history. Only a confirmed
+  answer in the native phone thread changes the invitation odds.
+
+## Writing inventory
+
+Start with the [24-line pilot](encounter-writing/pilot.csv).
+The [writer's guide](encounter-writing/README.md) explains the IDs, the
+evidence behind each assignment and how to return a batch. The full list
+contains **9,508 English source strings** before translation. The pilot
+uses IDs from this list and doesn't add another 24.
+
+| Channel | Blank strings | Contents |
+| --- | ---: | --- |
+| [Relationship Log](encounter-writing/relationship-log.csv) | 2,374 | Private recollections from both sides, including different outcomes, interruptions and verified repeat visits |
+| [Live speech](encounter-writing/speech.csv) | 3,420 | 1,140 standalone remarks, 1,140 questions and 1,140 answers about the current action |
+| [Texts before](encounter-writing/before.csv) | 494 | 76 new openings, 342 references to a previous encounter, 57 replies and 19 acknowledgments |
+| [Texts after](encounter-writing/after.csv) | 3,220 | 2,194 possible first messages and 1,026 action-specific replies split between three choices |
+
+These are alternatives. A typical encounter can produce two accounts, a
+short exchange during play and, occasionally, **one** follow-up thread.
+There is no reason to write or ship every alternative in the first release.
 
 ## What should the Zois remember?
 
@@ -17,23 +116,104 @@ last scene, both Zois will remember sitting on the sofa together.
 The [HZoi sofa handjob scene][sofa] gives us a much better one. The
 female Zoi gives the male Zoi a handjob (`handjob`), he holds her waist
 (`holding_waist`), and they look each other in the eye (`eye_contact`).
-Here’s how those details could appear in each Zoi’s Relationship Log,
-in speech bubbles during the handjob and in texts afterward.
+In this example, she is the action’s **actor** and he’s its **target**.
+Either one can invite the other, speak first or send the follow-up.
 
-| When | Example copy |
-| --- | --- |
-| Her Relationship Log | “He held my waist while I gave him a handjob on the sofa.” |
-| His Relationship Log | “She looked me in the eye as she gave me a handjob on the sofa.” |
-| Her speech bubble during HZoi Sofa Handjob | “Keep looking at me.” |
-| His text after the encounter | “I keep thinking about that handjob on the sofa. I could barely look away.” |
-| His text before their next encounter | “I want you on that sofa again tonight. This time, let me return the favor.” |
+### Same scene, different perspectives
 
-Write both Relationship Log entries from the same scene. If a pack
-declares `handjob` without `holding_waist`, leave the waist hold out of
-her entry. If it omits `eye_contact`, leave eye contact out of his.
-Use speech bubbles and follow-up texts occasionally so players don’t
-see the same exchange five times. Writers can change the lines without
-changing how HZoi Gameplay decides who did what.
+Keep the sofa scene and roles fixed. Vary one fact at a time.
+
+| Evidence | Her writing assignment | His writing assignment |
+| --- | --- | --- |
+| Both finish by the end. She’s a Visionary and he’s an Idealist. | `log.sofa_handjob.actor.PerfectImprovisation` — the handjob, his hand at her waist and her sense of improvising together | `log.sofa_handjob.target.TheWorldWentQuiet` — the same handjob, eye contact and the quiet he remembers |
+| Only he finishes. She’s Emotionally Needy and he’s a Perfectionist. | `log.sofa_handjob.actor.StayClose` — what she wanted from him afterward, without claiming he provided it | `log.sofa_handjob.target.OutOfOrder` — his dissatisfaction with the uneven ending, even though he finished |
+| An unfamiliar witness stops the encounter. She’s a Recluse. | `log.handjob.actor.NowhereToHide` — the act and her embarrassment at being seen | `log.handjob.target.seen_stop` — his account of the act and the interruption if he has no more specific witness response |
+| Same act, but another pack omits the waist hold | Use an action-only ID such as `log.handjob.actor.PerfectImprovisation` if that result still applies | The eye-contact variant remains valid if the sofa and eye contact are confirmed |
+
+The same evidence can lead to very different **kinds** of writing. While
+the action is playing, `live.ask.sofa_handjob.actor.Artist` can prompt
+`live.reply.sofa_handjob.target.Dreamer`. Neither side knows the ending.
+Later, `after.send.sofa_handjob.actor.PerfectImprovisation` lets her bring up
+the action with him. His possible answers use `after.echo.handjob.target.Dreamer`,
+`after.ask.handjob.target.Dreamer` or `after.end.handjob.target.Dreamer`.
+He can offer his own memory, check how she felt or close the conversation.
+No reply requires access to her private Relationship Log.
+
+### What the catalog covers
+
+- [Moments](encounter-writing/moments.csv) cover 33 paired HZoi 1.9.0
+  activity scenes in 21 situations. Single and queen versions share the
+  same writing when their action and detail evidence matches. Three
+  situations use optional AAL animations. The nine [action-only sets](encounter-writing/actions.csv)
+  cover the opening and intercourse actions in the [Auto policy](autonomous-scene-start.md#automatic-action-policy),
+  including ones other packs can supply. This list gives writers scope.
+  It has no effect on eligibility, navigation or playback.
+- [Voices](encounter-writing/voices.csv) give each of the 18 natures a
+  distinct approach to memory, speech, initiating a text, following up and
+  answering. A neutral voice handles missing personality information.
+  Each line names the action from its own side, except an unprompted
+  pre-encounter text or its responses.
+- [Outcomes](encounter-writing/outcomes.csv) cover the five default moodlets
+  and all 47 personality rules in [`TraitOutcomes.lua`][traits]. The same
+  nature can produce very different memories depending on characteristics,
+  aptitudes, who finished and whether someone walked in. [Selected combinations](encounter-writing/spotlights.csv)
+  give particular scenes extra writing for those results. Other combinations
+  have an action-only version.
+- [Special cases](encounter-writing/events.csv) cover returning to an action,
+  reliably timed completions and whose partner witnessed an encounter.
+  A verified finish during an action is stronger evidence than a final tally.
+  Never assign the final tally to the most memorable action by default.
+
+### Choose a voice for each Zoi
+
+1. **Bind the moment first.** Pick one directed action and one visit for
+   both accounts. For each speaker, test the detail in that side’s column.
+   On the sofa the waist hold runs in the reverse direction. Never borrow
+   a gesture, a tag or a venue from another visit. A missing detail drops
+   only that side to the action-only set.
+2. **During play, use the speaker’s own nature.** For a two-line exchange,
+   resolve the answer using the other Zoi’s nature and opposite side of the
+   **same** action. Keep the exchange about that action. A question about the present cannot depend
+   on an outcome, an invitation direction or a future stage.
+3. **At cleanup, reuse the actual decisions.** Capture the two selections
+   already made for each participant by [`EncounterConsequences.lua`][consequences].
+   Keep the completion and witness results separate. Reuse the winning rule
+   and default, including the suppression rules. Do not independently roll
+   traits, re-evaluate needs later, or grant a second moodlet. The
+   [outcome rules](encounter-design.md#outcome-moodlets-and-personality)
+   resolve specificity first, then nature, characteristic and aptitude.
+   Strip the `HZoiGameplay_` prefix and strength-only `_Romantic` suffix
+   for lookup. Charmer (`Romantic`) still has a full voice of its own.
+4. **Give a consequential interruption priority.** After an official incident
+   use the applicable witness result or the correct `caught_self` or
+   `caught_other` account. After an ordinary witness stop use the selected
+   witness result, `AwkwardTiming` if applicable, or `seen_stop`. A sighting
+   that let play continue can color a memory without implying it ended the
+   encounter. Mention being seen during the selected act only with evidence
+   from that visit. Suppress follow-up sexts after an official incident or
+   witness stop, including when the official vote allowed play to continue.
+5. **For other endings**, prefer a matching personality outcome over the
+   default. Try its scene-specific row and then its action-only row. With
+   no special reaction, rotate among eligible nature, default and verified
+   [event](encounter-writing/events.csv) variants. Use a complete action-only
+   neutral row as the last option. Omit a line if nothing fits. Never use
+   another person’s trait, a different action or an unverified result to
+   fill a gap. The two accounts can disagree about how it felt.
+6. **Avoid repeating the same thought.** Keep a short history of the last
+   three IDs per pair, speaker and channel, scoped to the current world.
+   Prefer an unused, equally valid alternative. With a single valid choice,
+   keep an accurate log and allow optional dialogue or texts to sit out.
+   Prefer a different detail or question for a later text. Keep variation
+   separate from gameplay randomness. Record the chosen IDs with the
+   encounter so a duplicate callback can’t select fresh lines.
+
+**Test the distinction.** Add Materialistic (`Snob`) to the Visionary
+in the first example. On furniture, `ALittleLuxury` outranks
+`PerfectImprovisation`. Only her account changes. Swap the inviter and
+neither action role changes. Remove the furniture evidence and the
+furniture-specific choice disappears. In a separate run let each Zoi
+finish in a different scene. Both can get a shared-success outcome, but
+neither writer may place both completions in the sofa scene.
 
 ## Implementation order
 
@@ -43,7 +223,7 @@ changing how HZoi Gameplay decides who did what.
 | 2 | [In-scene speech](#2-let-the-participants-speak) | SceneZOI’s speech queue and priority rules | One timely remark that yields to a protection conversation |
 | 3 | [Texts and sexting](#3-send-messages-through-the-phone) | Native message bindings and branching post-date messages | A normal two-Zoi thread that still accepts ordinary messages |
 
-Test phone delivery before writing the full sexting dialogue.
+Test phone delivery with the pilot before commissioning the whole catalog.
 HZoi Gameplay can read the actions, roles and tags that SceneZOI already
 exposes. Use the current scene for speech bubbles and the encounter’s
 playback history for memories and texts. Other content packs can supply
@@ -85,22 +265,35 @@ SceneZOI changes or in-game text generation.
    `holding_waist` in the same scene. A hug, a hold, the scene rating or
    a planned stage alone cannot tell us which sexual act took place.
    Match the text to the action ID, regardless of the scene ID or menu title.
+   Prefer a supported primary action over accompanying contact. For
+   [Shower Rear Sex][shower-rear], retain `groping_breast` as a directed
+   detail of `vaginal_sex`. Do not count two memories for the visit.
+   An unsupported primary action with no matching row produces no line.
 2. Count each combination of action type, actor and target once per visit.
    In [HZoi Sofa Rear Sex][rear], both Zois perform `vaginal_sex`. The
    two entries have the same actor and target but different performers.
    Keep both performers and count one act. Track who invited whom and who
    speaks separately. A waist hold or eye contact from a different scene
-   cannot supply details for this one.
+   cannot supply details for this one. In [Bed Mounted Sex and Kissing][mounted],
+   the target is the performer. In [Standing/Kneeling Fellatio][standing],
+   the thigh hold is self-directed. Neither changes who did the main act
+   to whom.
 3. Start with a two-second minimum per visit using `playing_seconds`, or
    a directly observed matching completion. Among eligible moments, prefer
    a reliably linked completion, then the longest total sampled time for
    the act, then the latest qualifying visit. Cap each visit's contribution
    at 30 seconds so one long manual loop needn't dominate. Break remaining
-   ties by stable action ID. These are tuning proposals.
+   ties by stable action ID and directed participant IDs. A `linked_*`
+   assignment needs the relevant completion on a matching visit and an
+   unambiguous action. If two primary actions overlap, omit that link.
+   A `return` needs a confirmed intervening activity and intact history.
+   These are tuning proposals.
 4. Select **once** for both viewpoints. Fall back from a specific act plus
    detail to the act alone. If `history_truncated` is true, use only the
    surviving, matched evidence. Skip an entry when there is no reliable
-   match. An animation alone cannot tell us whether either Zoi had an
+   match. Require a usable account for each side before starting the
+   two writes. Choose complete translations by ID, never by concatenating
+   fragments. An animation alone cannot tell us whether either Zoi had an
    orgasm, enjoyed the encounter, used a condom, became pregnant or
    changed their feelings about their partner.
 
@@ -148,10 +341,20 @@ Test one unavailable owner, a duplicate terminal event, recovery through
 
 ## 2. Let the participants speak
 
-If the female Zoi says “Keep looking at me” during HZoi Sofa Handjob,
-the line depends on the scene’s `eye_contact` tag. If the player switches
-to HZoi Sofa Rear Sex before she speaks, discard the line. The handjob
-can still appear in the Relationship Log after the encounter.
+Prefer a standalone remark (`live.remark`) for a passing observation.
+For the same action, a Recluse might volunteer something very personal
+while a Leader offers reassurance. A Troublemaker can tease themselves.
+No answer is required. Let a quiet visit stay quiet. Start with a maximum
+of one question-and-answer exchange per session. A second opportunity
+can be a remark by the other Zoi.
+
+An opening (`live.ask`) is a short question about the present action.
+Its answer (`live.reply`) comes from the other side of the same
+action. Both lines must make sense together even when the speakers have
+different natures. If no matching reply exists, try a standalone remark.
+Drop the pair if the scene changes before dispatch.
+For example, an eye-contact line from HZoi Sofa Handjob cannot carry into
+HZoi Sofa Rear Sex. The handjob can still appear in the Relationship Log.
 
 - [ ] Move speech submission out of the witness-trace reply branch in
   [VenueInvite][invite]. Today that branch installs `record.queueSpeech`
@@ -251,17 +454,24 @@ sentence so a misdirected message is easy to spot.
 
 ### When should a Zoi text?
 
-Let the player send a sext to a romantic partner. For example,
-“I want you to go down on me tonight. Interested?” could lead to
-“Yes. Come over later”, “Let’s talk when I get home” or “Not tonight”.
-The first answer expresses interest only. Meeting and accepting an
-invitation still happen through normal gameplay.
+A pre-encounter message can express interest without an earlier encounter.
+A post-encounter message needs a verified action. Keep those two pools
+separate, including their replies.
 
-| Opportunity | Proposed trigger | What the message can say |
+| Opportunity | First message | Response branches |
 | --- | --- | --- |
-| Before | The player sends a sext to a romantic partner. Later, try occasional autonomous flirting between established partners who are apart. | Express a wish or refer to a verified earlier memory. Never claim a future encounter will happen. |
-| After | A qualifying encounter ends normally and the pair separate. Start with one possible follow-up 30–90 in-game minutes later, expiring after six hours. | Mention the handjob on the sofa or another act the pair actually performed. Vary the tone using the sender's own outcome and traits. |
-| Interrupted | A confirmed walk-in stopped the encounter. | Initially suppress sexting. A later text could ask “Are you okay after we got caught?” without naming the witness. |
+| Before, without a memory | Player or autonomous `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | `before.yes` can lead to one `before.ack`. `before.later`, `before.no` and silence end the thread. |
+| Before, referring back | `before.callback` requires a retained, verified moment with this same partner and direction. | Use the same three choices. No assumption that the sender wants to repeat the same role. |
+| After a normal ending | Once apart, let one sender revisit the selected act using `after.send`. Try 30–90 in-game minutes after the encounter, expiring after six hours. | `after.echo`, `after.ask` or `after.end` use the recipient’s side of that act. No additional automatic send. |
+| Caught or stopped by a witness | Keep the two private log entries when verified. | Do not schedule a follow-up or use that encounter for a flirtatious callback. |
+
+Choose a sender once per pair and encounter. Carry the action, side, verified
+details and personal outcome forward when scheduling the draft. Check the
+recipient's profile independently for their choices. If a native phone path
+only supports fixed replies, bind a complete verified set or try the
+single-message path. Never use a reply from the wrong perspective. Verify
+whether the phone requires separate button labels in the delivery test.
+The catalog counts message bodies, including the selectable replies.
 
 - [ ] Keep texting separate from starting an encounter. A positive reply
   can continue the flirting. A neutral reply can change the subject.
@@ -293,24 +503,24 @@ invitation still happen through normal gameplay.
 
 ## Writing and release checklist
 
-- [ ] Give each meaning a stable ID, channel, speaker perspective, required
-  directed actions, optional matching tags, venue and tone. For example,
-  `sofa.handjob.giver.waist` needs a handjob and the reverse waist hold
-  in the same visit. Keep separate complete sentences for the log, phone
-  and speech. Let writers change the copy without touching Lua. Only use
-  pronouns supported by the selected text variant. Provide neutral wording
-  otherwise. Start with a few well-tested combinations.
-- [ ] Give writers a worksheet with one row per meaning and viewpoint.
-  Lock the evidence columns and let them edit just the line and its
-  translations. Include a short “do not assume” note. For HZoi Sofa Handjob,
-  the writer can mention the handjob, waist hold and sofa. The scene’s
-  actions alone cannot tell us whether he had an orgasm. Test by swapping the wording without changing the selected
-  moment, direction, cooldown or native record ID.
+- [x] Give writers an [inventory](encounter-writing/README.md) with stable
+  IDs for each channel, perspective, evidence requirement and voice.
+  Keep the blank templates unchanged and collect separate `id,text` answers.
+- [ ] Review the pilot side by side. Change the speaker, actor, venue,
+  outcome and invitation direction independently. Check that the pair can
+  recognize the same action in the two accounts and still sound different.
+  Test changing the wording without changing role selection, timing,
+  cooldowns, native record IDs or gameplay outcomes.
+- [ ] Give each approved source ID a stable mapping to its native row and
+  translation key. Check actual file sizes, load time, repeated row IDs
+  and phone behavior before expanding beyond the pilot. Generate game
+  assets only for approved, nonempty rows. Ship logs in matched pairs
+  and interactive messages with all required branches.
 - [ ] Test a second pack using completely different node IDs. For
-  [HZoi Shower Fellatio][shower], `fellatio` and the booth support “I gave him
-  oral sex in the shower.” An unsupported action with the same menu title
-  should produce no such memory. This check keeps the selector independent
-  of HZoi's filenames.
+  [HZoi Shower Fellatio][shower], require `fellatio`, the actual booth
+  venue and the chosen side’s cues for a `shower_kneeling` assignment.
+  An unsupported action with the same menu title should produce no such
+  memory. The selector must work independently of HZoi’s filenames.
 - [ ] Keep authored text local. Extend [prepare-localization.py][localize]
   deliberately. It currently validates three catalog sections and keys
   messages by English text. Map stable story IDs to native rows separately.
@@ -355,6 +565,11 @@ Only the running game can confirm delivery, speech timing and persistence.
 [sofa]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/11_sofa_handjob.json
 [shower]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/16_shower_fellatio.json
 [rear]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/13_sofa_rear.json
+[traits]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/TraitOutcomes.lua
+[consequences]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterConsequences.lua
+[shower-rear]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/17_shower_rear.json
+[mounted]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/08_queen_bed_female_mounted_sex_kissing.json
+[standing]: https://github.com/acepleiades/HZoi-Reference/blob/main/packs/hzoi/scenes/03_male_standing_female_kneeling_fellatio.json
 [policy]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/WitnessPolicy.lua
 [invite]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/Components/VenueInvite.lua
 [ledger]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterLedger.lua

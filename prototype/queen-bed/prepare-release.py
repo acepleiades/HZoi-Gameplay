@@ -153,6 +153,8 @@ def stage(args):
     require(args.project.is_file() and args.project.suffix == ".uproject", "Supply an isolated ModKit .uproject.")
     require(not mod.exists(), f"Use a fresh project staging directory. {mod} already exists.")
     require((args.scenezoi / "LICENSE").is_file() and (sdk / "Json.lua").is_file(), "Select the matching SceneZOI checkout.")
+    if args.id_preview:
+        subprocess.run([sys.executable, "-B", str(SOURCE / "prepare-memory.py"), "--check"], check=True)
     shutil.copytree(source, mod)
     # Record the exact packaged version even when players send only history.cfg.
     version = load(mod / DESCRIPTOR)["VersionName"]
@@ -167,13 +169,15 @@ def stage(args):
     b1_sdk.mkdir()
     shutil.copyfile(sdk / "Json.lua", b1_sdk / "Json.lua")
     subprocess.run([sys.executable, str(SOURCE / "prepare-localization.py"), str(mod)], check=True)
+    if args.id_preview:
+        subprocess.run([sys.executable, "-B", str(SOURCE / "preview_assets.py"), str(mod)], check=True)
     print(f"Staged {mod}")
 
 
 def non_assets(prepared):
     expected = {}
-    for area in ("lua", "l10n", "ui", "Content/JsonPatch"):
-        target = "non_ufs/JsonPatch" if area == "Content/JsonPatch" else area
+    for area in ("lua", "l10n", "ui", "Content/JsonPatch", "Content/StringTableExport"):
+        target = area.replace("Content/", "non_ufs/")
         expected.update({f"{target}/{key}": path for key, path in files(prepared / area).items()})
     return expected
 
@@ -259,6 +263,8 @@ def main():
     staging = commands.add_parser("stage")
     staging.add_argument("--scenezoi", type=Path, required=True)
     staging.add_argument("--project", type=Path, required=True, help="Isolated ModKit .uproject")
+    staging.add_argument("--id-preview", action="store_true",
+                         help="Include encounter writing ID previews for local playtesting")
     staging.set_defaults(action=stage)
     filtering = commands.add_parser("filter")
     filtering.add_argument("--modkit-root", type=Path, required=True, help="ModKit root used for the cook")

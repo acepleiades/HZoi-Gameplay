@@ -22,6 +22,17 @@ local Eligibility = require("InvitationEligibility")
 local Events = require("SocialEvents")
 
 local M = {}
+local Writing
+if require("WritingPreviewEnabled").enabled then
+    Writing = require("EncounterWriting")
+end
+
+-- Presentation failures must never fail a pending invitation or scene.
+local function preview(step, ...)
+    local ok, result = pcall(Writing[step], ...)
+    if ok then return result end
+    History.record("writing_error", {step=step, code=History.errorCode(result)})
+end
 local ADDON_ID = "hzoi.gameplay"
 local INVITE = "HZoiGameplay_Invite"
 local CONVERSATION_WALK = "ClickMove_Self"
@@ -47,6 +58,7 @@ local client, pollNpc, rememberDate
 local lastVenueByInviter = {}
 local function resetVenueHistory()
     lastVenueByInviter = {}
+    if Writing then preview("reset") end
 end
 local attempts, participants, invitationEntries = {}, {}, {}
 local OBSERVATION_INTERVAL = 8
@@ -1021,9 +1033,29 @@ local function onAttemptAction(attempt, kind, event, who, target, bag)
     end
 end
 
+local function witnessBusy(who)
+    return participants[who] ~= nil or invitationEntries[who] ~= nil
+end
+
+local function sendPreviewText(who, bag, target, queueId)
+    if not who or who ~= controlledId() then return end
+    local entry = nativeEntry(who, bag, target, queueId)
+    if not entry or (entry.reason ~= nil and not playerInitiated(entry)) then return end
+    local status = preview("manual", who, entry.target, actor, witnessBusy) or "error"
+    History.record("text_preview", {sender=who, recipient=entry.target, status=status, queue_id=queueId})
+    inzoi.message.send_to_client(entity(who), "HZoiGameplay.TextStatus", "preview.text." .. status)
+end
+
 local function onNativeEvent(kind, event)
     local who, target = id(event.entity_id), id(event.target_entity_id)
     local bag = tostring(event.interaction_bag_id)
+    if Writing and bag == Writing.bag then
+        if kind == "started" then
+            local ok, problem = pcall(sendPreviewText, who, bag, target, event.interaction_queue_id)
+            if not ok then History.record("writing_error", {step="manual_event", code=History.errorCode(problem)}) end
+        end
+        return
+    end
     if bag == Reaction.bag or bag == Reaction.walk then return Reaction.event(kind, who, target, event) end
     if bag == SELECT_VENUE or bag == FIND_VENUE or bag == QUEUED_FURNITURE then
         if not who then return end
@@ -1313,10 +1345,6 @@ local function observeWitnesses(attempt, callback, ...)
     end
 end
 
-local function witnessBusy(who)
-    return participants[who] ~= nil or invitationEntries[who] ~= nil
-end
-
 local function onOrdinarySighting(attempt, who, seenParticipant, shouldWalkAway)
     local witness, nearbyParticipant = actor(who), actor(seenParticipant)
     local ok, requested = pcall(WitnessNative.addMoodlet, witness, "HZoiGameplay_SawEncounter", nearbyParticipant)
@@ -1351,6 +1379,7 @@ local function observeSession(attempt, snapshot)
             expected_session = record.session_id, revision = snapshot.revision, status = snapshot.phase}, attempt)
         return false
     end
+    if Writing then preview("observe", attempt, snapshot, actor) end
     if snapshot.focused ~= nil and snapshot.focused ~= attempt.lastFocus then
         attempt.lastFocus = snapshot.focused
         History.inspect("session_focus", function()
@@ -1397,6 +1426,7 @@ local function observeSession(attempt, snapshot)
         if result.apply_outcome then
             deliverRelationship(attempt, "onResult", record, result, actor(attempt.initiator), actor(attempt.partner))
             deliverConsequence(attempt, "onResult", record, result)
+            if Writing then preview("finish", attempt, snapshot, result, actor) end
         end
         release(attempt)
     elseif snapshot.phase == "exiting" then
@@ -1776,6 +1806,10 @@ local function onResponse(attempt, reply)
         log(attempt, "start_cancel_reply", {ok = reply.ok, code = reply.code})
         return
     end
+    if Writing and step:match("^ambient%-") then
+        History.record("ambient_reply", {step=step, ok=reply.ok, code=reply.code}, attempt)
+        return
+    end
     if step:match("^speech%-") then
         if not reply.ok then log(attempt, "witness_speech_rejected", {code=reply.code}) end
         return
@@ -1958,9 +1992,16 @@ function M.on_begin()
     if client then return end
     client = Client.new(ADDON_ID, {
         response = function(reply) guarded(forRequest(reply.request_id), onResponse, reply) end,
-        event = function(event) guarded(forRequest(event.request_id), onSessionEvent, event) end,
+        event = function(event)
+            if Writing and event.name == "speech_changed" then
+                preview("speechEvent", attempts, event)
+                return
+            end
+            guarded(forRequest(event.request_id), onSessionEvent, event)
+        end,
         instance_changed = function(previous, current)
             Reaction.reset()
+            if Writing then preview("reset") end
             History.record("host_changed", {previous = previous, current = current})
             for _, active in pairs(attempts) do guarded(active, fail, "SceneZOI restarted", "update_scenezoi") end
         end,
@@ -1971,7 +2012,7 @@ function M.on_begin()
     end
     pollNpc, rememberDate = Initiative.new(M.beginNpc, Eligibility.canInvite, function(who)
         return participants[who] ~= nil or invitationEntries[who] ~= nil
-    end, resetVenueHistory)
+    end, resetVenueHistory, Writing and Writing.interest, Writing and Writing.opportunity)
     History.begin(client.client_id)
     log(nil, "simulation_ready", {history_schema = 1, gameplay_build = History.build})
 end
@@ -2339,6 +2380,7 @@ function M.tick(dt)
         end
     end
     Reaction.tick(dt, actor, witnessBusy, Initiative.isSimulationRunning)
+    if Writing then preview("tick", dt, actor, witnessBusy, controlledId) end
     if pollNpc then pollNpc() end
     for _, active in pairs(attempts) do
         if hadAttempts then
@@ -2352,6 +2394,9 @@ function M.tick(dt)
             end
         end
         if owner then guarded(active, tickAttempt) end
+        if Writing and owner and active.phase == "playing" and attempts[active.nonce] == active then
+            preview("speak", active, dt, who, request)
+        end
     end
     -- The final attempt can disappear in an event callback before this tick.
     History.flush()

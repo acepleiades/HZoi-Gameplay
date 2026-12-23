@@ -1,0 +1,25 @@
+id,exercise
+log.sofa_handjob.actor.PerfectImprovisation,"Both finished, Visionary actor"
+log.sofa_handjob.target.TheWorldWentQuiet,"Both finished, Idealist target"
+log.sofa_handjob.actor.StayClose,"Only partner finished, Emotionally Needy actor"
+log.sofa_handjob.target.OutOfOrder,"Uneven outcome, Perfectionist target"
+log.handjob.actor.NowhereToHide,Recluse seen by someone unfamiliar
+log.handjob.target.seen_stop,Partner perspective when the encounter stops
+live.ask.sofa_handjob.actor.Artist,"Present action, specific cue"
+live.reply.sofa_handjob.target.Dreamer,Partner response
+live.ask.sofa_handjob.target.Perfectionist,Change the speaker
+live.reply.sofa_handjob.actor.Helper,"Brief, private answer"
+before.hint.free.sender.Romantic,Opening message
+before.yes.free.recipient.Helper,Interest
+before.later.free.recipient.Helper,Deferral
+before.no.free.recipient.Helper,Decline
+before.ack.free.sender.Romantic,Optional close after interest only
+after.send.sofa_handjob.actor.PerfectImprovisation,Act-specific follow-up
+after.echo.handjob.target.Dreamer,Alternative response one
+after.ask.handjob.target.Dreamer,Alternative response two
+after.end.handjob.target.Dreamer,Alternative response three
+live.remark.sofa_handjob.target.Dreamer,Standalone remark without a question
+log.bed_mounted.target.Artist,Performer differs from directed actor
+log.sofa_rear.actor.Leader,"Two performer rows, one action"
+log.shower_rear.actor.Adventurer,Concurrent supporting action
+log.handjob.actor.plain,No tags or venue known

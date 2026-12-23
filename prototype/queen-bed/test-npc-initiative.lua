@@ -58,7 +58,7 @@ local function allow(first, second)
     allowed[first .. "|" .. second] = true
 end
 local rewinds = 0
-local function scheduler()
+local function scheduler(interest, textOpportunity)
     return require("NpcInitiative").new(function(first, second, started)
         assert(type(started) == "function")
         calls[#calls + 1] = {first, second, started = started}
@@ -67,7 +67,7 @@ local function scheduler()
         return allowed[first.id .. "|" .. second.id] == true
     end, function(id)
         return reserved[id] == true
-    end, function() rewinds = rewinds + 1 end)
+    end, function() rewinds = rewinds + 1 end, interest, textOpportunity)
 end
 
 local realRandom, realTime, expected, seen = math.random, os.time, {}, {}
@@ -311,6 +311,100 @@ do
     scan(5, 0, {12, 1})
     assert(#calls == 1 and calls[1][1] == "1", "A blocked scan spends neither a roll nor a retry")
     managers.FB2SiteEventManager = nil
+end
+
+-- A positive reply only changes the opportunity roll and sender cooldown
+-- for the chosen pair. All the normal eligibility checks stay active.
+do
+    local response
+    local function interest(a, b, now)
+        if a == "1" and b == "2" and now == ticks then return response end
+    end
+    local rememberDate
+    start, rememberDate = scheduler(interest)
+    calls, allowed = {}, {}
+    people[3].x = 400
+    allow(1, 2)
+    scan(5, 0, {12, 1})
+    local original = observeStart(calls[1], 481, 481)
+    allow(1, 3)
+    response = "yes"
+    scan(5, 14) -- short retry survives a positive reply
+    people[1].localAutonomy = false
+    scan(5, 1)
+    people[1].localAutonomy, people[2].queued = true, true
+    scan(5, 0)
+    people[2].queued, allowed["1|2"] = false, nil
+    scan(5, 0)
+    allow(1, 2)
+    local duty = {CurrentState = 3, EventDtId = "SocialEvent_Film_Shooting"}
+    managers.FB2SiteEventManager = {GetCurrentSiteEvent = function() return duty end}
+    scan(5, 0)
+    duty = {EventDtId="Date", CurrentState=3, SiteEventId={CityId="Dowon", Value=7}}
+    people[1].group, people[2].group = 62, 62
+    local get = people[1].GetComponent
+    people[1].GetComponent = function(self, name)
+        if name == "Posture" then return {IsHoldingHand=function() return false end} end
+        return get(self, name)
+    end
+    rememberDate("2", "1", "Dowon:Date:7")
+    scan(5, 0)
+    people[1].GetComponent = get
+    managers.FB2SiteEventManager, people[1].group, people[2].group = nil, nil, nil
+    assert(#calls == 1, "Interest never bypasses other eligibility checks or the date limit")
+    scan(5, 0, {4, 2})
+    mayStart = false
+    scan(5, 0, {4, 1})
+    mayStart = true
+    scan(5, 14)
+    scan(5, 1, {4, 1})
+    assert(#calls == 3 and calls[3][1] == "1" and calls[3][2] == "2",
+        "A failed approach retains this pair's boost without inviting unrelated partners")
+    local renewed = observeStart(calls[3], 1, 1)
+    assert(renewed.until_tick == original.until_tick, "A short draw cannot shorten an older cooldown")
+    response = nil -- EncounterWriting consumes interest at playback
+    scan(5, 15)
+    allow(2, 1)
+    response = "wait"
+    scan(5, 0)
+    response = nil
+    scan(5, 0, {12, 1})
+    assert(#calls == 4 and calls[4][1] == "2", "After deferral, only the uncooled Zoi may initiate")
+    observeStart(calls[4], 1, 1)
+    response = "yes"
+    allow(2, 3)
+    scan(5, 15, {4, 1}, {2, 2})
+    assert(#calls == 5 and calls[5][1] == "2" and calls[5][2] == "1",
+        "Both directions can use the same pair opportunity when both senders are on cooldown")
+end
+
+-- The phone sees the full roster, even if ordinary activities temporarily
+-- prevent invitations. Sending a text does not roll that same pair this scan.
+do
+    calls, allowed = {}, {}
+    local roster, context, checked, count = nil, nil, nil, 0
+    start = scheduler(nil, function(now, current, members)
+        checked, context, roster, count = now, current, members, count + 1
+        if count == 1 then return "2", "1" end
+    end)
+    people[3].busy, reserved["4"] = true, true
+    allow(1, 2)
+    allow(2, 1)
+    local previous = scans
+    scan(5, 0)
+    assert(checked == ticks and context.playerId == "1" and context.autonomy == managers.FB2AutonomyOptionManager)
+    assert(#roster == 4 and roster[3].person == people[3] and not roster[3].reserved
+        and not roster[3].available and roster[4].reserved and not roster[4].available)
+    scan(4, 0)
+    assert(scans == previous + 1 and count == 1 and #calls == 0)
+    scan(1, 0, {12, 1}, {2, 1})
+    assert(#calls == 1 and count == 2, "A text alone does not use a pair retry or playback cooldown")
+    people[3].busy, reserved["4"] = false, nil
+    start = scheduler(function(a, b) if a == "1" and b == "2" then error("bad interest") end end,
+        function() error("bad opener") end)
+    allow(2, 3)
+    scan(5, 0, {12, 1})
+    assert(#calls == 2 and calls[2][2] == "3", "A failed phone hook must leave other pairs playable")
 end
 
 math.random, os.time = realRandom, realTime

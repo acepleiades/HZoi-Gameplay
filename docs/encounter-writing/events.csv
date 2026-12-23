@@ -1,0 +1,8 @@
+event,evidence,point_of_view
+return,The selected directed act recurred after a different qualifying act. Require three distinct ordered visits and intact intervening history. A loop alone fails.,Contrast returning to this act with the first time in this encounter. Leave the intervening act unnamed.
+linked_self,Only my completion is verified during this action in this visit. Do not infer an outcome for the partner.,Connect my own finish to this particular action. Do not imply this was the last thing we did.
+linked_partner,Only the partner's completion is verified during this action in this visit. Do not infer my outcome.,Connect the partner's finish to the act from my perspective. No claim about how they felt.
+linked_both,Each partner has a completion verified during the same action in this visit. Separate timestamps are allowed.,Recall both finishes in this visit without asserting simultaneity or order.
+seen_stop,An ordinary walk-in ended this encounter. The selected earlier visit need not be the one witnessed.,Remember the act and the later interruption separately. Avoid naming the observer or claiming they saw this act.
+caught_self,My official partner saw us in this encounter. The visit they saw may have been different.,Separate the act I remember from being caught by my own partner. Do not invent a confrontation or a stop.
+caught_other,Only my co-participant's official partner saw us. The witnessed visit can differ.,Separate my memory from the other person's situation. Do not attribute betrayal to me or assume the outcome.

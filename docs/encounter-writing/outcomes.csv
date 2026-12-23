@@ -1,0 +1,53 @@
+moodlet,source,trait,label,trigger,point_of_view
+InSync,default,,,all_completed,Appreciate that both finished by the end without implying simultaneity.
+Satisfied,default,,,self_partial,Own my satisfaction while acknowledging the uneven outcome.
+OutOfSync,default,,,other_partial,Admit I wanted more time without assigning fault.
+AwkwardTiming,default,,,ordinary_stop_none,Recall the awkwardness of the walk-in cutting things short before either finished.
+UnfinishedMoment,default,,,none_manual_exit,Name the unfinished feeling after we ended early. Leave who pressed Exit open.
+OutOfOrder,nature,Perfectionist,Perfectionist,mismatch,Dwell on the uneven result and the adjustment I wish I could make. Leave the identity of the finisher open.
+FoundABetterRhythm,nature,Activist,Innovator,all_completed,Credit what I learned about coordination. Let curiosity survive the successful ending.
+NowhereToHide,nature,Helper,Recluse,seen,Contrast one private detail with my impulse to disappear when seen.
+PlayedItCool,nature,Popular,Socialite,ordinary,Acknowledge the interruption through the effort it took me to stay composed. Do not imply playback stopped.
+UnfinishedBusiness,nature,Achiever,Go-Getter,none_manual_exit,Focus on what I wanted to see through when we stopped early. Do not assign blame for Exit.
+PerfectImprovisation,nature,Artist,Visionary,all_completed,Revisit how improvisation surprised me. Avoid claiming a change of position.
+AtMyOwnPace,nature,Independent,Individualist,self_completed,Recall the relief of being able to take my time. Keep the other outcome open.
+SomethingToThinkAbout,nature,Observer,Explorer,self_completed,Pick the detail that sparked my curiosity about my own preferences.
+AQuestionOfTiming,nature,Intellect,Intellectual,other_partial,Wonder how our timing diverged and leave my own disappointment unresolved.
+ExactlyWhatIWorriedAbout,nature,Risk-averse,Sentinel,seen,Recall how the possibility of being noticed turned into a real concern.
+ThrillOfBeingCaught,nature,Cooperator,Rulebreaker,own_partner,Acknowledge my conflicting rush and concern about my own partner seeing me. Keep the witness anonymous.
+WhatAnEntrance,nature,Entertainer,Troublemaker,ordinary,Find the awkward timing funny in retrospect. Avoid attributing a reaction to the witness.
+WorthTheRush,nature,Adventurer,Adventurer,all_completed,Revisit what I found unexpectedly exhilarating about our shared outcome.
+WhoLetThemIn,nature,Arrogant,Authoritarian,seen,"Focus my irritation on losing privacy, without inventing an entrance or a culprit."
+KeptItTogether,nature,Leader,Leader,ordinary_stop,Remember how I regained composure as the walk-in ended things.
+MixedFeelings,nature,Peacemaker,Pacifist,other_partial,Let care for the partner and my own disappointment coexist without speaking for them.
+TheWorldWentQuiet,nature,Dreamer,Idealist,all_completed,Remember how one small detail narrowed my attention and what lingered afterward.
+LetsLaughAboutIt,characteristic,Extrovert,Extroverted,ordinary,Find a way to defuse being seen with humor without assuming they joined in.
+TooManyEyes,characteristic,Introvert,Introverted,seen,Describe wanting a quiet space again after being seen.
+ALittleLetDown,characteristic,Cheerful,Cheerful,other_partial,Hold on to one good detail while admitting disappointment that I did not finish.
+ALittleLight,characteristic,Gloomy,Depressed,all_completed,Remember a brief lift in my own mood without promising a lasting change.
+ThatWasAwkward,characteristic,Clumsy,Clumsy,ordinary_stop,"Focus on my embarrassment after we stopped, without fabricating a physical mishap."
+AChapterWorthKeeping,characteristic,Bookworm,Bookworm,all_completed,Choose the one precise detail I would want to remember later.
+StayClose,characteristic,Needy,Emotionally Needy,other_partial,"Admit I wanted reassurance after an uneven outcome, without assuming they gave it."
+FoundOurPace,characteristic,Active,Fitness Enthusiast,all_completed,Emphasize the rhythm I felt and the energy I took away from it.
+StillBuzzing,characteristic,Energetic,Lively,self_partial,Balance my leftover energy with recognition that only I finished.
+CouldUseAShower,characteristic,CleanFreak,Neat Freak,low_hygiene,Recall the contrast between my own satisfaction and wanting to feel clean. Avoid implying where or how I washed.
+CouldntKeepAStraightFace,characteristic,Childish,Childish,ordinary,Let my nervous amusement show without claiming anyone else was amused.
+MissingPiece,characteristic,Genius,Genius,other_partial,Revisit the detail I keep puzzling over because I did not finish. Do not diagnose a cause.
+GoodEnoughForMe,characteristic,Lazy,Slacker,self_partial,Own how ready I was to relax even though the outcome was uneven.
+ALittleLuxury,characteristic,Snob,Materialistic,all_furniture,Remember the comfort I associate with the setting. Avoid naming furniture unless the row supplies it.
+IGotMine,characteristic,Mean,Malicious,self_partial,Let a self-satisfied edge come through without insulting the partner or assuming their feelings.
+ABreakWellSpent,characteristic,Workaholic,Workaholic,all_completed,Frame the action as a welcome break without inventing a shift or appointment.
+CoolUnderPressure,characteristic,Flirt,Wandering Heart,ordinary,Treat being noticed with breezy self-assurance. Avoid saying the witness stayed or left.
+WhatHaveIDone,characteristic,Faithful,Devoted,own_partner,Express regret about my own partner seeing me without asserting their reaction.
+QuietAgain,aptitude,Aptitude_Peace,Serene Aura,ordinary_stop,Describe the relief of stopping after someone saw us. Leave the witness anonymous.
+WellNowIKnow,aptitude,Aptitude_Wikipedia,Perception of All Things,self_partial,Recognize a preference I discovered about myself despite the uneven result.
+WorthTheDetour,aptitude,Aptitude_Seeker,Sense of Contemplation,all_completed,Reflect on a small discovery that made the time feel worthwhile.
+AGoodImpression,aptitude,Aptitude_Casanova,Touch of Allure,all_completed,Describe wanting to be remembered well. Never claim to know what they thought.
+APleasantBuzz,aptitude,Aptitude_CoffeeMaster,Barista Sense,self_partial,Remember the energy I was left with despite being the only one to finish.
+SweetFinish,aptitude,Aptitude_BakingMaster,Sweet Touch,all_completed,Savor one detail that made the shared outcome feel unhurried.
+TakingItEasy,aptitude,Aptitude_BeverageMaster,Mixology Instinct,ordinary_stop,Remember the tension easing for me once we stopped after the walk-in.
+AMemoryToKeep,aptitude,Aptitude_Collect,Hand of the Harvest,all_completed,"Single out one detail I want to hold on to, without inventing a souvenir."
+BetterLuckNextTime,aptitude,Aptitude_Fishing,Gentle Touch,none_manual_exit,Be honest about my disappointment at the early exit and leave another time uncertain.
+FoundTheFit,aptitude,Aptitude_Smith,Frugal Handiwork,all_furniture,Recall what felt comfortable about the arrangement. Only name a venue with matching evidence.
+ASecondWind,aptitude,Aptitude_Swim,Water Affinity,self_completed,Recall the return of energy I noticed in myself. Leave the partner's outcome open.
+KeptMyComposure,aptitude,Aptitude_FirstImpression,A Good First Impression,ordinary,Describe what I hoped my composure conveyed after we were seen.

@@ -14,6 +14,7 @@ Animation packs supply the scenes for each pair and venue.
 | --- | --- |
 | How do I invite someone? | [Player actions](#player-interaction) · [Eligibility and scores](#who-can-invite-whom) · [Invitation and answer](#content-check-and-invitation) |
 | When do Zois take the initiative? | [Social events](#social-events-during-invitations) · [Autonomy and cooldowns](#npc-initiative) |
+| What can I try in the ID preview? | [Texts and invitation odds](#texting-before-an-encounter-local-id-preview) · [Speech, memories and follow-ups](#speech-and-memories-local-id-preview) |
 | Where will the pair go? | [Venue selection](#automatic-venue-selection) · [Walking and waiting](#venue-arrival-and-pathfinding) · [Privacy](#arrival-privacy-check) |
 | What happens if someone walks in? | [Witness behavior](#what-the-witness-does) · [Stop votes](#how-the-participants-react) · [Cheating](#native-cheating-reaction) |
 | What carries over afterward? | [Playback and consequences](#playback-and-consequences) · [Moodlets](#outcome-moodlets-and-personality) |
@@ -164,7 +165,7 @@ the controlled Zoi or on opposite sides of a property boundary.
    cooldown, mood and relationship score. Apply the event and group rules
    before rolling. Turning off the sender’s autonomy during preparation
    can still cancel the attempt.
-3. Each eligible pair gets **one chance in 12** per scan, even when either
+3. By default, each eligible pair gets **one chance in 12** per scan, even when either
    Zoi could ask. If several pairs pass, pick one at random with equal
    odds. If both directions are allowed, flip a coin to choose the sender.
 
@@ -172,10 +173,63 @@ the controlled Zoi or on opposite sides of a property boundary.
 | --- | --- |
 | A pair is picked for an attempt | Both directions wait 15 in-game minutes before trying each other again, even after refusal or a failed start. Other pairs keep their chances. |
 | An autonomous encounter starts playing | The sender waits 32–48 in-game hours before initiating again, with results clustered around 40 hours. Other Zois can still invite them. |
-| A player invitation starts playing | The sender stays eligible for autonomous invitations subject to the [shared date rule](#social-events-during-invitations) and any existing cooldown. |
+| **Have Sex** or **Have Sex Here** starts playing | Neither Zoi gets a new cooldown. Existing deadlines stay unchanged. The [shared date rule](#social-events-during-invitations) still applies. |
 
 Player invitations never consume an autonomous roll and can still be made
 during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NpcInitiative.lua).
+
+### Texting before an encounter (local ID preview)
+
+**Available only in builds staged with `--id-preview`.** Messages, speech
+bubbles and Relationship Log entries display writing IDs. Use a test save
+because inZOI can save those IDs in phone threads and relationship records.
+The [preview walkthrough](encounter-memories.md#play-the-id-preview) covers
+the controls and the [writing catalog](encounter-writing/README.md).
+
+Choose **More → Romance → Text (HZoi ID preview)** on a partner to send a
+message. Both Zois need each other's number. A block or a thread waiting
+for a reply prevents another message. A pending follow-up takes priority
+over a new opening message.
+
+An autonomous sender can text an eligible partner while both are loaded
+and awake, even during ordinary activities. The pair must be on different
+properties or in separate rooms at least eight metres apart. A partner on
+another property gets three times the selection weight. The first check
+falls 5–60 in-game minutes after the sender enters the rotation. Later
+checks are 45–120 minutes apart. An automatic opener gives that sender an
+eight-hour wait. Any opener gives the pair a 24-hour wait before another
+automatic opener.
+
+The player answers for the controlled recipient in **Messages**. An
+uncontrolled recipient with autonomy enabled can reply after 5–30 in-game
+minutes. Personality, mood and the opening message influence the answer.
+If busy, they can still reply automatically for up to six hours. The mod
+tracks player replies for up to 24 hours, until another exchange replaces
+the first, the pair starts an encounter or the game reloads.
+
+Only an answer matched to the original message in the recipient's thread
+changes invitation odds. Sending a text never books a venue or starts a walk.
+
+| Reply | Effect on this pair in either direction |
+| --- | --- |
+| Yes | For six in-game hours, roll once in four. Either sender can bypass their individual encounter cooldown for one shared encounter. |
+| Later | Pause autonomous invitations between the pair for two in-game hours. |
+| No | Pause them for 24 in-game hours. |
+| Unanswered | Give them 30 in-game minutes from the opener to answer, then restore normal odds. |
+
+**The first encounter that actually starts playing between these two Zois
+uses up their boost.** Either partner can initiate. A refusal, failed walk
+or failed start leaves the remaining time intact. Other partners never
+inherit the boost. Autonomous invitations still respect the 15-minute
+retry, shared date, event, availability, mood, relationship and privacy
+rules. The player can invite manually after any reply.
+
+For example, suppose Jaewoo has ten hours left on his autonomous cooldown
+when Xinyu replies **Yes**. If the player starts **Have Sex Here** with
+Xinyu an hour later, the boost ends and Jaewoo still has nine hours left.
+If Jaewoo had no cooldown, he would still have none. If he initiates
+autonomously instead, playback starts his usual 32–48 hour wait, keeping
+the later deadline if he already had one.
 
 ## Automatic venue selection
 
@@ -275,6 +329,48 @@ and reads the affected pair's protection from Barrier Protection. The
 optional add-ons handle their own decisions and outcomes.
 [Install the companion add-ons](../README.md#optional-add-ons) ·
 [Invitation origin and stage data](autonomous-scene-start.md#read-the-invitations-origin)
+
+### Speech and memories (local ID preview)
+
+These features follow HZoi Gameplay encounters, including those started
+autonomously. A SceneZOI debug start bypasses this system.
+
+**During playback**, control either participant and stay on an activity
+for at least three seconds. A Zoi can comment on the current action or
+ask a question the partner answers. Each encounter allows up to two
+speech requests, in separate visits at least 20 seconds apart. A pause,
+change of focus, walk-in or higher-priority conversation can leave a
+request unused. This is separate from witness reactions.
+
+**In the Relationship Log**, each partner can remember the same moment
+from a different perspective. The mod checks SceneZOI's playback history
+after [outcomes qualify](#scenezoi-failure-signals). It favors an action
+clearly linked to an Excitement completion, then total time spent on the
+action, then the most recent qualifying visit. Each visit contributes at
+most 30 seconds. Visits under two seconds need a linked completion.
+Without a verified action for the pair, there is no entry or follow-up.
+
+The IDs use `actor` for the Zoi who performed the action and `target` for
+the other partner, regardless of who sent the invitation. For example,
+if Xinyu performs the action after Jaewoo invites her, Xinyu gets the
+`actor` perspective. Personality, outcome moodlets and what each partner
+experienced can give them different accounts.
+
+**Afterward**, either partner can send the pending follow-up through the
+same Romance menu. Otherwise the invited partner can send it after 30–90
+in-game minutes with autonomy enabled and at least three metres between
+them. Temporary phone failures get another check after 15 minutes. The
+draft expires after six hours. Dispatch starts a 24-hour wait for another
+follow-up or automatic opener between these Zois. Follow-up replies have
+no effect on invitation odds.
+
+A witness stop or a partner catching the pair can change their memories
+and suppresses both the follow-up and future references to that encounter.
+Otherwise, a later autonomous opener has a 35% chance to mention the
+remembered action, unless the last opener already did. A new encounter
+between these Zois clears the previous draft and memory used for texting.
+Reloading clears pending drafts, reply effects and remembered actions.
+Existing native phone and Relationship Log entries can remain in a save.
 
 ### Romance changes
 
@@ -559,6 +655,19 @@ condition at a time so you can tell what caused the result.
    autonomy. Check that the date group stays together and the pair does
    not repeat autonomously that date. Compare a manual venue choice
    with an automatic search after the same inviter last used a bed.
+
+### ID preview regression cases
+
+Use [the preview setup](encounter-memories.md#autonomous-texts-in-the-preview)
+and compare the phones with `gameplay_runtime/history.cfg`.
+
+| Try | Expected result |
+| --- | --- |
+| Switch control to the recipient before a reply is due, then repeat with an uncontrolled recipient and autonomy on. | The player keeps the three choices while in control. An automatic reply records `text_auto_reply`. Only a confirmed `text_reply` changes the pair's odds. |
+| After **Yes**, fail an approach, then start the same pair through **Have Sex**. Repeat with **Have Sex Here** and reverse the inviter. | Only playback records `text_interest_used`. Neither manual route records a new `initiative_cooldown`. Existing cooldowns keep their deadlines. |
+| Let a sender on cooldown try the same pair autonomously after **Yes**. Check another partner too. | Only the original pair can record `initiative_interest` with `cooldown_bypassed=true`. Successful autonomous playback records the sender's new deadline. |
+| Compare **Later** and **No**. | `text_reply` records 120 or 1,440 minutes respectively. Both partners can still invite manually. |
+| Stay with a participant through two activities, then compare both logs and the follow-up. | Check `ambient_requested` against `ambient_status` for delivery. Both `memory_log` entries describe the same action. Compare `text_scheduled` with `text_dispatch` to distinguish a draft from a send attempt. |
 
 ### Walk-in regression cases
 
