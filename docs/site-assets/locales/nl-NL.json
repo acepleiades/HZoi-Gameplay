@@ -19,7 +19,7 @@
   "bannerAlt": "Het logo van HZoi Gameplay naast twee Zois die samen op een bank zitten",
   "installTitle": "Installeren en spelen",
   "installGameplay": "HZoi Gameplay installeren",
-  "requirements": "Installeer {1} 1.13.0 of hoger en een compatibel contentpakket. Voor douchecabines heb je SceneZOI 1.15.0 of hoger nodig en een pakket met douchescènes, zoals {2} vanaf versie 1.9.0.",
+  "requirements": "Installeer {1} 1.13.0 of hoger en een compatibel contentpakket. Voor douchecabines heb je SceneZOI 1.15.2 of hoger nodig en een pakket met douchescènes, zoals {2} vanaf versie 1.9.0.",
   "downloadPackages": "{1:Download de ZIP-bestanden.} Download HZoi Gameplay via de link hierboven. Download SceneZOI en je contentpakket apart.",
   "extract": "{1:Pak de ZIP-bestanden uit.} Sluit inZOI en pak elke mod uit in {2}. Controleer of {3} rechtstreeks in {4} staat. Werk je bij vanaf versie 1.0.0? Verwijder dan {5} voordat je de nieuwe ZIP uitpakt.",
   "enable": "{1:Schakel de mods in.} Schakel HZoi Gameplay, SceneZOI en je contentpakket in via het modmenu van de game en laad dan je huishouden.",

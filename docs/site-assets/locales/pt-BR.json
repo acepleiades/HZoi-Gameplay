@@ -19,7 +19,7 @@
   "bannerAlt": "Logotipo do HZoi Gameplay ao lado de dois Zois sentados juntos no sofá",
   "installTitle": "Instalação e uso",
   "installGameplay": "Instalar o HZoi Gameplay",
-  "requirements": "Instale o {1} 1.13.0 ou superior e um pacote de conteúdo compatível. Para usar o box do chuveiro, você precisa do SceneZOI 1.15.0 ou superior e de um pacote com cenas de banho, como o {2} a partir da versão 1.9.0.",
+  "requirements": "Instale o {1} 1.13.0 ou superior e um pacote de conteúdo compatível. Para usar o box do chuveiro, você precisa do SceneZOI 1.15.2 ou superior e de um pacote com cenas de banho, como o {2} a partir da versão 1.9.0.",
   "downloadPackages": "{1:Baixe os arquivos ZIP.} Baixe o HZoi Gameplay acima e obtenha o SceneZOI e o pacote de conteúdo separadamente.",
   "extract": "{1:Extraia os arquivos ZIP.} Feche o inZOI e extraia cada mod para {2}. Confira se {3} está diretamente na pasta {4}. Se estiver atualizando da versão 1.0.0, remova {5} antes de extrair o novo ZIP.",
   "enable": "{1:Ative os mods.} Ative o HZoi Gameplay, o SceneZOI e o pacote de conteúdo no menu de mods do jogo e carregue sua família.",

@@ -32,6 +32,9 @@ def stage(folder, sdk, preview):
     files = RELEASE["non_assets"](folder / "Mods" / MOD)
     flag = files["lua/B2/WritingPreviewEnabled.lua"].read_text(encoding="utf-8")
     assert ("enabled = true" in flag) == preview
+    for name in ("EncounterWriting", "EncounterMemory", "EncounterPhone",
+                 "MemoryCatalog", "TextAutonomy", "TextPersonality"):
+        assert (f"lua/B2/{name}.lua" in files) == preview, name
     menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
     assert ("HZoiGameplay_TextPreview" in menu) == preview
     return files

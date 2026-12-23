@@ -59,12 +59,18 @@ SceneZOI as the package dependency. It includes the
 HZoi Gameplay GPLv3 license as `LICENSE.txt` and the SceneZOI SDK's separate license as
 `LICENSE-SceneZOI-SDK.txt`, then prints the finished ZIP's SHA-256.
 
+Use the default stage command for a public release. It keeps witness
+speech and reactions, disables the writing preview and excludes its six
+Lua modules. Only local builds with `--id-preview` get the unfinished
+messages, Relationship Log entries and participant speech. Run
+`python test-preview-assets.py` to check both builds.
+
 If you are changing text, update and reimport the source StringTables first. [Localization and source checks](../prototype/queen-bed/README.md#update-player-text)
 
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.6.0 release, the local test builds are SceneZOI 1.15.0
+player pack. For the 1.7.0 release, the local test builds are SceneZOI 1.15.2
 and HZoi 1.9.0. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
@@ -74,6 +80,8 @@ ordinary interactions for these checks.
    A compatible pair should see
    **Have Sex Here** with a burning heart on beds, sofas, shower booths and walkable ground. Confirm the
    action has no gold **MOD** badge and other mod actions keep their badges.
+   Open the actual object menu on each shower booth and wait for the rows
+   to settle. Sending the furniture ID directly skips the visibility filter.
    Confirm each opens SceneZOI's picker with the controlled Zoi locked in
    and one partner slot. Check score boundaries, dimmed ghosts and a notice
    if nobody is selectable. Repeat in a group and confirm that opening and

@@ -19,7 +19,7 @@
   "bannerAlt": "HZoi Gameplay 标志旁，两位 Zoi 并排坐在沙发上",
   "installTitle": "安装与游玩",
   "installGameplay": "安装 HZoi Gameplay",
-  "requirements": "请安装 {1} 1.13.0 或更高版本以及兼容的内容包。使用淋浴间需要 SceneZOI 1.15.0 或更高版本，以及包含淋浴场景的内容包，例如 {2} 1.9.0 或更高版本。",
+  "requirements": "请安装 {1} 1.13.0 或更高版本以及兼容的内容包。使用淋浴间需要 SceneZOI 1.15.2 或更高版本，以及包含淋浴场景的内容包，例如 {2} 1.9.0 或更高版本。",
   "downloadPackages": "{1:下载安装用的 ZIP。}从上方下载 HZoi Gameplay，并分别下载 SceneZOI 和你要使用的内容包。",
   "extract": "{1:解压 ZIP。}退出 inZOI，将各模组解压到 {2}。确认 {3} 位于 {4} 文件夹的根目录。若从 1.0.0 更新，请先删除 {5}，再解压新版 ZIP。",
   "enable": "{1:启用模组。}在游戏的模组菜单中启用 HZoi Gameplay、SceneZOI 和内容包，然后载入家庭。",

@@ -11,7 +11,7 @@ invitations, moodlets and relationship changes.
 
 **[Download HZoi Gameplay and follow the install guide](https://acepleiades.github.io/HZoi-Gameplay/).**
 Install the Windows ZIP alongside SceneZOI **1.13.0 or later** and a compatible
-content pack. For shower booths, use SceneZOI **1.15.0 or later** with
+content pack. For **Have Sex Here** on shower booths, use SceneZOI **1.15.2 or later** with
 HZoi **1.9.0 or later** or another pack with compatible shower scenes.
 Close inZOI, extract each ZIP to `Documents/inZOI/Mods`, and enable the mods
 in the game.
@@ -49,6 +49,8 @@ the attempt. The new command stays in the queue.
 **They need more privacy.** A nearby Zoi who can see either arrival spot can
 stop the encounter before playback. Once it starts, a walk-in must see both
 participants in an intimate action. Ghosts don't count in either check.
+An unexpected walk-in can make a witness flinch and step away. If you send
+them back into the room, the same encounter won't interrupt them again.
 [Privacy rules](docs/encounter-design.md#arrival-privacy-check) ·
 [Witness reactions](docs/encounter-design.md#witnesses-and-cheating)
 

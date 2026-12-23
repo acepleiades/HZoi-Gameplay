@@ -19,7 +19,7 @@
   "bannerAlt": "Kanepede birlikte oturan iki Zoi’nin yanında HZoi Gameplay logosu",
   "installTitle": "Kurulum ve oynama",
   "installGameplay": "HZoi Gameplay kurulumu",
-  "requirements": "{1} sürüm 1.13.0 veya üzerini ve uyumlu bir içerik paketini yükleyin. Duş kabinleri için SceneZOI 1.15.0 veya üzeri ve duş sahneleri içeren bir paket gerekir. Örneğin {2} 1.9.0 ve sonraki sürümlerinde bu sahneler bulunur.",
+  "requirements": "{1} sürüm 1.13.0 veya üzerini ve uyumlu bir içerik paketini yükleyin. Duş kabinleri için SceneZOI 1.15.2 veya üzeri ve duş sahneleri içeren bir paket gerekir. Örneğin {2} 1.9.0 ve sonraki sürümlerinde bu sahneler bulunur.",
   "downloadPackages": "{1:ZIP dosyalarını indirin.} HZoi Gameplay’i yukarıdaki bağlantıdan, SceneZOI’yi ve içerik paketinizi ise ayrı ayrı indirin.",
   "extract": "{1:ZIP dosyalarını çıkarın.} inZOI’yi kapatın ve her modu {2} konumuna çıkarın. {3} dosyasının doğrudan {4} klasöründe olduğunu kontrol edin. 1.0.0 sürümünden güncelliyorsanız yeni ZIP dosyasını çıkarmadan önce {5} klasörünü kaldırın.",
   "enable": "{1:Modları etkinleştirin.} Oyun içindeki mod menüsünden HZoi Gameplay’i, SceneZOI’yi ve içerik paketinizi etkinleştirin. Ardından hanenizi yükleyin.",

@@ -155,7 +155,13 @@ def stage(args):
     require((args.scenezoi / "LICENSE").is_file() and (sdk / "Json.lua").is_file(), "Select the matching SceneZOI checkout.")
     if args.id_preview:
         subprocess.run([sys.executable, "-B", str(SOURCE / "prepare-memory.py"), "--check"], check=True)
-    shutil.copytree(source, mod)
+    # Keep the disabled switch used by VenueInvite, but ship neither the
+    # unfinished catalog nor the optional writing and phone implementations.
+    preview_only = shutil.ignore_patterns(
+        "EncounterWriting.lua", "EncounterMemory.lua", "EncounterPhone.lua",
+        "MemoryCatalog.lua", "TextAutonomy.lua", "TextPersonality.lua",
+    )
+    shutil.copytree(source, mod, ignore=None if args.id_preview else preview_only)
     # Record the exact packaged version even when players send only history.cfg.
     version = load(mod / DESCRIPTOR)["VersionName"]
     require(re.fullmatch(r"[A-Za-z0-9_.+-]+", version), "Invalid Gameplay version in the plugin descriptor.")

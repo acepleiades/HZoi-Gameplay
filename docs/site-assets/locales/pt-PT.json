@@ -19,7 +19,7 @@
   "bannerAlt": "Logótipo do HZoi Gameplay ao lado de dois Zois sentados juntos num sofá",
   "installTitle": "Instalar e jogar",
   "installGameplay": "Instalar o HZoi Gameplay",
-  "requirements": "Instala o {1} 1.13.0 ou posterior e um pacote de conteúdo compatível. Para usares uma cabina de duche, precisas do SceneZOI 1.15.0 ou posterior e de um pacote com cenas no duche, como o {2} a partir da versão 1.9.0.",
+  "requirements": "Instala o {1} 1.13.0 ou posterior e um pacote de conteúdo compatível. Para usares uma cabina de duche, precisas do SceneZOI 1.15.2 ou posterior e de um pacote com cenas no duche, como o {2} a partir da versão 1.9.0.",
   "downloadPackages": "{1:Descarrega os ficheiros ZIP.} Descarrega o HZoi Gameplay acima e obtém o SceneZOI e o pacote de conteúdo em separado.",
   "extract": "{1:Extrai os ficheiros ZIP.} Fecha o inZOI e extrai cada mod para {2}. Confirma que {3} está diretamente na pasta {4}. Se estiveres a atualizar a partir da versão 1.0.0, remove {5} antes de extrair o novo ZIP.",
   "enable": "{1:Ativa os mods.} Ativa o HZoi Gameplay, o SceneZOI e o pacote de conteúdo no menu de mods do jogo e carrega o teu agregado familiar.",

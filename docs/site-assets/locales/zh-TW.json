@@ -19,7 +19,7 @@
   "bannerAlt": "HZoi Gameplay 標誌旁，兩位 Zoi 並肩坐在沙發上",
   "installTitle": "安裝與遊玩",
   "installGameplay": "安裝 HZoi Gameplay",
-  "requirements": "請安裝 {1} 1.13.0 或更新版本以及相容的內容套件。使用淋浴間需要 SceneZOI 1.15.0 或更新版本，以及包含淋浴場景的內容套件，例如 {2} 1.9.0 或更新版本。",
+  "requirements": "請安裝 {1} 1.13.0 或更新版本以及相容的內容套件。使用淋浴間需要 SceneZOI 1.15.2 或更新版本，以及包含淋浴場景的內容套件，例如 {2} 1.9.0 或更新版本。",
   "downloadPackages": "{1:下載安裝用的 ZIP。}從上方下載 HZoi Gameplay，再分別下載 SceneZOI 和你想使用的內容套件。",
   "extract": "{1:解壓縮 ZIP。}關閉 inZOI，將各模組解壓縮到 {2}。確認 {3} 直接放在 {4} 資料夾內。如果是從 1.0.0 更新，請先刪除 {5}，再解壓縮新版 ZIP。",
   "enable": "{1:啟用模組。}在遊戲的模組選單中啟用 HZoi Gameplay、SceneZOI 與內容套件，接著載入家庭。",
