@@ -66,7 +66,7 @@ local function newPerson(id, growth)
             component.history[partner.Value] = thread
             thread.CustomResponse = response
             table.insert(thread.MobileMessageList, {
-                MessageText = idKey, MessageId = tostring(calls), bIsSend = outgoing,
+                MessageText = idKey, MessageId = tostring(calls), bIsSend = outgoing, TimeStamp = {Ticks = calls},
                 CustomResponse = response, bIsIgnored = false, bIsWait = false,
                 bNeedResponse = not outgoing and response.PositiveAnswerStrId ~= nil,
                 bCanStartNewChat = false,
@@ -81,6 +81,12 @@ end
 local a, b = newPerson(1, 32), newPerson(2, 256)
 a.phone.contacts[2], b.phone.contacts[1], a.phone.native = true, true, true
 local before = "before.hint.free.sender.Romantic"
+local openers = require("PhoneOpeners")
+-- Source fixtures have no copy. Exercise a non-ID payload for the full
+-- manual and autonomous flows, including stale and identical messages.
+openers[before] = openers[before] or 'A "quoted" message, with an ellipsis…'
+local text = openers[before]
+assert(text ~= before)
 local options = {
     positive = "before.yes.free.recipient.Helper",
     normal = "before.later.free.recipient.Helper",
@@ -150,6 +156,8 @@ assert(Phone.check(a,b) == nil and calls == 0)
 assert(Phone.send(a,b,"bogus",options).code == "invalid_message")
 assert(Phone.send(a,b,options.positive).code == "invalid_message")
 assert(Phone.send(a,b,before,{positive=options.positive}).code == "invalid_message")
+options.ack = nil
+assert(Phone.send(a,b,before,options).code == "invalid_message")
 options.ack = "before.ack.free.sender.Helper"
 assert(Phone.send(a,b,before,options).code == "invalid_message")
 options.ack = "before.ack.free.sender.Romantic"
@@ -162,10 +170,14 @@ local prefix = "mod_CustomMobileMessage_MessageData_"
 assert(answer.PositiveAnswerStrId == prefix .. answer.DtId .. "_PositiveAnswerStrId")
 assert(answer.NormalAnswerStrId == prefix .. answer.DtId .. "_NormalAnswerStrId")
 assert(answer.NegativeAnswerStrId == prefix .. answer.DtId .. "_NegativeAnswerStrId")
-assert(answer.PositiveReplyStrId == prefix .. "HZoiGameplay_before_free_recipient_Romantic_PositiveAnswerReplyStrId")
-assert(not answer.NormalReplyStrId and not answer.NegativeReplyStrId)
+local senderKey = prefix .. "HZoiGameplay_before_free_recipient_Romantic_"
+assert(answer.PositiveReplyStrId == senderKey .. "PositiveAnswerReplyStrId")
+assert(answer.NormalReplyStrId == senderKey .. "NormalAnswerReplyStrId")
+assert(answer.NegativeReplyStrId == senderKey .. "NegativeAnswerReplyStrId")
 assertBlocked("pending")
 local incoming = b.phone.history[1].MobileMessageList[1]
+assert(incoming.MessageText == text and a.phone.history[2].MobileMessageList[1].MessageText == text)
+assert(result.ticket.id == before and Phone.response(a, b, result.ticket) == "pending")
 incoming.bNeedResponse = false
 assert(Phone.check(a,b) == nil)
 
@@ -196,8 +208,10 @@ a.phone.available = true
 local followup = Phone.send(b,a,after,responses)
 assert(followup.code == "sent" and followup.household and not followup.ticket and calls == 2)
 b.phone.npcOnly = false
-assert(answer.DtId == "HZoiGameplay_after_handjob_target_Dreamer" and not answer.PositiveReplyStrId)
+assert(answer.DtId == "HZoiGameplay_after_handjob_target_Dreamer")
+assert(not answer.PositiveReplyStrId and not answer.NormalReplyStrId and not answer.NegativeReplyStrId)
 local reply = a.phone.history[2].MobileMessageList[2]
+assert(reply.MessageText == after, "Unwritten follow-ups should keep their IDs")
 reply.bNeedResponse, reply.bCanStartNewChat = false, true
 
 -- Pre-existing identical text in both threads cannot prove a second dispatch.
@@ -234,8 +248,9 @@ function inbox:SendMessageResponse(from, to, system, kind)
         local list = side.MobileMessageList
         list[#list].bNeedResponse = false
         list[#list+1] = {MessageText = "", MessageId = key, bIsSend = side == thread}
-        list[#list+1] = {MessageText = "", MessageId = kind == kinds.Positive
-            and thread.CustomResponse.PositiveReplyStrId or "None", bIsSend = side ~= thread}
+        -- inZOI inserts a final bubble on every branch, even if its key is missing.
+        local ack = thread.CustomResponse[names[kind] .. "ReplyStrId"]
+        list[#list+1] = {MessageText = "", MessageId = ack or "", bIsSend = side ~= thread}
     end
 end
 
@@ -258,9 +273,38 @@ for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kind
     local status = Phone.response(sender, recipient, ticket, choice)
     assert(status == "submitted" or status == choice, tostring(status))
     assert(thread.MobileMessageList[2].MessageId == answer[names[kind] .. "AnswerStrId"])
+    local expected = senderKey .. names[kind] .. "AnswerReplyStrId"
+    local received = thread.MobileMessageList[3]
+    local sent = outbox.history[4].MobileMessageList[3]
+    assert(received.MessageId == expected and not received.bIsSend)
+    assert(sent.MessageId == expected and sent.bIsSend)
     assert(Phone.response(sender, recipient, ticket) == choice)
     Phone.response(sender, recipient, ticket, "yes")
     assert(replies == prev + 1, "An existing answer must never be sent again")
+end
+
+-- At capacity inZOI drops one old entry for the answer, then another for
+-- the closing line. Test both snapshots and an identical replacement text.
+for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kinds.Negative}) do
+    opener()
+    for _, side in ipairs({inbox.history[3], outbox.history[4]}) do
+        side.MobileMessageList = {}
+        for i=1,29 do side.MobileMessageList[i] = {MessageId="", TimeStamp={Ticks=-i}} end
+    end
+    local sent = Phone.send(sender, recipient, before, options, "autonomous")
+    local current = sent.ticket
+    assert(current.index == 30 and current.stamp)
+    local list = inbox.history[3].MobileMessageList
+    assert(Phone.response(sender, recipient, current) == "pending")
+    inbox:SendMessageResponse(recipient.id, sender.id, "None", kind)
+    local final = table.remove(list)
+    table.remove(list,1)
+    assert(#list == 30 and Phone.response(sender, recipient, current) == choice)
+    table.remove(list,1)
+    table.insert(list,final)
+    assert(#list == 30 and Phone.response(sender, recipient, current) == choice)
+    list[28].TimeStamp = {Ticks=current.stamp+1}
+    assert(Phone.response(sender, recipient, current) == "stale")
 end
 
 local ticket, thread = opener()
@@ -291,9 +335,9 @@ msg.bIsIgnored = false
 thread.CustomResponse = {DtId = "Other"}
 assert(Phone.response(sender, recipient, ticket, "yes") == "stale")
 thread.CustomResponse = msg.CustomResponse
-msg.MessageText = "before.play.free.sender.Romantic"
+msg.MessageText = before -- A matching ID is not a matching displayed message.
 assert(Phone.response(sender, recipient, ticket, "yes") == "stale")
-msg.MessageText = before
+msg.MessageText = text
 thread.MobileMessageList[2] = {MessageText = "unrelated", MessageId = "other", bNeedResponse = true, bIsSend = false}
 assert(Phone.response(sender, recipient, ticket, "yes") == "stale")
 assert(replies == prev, "Do not answer blocked, native-timed, ignored or displaced requests")

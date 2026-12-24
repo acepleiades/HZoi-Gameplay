@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build native IDs for the opt-in encounter writing preview, in staging only."""
+"""Build native tables for the opt-in encounter writing preview, in staging only."""
 
+import argparse
 import csv
 import json
 from pathlib import Path
 import re
 import runpy
-import sys
 
 SOURCE = Path(__file__).resolve().parent
 CATALOG = SOURCE.parents[1] / "docs/encounter-writing"
@@ -34,12 +34,38 @@ def entries(sheet, prefix):
         raise ValueError(f"Empty preview inventory: {sheet}")
 
 
+def english_text(sheet, folder=CATALOG / "en"):
+    """Require one English line per assignment. Keep the inventory itself blank."""
+    path = folder / sheet
+    with (CATALOG / sheet).open(encoding="utf-8-sig", newline="") as stream:
+        expected = {row["id"] for row in csv.DictReader(stream)}
+    lines = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader, None) != ["id", "text"]:
+            raise ValueError(f"{path} must have an id,text header")
+        for number, row in enumerate(reader, 2):
+            if len(row) != 2:
+                raise ValueError(f"{path} row {number} must have exactly two fields")
+            key, text = row
+            if key not in expected or key in lines:
+                raise ValueError(f"{path} row {number}: unexpected or duplicate ID {key!r}")
+            if (not text or text != text.strip() or text in expected
+                    or any(ord(c) < 32 or 127 <= ord(c) <= 159 or c in "\u2028\u2029" for c in text)):
+                raise ValueError(f"{path} row {number}: invalid plain text for {key}")
+            lines[key] = text
+    missing = expected - lines.keys()
+    if missing:
+        raise ValueError(f"{path} missing {len(missing)} IDs, including {min(missing)}")
+    return lines
+
+
 def save(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8", newline="\n")
 
 
-def stage_records(mod):
+def stage_records(mod, logs=None):
     patches = mod / "Content/JsonPatch"
     strings = mod / "Content/StringTableExport"
     strings.mkdir(exist_ok=True)
@@ -72,10 +98,15 @@ def stage_records(mod):
                 "LifeTime": 121, "bOverride": True, "Probability": 1,
             }]},
         })
+    live_count = len(bubbles) - len(translated)
     memories = {}
+    cultures = [native_names.get(culture, culture) for culture in locales]
     for row, key in entries("relationship-log.csv", "log"):
         token = f"mod_RelationshipRecord_{row}_1"
-        memories[token] = key
+        # Only the displayed text changes. Saved records and history use the same IDs.
+        memories[token] = logs[key] if logs is not None else key
+        if logs is not None:
+            translated[token] = dict.fromkeys(cultures, logs[key])
         records["PatchList"].append({
             "Method": "Append", "Query": "RelationshipRecord", "Enabled": True,
             "Value": {"Id": row, "bIsImportant": False, "Icon": "None",
@@ -85,23 +116,26 @@ def stage_records(mod):
     save(speech_path, speech)
     save(patches / "RelationshipRecord_patch.json", records)
     for name, values in (("SpeechBubble", bubbles), ("RelationshipRecord", memories)):
-        # IDs are language independent. Entries supplies the native fallback.
+        # Entries supplies the native fallback for untranslated IDs.
         save(strings / f"RuntimeText_{name}.json", {
             "TableId": f"ST_{name}_4BD2AC16", "Entries": values,
             "Texts": {k: translated.get(k, {"en": v}) for k, v in values.items()},
         })
-    print(f"Staged {len(bubbles) - len(translated)} live and {len(memories)} Relationship Log IDs.")
+    kind = "English Relationship Log entries" if logs is not None else "Relationship Log IDs"
+    print(f"Staged {live_count} live IDs and {len(memories)} {kind}.")
 
 
-def stage(mod):
+def stage(mod, writing_preview=False):
     import preview_phone_assets
     import preview_text_menu
 
     mod = mod.resolve()
     if mod.name != MOD or mod.is_relative_to(SOURCE) or mod.parent.name != "Mods":
         raise ValueError("Supply the isolated staged mod, never the source tree.")
-    stage_records(mod)
-    preview_phone_assets.stage(mod)
+    logs = english_text("relationship-log.csv") if writing_preview else None
+    before = english_text("before.csv") if writing_preview else None
+    stage_records(mod, logs)
+    preview_phone_assets.stage(mod, before)
     preview_text_menu.stage_menu(mod)
     (mod / "lua/B2/WritingPreviewEnabled.lua").write_text(
         'return {enabled = true, writing = require("EncounterWriting")}\n',
@@ -109,4 +143,8 @@ def stage(mod):
 
 
 if __name__ == "__main__":
-    stage(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mod", type=Path)
+    parser.add_argument("--writing-preview", action="store_true")
+    args = parser.parse_args()
+    stage(args.mod, args.writing_preview)

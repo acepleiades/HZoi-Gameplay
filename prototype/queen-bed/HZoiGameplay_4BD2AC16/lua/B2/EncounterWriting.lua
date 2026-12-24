@@ -233,7 +233,7 @@ local function dispatch(pair, now, who, other, a, b, after, origin)
             local style = Style.opening(sender,Style.getMood(a),callback ~= nil,pair.lastOpener)
             id = Memory.phone(style,sender,fact,who)
         elseif callback and turn % 2 == 1 then
-            id = callback
+            id = Memory.phone("before.callback", sender, fact, who)
         else
             -- Shuffle all four player-initiated styles without immediate repeats.
             local remaining = pair.styles or {}

@@ -441,7 +441,8 @@ end
 
 local free = {
     ["before.hint"] = "sender", ["before.suggest"] = "sender", ["before.play"] = "sender",
-    ["before.close"] = "sender", ["before.ack"] = "sender", ["before.yes"] = "recipient",
+    ["before.close"] = "sender", ["before.ack"] = "sender",
+    ["before.ack_later"] = "sender", ["before.ack_no"] = "sender", ["before.yes"] = "recipient",
     ["before.later"] = "recipient", ["before.no"] = "recipient",
 }
 local replies = {["after.echo"] = true, ["after.ask"] = true, ["after.end"] = true}
@@ -459,7 +460,7 @@ end
 
 function M.validPhone(id)
     if type(id) ~= "string" then return false end
-    local turn, moment, side, focus = id:match("^([a-z]+%.[a-z]+)%.([%w_]+)%.([a-z]+)%.([%w_%-]+)$")
+    local turn, moment, side, focus = id:match("^([a-z]+%.[a-z_]+)%.([%w_]+)%.([a-z]+)%.([%w_%-]+)$")
     local voice = voices[focus] or focus == "plain"
     if free[turn] then return moment == "free" and side == free[turn] and voice end
     if side ~= "actor" and side ~= "target" then return false end
@@ -473,7 +474,12 @@ end
 function M.phone(turn, voice, memory, sender)
     if free[turn] then return lineId(turn, "free", free[turn], tone(voice)) end
     if not memory or not viewpoint(memory, sender) then return end
-    if turn == "before.callback" then return memory.callback[sender] end
+    -- Keep the remembered act and perspective, but speak in the current
+    -- sender's voice so the native reply acknowledgement matches the opener.
+    if turn == "before.callback" then
+        if not (memory.callback and memory.callback[sender]) then return end
+        return lineId(turn, memory.action, viewpoint(memory, sender), tone(voice))
+    end
     if turn == "after.send" then return memory.after[sender] end
     if replies[turn] and memory.after[sender] then
         return lineId(turn, memory.action, viewpoint(memory, sender), tone(voice))

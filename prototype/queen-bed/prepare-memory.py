@@ -27,7 +27,8 @@ def lua(value, depth=0):
 
 
 def render():
-    catalog.check_sheets(catalog.inventory(), False)
+    grouped = catalog.inventory()
+    catalog.check_sheets(grouped, False)
     contexts = {action: {} for action in catalog.actions}
     for key, row in catalog.moments.items():
         if row["example"] == "action":
@@ -42,6 +43,11 @@ def render():
         "characteristics": list(catalog.characteristics),
         "characteristicPrefix": catalog.characteristic_prefix,
         "liveConflicts": catalog.live_conflicts,
+        "liveIntents": catalog.live_intents,
+        "extraOpenings": {v: list(catalog.alternatives(v, "live.ask")) for v in catalog.action_voices},
+        "replyIntents": sorted(catalog.live_replies),
+        "liveReviewed": catalog.reviewed_pairs(grouped),
+        "liveFits": {k: dict.fromkeys(v, True) for k, v in catalog.live_fits.items()},
         "moodlets": {k: v["trigger"] for k, v in catalog.writing_outcomes.items()},
         "shared": catalog.shared,
         "special": {k: v["outcomes"].split() for k, v in catalog.spotlights.items()},

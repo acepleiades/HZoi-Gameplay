@@ -54,7 +54,7 @@ end
 
 local function session(count, actions, completed, poses)
     now = 1000000000
-    Writing.reset(71)
+    Writing.reset(2) -- Pair 1/3 opens an exchange, 1/2 gets a remark.
     writes, sent, bubbles, actors = {}, {}, {}, {}
     local attempt = {initiator="1", partner="2", kind="sofa.pair", sessionSpeech=true,
         actionDefinitions={
@@ -170,6 +170,15 @@ do
     assert(#bubbles == 1)
     speak(1)
     assert(#bubbles == 2 and bubbles[1].key ~= bubbles[2].key)
+    -- Both retain their natures on their own side of this action.
+    local turns = bubbles[1].lines
+    assert(#turns == 2)
+    local replies = {
+        [""] = "steady", _feeling = "sensation", _reaction = "yes",
+    }
+    local variant = turns[1].row:match("^HZoiGameplay_live_ask_vaginal_fingering_target_Perfectionist(.*)$")
+    assert(turns[2].row == "HZoiGameplay_live_reply_vaginal_fingering_actor_Artist_" .. assert(replies[variant]))
+    assert(bubbles[2].lines[1].row == "HZoiGameplay_live_remark_vaginal_sex_target_Dreamer")
     local heard = {}
     for _, request in ipairs(bubbles) do
         local lines = request.lines

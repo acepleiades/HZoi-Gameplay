@@ -46,6 +46,26 @@ return {
             ["bed"] = {{"bed_kissing",{"A>T:kiss","scene:eye_contact"},{"A>T:kiss","T:lying_on_side"}},{"bed_lying",{"A>T:holding_shoulder"},{"A>T:hug","T:lying_on_back"}}},
         },
     },
+    ["extraOpenings"] = {
+        ["Achiever"] = {"reaction","tease"},
+        ["Activist"] = {"tease","feeling"},
+        ["Adventurer"] = {"pace","feeling"},
+        ["Arrogant"] = {"pace","reaction"},
+        ["Artist"] = {"closeness","tease"},
+        ["Cooperator"] = {"pace","closeness"},
+        ["Dreamer"] = {"closeness","feeling"},
+        ["Entertainer"] = {"tease","pace"},
+        ["Helper"] = {"closeness","feeling"},
+        ["Independent"] = {"feeling","pace"},
+        ["Intellect"] = {"feeling","reaction"},
+        ["Leader"] = {"reaction","closeness"},
+        ["Observer"] = {"reaction","closeness"},
+        ["Peacemaker"] = {"reaction","feeling"},
+        ["Perfectionist"] = {"feeling","reaction"},
+        ["Popular"] = {"reaction","closeness"},
+        ["Risk-averse"] = {"closeness","pace"},
+        ["Romantic"] = {"tease","reaction"},
+    },
     ["liveConflicts"] = {
         ["Arrogant"] = {
             ["Lazy"] = {"live.ask"},
@@ -56,6 +76,213 @@ return {
         ["Leader"] = {
             ["Lazy"] = {"live.ask"},
         },
+    },
+    ["liveFits"] = {
+        ["closeness"] = {
+            ["warm"] = true,
+        },
+        ["feeling"] = {
+            ["sensation"] = true,
+        },
+        ["pace"] = {
+            ["steady"] = true,
+        },
+        ["reaction"] = {
+            ["yes"] = true,
+        },
+        ["tease"] = {
+            ["play"] = true,
+        },
+    },
+    ["liveIntents"] = {
+        ["Achiever"] = {
+            ["open"] = "pace",
+            ["reply"] = "yes",
+            ["sceneOpen"] = "reaction",
+            ["sceneReply"] = "steady",
+        },
+        ["Activist"] = {
+            ["open"] = "reaction",
+            ["reply"] = "play",
+            ["sceneOpen"] = "tease",
+            ["sceneReply"] = "sensation",
+        },
+        ["Adventurer"] = {
+            ["open"] = "tease",
+            ["reply"] = "yes",
+            ["sceneOpen"] = "tease",
+            ["sceneReply"] = "play",
+        },
+        ["Arrogant"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+            ["sceneOpen"] = "pace",
+            ["sceneReply"] = "steady",
+        },
+        ["Artist"] = {
+            ["open"] = "feeling",
+            ["reply"] = "play",
+            ["sceneOpen"] = "closeness",
+            ["sceneReply"] = "warm",
+        },
+        ["Cooperator"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+            ["sceneOpen"] = "tease",
+            ["sceneReply"] = "play",
+        },
+        ["Dreamer"] = {
+            ["open"] = "reaction",
+            ["reply"] = "warm",
+            ["sceneOpen"] = "closeness",
+            ["sceneReply"] = "warm",
+        },
+        ["Entertainer"] = {
+            ["open"] = "reaction",
+            ["reply"] = "play",
+            ["sceneOpen"] = "tease",
+            ["sceneReply"] = "yes",
+        },
+        ["Helper"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+            ["sceneOpen"] = "closeness",
+            ["sceneReply"] = "steady",
+        },
+        ["Independent"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+            ["sceneOpen"] = "feeling",
+            ["sceneReply"] = "yes",
+        },
+        ["Intellect"] = {
+            ["open"] = "pace",
+            ["reply"] = "sensation",
+            ["sceneOpen"] = "feeling",
+            ["sceneReply"] = "sensation",
+        },
+        ["Leader"] = {
+            ["open"] = "pace",
+            ["reply"] = "steady",
+            ["sceneOpen"] = "reaction",
+            ["sceneReply"] = "yes",
+        },
+        ["Observer"] = {
+            ["open"] = "feeling",
+            ["reply"] = "sensation",
+            ["sceneOpen"] = "pace",
+            ["sceneReply"] = "steady",
+        },
+        ["Peacemaker"] = {
+            ["open"] = "closeness",
+            ["reply"] = "warm",
+            ["sceneOpen"] = "feeling",
+            ["sceneReply"] = "warm",
+        },
+        ["Perfectionist"] = {
+            ["open"] = "pace",
+            ["reply"] = "steady",
+            ["sceneOpen"] = "pace",
+            ["sceneReply"] = "steady",
+        },
+        ["Popular"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+            ["sceneOpen"] = "reaction",
+            ["sceneReply"] = "yes",
+        },
+        ["Risk-averse"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+            ["sceneOpen"] = "closeness",
+            ["sceneReply"] = "warm",
+        },
+        ["Romantic"] = {
+            ["open"] = "closeness",
+            ["reply"] = "yes",
+            ["sceneOpen"] = "tease",
+            ["sceneReply"] = "play",
+        },
+        ["characteristic_Active"] = {
+            ["open"] = "pace",
+            ["reply"] = "steady",
+        },
+        ["characteristic_Bookworm"] = {
+            ["open"] = "feeling",
+            ["reply"] = "sensation",
+        },
+        ["characteristic_Cheerful"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+        },
+        ["characteristic_Childish"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+        },
+        ["characteristic_CleanFreak"] = {
+            ["open"] = "pace",
+            ["reply"] = "steady",
+        },
+        ["characteristic_Clumsy"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+        },
+        ["characteristic_Energetic"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+        },
+        ["characteristic_Extrovert"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+        },
+        ["characteristic_Faithful"] = {
+            ["open"] = "closeness",
+            ["reply"] = "warm",
+        },
+        ["characteristic_Flirt"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+        },
+        ["characteristic_Genius"] = {
+            ["open"] = "feeling",
+            ["reply"] = "sensation",
+        },
+        ["characteristic_Gloomy"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+        },
+        ["characteristic_Introvert"] = {
+            ["open"] = "closeness",
+            ["reply"] = "warm",
+        },
+        ["characteristic_Lazy"] = {
+            ["open"] = "pace",
+            ["reply"] = "steady",
+        },
+        ["characteristic_Mean"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+        },
+        ["characteristic_Needy"] = {
+            ["open"] = "closeness",
+            ["reply"] = "yes",
+        },
+        ["characteristic_Snob"] = {
+            ["open"] = "tease",
+            ["reply"] = "play",
+        },
+        ["characteristic_Workaholic"] = {
+            ["open"] = "pace",
+            ["reply"] = "steady",
+        },
+        ["plain"] = {
+            ["open"] = "reaction",
+            ["reply"] = "yes",
+            ["sceneOpen"] = "reaction",
+            ["sceneReply"] = "yes",
+        },
+    },
+    ["liveReviewed"] = {
     },
     ["moodlets"] = {
         ["ABreakWellSpent"] = "all_completed",
@@ -105,6 +332,7 @@ return {
         ["penis_to_penis_rubbing"] = true,
         ["tribadism"] = true,
     },
+    ["replyIntents"] = {"play","sensation","steady","warm","yes"},
     ["shared"] = {
         ["ALittleLetDown"] = "OutOfSync",
         ["APleasantBuzz"] = "Satisfied",

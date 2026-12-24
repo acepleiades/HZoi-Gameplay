@@ -1,9 +1,16 @@
 -- SPDX-License-Identifier: GPL-3.0-only
--- ID-only preview. The scheduler owns opt-in, timing and dispatch deduplication.
+-- The scheduler owns opt-in, timing and dispatch deduplication.
 local Memory = require("EncounterMemory")
 local Eligibility = require("InvitationEligibility")
 local Native = require("WitnessNative")
+local Openers = require("PhoneOpeners")
 local M = {}
+
+-- The phone stores plain text. Keep the routing ID on the ticket for
+-- diagnostics and personality selection, and match the text at the boundary.
+local function messageText(id)
+    return Openers[id] or id
+end
 
 local function adult(person)
     local step = person:GetGrowthStep()
@@ -32,6 +39,12 @@ local function list(thread)
     return messages:Num(), function(i) return messages:Get(i) end
 end
 
+-- Keep the scalar only. Native message structs belong to the current tick.
+local function timestamp(message)
+    local time = message and message.TimeStamp
+    return time and time.Ticks
+end
+
 local function inspect(component, partner)
     local thread = threadFor(component, partner)
     if not thread then return {count = 0} end
@@ -42,6 +55,7 @@ local function inspect(component, partner)
     return {
         count = n,
         id = last and last.MessageId,
+        stamp = timestamp(last),
         text = last and last.MessageText,
         sent = last and last.bIsSend,
         needsAnswer = last and last.bNeedResponse,
@@ -150,16 +164,22 @@ local function responseFor(id, choices)
     reply.PositiveAnswerStrId = key .. "PositiveAnswerStrId"
     reply.NormalAnswerStrId = key .. "NormalAnswerStrId"
     reply.NegativeAnswerStrId = key .. "NegativeAnswerStrId"
-    if choices.ack then
+    if phase == "before" then
         if not valid(choices.ack) or choices.ack ~= "before.ack.free.sender." .. voice then return end
-        reply.PositiveReplyStrId = prefix .. "HZoiGameplay_before_free_recipient_" .. voice .. "_PositiveAnswerReplyStrId"
+        -- inZOI appends a final message on every branch, even for an empty
+        -- key. The opener's voice owns that message, the recipient owns the buttons.
+        local sender = prefix .. "HZoiGameplay_before_free_recipient_" .. voice .. "_"
+        reply.PositiveReplyStrId = sender .. "PositiveAnswerReplyStrId"
+        reply.NormalReplyStrId = sender .. "NormalAnswerReplyStrId"
+        reply.NegativeReplyStrId = sender .. "NegativeAnswerReplyStrId"
     end
     return reply
 end
 
-local function confirmed(previous, current, id, sent)
-    return current and (current.count > previous.count or (current.id and current.id ~= previous.id))
-        and current.text == id and current.sent == sent or false
+local function confirmed(previous, current, text, sent)
+    return current and (current.count > previous.count or (current.id and current.id ~= previous.id)
+        or (current.stamp and current.stamp ~= previous.stamp))
+        and current.text == text and current.sent == sent or false
 end
 
 local function dispatch(sender, recipient, id, choices, ctx, outcome)
@@ -174,17 +194,18 @@ local function dispatch(sender, recipient, id, choices, ctx, outcome)
     -- returns void and the second thread can update on a later tick.
     outcome.household = ctx.household
     outcome.attempted = true
-    ctx.outbox:SendCustomMessagePlainText(ctx.from, ctx.to, id, reply, "None", true)
+    local text = messageText(id)
+    ctx.outbox:SendCustomMessagePlainText(ctx.from, ctx.to, text, reply, "None", true)
     ctx.step = "receipt"
     local outbox, inbox = inspect(ctx.outbox, ctx.to), inspect(ctx.inbox, ctx.from)
-    outcome.sender_seen = confirmed(ctx.outgoing, outbox, id, true)
-    outcome.recipient_seen = confirmed(ctx.incoming, inbox, id, false)
+    outcome.sender_seen = confirmed(ctx.outgoing, outbox, text, true)
+    outcome.recipient_seen = confirmed(ctx.incoming, inbox, text, false)
     if outcome.recipient_seen then
         outcome.needs_response = inbox.needsAnswer
         outcome.can_chat = inbox.canChat
     end
     if outcome.recipient_seen and inbox.needsAnswer and not ctx.followup and reply.DtId then
-        outcome.ticket = {index=inbox.count, template=reply.DtId, id=id}
+        outcome.ticket = {index=inbox.count, stamp=inbox.stamp, template=reply.DtId, id=id}
     end
     if outcome.sender_seen and outcome.recipient_seen then return "sent" end
     return "submitted"
@@ -217,9 +238,21 @@ local function response(sender, recipient, ticket, choice)
     if not thread then return "stale" end
     local n, get = list(thread)
     local i = ticket.index
-    if not i or i < 1 or n < i then return "stale" end
+    if not i or i < 1 or n == 0 then return "stale" end
+    -- A full phone history drops its oldest entries as the reply and its
+    -- acknowledgment arrive. The opener can move toward the front. Never
+    -- recover it by text alone, as a later exchange may repeat the same line.
+    if i > n and not ticket.stamp then return "stale" end
+    i = math.min(i, n)
     local opener = get(i)
-    if not opener or opener.bIsSend ~= false or opener.MessageText ~= ticket.id
+    if ticket.stamp then
+        while timestamp(opener) ~= ticket.stamp do
+            if i == 1 then return "stale" end
+            i = i - 1
+            opener = get(i)
+        end
+    end
+    if not opener or opener.bIsSend ~= false or opener.MessageText ~= messageText(ticket.id)
         or opener.bIsIgnored or not opener.CustomResponse
         or opener.CustomResponse.DtId ~= ticket.template then return "stale" end
     if inbox:IsBlockingContact(from) ~= false or outbox:IsBlockingContact(to) ~= false

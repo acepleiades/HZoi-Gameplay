@@ -1,2 +1,2 @@
--- Public packages leave the catalog dormant. Only stage --id-preview enables it.
+-- Only staged writing previews enable the catalog. Public packages leave it dormant.
 return {enabled = false}

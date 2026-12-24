@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Check both staging modes and every native record and speech ID without cooking."""
+"""Check public, ID-only and English writing builds without cooking."""
 
 import csv
 import json
@@ -21,14 +21,15 @@ def read_rows(path):
         return list(csv.DictReader(stream))
 
 
-def stage(folder, sdk, preview):
+def stage(folder, sdk, switch=None):
     project = folder / "inZOIModKit.uproject"
     project.parent.mkdir()
     project.write_text("{}", encoding="utf-8")
     command = [sys.executable, "-B", str(HERE / "prepare-release.py"), "stage",
                "--project", str(project), "--scenezoi", str(sdk)]
+    preview = switch is not None
     if preview:
-        command.append("--id-preview")
+        command.append(switch)
     subprocess.run(command, check=True)
     files = RELEASE["non_assets"](folder / "Mods" / MOD)
     flag = files["lua/B2/WritingPreviewEnabled.lua"].read_text(encoding="utf-8")
@@ -41,7 +42,7 @@ def stage(folder, sdk, preview):
             imports.update(re.findall(r"""\brequire\s*\(?\s*["']([^"']+)["']""",
                                       path.read_text(encoding="utf-8")))
     for name in ("EncounterWriting", "EncounterMemory", "EncounterPhone",
-                 "MemoryCatalog", "DialogueSelection", "TextAutonomy", "TextPersonality"):
+                 "MemoryCatalog", "DialogueSelection", "PhoneOpeners", "TextAutonomy", "TextPersonality"):
         assert (f"lua/B2/{name}.lua" in files) == preview, name
         assert (name in imports) == preview, name
     menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
@@ -49,7 +50,7 @@ def stage(folder, sdk, preview):
     return files
 
 
-def check_table(files, table, sheet, data, field, original=()):
+def check_table(files, table, sheet, data, field, original=(), english=None):
     patch = RELEASE["load"](files[f"non_ufs/JsonPatch/{table}_patch.json"])["PatchList"]
     strings = RELEASE["load"](files[f"non_ufs/StringTableExport/RuntimeText_{table}.json"])
     assert strings["TableId"] == f"ST_{table}_4BD2AC16"
@@ -59,6 +60,9 @@ def check_table(files, table, sheet, data, field, original=()):
     assignments = read_rows(CATALOG / sheet)
     assert len(rows) == len(patch) - len(original) == len(assignments)
     assert len({step["Value"]["Id"].casefold() for step in patch}) == len(patch)
+    if table == "RelationshipRecord":
+        assert len(strings["Entries"]) == len(assignments) == 2816
+    locales = ["en"] if english is None else runpy.run_path(str(HERE / "preview_phone_assets.py"))["LOCALES"]
     for assignment in assignments:
         key = assignment["id"]
         row = rows["HZoiGameplay_" + key.replace(".", "_").replace("-", "_")]
@@ -69,7 +73,9 @@ def check_table(files, table, sheet, data, field, original=()):
             assert entry["IntervalSec"] == 0.2 and entry["LifeTime"] == 121
             assert entry["bOverride"] and entry["Probability"] == 1
         text_id = entry[field]
-        assert strings["Entries"][text_id] == strings["Texts"][text_id]["en"] == key
+        expected = key if english is None else english[key]
+        assert strings["Entries"][text_id] == expected
+        assert strings["Texts"][text_id] == dict.fromkeys(locales, expected)
     for step in original:
         token = step["Value"][data][0][field]
         assert len(strings["Texts"][token]) == 15
@@ -91,16 +97,61 @@ def check_writing_sets():
             assert not row["text"]
             if row["moment"] in actions:
                 pool = slots[row["moment"], row["view"]]
-                key = (row["turn"], row["voice"], row["moodlet"], row["event"])
+                prefix = f"{row['turn']}.{row['moment']}.{row['view']}."
+                assert row["id"].startswith(prefix)
+                key = (row["turn"], row["id"][len(prefix):])
                 assert key not in pool
                 pool.add(key)
     reference = slots["handjob", "actor"]
-    assert len(reference) == 313
+    assert len(reference) == 313 + 18 * (2 + 4)
     for side, assignments in slots.items():
         assert assignments == reference, side
 
 
-def check_phone(files):
+def check_bad_copy(folder, sheet):
+    load = runpy.run_path(str(HERE / "preview_assets.py"))["english_text"]
+    path = folder / sheet
+    first, *rest = read_rows(CATALOG / "en" / sheet)
+    invalid = [[], [first, first], [dict(first, id="after.send.unknown")],
+               [dict(first, text="")], [dict(first, text=first["id"])],
+               [dict(first, text="Two\nlines")]]
+    for rows in invalid:
+        with path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, ["id", "text"])
+            writer.writeheader()
+            writer.writerows(rows + rest)
+        try:
+            load(sheet, folder)
+        except ValueError:
+            continue
+        raise AssertionError("Malformed writing copy was accepted")
+
+
+def check_phone(files, english=None):
+    english = english or {}
+
+    def check_string(token, key):
+        expected = english.get(key, key)
+        assert strings["Entries"][token] == expected
+        assert len(strings["Texts"][token]) == 15
+        assert set(strings["Texts"][token].values()) == {expected}
+
+    # The 608 pre-encounter openers are plain-text messages sent from Lua.
+    # The other 114 lines are 57 choices and 57 sender acknowledgments.
+    acknowledgments = {"Positive": "ack", "Normal": "ack_later", "Negative": "ack_no"}
+    openers = {row["id"] for row in read_rows(CATALOG / "before.csv")
+               if row["view"] != "recipient" and not row["turn"].startswith("before.ack")}
+    assert len(openers) == 608
+    module = files["lua/B2/PhoneOpeners.lua"].read_text(encoding="utf-8")
+    if english:
+        assert len(english) == 722 and all(key != text for key, text in english.items())
+        lua = runpy.run_path(str(HERE / "prepare-localization.py"))["lua"]
+        expected = {key: text for key, text in english.items() if key in openers}
+        assert len(expected) == len(openers)
+        assert module.split("\nreturn ", 1)[1] == lua(expected) + "\n"
+    else:
+        assert module.endswith("return {}\n")
+
     # Each native reply set must keep one action, one viewpoint and one voice.
     table = RELEASE["load"](files["non_ufs/JsonPatch/CustomMobileMessage_patch.json"])
     strings = RELEASE["load"](files["non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json"])
@@ -120,7 +171,12 @@ def check_phone(files):
                 label = row[f"{slot}AnswerButtonStrId"]
                 key = row["MessageData"][f"{slot}AnswerStrId"]
                 for text_id in (label, key):
-                    assert strings["Entries"][text_id] == strings["Texts"][text_id]["en"] == option
+                    check_string(text_id, option)
+                ack = f"mod_CustomMobileMessage_MessageData_{template}_{slot}AnswerReplyStrId"
+                if phase == "before":
+                    check_string(ack, f"before.{acknowledgments[slot]}.free.sender.{r['voice']}")
+                else:
+                    assert ack not in strings["Entries"]
     assert expected == rows.keys()
 
 
@@ -156,14 +212,17 @@ def test():
     check_writing_sets()
     with TemporaryDirectory(prefix="hzg-preview-test-") as tmp:
         base = Path(tmp)
+        check_bad_copy(base, "before.csv")
+        check_bad_copy(base, "relationship-log.csv")
         # The stage step copies the SDK. This fixture never runs any Lua.
         sdk = base / "sdk-fixture"
         module = sdk / "sdk/lua/SceneZOIAddon"
         module.mkdir(parents=True)
         (module / "Json.lua").touch()
         (sdk / "LICENSE").touch()
-        normal = stage(base / "normal", sdk, False)
-        preview = stage(base / "preview", sdk, True)
+        normal = stage(base / "normal", sdk)
+        preview = stage(base / "preview", sdk, "--id-preview")
+        written = stage(base / "written", sdk, "--writing-preview")
         assert not any(key.startswith("non_ufs/StringTableExport/") for key in normal)
         for name in ("RelationshipRecord", "CustomMobileMessage"):
             key = f"non_ufs/JsonPatch/{name}_patch.json"
@@ -175,8 +234,19 @@ def test():
         check_table(preview, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId")
         check_phone(preview)
         check_menu(preview)
+        english = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/before.csv")}
+        check_phone(written, english)
+        logs = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/relationship-log.csv")}
+        check_table(written, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId", english=logs)
+        # Only display text may differ. Native row IDs, menu declarations,
+        # history and Lua dispatch rules must be identical.
+        assert written.keys() == preview.keys()
+        changed = {name for name in written if written[name].read_bytes() != preview[name].read_bytes()}
+        assert changed == {"lua/B2/PhoneOpeners.lua",
+                           "non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json",
+                           "non_ufs/StringTableExport/RuntimeText_RelationshipRecord.json"}
 
 
 if __name__ == "__main__":
     test()
-    print("Native writing preview IDs, witness speech and normal stage isolation passed.")
+    print("English phone texts and Relationship Log, ID-only writing, witness speech and public build isolation passed.")

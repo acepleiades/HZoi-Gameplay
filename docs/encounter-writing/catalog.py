@@ -5,6 +5,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from speech_punctuation import MESSAGE, missing_ending
+import speech_pairs
+
 ROOT = Path(__file__).resolve().parent
 CHANNELS = {"log": "relationship-log", "live": "speech", "before": "before", "after": "after"}
 FIELDS = "id turn moment view voice moodlet event text".split()
@@ -29,10 +32,64 @@ moments, actions, voices, turns, outcomes, events, spotlights = map(
     index, "moments actions voices turns outcomes events spotlights".split()
 )
 characteristics = index("characteristics")
+action_voices = index("action-voices")
 mutual = {key for key, row in actions.items() if row["contact"] == "mutual"}
 sides = ("actor", "target")
 live_styles = {"live.ask": "live", "live.reply": "live_reply", "live.remark": "remark"}
 characteristic_prefix = "characteristic_"
+live_intents = {focus: {k: v for k, v in row.items() if k != "focus" and v}
+                for focus, row in index("intents").items()}
+# A turn answers one conversational task. No catch-all question or reply.
+live_fits = {
+    "reaction": ("yes",),
+    "feeling": ("sensation",),
+    "pace": ("steady",),
+    "tease": ("play",),
+    "closeness": ("warm",),
+}
+live_replies = {value for choices in live_fits.values() for value in choices}
+
+
+def alternatives(voice, turn):
+    # The primary intent keeps its original, unsuffixed ID.
+    if turn == "live.ask":
+        row = action_voices[voice]
+        return row["second"], row["third"]
+    if turn == "live.reply":
+        return tuple(reply for reply in sorted(live_replies)
+                     if reply != live_intents[voice]["reply"])
+    raise ValueError(f"No alternatives for {turn}")
+
+
+def check_intents():
+    expected = set(voices) | {characteristic_prefix + t for t in characteristics}
+    if set(live_intents) != expected:
+        raise ValueError("Missing or unknown voice in intents.csv")
+    for focus, row in live_intents.items():
+        keys = {"open", "reply"}
+        if focus in voices:
+            keys |= {"sceneOpen", "sceneReply"}
+        if set(row) != keys:
+            raise ValueError(f"Missing or inapplicable intent for {focus}")
+        for key, value in row.items():
+            allowed = live_fits if key.lower().endswith("open") else live_replies
+            if value not in allowed:
+                raise ValueError(f"Unknown intent for {focus} / {key}")
+    if set(action_voices) != set(voices) - {"plain"}:
+        raise ValueError("Each named nature needs one action profile")
+    for voice, profile in action_voices.items():
+        asks = {live_intents[voice]["open"], *alternatives(voice, "live.ask")}
+        if len(asks) != 3 or not asks <= live_fits.keys() or not profile["delivery"].strip():
+            raise ValueError(f"Invalid action openings or delivery for {voice}")
+    for pool, ask, reply in (
+        (voices, "open", "reply"), (voices, "sceneOpen", "sceneReply"),
+        ([characteristic_prefix + t for t in characteristics], "open", "reply"),
+    ):
+        if ({live_intents[k][ask] for k in pool} != set(live_fits)
+                or {live_intents[k][reply] for k in pool} != live_replies):
+            raise ValueError("Missing opening or reply coverage")
+
+
 # Only skip a direction that would reverse the speaker's own role in the
 # writing brief. Never test a partner's personality or a gameplay condition.
 live_conflicts = {
@@ -40,7 +97,30 @@ live_conflicts = {
     "Leader": {"Lazy": ["live.ask"]},
     "Arrogant": {"Lazy": ["live.ask"]},
 }
-phone_replies = {"before.ack", "before.yes", "before.later", "before.no",
+# Writing conventions for speech and messages only. A blank role may be
+# played by either sex. No role here affects animation or invitation eligibility.
+role_gender = {"penis": "male", "vulva": "female", "vagina": "female"}
+
+# One designated Malicious live turn per addressable role. Each mutual
+# activity has two. Every insult has a known addressee, even after a role swap.
+insult_turns = {
+    ("handjob", "actor"): "live.remark",
+    ("fellatio", "actor"): "live.reply",
+    ("vulval_rubbing", "actor"): "live.ask",
+    ("vaginal_sex", "actor"): "live.remark",
+    ("cunnilingus", "actor"): "live.reply",
+    ("vaginal_fingering", "actor"): "live.ask",
+    ("penile_licking", "actor"): "live.remark",
+    ("vulval_licking", "actor"): "live.reply",
+    ("anal_sex", "target"): "live.ask",
+    ("breast_job", "actor"): "live.remark",
+    ("tribadism", "target"): "live.reply",
+    ("penis_to_penis_rubbing", "actor"): "live.ask",
+    ("tribadism", "actor"): "live.remark",
+    ("penis_to_penis_rubbing", "target"): "live.reply",
+}
+phone_replies = {"before.ack", "before.ack_later", "before.ack_no",
+                 "before.yes", "before.later", "before.no",
                  "after.echo", "after.ask", "after.end"}
 
 # Preserve the gameplay moodlets. Writing for a partial ending shares one
@@ -88,6 +168,15 @@ def slots():
             for turn in live_styles:
                 for trait in characteristics:
                     yield slot(turn, action, view, voice=characteristic_prefix + trait)
+    # Append new speech IDs so earlier sheets, pilots and reviews retain their keys.
+    for action in actions:
+        for view in sides:
+            for voice in action_voices:
+                for turn in ("live.ask", "live.reply"):
+                    for intent in alternatives(voice, turn):
+                        row = slot(turn, action, view, voice=voice)
+                        row["id"] += "." + intent
+                        yield row
     for turn in turns:
         if turn.startswith("before.") and turn != "before.callback":
             view = "recipient" if turn in ("before.yes", "before.later", "before.no") else "sender"
@@ -96,6 +185,13 @@ def slots():
 
 
 def inventory():
+    check_intents()
+    for (key, view), turn in insult_turns.items():
+        if key not in actions or view not in sides or turn not in live_styles:
+            raise ValueError(f"Invalid Malicious live turn for {key}")
+        other = "actor" if view == "target" else "target"
+        if actions[key][other + "_role"] not in role_gender:
+            raise ValueError(f"Ambiguous addressee for {key} {view}")
     for key, action in actions.items():
         base = moments.get(key)
         if not base or base["example"] != "action" or base["action"] != key:
@@ -155,6 +251,11 @@ def brief(row):
         request.update(action=m["action"], my_role=a[view + "_role"],
                        partner_role=a[("actor" if view == "target" else "target") + "_role"],
                        venue=m["venue"], detail=m[view + "_detail"])
+        if turn != "log":
+            for side in ("my", "partner"):
+                gender = role_gender.get(request[side + "_role"])
+                if gender:
+                    request[side + "_gender"] = gender
         if m["action"] in mutual:
             request["assignment"] += (
                 " Mutual contact. Either person can have this ID. Keep my perspective"
@@ -166,6 +267,15 @@ def brief(row):
         if turn not in live_styles or moment not in actions:
             raise ValueError(f"Invalid characteristic assignment {row['id']}")
         request.update(source="characteristic", trait=trait, label=v["label"], style=v[live_styles[turn]])
+        if trait == "Mean":
+            if insult_turns.get((moment, view)) == turn:
+                request["style"] += " Include one direct insult as part of the consensual taunt. Keep the assigned turn intact."
+                if request["partner_gender"] == "female":
+                    request["style"] += " Address the woman with a term such as slut, whore or hoe."
+                else:
+                    request["style"] += " Aim the insult at a man. Choose unmistakably male wording."
+            else:
+                request["style"] += " Use a taunt without a direct insult."
     elif row["voice"]:
         v = voices[row["voice"]]
         style = "phone_reply" if turn in phone_replies else live_styles.get(turn, channel)
@@ -183,7 +293,47 @@ def brief(row):
             request["style"] = profile[channel]
     else:
         request.update(events[row["event"]])
+    if turn in ("live.ask", "live.reply"):
+        opening = turn == "live.ask"
+        field = "open" if opening else "reply"
+        if moment not in actions:
+            field = "scene" + field.title()
+        intent = live_intents[row["voice"]][field]
+        suffix = row["id"].split(".")[5:]
+        if suffix:
+            voice = row["voice"]
+            if (len(suffix) != 1 or moment not in actions or voice not in action_voices
+                    or suffix[0] not in alternatives(voice, turn)):
+                raise ValueError(f"Invalid live alternative {row['id']}")
+            intent = suffix[0]
+            # Primary directions can themselves prescribe a different speech act.
+            request["style"] = action_voices[voice]["delivery"]
+        request["intent"] = intent
+        request["fits"] = " ".join(live_fits[intent] if opening else
+                                   (k for k, allowed in live_fits.items() if intent in allowed))
     return request
+
+
+def reviewed_pairs(grouped, text=None, folder=ROOT / "pair-reviews"):
+    # A complete review closes a moment to every exchange except explicit yeses.
+    # Empty allowed maps intentionally suppress all its exchanges.
+    reviewed = {}
+    for path in sorted(folder.glob("*.csv")):
+        moment = path.stem
+        rows = [brief(r) for r in grouped["live"] if r["moment"] == moment]
+        if not rows:
+            raise ValueError(f"Unknown reviewed moment {moment}")
+        if text is not None:
+            needed = {r["id"] for r in rows if r["turn"] != "live.remark"}
+            if not needed.intersection(text):
+                continue
+            if not needed.issubset(text):
+                raise ValueError(f"Review all openings and replies together for {moment}")
+        allowed = reviewed[moment] = {}
+        for (a, b), vote in speech_pairs.load(path, rows, text).items():
+            if vote == "yes":
+                allowed.setdefault(a, {})[b] = True
+    return reviewed
 
 
 def packets(grouped, dest):
@@ -195,6 +345,8 @@ def packets(grouped, dest):
     for channel, rows in grouped.items():
         for row in rows:
             key = channel, row["moment"], row["turn"].split(".")[-1]
+            if channel == "live" and row["id"].count(".") == 5:
+                key = channel, row["moment"], key[2] + "-extra"
             if row["id"] in starter:
                 key = "starter", "sample", "pilot"
             batches.setdefault(key, []).append(brief(row))
@@ -216,7 +368,7 @@ def packets(grouped, dest):
 
 def review(grouped, paths):
     available = {row["id"]: row["turn"] for rows in grouped.values() for row in rows}
-    found = set()
+    found = {}
     for path in paths:
         count = 0
         for i, row in enumerate(read_csv(path), 2):
@@ -224,12 +376,15 @@ def review(grouped, paths):
             if (list(row) != ["id", "text"] or key not in available or key in found
                     or not text or not text.strip() or any(c in text for c in "\r\n\x00")):
                 raise ValueError(f"{path.name} row {i}: invalid, duplicate or incomplete assignment {key!r}")
-            found.add(key)
+            if missing_ending(available[key], text):
+                raise ValueError(f"{path.name} row {i} ({key}): {MESSAGE}")
+            found[key] = text
             count += 1
             if len(text) > int(turns[available[key]]["target_chars"]):
                 print("Review length", key, len(text))
         if not count:
             raise ValueError(f"No answers in {path.name}")
+    reviewed_pairs(grouped, found)
     print("Valid IDs returned", len(found), "unfilled", len(available) - len(found))
 
 

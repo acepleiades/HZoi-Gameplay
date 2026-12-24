@@ -180,9 +180,13 @@ during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGam
 
 ### Texting before an encounter (local ID preview)
 
-**Available only in builds staged with `--id-preview`.** Messages, speech
-bubbles and Relationship Log entries display writing IDs. Use a test save
-because inZOI can save those IDs in phone threads and relationship records.
+**Local preview only.** Stage with `--writing-preview` to read the
+[722 pre-encounter messages](encounter-writing/en/before.csv) and
+[2,816 Relationship Log entries](encounter-writing/en/relationship-log.csv)
+in English. Each line keeps its ID for diagnostics.
+Follow-ups and speech bubbles still show IDs.
+Use `--id-preview` for an entirely ID-based run. Use a test save because
+inZOI can retain the messages and relationship records.
 The [preview walkthrough](encounter-memories.md#play-the-id-preview) covers
 the controls and the [writing catalog](encounter-writing/README.md).
 
@@ -207,8 +211,18 @@ If busy, they can still reply automatically for up to six hours. The mod
 tracks player replies for up to 24 hours, until another exchange replaces
 the first, the pair starts an encounter or the game reloads.
 
+The recipient’s voice supplies three choices. After any choice, the original
+sender gets one short closing message in their own voice. Yes returns interest,
+Later leaves the timing open and No closes the subject. Silence gets no
+message. The phone creates that last bubble automatically, so each choice
+needs a reply key or the player sees an empty bubble.
+
 Only an answer matched to the original message in the recipient's thread
 changes invitation odds. Sending a text never books a venue or starts a walk.
+When the phone drops old messages, the original text can move to a different
+position in the thread. HZoi Gameplay checks its timestamp, wording and reply
+template before counting the answer directly after it. An earlier exchange
+with the same wording cannot supply a new answer.
 
 | Reply | Effect on this pair in either direction |
 | --- | --- |
@@ -338,18 +352,34 @@ These features follow HZoi Gameplay encounters, including those started
 autonomously. A SceneZOI debug start bypasses this system.
 
 **During playback**, control either participant and stay on an activity
-for at least three seconds. A Zoi can comment on the current action or
-ask a question the partner answers. Each two-Zoi encounter allows up to two
-speech requests, in separate visits at least 20 seconds apart. A pause,
-change of focus, walk-in or higher-priority conversation can leave a
-request unused. This is separate from witness reactions.
+for at least three seconds. A Zoi can make a standalone remark or open
+a brief exchange with a check, a statement, a dare or a tease. Each
+two-Zoi encounter allows up to two speech requests, in separate visits
+at least 20 seconds apart. A pause, change of focus, walk-in or
+higher-priority conversation can leave a request unused. This is
+separate from witness reactions.
 
-Each pair has a shuffled order of speakers and conversation types. The
-first delivered line from each Zoi uses their nature. Later requests
-mix matching scene details, nature lines and compatible characteristics.
-The selector prefers unfamiliar exchanges and avoids recently heard lines.
-A canceled reply stays available. The [selection rules](encounter-memories.md#characteristic-selection-for-live-speech)
-keep the speaker and respondent on opposite sides of the same action.
+Across encounters, each pair shuffles ten first opportunities. Each
+partner gets three remarks and two chances to lead an exchange. Only a
+delivered first line advances the shuffle. If the pair speaks again in
+the same encounter, the other partner gives a standalone remark.
+
+The [selector](encounter-memories.md#characteristic-selection-for-live-speech)
+prefers each Zoi’s own voice. Both lines must describe opposite sides of
+the same moment. A question about how something feels needs a description.
+A simple yes only answers a check for enjoyment. For
+[reviewed moments](encounter-writing/README.md#match-live-openings-and-replies),
+only approved opening and reply pairs can play.
+
+If the scene-specific lines don’t fit, both Zois can speak about the
+underlying action. Each of the 18 natures has three opening choices and
+all five kinds of reply for either role. Each partner’s preferences
+weight the draw. Fresh combinations come first. Later turns can also
+draw on each Zoi’s characteristics. A canceled reply stays available.
+
+Every personality pairing has a two-way exchange before wording review.
+If a review leaves no matching lines, try one neutral voice, then a
+standalone remark. Never play an exchange the reviewer rejected.
 
 **In the Relationship Log**, each partner can remember the same moment
 from a different perspective. The mod checks SceneZOI's playback history
@@ -685,7 +715,7 @@ and compare the phones with `gameplay_runtime/history.cfg`.
 | Switch control to the recipient before a reply is due, then repeat with an uncontrolled recipient and autonomy on. | The player keeps the three choices while in control. An automatic reply records `text_auto_reply`. Only a confirmed `text_reply` changes the pair's odds. |
 | After **Yes**, fail an approach, then start the same pair through **Have Sex**. Repeat with **Have Sex Here** and reverse the inviter. | Only playback records `text_interest_used`. Neither manual route records a new `initiative_cooldown`. Existing cooldowns keep their deadlines. |
 | Let a sender on cooldown try the same pair autonomously after **Yes**. Check another partner too. | Only the original pair can record `initiative_interest` with `cooldown_bypassed=true`. Successful autonomous playback records the sender's new deadline. |
-| Compare **Later** and **No**. | `text_reply` records 120 or 1,440 minutes respectively. Both partners can still invite manually. |
+| Compare **Later** and **No**. | `text_reply` records 120 or 1,440 minutes respectively. The original sender closes each thread once, in their own voice. Both partners can still invite manually. |
 | Stay with a participant through two activities, then compare both logs and the follow-up. | Check `ambient_requested` against `ambient_status` for delivery. Both `memory_log` entries describe the same action. Compare `text_scheduled` with `text_dispatch` to distinguish a draft from a send attempt. |
 
 ### Walk-in regression cases

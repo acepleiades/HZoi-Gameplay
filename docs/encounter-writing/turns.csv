@@ -1,7 +1,7 @@
 turn,assignment,target_chars
 log,Write a short private first-person record in past tense. Make the act and my part clear. Use my supplied detail and perspective. Refer to them in third person.,180
-live.ask,"Ask one open, sexually direct question about what they want during this act. They may answer about any part of it. No yes/no setup.",82
-live.reply,Say what I want during this act in one breath. Any compatible question can precede this. Use my own cue. No question back.,82
+live.ask,"Open with the assigned intent in the middle of the action. Give the other person an easy way in. A fragment, cue or tease can do it.",82
+live.reply,Answer the matching opening immediately with this intent. Let my own physical response carry it. No question back.,82
 before.hint,Let this person know I want them sexually through a pointed hint. No assumed history.,125
 before.suggest,Make a specific sexual proposition for later. Ask about timing without setting an appointment.,125
 before.play,"Open with a filthy joke, dare or flirt in my voice. No claim about a previous encounter.",125
@@ -15,4 +15,6 @@ after.send,"Text them what the act and any supplied detail meant to me. Let pers
 after.echo,Give my own take from the other side of the act. Make the act recognizable without assuming I agree with them.,115
 after.ask,Ask one candid question from my side of that particular act. Their experience is unknown. No scripted answer follows.,115
 after.end,Acknowledge the specific act and close naturally. End with a statement that needs no answer.,110
-live.remark,One spontaneous reaction to this act as it happens. Let my voice carry it. No question or reliance on a reply.,78
+live.remark,A private impulse slips out. This beat ends here. A fragment or rhetorical question works. No answer is coming.,78
+before.ack_later,"As the sender, accept a delay in my own voice. No appointment, promise or further question.",48
+before.ack_no,"As the sender, accept their no in one short text. Close the subject without bargaining or trying again.",48

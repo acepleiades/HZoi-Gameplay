@@ -153,15 +153,16 @@ def stage(args):
     require(args.project.is_file() and args.project.suffix == ".uproject", "Supply an isolated ModKit .uproject.")
     require(not mod.exists(), f"Use a fresh project staging directory. {mod} already exists.")
     require((args.scenezoi / "LICENSE").is_file() and (sdk / "Json.lua").is_file(), "Select the matching SceneZOI checkout.")
-    if args.id_preview:
+    preview = args.id_preview or args.writing_preview
+    if preview:
         subprocess.run([sys.executable, "-B", str(SOURCE / "prepare-memory.py"), "--check"], check=True)
     # Keep the disabled switch used by VenueInvite, but ship neither the
     # unfinished catalog nor the optional writing and phone implementations.
     preview_only = shutil.ignore_patterns(
         "EncounterWriting.lua", "EncounterMemory.lua", "EncounterPhone.lua", "DialogueSelection.lua",
-        "MemoryCatalog.lua", "TextAutonomy.lua", "TextPersonality.lua",
+        "MemoryCatalog.lua", "PhoneOpeners.lua", "TextAutonomy.lua", "TextPersonality.lua",
     )
-    shutil.copytree(source, mod, ignore=None if args.id_preview else preview_only)
+    shutil.copytree(source, mod, ignore=None if preview else preview_only)
     # Record the exact packaged version even when players send only history.cfg.
     version = load(mod / DESCRIPTOR)["VersionName"]
     require(re.fullmatch(r"[A-Za-z0-9_.+-]+", version), "Invalid Gameplay version in the plugin descriptor.")
@@ -175,8 +176,11 @@ def stage(args):
     b1_sdk.mkdir()
     shutil.copyfile(sdk / "Json.lua", b1_sdk / "Json.lua")
     subprocess.run([sys.executable, str(SOURCE / "prepare-localization.py"), str(mod)], check=True)
-    if args.id_preview:
-        subprocess.run([sys.executable, "-B", str(SOURCE / "preview_assets.py"), str(mod)], check=True)
+    if preview:
+        command = [sys.executable, "-B", str(SOURCE / "preview_assets.py"), str(mod)]
+        if args.writing_preview:
+            command.append("--writing-preview")
+        subprocess.run(command, check=True)
     print(f"Staged {mod}")
 
 
@@ -269,8 +273,12 @@ def main():
     staging = commands.add_parser("stage")
     staging.add_argument("--scenezoi", type=Path, required=True)
     staging.add_argument("--project", type=Path, required=True, help="Isolated ModKit .uproject")
-    staging.add_argument("--id-preview", action="store_true",
-                         help="Include encounter writing ID previews for local playtesting")
+    preview = staging.add_mutually_exclusive_group()
+    preview.add_argument("--id-preview", action="store_true",
+                         help="Show only encounter writing IDs for local routing tests")
+    preview.add_argument("--writing-preview", action="store_true",
+                         help="Playtest English pre-encounter texts and Relationship Log entries, "
+                              "retaining IDs for unfinished channels")
     staging.set_defaults(action=stage)
     filtering = commands.add_parser("filter")
     filtering.add_argument("--modkit-root", type=Path, required=True, help="ModKit root used for the cook")

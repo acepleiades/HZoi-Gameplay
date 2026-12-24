@@ -5,12 +5,14 @@ SceneZOI 1.15.2, HZoi 1.9.0 and inZOI ModKit build 17819.
 
 **One shared moment, two different accounts.** Choose an action both partners
 actually shared. Let each Zoi notice a different detail and interpret it
-through their own personality. A question during the encounter, a private
+through their own personality. A remark during the encounter, a private
 memory and a message to a partner should each serve a different purpose.
 
 This is a writing and implementation plan. The [encounter guide](encounter-design.md)
 describes current gameplay. The catalog below contains writing assignments.
-All player-facing text fields are empty.
+The [2,816 English Relationship Log entries](encounter-writing/en/relationship-log.csv)
+and [722 English pre-encounter texts](encounter-writing/en/before.csv)
+are ready for local review. Live speech and follow-up texts still use IDs.
 
 ## Writing and personality decisions
 
@@ -24,11 +26,9 @@ text in each language. The game never sends gameplay data to a writer.
 ### Where each kind of writing belongs
 
 - **Live speech** happens during an act both Zois have already agreed to.
-  Their words should reveal what they want, what they enjoy or what they
-  want their partner to do. A question about how they want it can be a
-  command, a dare or a submissive request for direction. Keep the question
-  open enough for any compatible answer. Keep fresh invitations, stop votes and
-  withdrawal decisions out of ambient speech.
+  Let a reaction stand on its own or invite a brief response from the
+  partner. Keep fresh invitations, stop votes and withdrawal decisions
+  out of ambient speech.
 - **Interruptions** already have owners. HZoi Gameplay handles a witness
   walking in and the participants deciding whether to stop. SceneZOI
   Pregnancy handles disagreement about going without a condom, including
@@ -37,7 +37,7 @@ text in each language. The game never sends gameplay data to a writer.
   continuation through a stop as part of the couple's chatter.
 - **Before an encounter**, texts can be frank sexting between interested
   partners. Keep the actual interested, later and no buttons distinct.
-  Only a positive answer can receive a brief acknowledgment. Only a callback
+  Each answer gets one brief acknowledgment from the sender. Only a callback
   can claim a past act. A text does not book a venue or replace the invitation.
 - **After an encounter**, let a Zoi admit by text what they could barely
   say aloud. Pick a verified act and use the sender's side of it. The three
@@ -51,15 +51,39 @@ text in each language. The game never sends gameplay data to a writer.
   Personality belongs in what they remember. Keep the language factual
   even when the corresponding bubbles or texts are graphic.
 
+### Approved writing method
+
+Use the [second pilot workflow](encounter-writing/README.md#approved-second-pilot-workflow)
+for the Relationship Log, pre-encounter texts, standalone remarks and
+follow-up texts. Keep the [sofa method](#use-the-sofa-review-as-the-reference-for-live-exchanges)
+for two-person speech. Together they cover ten writing tasks. The reference
+is the edited selection. The role checks, alternate takes and reading
+the choices under different openers are part of how we produce it.
+
+A Zoi who can barely say something aloud may be quite explicit over
+the phone. Compare the same personality across all three formats.
+The log records the act, the spoken line catches a reaction and the
+text can admit what they held back. Keep the register specific to
+the character. The player should still be able to distinguish each
+choice without seeing an internal label.
+
 ### How the Zois should sound
 
 Use Venice for candid, sexually explicit speech and sexting. Write what
 someone would actually say or type. Use contractions, abrupt requests,
 fragments, ordinary dirty words and different sentence lengths. A live
-bubble lasts about 4.5 seconds. Try saying it in one breath, usually
-4–12 words. Cut explanations, interview questions, generic declarations
-of intimacy and repeated sentence openings. A string of interchangeable
-lines beginning with the name of the act fails this test.
+bubble lasts about 4.5 seconds. Try saying the line in one breath,
+usually 2–8 words. One or two words can be enough. The player can see
+the action. Let a verified gesture shape the reaction without narrating it.
+Cut explanations, generic declarations of intimacy and repeated openings.
+
+**Why vary the openings?** In an unshipped draft of 110 live lines,
+31 of the 36 openings contained *what*. Asking everyone to name a
+preference made very different Zois sound like interviewers. The simile
+“like butter on toast” also took the speaker out of the moment.
+Give them an immediate reaction instead. A trait can shape who takes
+the lead, how bluntly they speak or where they hesitate. Avoid acting
+out a stereotype or turning a job into a metaphor.
 
 Let the game’s existing personality information imply sexual tastes and
 behavior. Make confident choices. A Recluse is submissive. A Zoi who
@@ -120,10 +144,66 @@ These are two separate dimensions. No characteristic has automatic priority.
 | Genius | Smug, incisive observations about what works |
 | Slacker | Indulgent, wants to be spoiled and let the partner do the work |
 | Materialistic | High standards, comfort and an appetite for luxury |
-| Malicious | Selfish demands, dominant taunting and cutting sexual insults |
+| Malicious | Dominant, taunting, occasionally insulting |
 | Workaholic | Clipped urgency and pleasure that breaks concentration |
 | Wandering Heart | Practiced flirting and the pleasure of being noticed |
 | Devoted | Intense attention to the particular partner and their touch |
+
+### Make each voice a choice
+
+Write the defining behavior into the assignment. A Leader gives confident
+praise, an Authoritarian issues a command and a Recluse asks to be led.
+Even if all three want the same thing, their words should reveal who
+is speaking. Encourage dirty talk and consensual verbal power play where
+they express that character. Keep genuine tenderness in voices that
+call for it. Cut generic reassurance and explanations of feelings from
+live speech. Keep private log entries factual.
+
+**Speech and messages.** Resolve each side from the action. A penis
+role means a man and a vulva or vagina role means a woman for this
+writing convention. A hand, mouth or receiving anal role leaves that
+side open. Keep those lines in direct address. Never infer one role
+from the other. In a reply, the original actor can be the addressee.
+**Relationship Log entries always keep singular they**, including for
+known roles. These choices affect English copy only.
+
+For Malicious, assign **14 direct insults across 84 live alternatives**.
+Seven address women and seven address men. The other 70 taunt through
+demands, selfishness or wit. The [placement table](encounter-writing/catalog.py)
+uses four openings, five replies and five remarks. Both mutual actions
+have a placement on each side. Two actions with neither side specified
+use only taunts. This describes the catalog. Playback frequency depends
+on the scene, the selected voice and what the pair has already heard.
+All characteristics retain the same coverage and selection priority.
+
+### Use the sofa review as the reference for live exchanges
+
+**Decision.** Use the [openings-first workflow](encounter-writing/README.md#write-live-exchanges-in-two-stages)
+for future actions and scene variants. In the sofa fellatio review, the
+author tried **Random pair** repeatedly and found the exchanges read well
+across different personalities. Keep that reader as the quality reference.
+This feedback covers the method and the sampled exchanges. Individual
+pairings still need their own editorial decisions.
+
+The earlier Visionary and Pacifist example showed why compatible labels
+alone can produce a poor exchange. A reply can express affection yet
+sound unrelated to what the partner just said. Choose the openings first.
+Give the reply writer every opening the answer might follow, one direction
+and conversational purpose at a time. The answer has to sound natural
+after any **one** of those alternatives, in the answering Zoi’s own voice.
+
+The reference combines a reusable action (`fellatio`) with a smaller
+set of scene cues (`sofa_kneeling`). Use the same action lines at other
+venues when the evidence matches. Keep each exchange entirely within
+one set. If a specific pairing fails, reject that ordered pair of lines
+and check that the two personalities can still talk through the action.
+
+**Second editorial pass.** Follow the [editor’s brief](encounter-writing/editorial.md).
+Compare voices side by side and read every candidate exchange in order.
+After editing either line, recheck every pairing that uses it. Flag
+repeated openings across batches. Preserve the first draft and the
+reviewed pilot. Keep proposed revisions separate for comparison.
+IDs, evidence and gameplay rules stay fixed.
 
 ### Characteristic selection for live speech
 
@@ -134,52 +214,82 @@ history. Speech keeps up to 64 pairs and uses a private random sequence
 for each. Choosing live dialogue never consumes an invitation or witness roll.
 
 1. Read each Zoi’s nature and existing characteristics once when the
-   encounter starts. Keep the profile on the encounter record. Use the
-   speaker’s nature for their first delivered line with this partner.
-   A missing nature uses the plain voice.
+   encounter starts. Keep the profile on the encounter record. A missing
+   nature uses the neutral `plain` voice.
 2. Consider only the current visit’s verified primary actions. Prefer a
    pair that has yet to speak, then a less recently discussed action.
    Pick both speakers and all their evidence from that one directed act.
    Keep the two directions of a reciprocal act distinct.
-3. Shuffle six first opportunities per pair. Each partner leads two
-   questions and one standalone remark. Avoid consecutive identical
-   choices of lead and format, including across shuffles. If that pair
-   speaks again during the encounter, the other Zoi gets a remark.
-4. After the first introduction, choose among a nature line with a
-   matching detail, a nature line about the action alone and compatible
-   characteristic lines. Each Zoi supplies their own voice. The current
-   writing directions exclude Malicious orders for a Recluse and exclude
-   the Slacker question that hands over the lead for Leaders and
-   Authoritarians. Review [these exceptions](encounter-writing/catalog.py)
-   with the actual writing. The other speaker’s profile never determines
-   which characteristics someone has.
-5. Compare complete exchanges. Favor an unheard question and answer
-   combination, then one with less recent individual lines. Break ties
-   randomly. Retain up to 32 combinations per pair, twelve recent
-   directed actions and three delivered lines per speaker. An action
-   without enough detail uses its general wording. With no supported
-   action the speakers stay silent.
-6. Submit both lines on one ticket. The first dispatch consumes the lead
-   opportunity. Count the combination only when the last line reaches
-   dispatch. If the reply is canceled, the recipient keeps their unheard
-   line. Duplicate, stale and unrelated tickets cannot advance the history.
-   Speech timing and priority remain separate from wording.
+3. Shuffle **ten first opportunities** for this pair across encounters.
+   Each Zoi gets three remarks and two chances to start an exchange.
+   Avoid repeating the planned lead and format back to back across
+   shuffles. If the pair speaks again in the same encounter, the other
+   partner gives a standalone remark outside the shuffle.
+4. Prefer each speaker’s own nature on their first line with this
+   partner. Later turns can also use compatible characteristics.
+   Apply the [voice exclusions](encounter-writing/catalog.py) to each
+   speaker. A Recluse skips Malicious lines. A Leader or Authoritarian
+   skips Slacker openings that hand over the lead.
+5. Match the opening and reply **before** submitting either. Both must
+   describe opposite sides of the same moment and have
+   [complementary intents](encounter-writing/README.md#match-live-openings-and-replies).
+   A reviewed moment also requires approval for those exact IDs in order.
+   On first contact, prefer the detailed exchange when both Zois have its
+   cues and the lines fit. Otherwise use the underlying action for both.
+   Once both have spoken, detailed and action-only exchanges can compete.
 
-**How much variety does that buy?** In a 24-encounter offline replay of the
-same sofa activity, a Visionary and an Idealist with one compatible
-characteristic each and two verified cues heard 22 distinct requests
-across 40 delivered lines. The old rotation gave 13. This counts IDs. Writing quality still needs
-editorial review. Without specific cues or matching characteristics,
-the same test has just four possibilities. The selector cannot invent
-extra lines for that case.
+   Every nature has **three action openings and all five kinds of reply**
+   on each side of each of the 14 actions. A preference affects frequency.
+   It never rules out a partner. Keep the preferred intents in
+   [intents.csv](encounter-writing/intents.csv) and use
+   [action-voices.csv](encounter-writing/action-voices.csv) for each
+   speaker’s two other openings and delivery. The 21 detailed moments
+   keep their existing, smaller sets.
+
+   For example, the Visionary can ask about a sensation, express affection
+   or tease. The Pacifist can answer all three in their own voice. If an
+   editor rejects the sofa exchange #007 → #112 in batches 563–568, both Zois can still
+   converse through the underlying action. The opening can still work
+   with a different approved reply. Reversing who speaks first draws on
+   the Pacifist’s own three openings.
+
+   Prefer exchanges the pair hasn’t heard in the last 32 selections.
+   Among those, favor lines outside each speaker’s last three. Break
+   ties with a weighted draw using the product of the two weights.
+
+   | Assignment | Relative weight |
+   | --- | ---: |
+   | Preferred or detailed opening | 4 |
+   | Second opening or characteristic opening | 2 |
+   | Third opening | 1 |
+   | Preferred, detailed or characteristic reply | 2 |
+   | Other action reply | 1 |
+
+   For the Visionary and Pacifist, the three fresh action choices have
+   weights 4, 4 and 1. The Pacifist’s preference for warmth doubles the
+   weight of the second opening. Once every available exchange is in
+   recent history, exclude the most recent eligible combination if
+   another fits, then draw again by weight. Standalone remarks retain
+   their least-recent-first order. Track twelve recent directed actions.
+
+   If editorial decisions exhaust the available matches, try one neutral
+   voice under the same rules, then a standalone remark by the original
+   speaker. Never send an unanswered opening. Without a supported action,
+   stay silent.
+6. Submit the remark or both lines of an exchange on one ticket. Advance
+   the shuffle only when the lead line reaches dispatch. Count a complete
+   exchange only when the reply reaches dispatch. A canceled reply stays
+   unheard for that speaker. Duplicate, stale and unrelated tickets cannot
+   advance the history. Speech timing and priority stay the same.
 
 ### Full writing sets and future packs
 
-The [inventory](encounter-writing/README.md) keeps the original 10,004
-assignments and adds five full sets of 626. All 14 families get the same
-coverage for both roles, including the two mutual activities. We retained
-the specialized endings and phone responses and left the optional 96
-extra variations outside this version.
+The [inventory](encounter-writing/README.md) keeps every original ID.
+The five additions below brought the catalog to 13,134 assignments.
+Expanding the action exchanges adds 3,024 blank assignments across all
+14 families. Each family now has 842 assignments across both roles,
+including the two mutual activities. The optional 96 extra variations
+remain outside this version.
 
 | New family | Evidence and use |
 | --- | --- |
@@ -248,26 +358,33 @@ catalog makes no claim about an additional participant in a line.
 Swap giver and receiver. Check a reserved and an assertive speaker in
 both roles, two assertive partners, and two reserved partners. Vary one
 characteristic on an otherwise identical Zoi. Test a person with multiple
-characteristics and a person with none. Verify the question still fits
-another valid answer and each log describes only what its owner could know.
+characteristics and a person with none. Check each opening against
+every candidate reply. Check that each log describes only what its
+owner could know.
 Review the 24-line pilot before commissioning the full batch.
 
 ## Play the ID preview
 
-The local build staged with `prepare-release.py stage --id-preview` uses
-the exact IDs in the four writing sheets. Standard builds leave the preview
-disabled. Use a test save. The phone and Relationship Log are real game
-records, so saving can keep placeholders in that save.
+For a local review, stage with `prepare-release.py stage --writing-preview`.
+The Relationship Log and all pre-encounter openers, callbacks, reply buttons
+and acknowledgments use English. Follow-ups and live speech still show
+IDs. The same menu command
+sends either kind of text, with a pending follow-up taking priority.
+
+For a routing check, use `--id-preview` to display IDs in all four
+channels. Standard builds leave both previews disabled. Use a test save.
+The game can retain the original messages and Relationship Log records
+even after you change builds.
 
 1. Click an eligible partner and scroll to the bottom of **More → Romance**.
    Choose **Text (HZoi ID preview)**.
    Each Zoi needs the other's number. Switch to the recipient and open
-   **Messages** to try a reply. A positive answer to an opener can get one
-   acknowledgment. Leave the recipient uncontrolled with autonomy on
+   **Messages** to try a reply. Each answer to an opener gets one
+   acknowledgment in the original sender’s voice. Leave the recipient uncontrolled with autonomy on
    to try a delayed reply. Texting never books a venue or accepts an invitation.
 2. Start a regular HZoi Gameplay encounter. Stay with either participant
-   for a few seconds. A focused activity can get a question and answer or
-   a remark. There are at most two opportunities, in separate visits and
+   for a few seconds. A focused activity can get a remark or a short
+   exchange. There are at most two opportunities, in separate visits and
    at least 20 seconds apart. A transition, pause, witness or higher-priority
    conversation can leave an opportunity unused. Debug starts are outside
    HZoi Gameplay.
@@ -289,6 +406,11 @@ records, so saving can keep placeholders in that save.
    one-day wait after dispatch before the next follow-up or automatic
    opener. A subsequent opener can refer back to that moment. A witness
    stop or a partner catching the pair suppresses that follow-up and callback.
+
+A callback keeps the verified action and the sender’s role from that pair’s
+memory. Both the callback and its acknowledgment use the sender’s
+current voice, including the fallback if a personality is unavailable.
+A personality change leaves existing log entries alone.
 
 The preview keeps draft and callback data in memory for this loaded game.
 Reloading clears them. For troubleshooting, check `gameplay_runtime/history.cfg`
@@ -333,19 +455,20 @@ prevent it. A pending follow-up takes priority.
 Start with the [24-line pilot](encounter-writing/pilot.csv).
 The [writer's guide](encounter-writing/README.md) explains the IDs, the
 evidence behind each assignment and how to return a batch. The full list
-contains **13,134 English source strings** before translation. The pilot
+contains **16,196 English source strings** before translation. The pilot
 uses IDs from this list and doesn't add another 24.
 
-| Channel | Blank strings | Contents |
+| Channel | Assignments | Contents |
 | --- | ---: | --- |
 | [Relationship Log](encounter-writing/relationship-log.csv) | 2,816 | Private recollections from both sides, including different outcomes, interruptions and verified repeat visits |
-| [Live speech](encounter-writing/speech.csv) | 5,502 | 1,834 standalone remarks, 1,834 questions and 1,834 answers about the current action |
-| [Texts before](encounter-writing/before.csv) | 684 | 76 new openings, 532 references to a previous encounter, 57 replies and 19 acknowledgments |
+| [Live speech](encounter-writing/speech.csv) | 8,526 | 1,834 standalone remarks, 2,842 openings and 3,850 replies about the current action |
+| [Texts before](encounter-writing/before.csv) | 722 | 76 new openings, 532 references to a previous encounter, 57 replies and 57 acknowledgments |
 | [Texts after](encounter-writing/after.csv) | 4,132 | 2,536 possible first messages and 1,596 action-specific replies split between three choices |
 
 Each verified pair can produce two accounts, a short exchange during
-play and, occasionally, **one** follow-up thread. These are blank
-assignments for the ID preview. Production builds omit them.
+play and, occasionally, **one** follow-up thread. The catalog keeps
+the assignments separate from reviewed wording. Public releases omit
+the writing preview.
 
 ## What should the Zois remember?
 
@@ -373,7 +496,8 @@ Keep the sofa scene and roles fixed. Vary one fact at a time.
 
 The same evidence can lead to very different **kinds** of writing. While
 the action is playing, `live.ask.sofa_handjob.actor.Artist` can prompt
-`live.reply.sofa_handjob.target.Dreamer`. Neither side knows the ending.
+`live.reply.sofa_handjob.target.Dreamer`. Her `closeness` opening fits
+his `warm` reply. Neither side knows the ending.
 Later, `after.send.sofa_handjob.actor.PerfectImprovisation` lets her bring up
 the action with him. His possible answers use `after.echo.handjob.target.Dreamer`,
 `after.ask.handjob.target.Dreamer` or `after.end.handjob.target.Dreamer`.
@@ -392,8 +516,8 @@ No reply requires access to her private Relationship Log.
 - [Voices](encounter-writing/voices.csv) give each of the 18 natures a
   distinct approach to memory, speech, initiating a text, following up and
   answering. A neutral voice handles missing personality information.
-  Each line names the action from its own side, except an unprompted
-  pre-encounter text or its responses.
+  Logs and action-based messages name the action from the speaker’s side.
+  Live speech can rely on what both partners are doing right now.
 - [Outcomes](encounter-writing/outcomes.csv) cover the five default moodlets
   and all 47 personality rules in [`TraitOutcomes.lua`][traits]. The same
   nature can produce very different memories depending on characteristics,
@@ -414,13 +538,13 @@ No reply requires access to her private Relationship Log.
 1. **Bind the moment first.** Pick one directed action and one visit for
    both accounts. For each speaker, test the detail in that side’s column.
    On the sofa the waist hold runs in the reverse direction. Never borrow
-   a gesture, a tag or a venue from another visit. A missing detail drops
-   only that side to the action-only set.
-2. **During play, use the speaker’s own voice.** Apply the
-   [voice selection](#characteristic-selection-for-live-speech) after
-   the act and side are known. For a two-line exchange,
-   resolve the answer using the other Zoi’s voice and opposite side of the
-   **same** action. Keep the exchange about that action. A question about the present cannot depend
+   a gesture, a tag or a venue from another visit. A missing detail
+   drops only that side to the action-only set for individual accounts.
+2. **During play, match the two voices.** Apply the
+   [selection rules](#characteristic-selection-for-live-speech) after
+   the act and side are known. For a two-line exchange both speakers
+   need their respective cues for the same moment. If either cue is
+   missing, use action-only wording for both. Neither line can depend
    on an outcome, an invitation direction or a future stage.
 3. **At cleanup, reuse the actual decisions.** Capture the two selections
    already made for each participant by [`EncounterConsequences.lua`][consequences].
@@ -479,7 +603,7 @@ The selector runs locally and reads registered actions from SceneZOI.
 For example, a pack can declare `frot` or `penis_to_penis_rubbing`.
 SceneZOI resolves both to `penis_to_penis_rubbing` before search or
 playback. Auto treats it as an opening activity when a compatible
-scene is available. The same 626 assignments cover both spellings.
+scene is available. The same 842 assignments cover both spellings.
 A mirrored declaration gives the pair one shared moment and two
 perspectives. An older framework without the definition skips this
 option and can still offer other registered activities.
@@ -597,20 +721,22 @@ Test one unavailable owner, a duplicate terminal event, recovery through
 
 ## 2. Let the participants speak
 
-Prefer a standalone remark (`live.remark`) for a passing observation.
-For the same action, a Recluse wants to be directed, a Leader sets
-the pace with praise and a Troublemaker makes a dirty joke.
-No answer is required. Let a quiet visit stay quiet. Allow at most
-one question-and-answer exchange per pair during a session. A second opportunity
-can be a remark by the other Zoi.
+The live IDs keep their names. The [pair’s shuffle](#characteristic-selection-for-live-speech)
+allows at most one exchange per pair in a session.
 
-An opening (`live.ask`) is a short question about the present action.
-Its answer (`live.reply`) comes from the other side of the same
-action. Both lines must make sense together even when the speakers have
-different natures. If no matching reply exists, try a standalone remark.
-Drop the pair if the scene changes before dispatch.
-For example, an eye-contact line from HZoi Sofa Handjob cannot carry into
-HZoi Sofa Rear Sex. The handjob can still appear in the Relationship Log.
+- `live.remark` stands alone. A fragment, a sudden compliment or a
+  rhetorical question can work if it needs no answer.
+- `live.ask` opens an exchange. A quick check, a direct statement, a
+  dare or a tease can all invite a reaction. A yes/no question is fine.
+  No question mark is required.
+- `live.reply` answers that opening from the opposite side of the same
+  moment. A yes can answer “Do you like that?” but leaves “How does
+  that feel?” unanswered. Match the [purpose of each line](encounter-writing/README.md#match-live-openings-and-replies)
+  and check the wording of each proposed pair.
+
+Let a quiet visit stay quiet. Drop pending lines if the scene changes
+before dispatch. An eye-contact line from HZoi Sofa Handjob cannot carry
+into HZoi Sofa Rear Sex. The handjob can still appear in the Relationship Log.
 
 - [x] Submit participant speech from the preview tick in
   [VenueInvite][invite]. Keep the witness path at priority 50.
@@ -714,7 +840,7 @@ separate, including their replies.
 
 | Opportunity | First message | Response branches |
 | --- | --- | --- |
-| Before, without a memory | Player or autonomous `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | `before.yes` can lead to one `before.ack`. `before.later`, `before.no` and silence end the thread. |
+| Before, without a memory | Player or autonomous `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | The sender closes Yes with `before.ack`, Later with `before.ack_later` and No with `before.ack_no`. Silence adds nothing. |
 | Before, referring back | `before.callback` requires a retained, verified moment with this same partner and direction. | Use the same three choices. No assumption that the sender wants to repeat the same role. |
 | After a normal ending | Once apart, let one sender revisit a verified act using `after.send`. Try 30–90 in-game minutes after the encounter, expiring after six hours. | `after.echo`, `after.ask` or `after.end` use the recipient’s side of that act. No additional automatic send. |
 | Caught or stopped by a witness | Keep the two private log entries when verified. | Do not schedule a follow-up or use that encounter for a flirtatious callback. |
@@ -728,8 +854,9 @@ whether the phone requires separate button labels in the delivery test.
 The catalog counts message bodies, including the selectable replies.
 
 - [x] Keep texting separate from starting an encounter. A positive reply
-  can continue the flirting. A neutral reply can change the subject.
-  A negative reply or silence ends the exchange. Never accept an invitation,
+  can continue the flirting. Later and No each get one closing acknowledgment.
+  The native phone shows an empty bubble when the closing key is missing.
+  Silence ends the exchange. Never accept an invitation,
   move either Zoi or spend an encounter cooldown on the player's behalf.
 - [ ] Recheck both identities, current relationship, willingness to exchange
   intimate messages and phone availability at dispatch. Keep sexting opt-in for both
@@ -757,6 +884,10 @@ The catalog counts message bodies, including the selectable replies.
 
 ## Writing and release checklist
 
+- [x] Test [all 324 personality pairings](../prototype/queen-bed/test-dialogue-matrix.lua)
+  in both directions. Check all three opening choices for every action,
+  full and partial scene evidence, weighted preferences and a rejected
+  exchange. Repeat the coverage check as wording reviews arrive.
 - [x] Stage all five additional full sets in the private ID preview.
 - [x] Exercise [repeated encounters and interrupted exchanges](../prototype/queen-bed/test-encounter-writing.lua).
   Check [simultaneous actions](../prototype/queen-bed/test-group-writing.lua)
@@ -774,6 +905,19 @@ The catalog counts message bodies, including the selectable replies.
 - [x] Give writers an [inventory](encounter-writing/README.md) with stable
   IDs for each channel, perspective, evidence requirement and voice.
   Keep the blank templates unchanged and collect separate `id,text` answers.
+- [x] Stage 2,816 English Relationship Log entries while preserving the
+  IDs of existing records and their diagnostic history.
+- [ ] Compare both sides of new English entries on the in-game Relationship
+  Log, including long entries and interruptions.
+- [x] Stage 722 English pre-encounter lines in the writing preview. Verify
+  the phone receives the text while dispatch receipts, delayed answers
+  and diagnostics keep the original IDs. Check all 608 approaches against
+  the 19 recipient voices and each of their three choices.
+- [x] Check the longest English opener, buttons and closing on the in-game
+  phone at 1920 × 1080. Verify that both phones show the sender's closing.
+- [x] Exercise all 57 sender and answer combinations. Recheck a regular
+  invitation when both phones already have 30 messages in the thread.
+- [ ] Check delayed answers and other UI scales before release.
 - [ ] Review the pilot side by side. Change the speaker, actor, venue,
   outcome and invitation direction independently. Check that the pair can
   recognize the same action in the two accounts and still sound different.

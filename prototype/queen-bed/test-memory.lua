@@ -84,6 +84,9 @@ do
     assert(m.logs["1"] == "log.sofa_handjob.actor.PerfectImprovisation")
     assert(m.logs["2"] == "log.sofa_handjob.target.TheWorldWentQuiet")
     assert(Memory.phone("before.callback", "Artist", m, "1") == "before.callback.handjob.actor.Artist")
+    assert(Memory.phone("before.callback", "Dreamer", m, "1") == "before.callback.handjob.actor.Dreamer")
+    assert(Memory.phone("before.callback", "plain", m, "2") == "before.callback.handjob.target.plain")
+    assert(not Memory.phone("before.callback", "Artist", m, "3"))
     assert(Memory.phone("after.send", nil, m, "1") == "after.send.sofa_handjob.actor.PerfectImprovisation")
     assert(Memory.phone("after.echo", "Dreamer", m, "2") == "after.echo.handjob.target.Dreamer")
     assert(not Memory.phone("after.echo", nil, m, "3"))
@@ -177,11 +180,13 @@ for _, why in ipairs({"witness_sighting", "caught_by_partner", "continuing"}) do
         local m = finish(why)
         assert(m.logs["1"] == "log.handjob.actor.NowhereToHide" and m.logs["2"] == "log.handjob.target.seen_stop")
         assert(not next(m.after) and not next(m.callback))
+        assert(not Memory.phone("before.callback", "Dreamer", m, "1"))
     else
         e.witnessPolicy = {incidents = {{cheater_id = "2"}}}
         local m = finish(why == "caught_by_partner" and why or nil)
         assert(m.logs["2"] == "log.handjob.target.caught_self" and m.logs["1"] == "log.handjob.actor.caught_other")
         assert(not next(m.after) and not next(m.callback))
+        assert(not Memory.phone("before.callback", "Dreamer", m, "1"))
     end
 end
 
@@ -214,32 +219,164 @@ for _, sheet in ipairs({"before", "after"}) do
         assert(id == "id" or Memory.validPhone(id), id)
     end
 end
--- The speech catalog covers both directions, including mutual actions.
--- For one nature and one characteristic, each direction has four possible
--- exchanges and two standalone lines when no extra gesture was established.
+local catalog = require("MemoryCatalog")
+local function checkExchange(lines)
+    local function intent(line, base, scene)
+        local moment, focus, suffix = line.id:match("^live%.%w+%.([%w_]+)%.%w+%.([^.]+)%.?(%w*)$")
+        local rule = assert(catalog.liveIntents[focus])
+        local action = moment == Memory.baseAction(moment)
+        if suffix == "" then return assert(rule[action and base or scene]) end
+        assert(action and catalog.extraOpenings[focus])
+        assert(suffix ~= rule[base] and line.intent == suffix)
+        if base == "open" then
+            local extra = catalog.extraOpenings[focus]
+            assert(suffix == extra[1] or suffix == extra[2])
+        end
+        return suffix
+    end
+    assert(lines[1].moment == lines[2].moment)
+    assert(lines[1].speaker_id == lines[2].target_id and lines[2].speaker_id == lines[1].target_id)
+    local open = intent(lines[1], "open", "sceneOpen")
+    local reply = intent(lines[2], "reply", "sceneReply")
+    assert(catalog.liveFits[open][reply], lines[1].id .. " / " .. lines[2].id)
+end
+
+-- Reproduce the three sofa failures against the actual ledger. Exercise
+-- either missing cue, generic fallback, and the two possible speakers.
 do
-    local catalog, expected, count = require("MemoryCatalog"), {}, 0
+    defs.fellatio = {sexual_activity="non_penetrative"}
+    local bad = {
+        {"2", "Peacemaker", "Leader"}, -- describe -> bare yes
+        {"2", "Observer", "Independent"}, -- continue -> unrelated affirmation
+        {"1", "Dreamer", "Intellect"}, -- closeness -> sensation
+    }
+    for _,row in ipairs(bad) do
+        for _,head in ipairs({true,false}) do
+            for _,pose in ipairs({true,false}) do
+                local e,visit = session()
+                local who, other = row[1], row[1]=="1" and "2" or "1"
+                e.voices = {[who]=row[2],[other]=row[3]}
+                local actions = {{type="fellatio",actor="a",target="b",performer="a"}}
+                if head then actions[2]={type="holding_head",actor="b",target="a",performer="b"} end
+                visit("sofa",actions,8,{participant_tags=pose and {a={"kneeling"},b={"sitting"}} or nil})
+                local m=e.memory.live.acts[1].moments
+                assert(m["1"]==(pose and "sofa_kneeling" or "fellatio"))
+                assert(m["2"]==(head and "sofa_kneeling" or "fellatio"))
+                local lines=assert(Memory.live(e,who,true))
+                assert(lines[1].speaker_id==who)
+                assert(#lines == 2 and lines[2].speaker_id == other)
+                checkExchange(lines)
+                assert(lines[1].moment == "fellatio" and not lines[1].id:find(".plain", 1, true))
+                assert(not lines[2].id:find(".plain", 1, true))
+            end
+        end
+    end
+end
+
+-- Check every first-contact nature pairing with full, partial and absent
+-- evidence. A partial cue cannot justify half of a scene exchange.
+for _, askScene in ipairs({false,true}) do
+    for _, replyScene in ipairs({false,true}) do
+        local e,visit=session()
+        visit("one",askScene and {hand,hold} or {hand},8,{tags=replyScene and {"eye_contact"}})
+        for _,a in ipairs(catalog.voices) do
+            for _,b in ipairs(catalog.voices) do
+                e.voices["1"], e.voices["2"]=a,b
+                local lines=assert(Memory.live(e,"1",true))
+                local x,y=catalog.liveIntents[a],catalog.liveIntents[b]
+                local scene=askScene and replyScene and catalog.liveFits[x.sceneOpen][y.sceneReply]
+                local moment=scene and "sofa_handjob" or "handjob"
+                assert(#lines==2 and lines[1].moment==moment)
+                checkExchange(lines)
+                for i,stem in ipairs({"live.ask."..moment..".actor."..a, "live.reply."..moment..".target."..b}) do
+                    local id=lines[i].id
+                    assert(id==stem or (not scene and id==stem.."."..lines[i].intent))
+                end
+            end
+        end
+    end
+end
+
+-- Once reviewed, both scene and action candidates require an explicit edge.
+do
+    local e,visit=session()
+    visit("test",{hand,hold},8,{tags={"eye_contact"}})
+    local ask, reply = "live.ask.sofa_handjob.actor.Artist","live.reply.sofa_handjob.target.Dreamer"
+    local saved=catalog.liveReviewed
+    catalog.liveReviewed={sofa_handjob={},handjob={}}
+    local single=Memory.live(e,"1",true)
+    assert(#single==1 and single[1].id=="live.remark.sofa_handjob.actor.Artist")
+    catalog.liveReviewed.sofa_handjob[ask]={[reply]=true}
+    local approved=Memory.live(e,"1",true)
+    assert(approved[1].id==ask and approved[2].id==reply)
+    assert(#Memory.live(e,"2",true)==1)
+    catalog.liveReviewed=saved
+end
+
+-- The Leader and Recluse can converse immediately. On later turns both
+-- characteristic alternatives can join without replacing either nature.
+do
+    local e, visit = session()
+    e.voices = {["1"]="Leader", ["2"]="Helper"}
+    e.characteristics = {["1"]={"Cheerful"}, ["2"]={"Active"}}
+    visit("one", {hand}, 8)
+    local heard, active, cheerful = {}, false, false
+    for i = 1, 5 do
+        local lines = Memory.live(e, "1", true)
+        checkExchange(lines)
+        assert(not heard[lines[2].combination])
+        heard[lines[2].combination] = true
+        assert(not lines[1].id:match("%.plain$") and not lines[2].id:match("%.plain$"))
+        if i == 1 then
+            assert(not lines[1].characteristic and not lines[2].characteristic)
+        end
+        if lines[2].characteristic == "Active" then
+            active = true
+            assert(lines[1].id == "live.ask.handjob.actor.Leader")
+        end
+        if lines[1].characteristic == "Cheerful" then cheerful = true end
+        for _, line in ipairs(lines) do Memory.delivered(line) end
+    end
+    assert(active and cheerful)
+end
+
+-- Exercise all 1,512 characteristic turns with complementary replies
+-- instead of treating the plain voice as a universal answer.
+do
+    local expected,count={},0
     for row in io.lines("../../docs/encounter-writing/speech.csv") do
-        local id = row:match("^([^,]+)")
-        if id:find(".characteristic_", 1, true) then expected[id] = true end
+        local id=row:match("^([^,]+)")
+        if id:find(".characteristic_",1,true) then expected[id]=true end
+    end
+    local byAsk,byReply={},{}
+    for _,t in ipairs(catalog.characteristics) do
+        local rule=catalog.liveIntents["characteristic_"..t]
+        byAsk[rule.open],byReply[rule.reply]=t,t
     end
     for action in pairs(catalog.contexts) do
-        defs[action] = {sexual_activity = "non_penetrative"}
-        for _, trait in ipairs(catalog.characteristics) do
-            local e, visit = session()
-            e.characteristics = {["1"]={trait}, ["2"]={trait}}
-            visit("one", {{type=action, actor="a", target="b", performer="a"}}, 8)
-            local seen = {}
-            for _, speaker in ipairs({"1", "2"}) do
-                for i=1,6 do
-                    local lines = assert(Memory.live(e, speaker, i <= 4))
-                    local key = lines[1].id .. (lines[2] and lines[2].id or "")
-                    assert(not seen[key], "Repeated a combination before using all eligible ones")
-                    seen[key] = true
-                    for _, line in ipairs(lines) do
+        defs[action]={sexual_activity="non_penetrative"}
+        local e,visit=session()
+        e.voices={["1"]="plain",["2"]="plain"}
+        visit("one",{{type=action,actor="a",target="b",performer="a"}},8)
+        for _,line in ipairs(Memory.live(e,"1",true)) do Memory.delivered(line) end
+        for _,t in ipairs(catalog.characteristics) do
+            local rule=catalog.liveIntents["characteristic_"..t]
+            local others={}
+            for open,allowed in pairs(catalog.liveFits) do
+                if allowed[rule.reply] then others[#others+1]=byAsk[open] end
+                if open==rule.open then others[#others+1]=byReply[next(allowed)] end
+            end
+            if others[1]==others[2] then others[2]=nil end
+            for _,who in ipairs({"1","2"}) do
+                local other=who=="1" and "2" or "1"
+                e.characteristics={[who]={t},[other]=others}
+                for n=1,18 do
+                    local lines=Memory.live(e,n<=8 and other or who,n<=16)
+                    if n<=16 then checkExchange(lines) end
+                    for _,line in ipairs(lines) do
                         if line.characteristic then
-                            assert(line.characteristic == trait and not Memory.validPhone(line.id))
-                            if expected[line.id] then expected[line.id], count = nil, count + 1 end
+                            assert(not Memory.validPhone(line.id))
+                            if expected[line.id] then expected[line.id],count=nil,count+1 end
                         end
                         Memory.delivered(line)
                     end
@@ -247,8 +384,8 @@ do
             end
         end
     end
-    assert(count == 1512 and not next(expected))
-    assert(Memory.voice(function(key) return key == "Mean" end) == "plain")
+    assert(count==1512 and not next(expected),count)
+    assert(Memory.voice(function(key) return key=="Mean" end)=="plain")
 end
 
 do
@@ -279,6 +416,7 @@ do
     local needy, lazy = false, false
     for i=1,12 do
         local lines = Memory.live(e, "2", true)
+        checkExchange(lines)
         assert(not lines[1].characteristic and lines[2].characteristic ~= "Mean")
         if lines[2].characteristic == "Needy" then needy = true end
         for _, line in ipairs(lines) do Memory.delivered(line) end
@@ -326,6 +464,7 @@ end
 
 do
     local e, visit, finish = session()
+    e.voices = {["1"]="Artist", ["2"]="Observer"} -- feeling and sensation
     local inverse = {type="handjob",actor="b",target="a",performer="b"}
     visit("one",{hand,inverse},5,{who="2"})
     local first = Memory.live(e,"1",true)

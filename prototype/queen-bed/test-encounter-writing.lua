@@ -55,7 +55,7 @@ package.loaded.EncounterPhone = {
 
 local Writing = require("EncounterWriting")
 local function reset()
-    Writing.reset(4) -- Exercise partial delivery with actor 1 opening an exchange.
+    Writing.reset(3) -- Exercise partial delivery with actor 1 opening an exchange.
     actors = {["1"] = person("1", "Artist", 0), ["2"] = person("2", "Dreamer", 400)}
     sent, writes, diagnostics, bubbles, occupied = {}, {}, {}, {}, {}
     now, running, eligible, autonomous, phoneBlock, throwSend = 0, true, true, true, nil, false
@@ -157,7 +157,12 @@ do
     assert(sent[1].choices.negative == "after.end.handjob.actor.Artist")
     tick(95)
     assert(#sent == 1, "Manual follow-up consumed the pending draft")
-    assert(manual() == "sent" and sent[2].id == "before.callback.handjob.actor.Artist")
+    -- A changed or temporarily unavailable trait must not invalidate the
+    -- phone's sender acknowledgement or get stuck on the same failed turn.
+    actors["1"].nature = "Dreamer"
+    assert(manual() == "sent" and sent[2].id == "before.callback.handjob.actor.Dreamer")
+    assert(sent[2].choices.ack == "before.ack.free.sender.Dreamer")
+    actors["1"].nature = "Artist"
     local remaining = {hint=true, play=true, suggest=true, close=true}
     for _ = 1,4 do
         assert(manual() == "sent")
@@ -295,6 +300,21 @@ assert(#writes == 0 and not diagnostics.text_scheduled)
 
 reset()
 do
+    -- A request canceled before dispatch must leave the first turn intact.
+    local a, _, speak, finish = session()
+    speak(3)
+    local first = bubbles[1]
+    Writing.speechEvent({a}, {key=first.key, id="sid", ticket="canceled", line_index=0})
+    finish()
+    local _, _, talk, done = session()
+    talk(3)
+    assert(#first.lines == 2 and #bubbles[2].lines == 2)
+    for i, line in ipairs(first.lines) do assert(line.row == bubbles[2].lines[i].row) end
+    done()
+end
+
+reset()
+do
     actors["1"].extra = "Mean"
     actors["2"].extra = "Needy"
     local a, observe, speak, finish = session()
@@ -318,6 +338,7 @@ do
     actors["1"].extra = nil
     talk(3)
     local nextLines = bubbles[3].lines
+    assert(#nextLines ~= 2 or nextLines[1].speaker_id ~= "1", "Opening dispatch consumed the turn")
     for _, line in ipairs(nextLines) do
         local name = line.row:match("characteristic_(%w+)$")
         if name then assert(name == (line.speaker_id == "1" and "Mean" or "Needy")) end
@@ -335,13 +356,13 @@ do
 end
 
 -- Exercise the running selector through real ledger snapshots and delivery
--- events. The same pair gets four exchanges and two remarks per six starts.
+-- events. The same pair gets four exchanges and six remarks per ten starts.
 local function repeated(seed)
     reset()
     Writing.reset(seed)
     actors["1"].extra, actors["2"].extra = "Cheerful", "Introvert"
     local seq, seen, individual, turns = {}, {}, {}, {}
-    for i=1,24 do
+    for i=1,30 do
         local a, _, speak, finish = session()
         speak(3)
         local request = assert(bubbles[i])
@@ -349,9 +370,9 @@ local function repeated(seed)
         assert(call ~= seq.previous)
         turns[call] = (turns[call] or 0) + 1
         seq.previous = call
-        if i % 6 == 0 then
+        if i % 10 == 0 then
             assert(turns["1:2"] == 2 and turns["2:2"] == 2)
-            assert(turns["1:1"] == 1 and turns["2:1"] == 1)
+            assert(turns["1:1"] == 3 and turns["2:1"] == 3)
             turns = {}
         end
         local ids = {}
@@ -368,7 +389,9 @@ local function repeated(seed)
         for _ in pairs(t) do n = n + 1 end
         return n
     end
-    assert(count(seen)==22 and count(individual)==18)
+    -- Six remarks, two detailed exchanges and nine action exchanges
+    -- (five led by Artist, four by Dreamer) in thirty delivered turns.
+    assert(count(seen)==17 and count(individual)==25)
     return table.concat(seq, "|")
 end
 local original = math.random
