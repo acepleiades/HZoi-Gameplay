@@ -19,6 +19,17 @@ time, setting = 7, false
 assert(Localization.culture() == "pt-br", "A transient settings error preserves the last language")
 time, setting = 10, "unknown"
 assert(Localization.text("Your Zoi cannot ask in this mood.") == "Your Zoi cannot ask in this mood.")
+time, setting = 13, "en"
+assert(Localization.culture() == "en-us")
+time = 16
+local execute = inzoi.cli.execute
+inzoi.cli.execute = function()
+    return true, '{"padding":"' .. string.rep("x", 8300) .. '","Language":"ja_JP-MOD"}'
+end
+assert(Localization.culture() == "ja-jp")
+inzoi.cli.execute = execute
+time, setting = 19, "ja"
+assert(Localization.culture() == "ja-jp")
 local notices = {
     "The selected shower booth is occupied or unavailable.",
     "Both Zois need a clear path to the selected shower booth.",

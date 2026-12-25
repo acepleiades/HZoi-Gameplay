@@ -48,8 +48,7 @@ def after_closings():
 
 
 def stage(mod, lines=None):
-    # The native plain-text API has no string key for an opener. All locales
-    # use English for this preview, including the matching native buttons.
+    # Openers use the plain-text API. Choices and replies use native string IDs.
     writing_preview = lines is not None
     openers = dict(lines or {})
     content = Path(mod) / "Content"
@@ -60,11 +59,19 @@ def stage(mod, lines=None):
     table = {"Struct": "CustomMobileMessage", "BaseVersion": base["BaseVersion"],
              "SaveVersion": base["SaveVersion"], "PatchList": []}
     strings = {}
+    translated = {}
+
+    def bind(assignment, *tokens):
+        variants = openers.pop(assignment) if writing_preview else {"en": assignment}
+        texts = dict.fromkeys(LOCALES, variants["en"]) | variants
+        for token in tokens:
+            strings[token] = texts["en"]
+            translated[token] = texts
 
     def add_closings(template, acknowledgments):
         for name, ack in zip(FIELDS, acknowledgments):
             key = f"mod_CustomMobileMessage_MessageData_{template}_{name}AnswerReplyStrId"
-            strings[key] = openers.pop(ack) if writing_preview else ack
+            bind(ack, key)
 
     # Only DtId and button labels require a row. Each acknowledgment key is bound
     # separately from the original sender's voice by EncounterPhone.lua.
@@ -79,7 +86,7 @@ def stage(mod, lines=None):
             key = prefix + name + "AnswerStrId"
             row[name + "AnswerButtonStrId"] = button
             data[name + "AnswerStrId"] = key
-            strings[button] = strings[key] = openers.pop(option) if writing_preview else option
+            bind(option, button, key)
         if acknowledgments:
             add_closings(template, acknowledgments)
         table["PatchList"].append({"Enabled": True, "Method": "Append", "Query": "CustomMobileMessage",
@@ -90,12 +97,15 @@ def stage(mod, lines=None):
         # The remaining lines are approaches, callbacks and follow-up messages.
         # The Lua path uses catalog IDs internally.
         lua = runpy.run_path(str(Path(__file__).with_name("prepare-localization.py")))["lua"]
+        by_locale = {locale.lower(): {key: texts[locale] for key, texts in openers.items()}
+                     for locale in ("en", "ja-JP")}
         (Path(mod) / "lua/B2/PhoneOpeners.lua").write_text(
-            "-- Generated from docs/encounter-writing/en/{before,after}.csv.\nreturn " + lua(openers) + "\n",
+            "-- Generated from docs/encounter-writing/{en,ja-JP}/{before,after}.csv.\nreturn "
+            + lua(by_locale) + "\n",
             encoding="utf-8", newline="\n")
-        print(f"Staged {len(openers)} English openers and {len(lines) - len(openers)} native reply texts.")
+        print(f"Staged {len(openers)} localized openers and {len(lines) - len(openers)} native reply texts.")
     texts = {"TableId": "ST_CustomMobileMessage_4BD2AC16", "Entries": strings,
-             "Texts": {key: dict.fromkeys(LOCALES, text) for key, text in strings.items()}}
+             "Texts": translated}
     for path, obj in ((patches / "CustomMobileMessage_patch.json", table),
                       (output / "RuntimeText_CustomMobileMessage.json", texts)):
         path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

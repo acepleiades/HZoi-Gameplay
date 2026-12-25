@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Check public, ID-only and English writing builds without cooking."""
+"""Check public, ID-only and bilingual writing builds without cooking."""
 
 import csv
 import json
 import re
+import unicodedata
 from pathlib import Path
 import runpy
 import subprocess
@@ -15,11 +16,35 @@ RELEASE = runpy.run_path(str(HERE / "prepare-release.py"))
 MOD = RELEASE["MOD"]
 CATALOG = HERE.parents[1] / "docs/encounter-writing"
 FOLLOWUPS = {"after": ("echo", "ask", "end"), "mutual": ("praise", "tease", "challenge")}
+LOCALES = runpy.run_path(str(HERE / "preview_phone_assets.py"))["LOCALES"]
 
 
 def read_rows(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+def writing_copy(*sheets):
+    result = {}
+    for locale in ("en", "ja-JP"):
+        result[locale] = {r["id"]: r["text"] for sheet in sheets
+                          for r in read_rows(CATALOG / locale / sheet)}
+    assert result["en"].keys() == result["ja-JP"].keys()
+    for key, text in result["ja-JP"].items():
+        assert re.search(r"[ぁ-んァ-ヶ一-龠]", text), key
+        assert text != result["en"][key], key
+        assert unicodedata.normalize("NFC", text) == text, key
+        if key.startswith("live."):
+            assert not text.endswith(("笑", "（笑）")), key
+        if key.startswith("log."):
+            assert text.endswith("。") and not re.search("あなた|お前|君|そっち|[？！]", text), key
+            event = key.rsplit(".", 1)[-1]
+            cue = {"linked_self": "私がイった", "linked_partner": "相手がイった",
+                   "linked_both": "二人ともイった", "caught_self": "私のパートナー",
+                   "caught_other": "相手のパートナー", "seen_stop": "途中でやめた"}.get(event)
+            if cue:
+                assert cue in text, key
+    return result
 
 
 def stage(folder, sdk, switch=None):
@@ -36,6 +61,8 @@ def stage(folder, sdk, switch=None):
     flag = files["lua/B2/WritingPreviewEnabled.lua"].read_text(encoding="utf-8")
     assert ("enabled = true" in flag) == preview
     assert ('require("EncounterWriting")' in flag) == preview
+    locale_flag = files["lua/B1/WritingLocaleEnabled.lua"].read_text(encoding="utf-8")
+    assert locale_flag.strip().endswith("return true" if switch == "--writing-preview" else "return false")
     # The game's Lua check scans imports before it evaluates conditions.
     imports = set()
     for key, path in files.items():
@@ -51,7 +78,7 @@ def stage(folder, sdk, switch=None):
     return files
 
 
-def check_table(files, table, sheet, data, field, original=(), english=None):
+def check_table(files, table, sheet, data, field, original=(), copy=None):
     patch = RELEASE["load"](files[f"non_ufs/JsonPatch/{table}_patch.json"])["PatchList"]
     strings = RELEASE["load"](files[f"non_ufs/StringTableExport/RuntimeText_{table}.json"])
     assert strings["TableId"] == f"ST_{table}_4BD2AC16"
@@ -63,7 +90,6 @@ def check_table(files, table, sheet, data, field, original=(), english=None):
     assert len({step["Value"]["Id"].casefold() for step in patch}) == len(patch)
     if table == "RelationshipRecord":
         assert len(strings["Entries"]) == len(assignments) == 2816
-    locales = ["en"] if english is None else runpy.run_path(str(HERE / "preview_phone_assets.py"))["LOCALES"]
     for assignment in assignments:
         key = assignment["id"]
         row = rows["HZoiGameplay_" + key.replace(".", "_").replace("-", "_")]
@@ -74,9 +100,12 @@ def check_table(files, table, sheet, data, field, original=(), english=None):
             assert entry["IntervalSec"] == 0.2 and entry["LifeTime"] == 121
             assert entry["bOverride"] and entry["Probability"] == 1
         text_id = entry[field]
-        expected = key if english is None else english[key]
+        expected = key if copy is None else copy["en"][key]
         assert strings["Entries"][text_id] == expected
-        assert strings["Texts"][text_id] == dict.fromkeys(locales, expected)
+        texts = {"en": key} if copy is None else dict.fromkeys(LOCALES, expected)
+        if copy is not None:
+            texts["ja-JP"] = copy["ja-JP"][key]
+        assert strings["Texts"][text_id] == texts
     for step in original:
         token = step["Value"][data][0][field]
         assert len(strings["Texts"][token]) == 15
@@ -109,8 +138,62 @@ def check_writing_sets():
         assert assignments == reference, side
 
 
+def check_english_perspectives():
+    """Catch high-confidence role reversals in English, independent of speaker order."""
+    actions = {r["action"]: r for r in read_rows(CATALOG / "actions.csv")}
+    moments = {r["moment"]: r["action"] for r in read_rows(CATALOG / "moments.csv")}
+    # Only check direct possessives. A description such as "your favorite"
+    # can refer to the speaker. Either participant can have a mutual role.
+    anatomy = re.compile(r"\b(my|their|your) (cock|dick|penis|pussy|vulva|vagina|clit)\b")
+    # Keep these specific to the action. "I pushed in" is valid for the
+    # giver and "inside you" can also describe fingers in another context.
+    reversed_phrases = {
+        ("handjob", "actor"): r"your handjob technique|you gave me a handjob",
+        ("handjob", "target"): r"my handjob technique|i gave you a handjob",
+        ("vulval_rubbing", "target"): r"i came while you were fucking me|you came while fucking me",
+        ("vaginal_fingering", "target"): r"while you licked me|while i rode you|my mouth on you",
+    }
+    for action in ("vaginal_sex", "anal_sex"):
+        reversed_phrases[action, "target"] = (
+            r"i (?:first )?(?:pushed|slid|went) in|(?:pussy|ass) (?:tight )?around me|"
+            r"buried in you|stay inside you|(?:take|taking|took) (?:you|them) from behind"
+        )
+        reversed_phrases[action, "actor"] = r"you (?:first )?(?:pushed|slid|went) in|buried in me|stay inside me"
+
+    # Scene-specific poses. Other scenes may legitimately use both hands.
+    wrong_pose = {
+        ("standing_rear", "actor"): (
+            r"(?:both |my )hands (?:at|on|around) (?:their|your) waist|"
+            r"(?:their|your) waist (?:fits )?in my hands"
+        ),
+        ("bed_handjob", "actor"): r"(?:your|their) leg (?:was |hooked )?over mine",
+        ("bed_handjob", "target"): r"my leg (?:was |hooked )?over (?:yours|theirs)",
+    }
+    for sheet in ("speech", "relationship-log", "before", *FOLLOWUPS):
+        english = {r["id"]: r["text"] for r in read_rows(CATALOG / "en" / f"{sheet}.csv")}
+        for row in read_rows(CATALOG / f"{sheet}.csv"):
+            key, view = row["id"], row["view"]
+            text = english[key].lower().replace("’", "'")
+            action = moments.get(row["moment"])
+            roles = actions.get(action, {})
+            for owner, word in anatomy.findall(text):
+                side = view if owner == "my" else ("target" if view == "actor" else "actor")
+                expected = ("penis",) if word in ("cock", "dick", "penis") else ("vulva", "vagina")
+                assert roles.get(side + "_role") in expected, (key, owner, word)
+            if action in ("tribadism", "penis_to_penis_rubbing"):
+                # Neither side of a mutual contact establishes a top or a leader.
+                assert not re.search(r"climb on you again|weight of you pressing down|"
+                                     r"you kept up with my hips|i did most of the work with my hips", text), key
+            pose = wrong_pose.get((row["moment"], view))
+            if pose:
+                assert not re.search(r"\b(?:" + pose + r")\b", text), (key, text)
+            pattern = reversed_phrases.get((action, view))
+            if pattern:
+                assert not re.search(r"\b(?:" + pattern + r")\b", text), (key, text)
+
+
 def check_bad_copy(folder, sheet):
-    load = runpy.run_path(str(HERE / "preview_assets.py"))["english_text"]
+    load = runpy.run_path(str(HERE / "preview_assets.py"))["writing_text"]
     path = folder / sheet
     first, *rest = read_rows(CATALOG / "en" / sheet)
     invalid = [[], [first, first], [dict(first, id="after.send.unknown")],
@@ -128,14 +211,14 @@ def check_bad_copy(folder, sheet):
         raise AssertionError("Malformed writing copy was accepted")
 
 
-def check_phone(files, english=None):
-    english = english or {}
-
+def check_phone(files, copy=None):
     def check_string(token, key):
-        expected = english.get(key, key)
+        expected = key if copy is None else copy["en"][key]
         assert strings["Entries"][token] == expected
-        assert len(strings["Texts"][token]) == 15
-        assert set(strings["Texts"][token].values()) == {expected}
+        texts = dict.fromkeys(LOCALES, expected)
+        if copy is not None:
+            texts["ja-JP"] = copy["ja-JP"][key]
+        assert strings["Texts"][token] == texts
 
     # Both types of openers use plain text. The phone resolves replies by key.
     acknowledgments = {"Positive": "ack", "Normal": "ack_later", "Negative": "ack_no"}
@@ -145,11 +228,13 @@ def check_phone(files, english=None):
     assert len(approaches) == 608 and len(followups) == 2536
     openers = approaches | followups
     module = files["lua/B2/PhoneOpeners.lua"].read_text(encoding="utf-8")
-    if english:
-        assert len(english) == 722 + 4189 + 1653 and all(key != text for key, text in english.items())
+    if copy is not None:
         lua = runpy.run_path(str(HERE / "prepare-localization.py"))["lua"]
-        expected = {key: text for key, text in english.items() if key in openers}
-        assert len(expected) == len(openers)
+        expected = {}
+        for locale, lines in copy.items():
+            assert len(lines) == 722 + 4189 + 1653 and all(key != text for key, text in lines.items())
+            expected[locale.lower()] = {key: lines[key] for key in copy["en"] if key in openers}
+            assert expected[locale.lower()].keys() == openers
         assert module.split("\nreturn ", 1)[1] == lua(expected) + "\n"
     else:
         assert module.endswith("return {}\n")
@@ -223,6 +308,7 @@ def check_menu(files):
 
 def test():
     check_writing_sets()
+    check_english_perspectives()
     with TemporaryDirectory(prefix="hzg-preview-test-") as tmp:
         base = Path(tmp)
         check_bad_copy(base, "before.csv")
@@ -250,20 +336,19 @@ def test():
         check_table(preview, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId")
         check_phone(preview)
         check_menu(preview)
-        english = {row["id"]: row["text"] for sheet in ("before.csv", "after.csv", "mutual.csv")
-                   for row in read_rows(CATALOG / "en" / sheet)}
-        check_phone(written, english)
-        live = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/speech.csv")}
-        assert len(live) == 8526 and all(text and text not in live for text in live.values())
+        check_phone(written, writing_copy("before.csv", "after.csv", "mutual.csv"))
+        live = writing_copy("speech.csv")
+        for lines in live.values():
+            assert len(lines) == 8526 and all(text and text not in lines for text in lines.values())
         check_table(written, "SpeechBubble", "speech.csv", "SpeechBubbleData", "MessageTextId",
-                    original, english=live)
-        logs = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/relationship-log.csv")}
-        check_table(written, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId", english=logs)
-        # Only display text may differ. Native row IDs, menu declarations,
+                    original, copy=live)
+        logs = writing_copy("relationship-log.csv")
+        check_table(written, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId", copy=logs)
+        # Only display text and its locale switch may differ. Native row IDs, menu declarations,
         # history and Lua dispatch rules must be identical.
         assert written.keys() == preview.keys()
         changed = {name for name in written if written[name].read_bytes() != preview[name].read_bytes()}
-        assert changed == {"lua/B2/PhoneOpeners.lua",
+        assert changed == {"lua/B1/WritingLocaleEnabled.lua", "lua/B2/PhoneOpeners.lua",
                            "non_ufs/StringTableExport/RuntimeText_SpeechBubble.json",
                            "non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json",
                            "non_ufs/StringTableExport/RuntimeText_RelationshipRecord.json"}
@@ -271,4 +356,4 @@ def test():
 
 if __name__ == "__main__":
     test()
-    print("English speech, phone texts and Relationship Log, ID-only writing, witness speech and public build isolation passed.")
+    print("English and Japanese speech, phone texts and Relationship Log, ID-only writing, witness speech and public build isolation passed.")

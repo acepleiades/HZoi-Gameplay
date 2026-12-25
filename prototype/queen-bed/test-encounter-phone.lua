@@ -81,7 +81,9 @@ end
 local a, b = newPerson(1, 32), newPerson(2, 256)
 a.phone.contacts[2], b.phone.contacts[1], a.phone.native = true, true, true
 local before = "before.hint.free.sender.Romantic"
-local openers = require("PhoneOpeners")
+local catalogs = require("PhoneOpeners")
+catalogs.en = catalogs.en or {}
+local openers = catalogs.en
 -- Source fixtures have no copy. Exercise a non-ID payload for the full
 -- manual and autonomous flows, including stale and identical messages.
 openers[before] = openers[before] or 'A "quoted" message, with an ellipsis…'
@@ -178,6 +180,10 @@ assertBlocked("pending")
 local incoming = b.phone.history[1].MobileMessageList[1]
 assert(incoming.MessageText == text and a.phone.history[2].MobileMessageList[1].MessageText == text)
 assert(result.ticket.id == before and Phone.response(a, b, result.ticket) == "pending")
+catalogs["ja-jp"] = catalogs["ja-jp"] or {[before] = "また会いたいな。"}
+Phone.setLanguage("ja-jp")
+assert(Phone.response(a, b, result.ticket) == "pending")
+Phone.setLanguage("fr-fr")
 incoming.bNeedResponse = false
 assert(Phone.check(a,b) == nil)
 
@@ -366,6 +372,11 @@ for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kind
     assert(Phone.response(sender, recipient, current) == "stale")
 end
 
+Phone.setLanguage("ja-jp")
+local localized, _, first = opener()
+assert(first.MessageText == catalogs["ja-jp"][before])
+Phone.setLanguage("en-us")
+assert(Phone.response(sender, recipient, localized) == "pending")
 local ticket, thread = opener()
 inbox:SendMessageResponse(recipient.id, sender.id, "None", kinds.Negative)
 assert(Phone.response(sender, recipient, ticket) == "no", "Detect a reply made through the native UI")

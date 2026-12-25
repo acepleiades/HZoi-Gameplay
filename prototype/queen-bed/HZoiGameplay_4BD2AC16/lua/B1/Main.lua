@@ -1,6 +1,24 @@
 local UI = require("Components.InvitationUI")
 local Json = require("SceneZOIAddon.Json")
 local History = require("GameplayHistory")
+local writingLocale = require("WritingLocaleEnabled") and require("Localization")
+local nextLocaleCheck
+
+-- Native table entries resolve their own locale. Only the phone opener
+-- needs the UI culture on the simulation side, before it enters chat history.
+local function syncLocale(context, now)
+    if not writingLocale or now < nextLocaleCheck then return end
+    nextLocaleCheck = now + 2
+    local language = writingLocale.culture()
+    if language == UI.writingLanguage then return end
+    local controller = UE.UGameplayStatics.GetPlayerController(context, 0)
+    local controlled = controller and controller:GetCharacterEntityId()
+    if controlled and controlled.Value and tostring(controlled.Value) ~= "0" then
+        -- The UI can start before the simulation is listening. Retry until
+        -- the simulation acknowledges the language, then only on changes.
+        inzoi.message.send_to_sim(controlled, "HZoiGameplay.WritingLocale", language)
+    end
+end
 local M = {}
 local MOD = "HZoiGameplay_4BD2AC16"
 local COMMAND = "uimod.cfg_load mod_id=" .. MOD .. " section=gameplay key=furniture_invite"
@@ -73,19 +91,22 @@ local function pollFurnitureClick(context)
 end
 
 function M.on_begin()
+    nextLocaleCheck, UI.writingLanguage = 0, nil
     History.client("client_ready", {schema = 1})
     lastCommand = readCommand()
     elapsed = 0
 end
 
 function M.on_tick(dt, moduleDt)
-    History.flush(os.time())
+    local now = os.time()
+    History.flush(now)
     local context = UI.context
     if not context then return end
     elapsed = (elapsed or 0) + (moduleDt or dt or 0)
     if elapsed >= 0.1 then
         elapsed = 0
         -- The native menu closes before the click command reaches the bridge.
+        syncLocale(context, now)
         pollFurnitureClick(context)
     end
 end

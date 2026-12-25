@@ -2104,6 +2104,12 @@ function M.beginNpc(initiatorId, partnerId, onPlaybackStarted)
 end
 
 function M.on_lua_message(self, component, kind, content)
+    if Writing and kind == "HZoiGameplay.WritingLocale" and type(content) == "string" then
+        if preview("setLanguage", content) then
+            inzoi.message.send_to_client(component:GetOwnerEntityId(), "HZoiGameplay.WritingLocaleAck", content)
+        end
+        return
+    end
     if not client then return end
     local who = id(component:GetOwnerEntityId())
     if kind == "HZoiGameplay.FurnitureInvite" then

@@ -8,8 +8,15 @@ local M = {}
 
 -- The phone stores plain text. Keep the routing ID on the ticket for
 -- diagnostics and personality selection, and match the text at the boundary.
-local function messageText(id)
-    return Openers[id] or id
+local language = "en"
+function M.setLanguage(culture)
+    language = Openers[culture] and culture or "en"
+    return true
+end
+
+local function messageText(id, locale)
+    local lines = Openers[locale or language]
+    return (lines and lines[id]) or (Openers.en and Openers.en[id]) or id
 end
 
 local function adult(person)
@@ -216,7 +223,7 @@ local function dispatch(sender, recipient, id, choices, ctx, outcome)
         outcome.can_chat = inbox.canChat
     end
     if outcome.recipient_seen and inbox.needsAnswer and not ctx.followup and reply.DtId then
-        outcome.ticket = {index=inbox.count, stamp=inbox.stamp, template=reply.DtId, id=id}
+        outcome.ticket = {index=inbox.count, stamp=inbox.stamp, template=reply.DtId, id=id, language=language}
     end
     if outcome.sender_seen and outcome.recipient_seen then return "sent" end
     return "submitted"
@@ -263,7 +270,7 @@ local function response(sender, recipient, ticket, choice)
             opener = get(i)
         end
     end
-    if not opener or opener.bIsSend ~= false or opener.MessageText ~= messageText(ticket.id)
+    if not opener or opener.bIsSend ~= false or opener.MessageText ~= messageText(ticket.id, ticket.language)
         or opener.bIsIgnored or not opener.CustomResponse
         or opener.CustomResponse.DtId ~= ticket.template then return "stale" end
     if inbox:IsBlockingContact(from) ~= false or outbox:IsBlockingContact(to) ~= false

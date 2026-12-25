@@ -2,9 +2,9 @@
 
 The [design proposal](../encounter-memories.md) explains when each line
 can appear. The five assignment sheets list **17,906 IDs**. Keep their
-text fields blank so regenerating the catalog cannot overwrite English copy.
+text fields blank so regenerating the catalog cannot overwrite translations or English copy.
 
-### English writing preview
+### English and Japanese writing preview
 
 The [Relationship Log](en/relationship-log.csv) has **2,816** English
 entries. Of these, 1,330 reflect the owner's personality, 1,290 describe
@@ -42,8 +42,17 @@ thread uses one set of three choices and its matching sender closings.
 
 Use `prepare-release.py stage --writing-preview` for this local test.
 Staging turns 3,144 openers into a Lua lookup and puts 3,249 choices
-and 171 closings in the native phone table. Participant speech, the
-Relationship Log and both phone channels use English in every locale.
+and 171 closings in the native phone table. Every ID has a matching
+[Japanese translation](ja-JP/). Japanese uses the same role and outcome
+as [English](en/). In Japanese logs, write from the owner's perspective
+and omit pronouns when the subject is clear. For messages and speech,
+keep the voice conversational and avoid implying a gender or pose
+unless the assignment establishes it.
+
+The game resolves speech, logs, reply options and closings in its native
+tables. The phone saves the opening message as plain text in the current
+language. Changing language leaves that message intact and the pending
+reply usable. Other languages use English for these four channels.
 Witness and arrival bubbles retain their translations. Saved records
 and diagnostics keep their IDs. Use `--id-preview` to check routing with
 IDs throughout.

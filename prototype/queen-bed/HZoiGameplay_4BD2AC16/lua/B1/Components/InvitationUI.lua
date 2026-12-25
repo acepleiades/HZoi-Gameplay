@@ -81,6 +81,11 @@ end
 
 function M.on_lua_message(self, component, kind, content)
     if kind == History.MESSAGE then return History.receive(content) end
+    if kind == "HZoiGameplay.WritingLocaleAck" then
+        M.writingLanguage = content
+        History.client("writing_locale", {language = content})
+        return
+    end
     if kind == "HZoiGameplay.TextStatus" then
         local ok, recipient, controlled = pcall(noticeRecipients, self.actor)
         if ok and controlled and controlled == recipient and type(content) == "string"

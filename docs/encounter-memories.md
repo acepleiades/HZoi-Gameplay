@@ -15,7 +15,7 @@ The [2,816 English Relationship Log entries](encounter-writing/en/relationship-l
 [4,189 follow-up texts](encounter-writing/en/after.csv),
 [1,653 additional replies and closings](encounter-writing/en/mutual.csv)
 and [8,526 in-session speech lines](encounter-writing/en/speech.csv)
-are ready for local review.
+are ready for local review in English and [Japanese](encounter-writing/ja-JP/).
 
 ## Writing and personality decisions
 
@@ -370,11 +370,12 @@ every candidate reply. Check that each log describes only what its
 owner could know.
 Review the 24-line pilot before commissioning the full batch.
 
-## Play the ID preview
+## Play the writing preview
 
 For a local review, stage with `prepare-release.py stage --writing-preview`.
-Participant speech, the Relationship Log and both phone channels use
-English, including reply buttons and acknowledgments.
+Select Japanese in the game for [Japanese text](encounter-writing/ja-JP/).
+Participant speech, Relationship Log entries, phone messages, reply
+buttons and acknowledgments fall back to English in other languages.
 The same menu command
 sends either kind of text, with a pending follow-up taking priority.
 
@@ -941,14 +942,12 @@ separate scheduled send.
   venue and the chosen side’s cues for a `shower_kneeling` assignment.
   An unsupported action with the same menu title should produce no such
   memory. The selector must work independently of HZoi’s filenames.
-- [ ] Keep authored text local. Extend [prepare-localization.py][localize]
-  deliberately. It currently validates three catalog sections and keys
-  messages by English text. Map stable story IDs to native rows separately.
-  Reuse [speech-text.csv][csv] and the speech patch for bubbles. Add a
-  Relationship Record StringTable and include any new cooked tables in
-  [prepare-release.py][release]'s `ASSETS` checks. Verify key and placeholder
-  parity, English fallback and a packaged non-English playthrough across
-  the 15-language catalog. Test long lines and missing translations.
+- [x] Keep story IDs separate from the English keys in [prepare-localization.py][localize].
+  Stage matching English and Japanese catalogs for all four channels.
+  Resolve native tables by culture and keep phone opener language on
+  the pending reply so an earlier message still matches after a switch.
+- [ ] Localize the remaining languages and verify each one in a packaged
+  build, including long lines, missing translations and English fallback.
 - [ ] Isolate each optional handler with its own error boundary. The current
   invitation guard can turn an exception into a failed encounter. A failed
   story, phone or speech call must leave scores, moodlets, queue ownership,

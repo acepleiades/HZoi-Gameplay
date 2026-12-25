@@ -100,4 +100,34 @@ for line in history:gmatch("[^\n]+") do
     end
 end
 assert(table.concat(outcomes, ",") == "forwarded,not_controlled,stale,mood_blocked,forwarded,forwarded")
+-- Sim startup can lag behind the first UI tick. An accepted send does
+-- not prove the binding existed yet. Retry until the language is confirmed.
+package.loaded.WritingLocaleEnabled = true
+local lang, sends = "ja-jp", 0
+package.loaded.Localization = {culture = function() return lang end}
+package.loaded.WitnessTraceBridge = {}
+local ui = assert(loadfile(source .. "Components/InvitationUI.lua"))()
+ui.context = context
+package.loaded["Components.InvitationUI"] = ui
+local clock = 200
+os.time = function() return clock end
+inzoi.message.send_to_sim = function(_, kind, content)
+    assert(kind == "HZoiGameplay.WritingLocale" and content == lang)
+    sends = sends + 1
+    return true
+end
+local preview = assert(loadfile(source .. "Main.lua"))()
+preview.on_begin()
+preview.on_tick(.1)
+clock = 202
+preview.on_tick(.1)
+assert(sends == 2)
+ui.on_lua_message({}, nil, "HZoiGameplay.WritingLocaleAck", lang)
+clock = 204
+preview.on_tick(.1)
+assert(sends == 2)
+clock, lang = 206, "en-us"
+preview.on_tick(.1)
+assert(sends == 3)
+preview.on_end()
 print("Furniture click delivery, stale click protection, native mood checks and focus restoration passed.")

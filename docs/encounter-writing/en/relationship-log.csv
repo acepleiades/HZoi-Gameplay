@@ -96,7 +96,7 @@ log.standing_rear.actor.Intellect,"I held their waist and entered them from behi
 log.standing_rear.actor.Risk-averse,I wanted this to stay private. I held their waist while we stood and I entered them from behind.
 log.standing_rear.actor.Cooperator,"I stood behind them, holding their waist as I entered them. Taking the lead like that was bold for me."
 log.standing_rear.actor.Entertainer,"Holding their waist as I entered them from behind while we stood, I almost laughed at how serious I was being."
-log.standing_rear.actor.Adventurer,"With my hands at their waist, I entered them from behind while we stood. Doing it on our feet gave me a rush."
+log.standing_rear.actor.Adventurer,"With my hand at their waist, I entered them from behind while we stood. Doing it on our feet gave me a rush."
 log.standing_rear.actor.Arrogant,"Standing behind them, I held their waist and entered them. I liked being the one who decided how fast to go."
 log.standing_rear.actor.Leader,"Standing behind them, I held their waist and entered them. I wanted to help set a pace we could both keep."
 log.standing_rear.actor.Peacemaker,We stood as I held their waist and entered them from behind. I hoped the position felt easy for us both.
@@ -269,7 +269,7 @@ log.shower_handjob.actor.Popular,We faced each other in the shower while I gave 
 log.shower_handjob.actor.Achiever,I gave them a handjob face to face in the shower. I was proud of how steady my grip was.
 log.shower_handjob.actor.Artist,I was surprised how little pressure I needed as I gave them a handjob face to face in the shower.
 log.shower_handjob.actor.Independent,I liked taking my time as I gave them a handjob while we faced each other in the shower.
-log.shower_handjob.actor.Observer,We faced each other as I gave them a handjob in the shower. I found I liked being able to see their face.
+log.shower_handjob.actor.Observer,We faced each other in the shower as I gave them a handjob. I discovered I liked having them right in front of me.
 log.shower_handjob.actor.Intellect,I gave them a handjob in the shower as we faced each other. I hadn't expected to be so interested in their face.
 log.shower_handjob.actor.Risk-averse,"In the shower, we faced each other while I gave them a handjob. I wanted that to be our secret."
 log.shower_handjob.actor.Cooperator,I felt bold giving them a handjob face to face in the shower.
@@ -499,13 +499,13 @@ log.bed_mounted.actor.Peacemaker,"They were on top in bed, kissing me as I enter
 log.bed_mounted.actor.Dreamer,I kept thinking about how they kissed me from on top as I entered them in bed.
 log.bed_mounted.actor.Romantic,Their kiss felt especially tender with them on top as I entered them in bed.
 log.bed_mounted.actor.PerfectImprovisation,"They kissed me from above as I entered them in bed. We both finished, and I liked the surprise of that kiss."
-log.bed_mounted.actor.FoundOurPace,"They kissed me from above as I entered them in bed. Even after we'd both finished, I still felt the rhythm afterward."
+log.bed_mounted.actor.FoundOurPace,"They kissed me from above as I entered them in bed. Even after we'd both finished, I could still feel the rhythm."
 log.bed_mounted.actor.InSync,"They kissed me from above as I entered them in bed. We both finished, and I liked the pace we found."
 log.bed_mounted.target.plain,I straddled them and hugged them as they entered me in bed.
 log.bed_mounted.target.Perfectionist,"I straddled them and hugged them as they entered me in bed, wanting the angle of my hips just right."
 log.bed_mounted.target.Activist,I hugged them as I straddled them in bed and they entered me. I wondered how a different angle would feel.
 log.bed_mounted.target.Helper,I was shy about wanting them to lead. I straddled them in bed and hugged them as they entered me.
-log.bed_mounted.target.Popular,"Straddling them in bed, I hugged them as they entered me. I hoped I looked good from above."
+log.bed_mounted.target.Popular,"Straddling them in bed, I hugged them as they entered me. I hoped I looked good from their angle."
 log.bed_mounted.target.Achiever,I straddled them and hugged them as they entered me in bed. I was proud of how well I kept my balance.
 log.bed_mounted.target.Artist,They entered me while I straddled them in bed. I hadn't expected hugging them to feel so natural.
 log.bed_mounted.target.Independent,I liked being on top. I straddled them in bed and hugged them as they entered me.
@@ -632,7 +632,7 @@ log.bed_spooning.actor.Dreamer,I kept picturing my hand on their belly as I spoo
 log.bed_spooning.actor.Romantic,I felt particularly close to them when I held their belly and entered them while spooning in bed.
 log.bed_spooning.actor.TheWorldWentQuiet,"I spooned them in bed and held their belly as I entered them. We both finished, but their warmth stayed with me."
 log.bed_spooning.actor.AMemoryToKeep,"I spooned them in bed and held their belly as I entered them. We both finished, and I wanted to remember how neatly we fit."
-log.bed_spooning.actor.AtMyOwnPace,"I spooned them in bed and held their belly as I entered them. I finished slowly, and I was glad I could let the moment stretch."
+log.bed_spooning.actor.AtMyOwnPace,I spooned them in bed and held their belly as I entered them. I was glad I could take my time and savor the moment as I finished.
 log.bed_spooning.target.plain,I lay on my side in bed as they spooned me and entered me.
 log.bed_spooning.target.Perfectionist,"Lying on my side in bed as they spooned me and entered me, I wanted the angle of my hips just right."
 log.bed_spooning.target.Activist,They spooned me and entered me while I lay on my side in bed. I wondered how a slight tilt would feel.
@@ -652,7 +652,7 @@ log.bed_spooning.target.Leader,They spooned me in bed and entered me as I lay on
 log.bed_spooning.target.Peacemaker,"Lying on my side in bed, I hoped we could stay close as they spooned me and entered me."
 log.bed_spooning.target.Dreamer,I kept remembering how they fit against my back. They spooned me and entered me as I lay on my side in bed.
 log.bed_spooning.target.Romantic,I lay on my side as they spooned me and entered me in bed. The curve of their body against my back made it feel tender.
-log.bed_spooning.target.TheWorldWentQuiet,"I lay on my side in bed as they spooned me and entered me. We'd both finished by the end, and all I could think about was being held."
+log.bed_spooning.target.TheWorldWentQuiet,"I lay on my side in bed as they spooned me and entered me. Even after we both finished, all I could think about was being held."
 log.bed_spooning.target.AMemoryToKeep,"I lay on my side in bed as they spooned me and entered me. We both finished, and I loved the closeness of that embrace."
 log.bed_spooning.target.AtMyOwnPace,"I lay on my side in bed as they spooned me and entered me. I finished in my own time, and that unhurried feeling stuck with me."
 log.bed_rear.actor.plain,They were on all fours in bed as I held their waist and entered them.
@@ -716,7 +716,7 @@ log.bed_lowered.actor.Leader,They rested on their elbows in bed. I held their wa
 log.bed_lowered.actor.Peacemaker,I held their waist and entered them as they rested on their elbows in bed. I hoped we were both comfortable.
 log.bed_lowered.actor.Dreamer,I remembered them propped on their elbows in bed and the feel of their waist in my hands as I entered them.
 log.bed_lowered.actor.Romantic,They were resting on their elbows in bed when I entered them. Holding their waist felt tender to me.
-log.bed_lowered.actor.PerfectImprovisation,"They rested on their elbows in bed as I held their waist and entered them. We both finished, and I loved the spontaneity."
+log.bed_lowered.actor.PerfectImprovisation,"They rested on their elbows in bed as I held their waist and entered them. We both finished, and I loved how naturally my hands had found their waist."
 log.bed_lowered.actor.FoundABetterRhythm,"They rested on their elbows in bed as I held their waist and entered them. We both finished, and I learned to match their pace."
 log.bed_lowered.actor.WorthTheDetour,"They rested on their elbows in bed as I held their waist and entered them. We both finished, and I liked how steady my grip felt."
 log.bed_lowered.target.plain,I leaned on my elbows with my hips raised as they entered me in bed.
@@ -738,8 +738,8 @@ log.bed_lowered.target.Leader,"They entered me while I leaned on my elbows in be
 log.bed_lowered.target.Peacemaker,"Leaning on my elbows in bed with my hips raised, I hoped we could take our time as they entered me."
 log.bed_lowered.target.Dreamer,"I kept picturing myself on my elbows in bed, hips raised as they entered me."
 log.bed_lowered.target.Romantic,I felt close to them as I leaned on my elbows in bed with my hips raised and they entered me.
-log.bed_lowered.target.PerfectImprovisation,"I leaned on my elbows with my hips raised as they entered me in bed. We both finished, and I was surprised how easy it felt."
-log.bed_lowered.target.FoundABetterRhythm,"I leaned on my elbows with my hips raised as they entered me in bed. We both finished, and I wondered about trying a different pace."
+log.bed_lowered.target.PerfectImprovisation,"I leaned on my elbows with my hips raised as they entered me in bed. We both finished, and I was surprised how easily our movements fell into place."
+log.bed_lowered.target.FoundABetterRhythm,"I leaned on my elbows with my hips raised as they entered me in bed. We both finished. I'd learned to match their rhythm, and I wondered how a different pace would feel."
 log.bed_lowered.target.WorthTheDetour,"I leaned on my elbows with my hips raised as they entered me in bed. We both finished, and I found I liked resting on my elbows."
 log.bed_wrists.actor.plain,I held their wrist as I entered them from behind in bed.
 log.bed_wrists.actor.Perfectionist,I held their wrist as I entered them from behind in bed. I wanted the angle to be just right.
@@ -785,7 +785,7 @@ log.bed_wrists.target.Romantic,I felt close to them when they held my wrist and 
 log.bed_wrists.target.WorthTheRush,"I leaned forward as they held my wrist and entered me in bed. We both finished, and I was surprised how exciting that felt."
 log.bed_wrists.target.UnfinishedBusiness,"I leaned forward as they held my wrist and entered me in bed. We stopped before either of us finished, which frustrated me."
 log.bed_wrists.target.ASecondWind,"I leaned forward as they held my wrist and entered me in bed. I finished, and I was surprised how much energy I had left."
-log.bed_frontal.actor.plain,We looked into each other's eyes as I entered them in missionary position in bed.
+log.bed_frontal.actor.plain,"In bed, we looked into each other's eyes as I entered them in the missionary position."
 log.bed_frontal.actor.Perfectionist,We were in bed in the missionary position. I met their eyes as I entered them and wanted to hold that gaze.
 log.bed_frontal.actor.Activist,Our eyes met as I entered them in bed in the missionary position. I wondered about going even slower.
 log.bed_frontal.actor.Helper,We were in the missionary position in bed. I met their eyes as I entered them and wished they'd take the lead.
@@ -804,10 +804,10 @@ log.bed_frontal.actor.Leader,"In bed, I met their eyes as I entered them in the 
 log.bed_frontal.actor.Peacemaker,We were in bed in the missionary position. I met their eyes as I entered them and hoped neither of us felt rushed.
 log.bed_frontal.actor.Dreamer,We were in the missionary position in bed when I entered them. I kept remembering the moment our eyes met.
 log.bed_frontal.actor.Romantic,I felt especially close to them when our eyes met. We were in the missionary position in bed as I entered them.
-log.bed_frontal.actor.AChapterWorthKeeping,"In bed, we looked into each other's eyes as I entered them in missionary position. We both finished, but I remembered that look most."
-log.bed_frontal.actor.ALittleLuxury,"In bed, we looked into each other's eyes as I entered them in missionary position. We both finished, and I loved the comfort of it."
-log.bed_frontal.target.plain,They held my belly as they entered me in missionary position in bed.
-log.bed_frontal.target.Perfectionist,"As they held my belly and entered me in missionary position in bed, I wanted the angle of my hips to be exactly right."
+log.bed_frontal.actor.AChapterWorthKeeping,"In bed, we looked into each other's eyes as I entered them in the missionary position. We both finished, but I remembered that look most."
+log.bed_frontal.actor.ALittleLuxury,"In bed, we looked into each other's eyes as I entered them in the missionary position. We both finished, and I loved how comfortable the bed felt."
+log.bed_frontal.target.plain,"In bed, they held my belly as they entered me in the missionary position."
+log.bed_frontal.target.Perfectionist,"In bed, they held my belly as they entered me in the missionary position. I wanted the angle of my hips to be exactly right."
 log.bed_frontal.target.Activist,In bed they held my belly as they entered me in the missionary position. I wondered how a lighter touch would feel.
 log.bed_frontal.target.Helper,"We were in the missionary position in bed. They held my belly and entered me, and I secretly wanted them in charge."
 log.bed_frontal.target.Popular,I hoped I looked relaxed as they held my belly and entered me in bed in the missionary position.
@@ -821,12 +821,12 @@ log.bed_frontal.target.Cooperator,It felt daring to let them hold my belly while
 log.bed_frontal.target.Entertainer,I almost laughed at how ticklish I felt. They held my belly and entered me in the missionary position in bed.
 log.bed_frontal.target.Adventurer,We were in bed in the missionary position. Their hand on my belly gave me a rush as they entered me.
 log.bed_frontal.target.Arrogant,They held my belly as they entered me in bed in the missionary position. I wanted to decide the pace.
-log.bed_frontal.target.Leader,They held my belly as they entered me in missionary position in bed. I wished I could set the pace with my hips.
+log.bed_frontal.target.Leader,"In bed, they held my belly as they entered me in the missionary position. I wished I could set the pace with my hips."
 log.bed_frontal.target.Peacemaker,I hoped we were both comfortable. They held my belly as they entered me in the missionary position in bed.
 log.bed_frontal.target.Dreamer,I kept remembering their hand on my belly as they entered me in bed in the missionary position.
 log.bed_frontal.target.Romantic,I felt close to them when they held my belly. They entered me that way in the missionary position in bed.
-log.bed_frontal.target.AChapterWorthKeeping,"In bed, they held my belly as they entered me in missionary position. We both finished, but the warmth of their hand stayed with me."
-log.bed_frontal.target.ALittleLuxury,"In bed, they held my belly as they entered me in missionary position. We both finished, and I loved how cozy the bed felt."
+log.bed_frontal.target.AChapterWorthKeeping,"In bed, they held my belly as they entered me in the missionary position. We both finished, but the warmth of their hand stayed with me."
+log.bed_frontal.target.ALittleLuxury,"In bed, they held my belly as they entered me in the missionary position. We both finished, and I loved how cozy the bed felt."
 log.bed_prone.actor.plain,They lay face down in bed as I held their waist and entered them.
 log.bed_prone.actor.Perfectionist,I held their waist as I entered them while they lay face down in bed. I wanted the angle exactly right.
 log.bed_prone.actor.Activist,I held their waist and entered them as they lay face down on the bed. I wondered how a slower pace would feel.

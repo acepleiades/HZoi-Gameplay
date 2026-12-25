@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-only
--- Only loaded in a staged ID preview. Keep native writes independent of scoring,
+-- Only loaded in a staged writing or ID preview. Keep native writes independent of scoring,
 -- cleanup and the invitation queue. Never store live actors across ticks.
 local Memory = require("EncounterMemory")
 local Phone = require("EncounterPhone")
@@ -8,7 +8,7 @@ local Style = require("TextPersonality")
 local Native = require("WitnessNative")
 local Initiative = require("NpcInitiative")
 local History = require("GameplayDiagnostics")
-local M = {bag = "HZoiGameplay_TextPreview"}
+local M = {bag = "HZoiGameplay_TextPreview", setLanguage = Phone.setLanguage}
 local MINUTE, MAX_PAIRS = 600000000, 64
 local pairsById, order, lastTime, poll, pending = {}, {}, nil, 0, 0
 local Selection = require("DialogueSelection")
