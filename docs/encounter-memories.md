@@ -10,9 +10,12 @@ memory and a message to a partner should each serve a different purpose.
 
 This is a writing and implementation plan. The [encounter guide](encounter-design.md)
 describes current gameplay. The catalog below contains writing assignments.
-The [2,816 English Relationship Log entries](encounter-writing/en/relationship-log.csv)
-and [722 English pre-encounter texts](encounter-writing/en/before.csv)
-are ready for local review. Live speech and follow-up texts still use IDs.
+The [2,816 English Relationship Log entries](encounter-writing/en/relationship-log.csv),
+[722 pre-encounter texts](encounter-writing/en/before.csv),
+[4,189 follow-up texts](encounter-writing/en/after.csv),
+[1,653 additional replies and closings](encounter-writing/en/mutual.csv)
+and [8,526 in-session speech lines](encounter-writing/en/speech.csv)
+are ready for local review.
 
 ## Writing and personality decisions
 
@@ -41,7 +44,11 @@ text in each language. The game never sends gameplay data to a writer.
   can claim a past act. A text does not book a venue or replace the invitation.
 - **After an encounter**, let a Zoi admit by text what they could barely
   say aloud. Pick a verified act and use the sender's side of it. The three
-  replies are alternatives. Each works even if the sender felt differently.
+  replies come from one set. The original set works even if the sender
+  felt differently. The mutual set offers praise, teasing or a challenge.
+  The sender closes once in their own voice. In `after.ask`, the recipient
+  asks if the sender could tell what they felt or wanted in that moment.
+  This lets the sender answer how much they sensed without inventing facts.
 - **Relationship Log** entries are private, brief descriptions for the
   player. Follow SceneZOI Pregnancy's English convention. Use past tense,
   first person for the owner, singular *they* for the partner and *we* for
@@ -287,9 +294,9 @@ for each. Choosing live dialogue never consumes an invitation or witness roll.
 The [inventory](encounter-writing/README.md) keeps every original ID.
 The five additions below brought the catalog to 13,134 assignments.
 Expanding the action exchanges adds 3,024 blank assignments across all
-14 families. Each family now has 842 assignments across both roles,
-including the two mutual activities. The optional 96 extra variations
-remain outside this version.
+14 families. With both sets of follow-up replies, each family now has
+956 assignments across both roles. This includes the two mutual
+activities. The optional 96 extra variations remain outside this version.
 
 | New family | Evidence and use |
 | --- | --- |
@@ -366,13 +373,13 @@ Review the 24-line pilot before commissioning the full batch.
 ## Play the ID preview
 
 For a local review, stage with `prepare-release.py stage --writing-preview`.
-The Relationship Log and all pre-encounter openers, callbacks, reply buttons
-and acknowledgments use English. Follow-ups and live speech still show
-IDs. The same menu command
+Participant speech, the Relationship Log and both phone channels use
+English, including reply buttons and acknowledgments.
+The same menu command
 sends either kind of text, with a pending follow-up taking priority.
 
-For a routing check, use `--id-preview` to display IDs in all four
-channels. Standard builds leave both previews disabled. Use a test save.
+For a routing check, use `--id-preview` to display IDs throughout.
+Standard builds leave both previews disabled. Use a test save.
 The game can retain the original messages and Relationship Log records
 even after you change builds.
 
@@ -406,6 +413,11 @@ even after you change builds.
    one-day wait after dispatch before the next follow-up or automatic
    opener. A subsequent opener can refer back to that moment. A witness
    stop or a partner catching the pair suppresses that follow-up and callback.
+5. Switch to the recipient. Check their three reply options against their
+   role in the remembered act and the [reply rules](#when-should-a-zoi-text).
+   After answering, inspect both phones.
+   The last message should come from the original sender and fit the
+   chosen branch. A follow-up never earns an invitation cooldown bypass.
 
 A callback keeps the verified action and the sender’s role from that pair’s
 memory. Both the callback and its acknowledgment use the sender’s
@@ -455,15 +467,16 @@ prevent it. A pending follow-up takes priority.
 Start with the [24-line pilot](encounter-writing/pilot.csv).
 The [writer's guide](encounter-writing/README.md) explains the IDs, the
 evidence behind each assignment and how to return a batch. The full list
-contains **16,196 English source strings** before translation. The pilot
+contains **17,906 assignments** before translation. The pilot
 uses IDs from this list and doesn't add another 24.
 
-| Channel | Assignments | Contents |
+| Sheet | Assignments | Contents |
 | --- | ---: | --- |
 | [Relationship Log](encounter-writing/relationship-log.csv) | 2,816 | Private recollections from both sides, including different outcomes, interruptions and verified repeat visits |
 | [Live speech](encounter-writing/speech.csv) | 8,526 | 1,834 standalone remarks, 2,842 openings and 3,850 replies about the current action |
 | [Texts before](encounter-writing/before.csv) | 722 | 76 new openings, 532 references to a previous encounter, 57 replies and 57 acknowledgments |
-| [Texts after](encounter-writing/after.csv) | 4,132 | 2,536 possible first messages and 1,596 action-specific replies split between three choices |
+| [Texts after](encounter-writing/after.csv) | 4,189 | 2,536 possible first messages, 1,596 action-specific replies and 57 sender closings |
+| [Mutual follow-ups](encounter-writing/mutual.csv) | 1,653 | 1,596 action-specific replies and 57 sender closings for eligible first messages from `after.send` |
 
 Each verified pair can produce two accounts, a short exchange during
 play and, occasionally, **one** follow-up thread. The catalog keeps
@@ -499,10 +512,12 @@ the action is playing, `live.ask.sofa_handjob.actor.Artist` can prompt
 `live.reply.sofa_handjob.target.Dreamer`. Her `closeness` opening fits
 his `warm` reply. Neither side knows the ending.
 Later, `after.send.sofa_handjob.actor.PerfectImprovisation` lets her bring up
-the action with him. His possible answers use `after.echo.handjob.target.Dreamer`,
-`after.ask.handjob.target.Dreamer` or `after.end.handjob.target.Dreamer`.
-He can offer his own memory, check how she felt or close the conversation.
-No reply requires access to her private Relationship Log.
+the action with him. In the first row both finished, so he can choose
+`mutual.praise.handjob.target.Dreamer`, `mutual.tease.handjob.target.Dreamer`
+or `mutual.challenge.handjob.target.Dreamer`. If he teases her, her
+closing uses `mutual.ack_tease.free.sender.Artist` if Artist is still her
+personality when she sends the opener. No reply requires access to her
+private log.
 
 ### What the catalog covers
 
@@ -603,7 +618,7 @@ The selector runs locally and reads registered actions from SceneZOI.
 For example, a pack can declare `frot` or `penis_to_penis_rubbing`.
 SceneZOI resolves both to `penis_to_penis_rubbing` before search or
 playback. Auto treats it as an opening activity when a compatible
-scene is available. The same 842 assignments cover both spellings.
+scene is available. The same 956 assignments cover both spellings.
 A mirrored declaration gives the pair one shared moment and two
 perspectives. An older framework without the definition skips this
 option and can still offer other registered activities.
@@ -776,33 +791,19 @@ task hold or speech from a previous session should survive.
 
 ## 3. Send messages through the phone
 
-### First prove delivery
+### How the preview sends and confirms a message
 
-Test two ways to send texts through inZOI’s phone. First send a single
-message. Then try a message with three replies, using the game’s post-date
-texts as a reference. Neither route has been tested in a packaged HZoi
-Gameplay build. Use two Zois who have each other’s number and a third
-household member who should receive nothing. Start with a unique test
-sentence so a misdirected message is easy to spot.
+[EncounterPhone.lua](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterPhone.lua)
+calls `SendCustomMessagePlainText` on the sender’s B2 mobile message
+component. It passes both entity IDs, the opener text and a
+`FB1MobileMessageCustomResponse` with the three answers and closing keys.
+The native reward `None_0` changes no relationship points. Leaving the
+reward empty can stall the thread. Both Zois still need phone numbers.
 
-- [ ] **Plain message.** Obtain the proposed sender's B2
-  `inzoi.EB2ComponentType.MobileMessage` component. Probe the following
-  binding with real `FB1EntityId` values. Verify which owner must issue the
-  call and whether a blank response structure leaves the thread free.
-
-  ```lua
-  local response = inzoi.FB1MobileMessageCustomResponse()
-  response.ResponseTimeout = -1
-  messages:SendCustomMessagePlainText(senderId, receiverId, localizedText, response)
-  ```
-
-  The exported message argument is `FText`, exposed as a Lua string.
-  Omitted parameters default to no system sender and a required phone
-  number. A timeout of −1 means no timeout. Check the reply flags rather
-  than assuming this disables replies. Leave answer IDs, rewards, scripts
-  and schedule overrides empty. The method returns no delivery result.
-  Use the native phone thread to check delivery. The mod bridge
-  `inzoi.message.send_to_client` only transports data between mod scripts.
+The call returns no delivery result. Compare the newest message on
+both phones with the previous entry. Match the text, direction and
+evidence of a new entry. Report an unconfirmed send once. Never retry
+it just because one phone updated later.
 
 - [ ] **Verify both sides.** Compare `GetMessageList().MobileMessageListMap`
   before and after sending. Inspect the other Zoi's entry and its ordered
@@ -813,24 +814,11 @@ sentence so a misdirected message is easy to spot.
   reload. No third-party or system conversation should change. If delivery
   is uncertain, record that and do not send again.
 
-- [ ] **Interactive thread.** Inspect
-  `CustomMobileMessage.DateEnd_BestScore_ReceiveMessage_01` for the layout
-  of a message, three response buttons, answers and follow-ups. Its
-  `MobileMessageParties.Date_Target` searches for a tagged date partner.
-  Its `MobileMessageReward.Romance` changes the score by +5, +1 or −5.
-  Borrow only the structure.
-
-  Prototype a separate `MobileMessageParties` row with sender `Self` and
-  receiver `Target` from `EB1MobileMessageBaseObject`. Bind those IDs in
-  `FB2ScriptContext`, set `FB1Execute.Command` to
-  `inzoi.EB1ExecuteType.CustomMobileMessage`, set `S1` to our row ID and try
-  `inzoi.FB2Script_System.Execute_CustomMobileMessage(context, command)`.
-  [EncounterRelationship][relationship] already builds a similar context.
-  Keep the phone requirement. Leave rewards, appointments and additional
-  scripts out. Verify a reply goes to the right sender even when the
-  controlled Zoi or the recipient's date is somebody else. For a
-  player-initiated phone menu option, separately investigate
-  `MobileMessageSend` and its answer pools.
+- [ ] **Interactive thread.** Use two eligible partners with each other’s
+  numbers. Keep a third Zoi selected and check that only the intended
+  pair receive messages. Repeat with an active date. Check each of the
+  three answer buttons against its sent text and the sender’s closing.
+  No appointment, reward or extra invitation should appear.
 
 ### When should a Zoi text?
 
@@ -842,16 +830,26 @@ separate, including their replies.
 | --- | --- | --- |
 | Before, without a memory | Player or autonomous `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | The sender closes Yes with `before.ack`, Later with `before.ack_later` and No with `before.ack_no`. Silence adds nothing. |
 | Before, referring back | `before.callback` requires a retained, verified moment with this same partner and direction. | Use the same three choices. No assumption that the sender wants to repeat the same role. |
-| After a normal ending | Once apart, let one sender revisit a verified act using `after.send`. Try 30–90 in-game minutes after the encounter, expiring after six hours. | `after.echo`, `after.ask` or `after.end` use the recipient’s side of that act. No additional automatic send. |
+| After a normal ending | Once apart, let one sender revisit a verified act using `after.send`. Try 30–90 in-game minutes after the encounter, expiring after six hours. | The default choices are `after.echo`, `after.ask` and `after.end`. Each gets its matching `after.ack_echo`, `after.ack_ask` or `after.ack_end`. |
+| Both partners finished | Use the same `after.send` opener. Messages about a witness or low hygiene keep the default choices. | Other eligible messages offer `mutual.praise`, `mutual.tease` and `mutual.challenge`. The sender closes with `mutual.ack_praise`, `mutual.ack_tease` or `mutual.ack_challenge`. |
 | Caught or stopped by a witness | Keep the two private log entries when verified. | Do not schedule a follow-up or use that encounter for a flirtatious callback. |
 
+Each partner needs a recorded Excitement completion for the mutual set.
+In a larger roster, each partner needs at least one completion linked
+to this pair. Those can occur on different visits. Neither has to
+coincide with the act in the text. The opener can use a voice, a return
+or linked event, or a moodlet for `all_completed`, `all_furniture` or
+`self_completed`. A moodlet alone cannot establish that both finished.
+
 Choose a sender once per pair and encounter. Carry the action, side, verified
-details and personal outcome forward when scheduling the draft. Check the
-recipient's profile independently for their choices. If a native phone path
-only supports fixed replies, bind a complete verified set or try the
-single-message path. Never use a reply from the wrong perspective. Verify
-whether the phone requires separate button labels in the delivery test.
-The catalog counts message bodies, including the selectable replies.
+details and personal outcome forward when scheduling the draft. Select the
+recipient’s three choices by action, opposite role and current voice.
+Use the same text for each button and its sent message. Bind all three
+closing keys from the sender’s voice at dispatch, falling back to `plain`
+if unavailable. Never read the voice from an opener’s final ID segment.
+That segment can name a moodlet or event. An unanswered message gets
+no closing. The game adds the closing after an answer, so there is no
+separate scheduled send.
 
 - [x] Keep texting separate from starting an encounter. A positive reply
   can continue the flirting. Later and No each get one closing acknowledgment.
@@ -909,6 +907,10 @@ The catalog counts message bodies, including the selectable replies.
   IDs of existing records and their diagnostic history.
 - [ ] Compare both sides of new English entries on the in-game Relationship
   Log, including long entries and interruptions.
+- [x] Load 8,526 participant speech lines into the English writing preview.
+  Preserve the native row IDs and the translations for witness and arrival bubbles.
+- [ ] Check English remarks and exchanges in game from each participant’s
+  perspective. Confirm both bubbles fit and a higher-priority line can interrupt.
 - [x] Stage 722 English pre-encounter lines in the writing preview. Verify
   the phone receives the text while dispatch receipts, delayed answers
   and diagnostics keep the original IDs. Check all 608 approaches against
@@ -917,6 +919,12 @@ The catalog counts message bodies, including the selectable replies.
   phone at 1920 × 1080. Verify that both phones show the sender's closing.
 - [x] Exercise all 57 sender and answer combinations. Recheck a regular
   invitation when both phones already have 30 messages in the thread.
+- [x] Stage the follow-up messages, native buttons and sender closings.
+  Check all three branches in both directions, including openers
+  selected by an event or moodlet.
+- [ ] Check the longest follow-up texts on both phones in game. Try both
+  reply sets, answer each branch, check the last bubble and leave one
+  message unanswered.
 - [ ] Check delayed answers and other UI scales before release.
 - [ ] Review the pilot side by side. Change the speaker, actor, venue,
   outcome and invitation direction independently. Check that the pair can
@@ -993,7 +1001,6 @@ Only the running game can confirm delivery, speech timing and persistence.
 [witness]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterWitness.lua
 [speech]: https://github.com/acepleiades/SceneZOI/blob/v1.15.0/docs/session-speech.md
 [speech-code]: https://github.com/acepleiades/SceneZOI/blob/v1.15.0/modkit/SceneZOI_93C44199/workspace/lua/B1/SceneZOI/Speech.lua
-[relationship]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterRelationship.lua
 [initiative]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NpcInitiative.lua
 [localize]: ../prototype/queen-bed/prepare-localization.py
 [csv]: ../prototype/queen-bed/speech-text.csv

@@ -182,11 +182,18 @@ incoming.bNeedResponse = false
 assert(Phone.check(a,b) == nil)
 
 local after = "after.send.sofa_handjob.actor.PerfectImprovisation"
+openers[after] = openers[after] or 'A "quoted" follow-up…'
 local responses = {
     positive = "after.echo.handjob.target.Dreamer",
     normal = "after.ask.handjob.target.Dreamer",
     negative = "after.end.handjob.target.Dreamer",
 }
+assert(Phone.send(b,a,after,responses).code == "invalid_message")
+responses.ack = options.ack
+assert(Phone.send(b,a,after,responses).code == "invalid_message")
+responses.ack = "after.ack_echo.free.sender.PerfectImprovisation"
+assert(Phone.send(b,a,after,responses).code == "invalid_message")
+responses.ack = "after.ack_echo.free.sender.Artist"
 assert(Phone.send(b,a,"after.send.sofa_handjob.target.Dreamer",responses).code == "invalid_message")
 assert(Phone.send(b,a,"after.send.fellatio.actor.plain",responses).code == "invalid_message")
 assert(Phone.send(b,a,after,options).code == "invalid_message")
@@ -209,9 +216,14 @@ local followup = Phone.send(b,a,after,responses)
 assert(followup.code == "sent" and followup.household and not followup.ticket and calls == 2)
 b.phone.npcOnly = false
 assert(answer.DtId == "HZoiGameplay_after_handjob_target_Dreamer")
-assert(not answer.PositiveReplyStrId and not answer.NormalReplyStrId and not answer.NegativeReplyStrId)
+for _, branch in ipairs({"Positive", "Normal", "Negative"}) do
+    assert(answer[branch .. "AnswerStrId"] == prefix .. answer.DtId .. "_" .. branch .. "AnswerStrId")
+    assert(answer[branch .. "ReplyStrId"] == prefix .. "HZoiGameplay_after_free_sender_Artist_"
+        .. branch .. "AnswerReplyStrId")
+end
 local reply = a.phone.history[2].MobileMessageList[2]
-assert(reply.MessageText == after, "Unwritten follow-ups should keep their IDs")
+assert(reply.MessageText ~= after and reply.MessageText == openers[after])
+assert(b.phone.history[1].MobileMessageList[2].MessageText == reply.MessageText)
 reply.bNeedResponse, reply.bCanStartNewChat = false, true
 
 -- Pre-existing identical text in both threads cannot prove a second dispatch.
@@ -267,6 +279,53 @@ end
 recipient.home = 77
 assert(Phone.send(sender, recipient, before, options, "autonomous").code == "cannot_send")
 recipient.home = 42
+-- Follow-up answers use the native thread directly. They have no invitation
+-- ticket or side effects, but both phones still receive a final bubble.
+local Memory = require("EncounterMemory")
+local mutual = {
+    positive = "mutual.praise.handjob.actor.Helper",
+    normal = "mutual.tease.handjob.actor.Helper",
+    negative = "mutual.challenge.handjob.actor.Helper",
+    ack = "mutual.ack_praise.free.sender.Dreamer",
+}
+local fromTarget = "after.send.sofa_handjob.target.TheWorldWentQuiet"
+assert(Phone.send(sender, recipient, after, mutual).code == "invalid_message")
+assert(Phone.send(sender, recipient, "after.send.fellatio.target.plain", mutual).code == "invalid_message")
+for _, topic in ipairs({"Satisfied", "OutOfSync", "UnfinishedMoment", "NowhereToHide", "CouldUseAShower"}) do
+    assert(Phone.send(sender, recipient, "after.send.handjob.target." .. topic, mutual).code == "invalid_message")
+end
+for _, wrong in ipairs({"after.ask.handjob.actor.Helper", "mutual.tease.handjob.actor.Artist",
+    "mutual.tease.handjob.target.Helper", "mutual.challenge.handjob.actor.Helper"}) do
+    mutual.normal = wrong
+    assert(Phone.send(sender, recipient, fromTarget, mutual).code == "invalid_message")
+end
+mutual.normal = "mutual.tease.handjob.actor.Helper"
+mutual.ack = responses.ack
+assert(Phone.send(sender, recipient, fromTarget, mutual).code == "invalid_message")
+
+local function checkFollowup(id, choices, template, family, voice)
+    for kind, branch in pairs(names) do
+        outbox.history[4], inbox.history[3] = nil, nil
+        local sent = Phone.send(sender, recipient, id, choices)
+        assert(sent.code == "sent" and not sent.ticket)
+        assert(answer.DtId == template)
+        local list = inbox.history[3].MobileMessageList
+        assert(#list == 1 and list[1].bNeedResponse)
+        inbox:SendMessageResponse(recipient.id, sender.id, "None", kind)
+        local expected = prefix .. "HZoiGameplay_" .. family .. "_free_sender_" .. voice .. "_" .. branch .. "AnswerReplyStrId"
+        local other = outbox.history[4].MobileMessageList
+        assert(#list == 3 and #other == 3 and not list[1].bNeedResponse)
+        assert(list[2].MessageId == prefix .. template .. "_" .. branch .. "AnswerStrId")
+        assert(list[3].MessageId == expected and not list[3].bIsSend)
+        assert(other[3].MessageId == expected and other[3].bIsSend)
+    end
+end
+for _, voice in ipairs({"plain", table.unpack(require("MemoryCatalog").voices)}) do
+    responses.ack = Memory.phone("after.ack_echo", voice)
+    checkFollowup(after, responses, "HZoiGameplay_after_handjob_target_Dreamer", "after", voice)
+    mutual.ack = Memory.phone("mutual.ack_praise", voice)
+    checkFollowup(fromTarget, mutual, "HZoiGameplay_mutual_handjob_actor_Helper", "mutual", voice)
+end
 for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kinds.Negative}) do
     local ticket, thread = opener()
     local prev = replies

@@ -89,6 +89,7 @@ do
     assert(not Memory.phone("before.callback", "Artist", m, "3"))
     assert(Memory.phone("after.send", nil, m, "1") == "after.send.sofa_handjob.actor.PerfectImprovisation")
     assert(Memory.phone("after.echo", "Dreamer", m, "2") == "after.echo.handjob.target.Dreamer")
+    assert(not Memory.phone("mutual.praise", "Dreamer", m, "2"), "A moodlet alone cannot verify completion")
     assert(not Memory.phone("after.echo", nil, m, "3"))
 end
 
@@ -213,7 +214,7 @@ for _, id in ipairs({"after.send.handjob.actor.own_partner", "before.no.free.sen
     "after.send.handjob.actor.caught_self", "before.callback.free.recipient.Artist", "live.ask.handjob.actor.Artist"}) do
     assert(not Memory.validPhone(id), id)
 end
-for _, sheet in ipairs({"before", "after"}) do
+for _, sheet in ipairs({"before", "after", "mutual"}) do
     for row in io.lines("../../docs/encounter-writing/" .. sheet .. ".csv") do
         local id = row:match("^([^,]+)")
         assert(id == "id" or Memory.validPhone(id), id)
@@ -482,15 +483,16 @@ do
     for seed = 1,32 do
         local e, visit, finish = session()
         Memory.reset(seed)
-        visit("one", {hand}, 15)
-        visit("two", {intercourse}, 4)
+        visit("one", {hand}, 15, {who="1"})
+        visit("two", {intercourse}, 4, {who="2"})
         local m = finish()
         assert(m.action == "handjob" and m.actor == "1")
         local f = m.follow or m
+        assert(f.bothCompleted and not f.after["1"]:find("linked_both", 1, true))
         actions[f.action] = true
         local partner = f.action == "handjob" and "target" or "actor"
         assert(Memory.baseAction(f.after["1"]:match("^after%.send%.([%w_]+)%.")) == f.action)
-        for _, turn in ipairs({"after.echo","after.ask","after.end"}) do
+        for _, turn in ipairs({"after.echo","after.ask","after.end","mutual.praise","mutual.tease","mutual.challenge"}) do
             assert(Memory.phone(turn, "Dreamer", f, "2") == turn.."."..f.action.."."..partner..".Dreamer")
         end
     end

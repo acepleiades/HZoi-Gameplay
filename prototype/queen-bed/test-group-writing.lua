@@ -70,20 +70,23 @@ local function session(count, actions, completed, poses)
         actors[id], ids[i] = person(id, nature), id
         -- Snapshot order differs from the ledger order.
         people[count + 1 - i] = {role=string.char(96+i), id=id}
-        tasks[i] = {participant_id=id, task_id="excitement", completions=completed == id and 1 or 0}
+        tasks[i] = {participant_id=id, task_id="excitement", completions=0}
     end
     local record = Ledger.new("req", "client", attempt, ids)
     attempt.encounter = record
     local facts = {playing_seconds=30, stop_reason="ok", stop_origin={source="framework"}, cleanup_complete=true,
         played_scenes={{node_id="group", actions=actions}},
         visited_scenes={{node_id="group", revision=1, playing_seconds=30}}}
-    local function observe(phase)
+    local seq = 0
+    local function observe(phase, who)
+        seq = seq + 1
         local s = {id="session", request_id="req", addon_id="hzoi.gameplay", addon_client_id="client",
-            phase=phase, revision=1, event_index=phase == "playing" and 1 or 2, node_id="group",
+            phase=phase, revision=1, event_index=seq, node_id="group",
             participants=people, actions=actions, task_state=tasks, result_facts=facts,
             tags={"eye_contact"}, participant_tags=poses, focused=true, game_scale=1}
-        if completed and phase == "playing" then
-            s.name, s.participant_id = "task_completed", completed
+        if who then
+            tasks[tonumber(who)].completions = 1
+            s.name, s.participant_id = "task_completed", who
             s.task = {id="excitement", completion_index=1}
         end
         local accepted, complete = Ledger.observe(record, s, function() end)
@@ -112,8 +115,8 @@ local function session(count, actions, completed, poses)
         Writing.finish(attempt, s, result, actor)
         Writing.finish(attempt, s, result, actor)
     end
-    observe("playing")
-    return speak, finish
+    observe("playing", completed)
+    return speak, finish, function(who) observe("playing", who) end
 end
 
 local function checkLogs(expected, linked)
@@ -143,7 +146,8 @@ local function followup(from, to, act, side)
     local suffix = "."..act.."."..opposite.."."..actors[to].nature
     assert(msg.choices.positive == "after.echo"..suffix)
     assert(msg.choices.normal == "after.ask"..suffix)
-    assert(msg.choices.negative == "after.end"..suffix and not msg.choices.ack)
+    assert(msg.choices.negative == "after.end"..suffix)
+    assert(msg.choices.ack == "after.ack_echo.free.sender."..actors[from].nature)
 end
 
 local function noMemory(from, to)
@@ -217,9 +221,35 @@ do
     local remaining = {["2"]="vaginal_sex.target.linked_self", ["3"]="vaginal_fingering.target.Perfectionist"}
     for _, msg in ipairs(sent) do
         assert(msg.to == "1" and msg.id == "after.send."..assert(remaining[msg.from]), msg.id)
+        assert(msg.choices.ack == "after.ack_echo.free.sender."..actors[msg.from].nature)
         remaining[msg.from] = nil
     end
     assert(not next(remaining))
+end
+
+do
+    -- Everyone completed, but 1's simultaneous acts prevent assigning
+    -- their completion to either private exchange.
+    local _, finish, complete = session(3, main, "1")
+    complete("2")
+    complete("3")
+    finish()
+    followup("2", "1", "vaginal_sex", "target")
+    followup("1", "3", "vaginal_fingering", "actor")
+end
+
+do
+    -- Both completions on 1/2 are unambiguous. The separate 3/4
+    -- conversation keeps the original choices even in the same visit.
+    local _, finish, complete = session(4, {main[1], action("handjob", "c", "d")}, "1")
+    complete("2")
+    complete("3")
+    finish()
+    local msg = manual("1", "2")
+    assert(msg.id == "after.send.vaginal_sex.actor.linked_both")
+    assert(msg.choices.positive == "mutual.praise.vaginal_sex.target.Dreamer")
+    assert(msg.choices.ack == "mutual.ack_praise.free.sender.Artist")
+    followup("4", "3", "handjob", "target")
 end
 
 do

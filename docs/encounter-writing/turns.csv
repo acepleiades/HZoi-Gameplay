@@ -13,8 +13,17 @@ before.no,Decline the opening text clearly in my own voice. Close the exchange.,
 before.ack,"As the original sender, react once to their interest. End there. Nothing has been arranged.",85
 after.send,"Text them what the act and any supplied detail meant to me. Let personality, outcome and desire shape the admission.",160
 after.echo,Give my own take from the other side of the act. Make the act recognizable without assuming I agree with them.,115
-after.ask,Ask one candid question from my side of that particular act. Their experience is unknown. No scripted answer follows.,115
+after.ask,"Ask if they could tell what I felt or wanted during that act. Make my side clear and leave the answer open.",115
 after.end,Acknowledge the specific act and close naturally. End with a statement that needs no answer.,110
 live.remark,A private impulse slips out. This beat ends here. A fragment or rhetorical question works. No answer is coming.,78
 before.ack_later,"As the sender, accept a delay in my own voice. No appointment, promise or further question.",48
 before.ack_no,"As the sender, accept their no in one short text. Close the subject without bargaining or trying again.",48
+after.ack_echo,"As the original sender, acknowledge their own take without assuming agreement or a shared outcome. End there.",64
+after.ack_ask,"As the original sender, say how much I could tell about what they felt or wanted. Admit what I sensed or missed without inventing a specific sign.",64
+after.ack_end,"As the original sender, close with one short sign-off. Respect their closing thought and leave the subject there.",64
+mutual.praise,"We both enjoyed the encounter. Give my partner an unmistakable compliment through what I felt during this act.",115
+mutual.tease,"We both enjoyed the encounter. Flirt about my part in this act and give them an opening to flirt back.",115
+mutual.challenge,"We both enjoyed the encounter. Play with their pride and leave them guessing how much this act got to me. Keep the attraction clear.",110
+mutual.ack_praise,"As the original sender, react to their praise in one quick text that works across acts. End there.",64
+mutual.ack_tease,"As the original sender, flirt back once. Keep the ending short and independent of the act.",64
+mutual.ack_challenge,"As the original sender, react to their provocation in my own voice. Let it get to me or call their bluff. Close without naming the act.",64

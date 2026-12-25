@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 RELEASE = runpy.run_path(str(HERE / "prepare-release.py"))
 MOD = RELEASE["MOD"]
 CATALOG = HERE.parents[1] / "docs/encounter-writing"
+FOLLOWUPS = {"after": ("echo", "ask", "end"), "mutual": ("praise", "tease", "challenge")}
 
 
 def read_rows(path):
@@ -92,7 +93,7 @@ def check_writing_sets():
     mutual = actions["penis_to_penis_rubbing"]
     assert mutual["actor_role"] == mutual["target_role"] == "penis"
     slots = {(key, side): set() for key in actions for side in ("actor", "target")}
-    for sheet in ("speech", "relationship-log", "before", "after"):
+    for sheet in ("speech", "relationship-log", "before", *FOLLOWUPS):
         for row in read_rows(CATALOG / f"{sheet}.csv"):
             assert not row["text"]
             if row["moment"] in actions:
@@ -103,7 +104,7 @@ def check_writing_sets():
                 assert key not in pool
                 pool.add(key)
     reference = slots["handjob", "actor"]
-    assert len(reference) == 313 + 18 * (2 + 4)
+    assert len(reference) == 313 + 18 * (2 + 4) + 19 * 3
     for side, assignments in slots.items():
         assert assignments == reference, side
 
@@ -136,15 +137,16 @@ def check_phone(files, english=None):
         assert len(strings["Texts"][token]) == 15
         assert set(strings["Texts"][token].values()) == {expected}
 
-    # The 608 pre-encounter openers are plain-text messages sent from Lua.
-    # The other 114 lines are 57 choices and 57 sender acknowledgments.
+    # Both types of openers use plain text. The phone resolves replies by key.
     acknowledgments = {"Positive": "ack", "Normal": "ack_later", "Negative": "ack_no"}
-    openers = {row["id"] for row in read_rows(CATALOG / "before.csv")
-               if row["view"] != "recipient" and not row["turn"].startswith("before.ack")}
-    assert len(openers) == 608
+    approaches = {row["id"] for row in read_rows(CATALOG / "before.csv")
+                  if row["view"] != "recipient" and not row["turn"].startswith("before.ack")}
+    followups = {row["id"] for row in read_rows(CATALOG / "after.csv") if row["turn"] == "after.send"}
+    assert len(approaches) == 608 and len(followups) == 2536
+    openers = approaches | followups
     module = files["lua/B2/PhoneOpeners.lua"].read_text(encoding="utf-8")
     if english:
-        assert len(english) == 722 and all(key != text for key, text in english.items())
+        assert len(english) == 722 + 4189 + 1653 and all(key != text for key, text in english.items())
         lua = runpy.run_path(str(HERE / "prepare-localization.py"))["lua"]
         expected = {key: text for key, text in english.items() if key in openers}
         assert len(expected) == len(openers)
@@ -156,9 +158,9 @@ def check_phone(files, english=None):
     table = RELEASE["load"](files["non_ufs/JsonPatch/CustomMobileMessage_patch.json"])
     strings = RELEASE["load"](files["non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json"])
     rows = {p["Value"]["Id"]: p["Value"] for p in table["PatchList"]}
-    assert len(rows) == len(table["PatchList"])
+    assert len(rows) == len(table["PatchList"]) == 19 + 2 * 532
     expected = set()
-    for phase, branches in (("before", ("yes", "later", "no")), ("after", ("echo", "ask", "end"))):
+    for phase, branches in {"before": ("yes", "later", "no"), **FOLLOWUPS}.items():
         for r in read_rows(CATALOG / f"{phase}.csv"):
             if r["turn"] != f"{phase}.{branches[0]}":
                 continue
@@ -178,6 +180,17 @@ def check_phone(files, english=None):
                 else:
                     assert ack not in strings["Entries"]
     assert expected == rows.keys()
+    # Shared sender keys must be present even for event or moodlet openers.
+    voices = read_rows(CATALOG / "voices.csv")
+    assert len(voices) == 19
+    for voice in voices:
+        sender = voice["voice"]
+        for phase, branches in FOLLOWUPS.items():
+            template = f"HZoiGameplay_{phase}_free_sender_{sender}"
+            for slot, branch in zip(("Positive", "Normal", "Negative"), branches):
+                token = f"mod_CustomMobileMessage_MessageData_{template}_{slot}AnswerReplyStrId"
+                check_string(token, f"{phase}.ack_{branch}.free.sender.{sender}")
+    assert len(strings["Entries"]) == len(rows) * 6 + len(voices) * 9
 
 
 def check_menu(files):
@@ -213,7 +226,10 @@ def test():
     with TemporaryDirectory(prefix="hzg-preview-test-") as tmp:
         base = Path(tmp)
         check_bad_copy(base, "before.csv")
+        check_bad_copy(base, "after.csv")
+        check_bad_copy(base, "mutual.csv")
         check_bad_copy(base, "relationship-log.csv")
+        check_bad_copy(base, "speech.csv")
         # The stage step copies the SDK. This fixture never runs any Lua.
         sdk = base / "sdk-fixture"
         module = sdk / "sdk/lua/SceneZOIAddon"
@@ -234,8 +250,13 @@ def test():
         check_table(preview, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId")
         check_phone(preview)
         check_menu(preview)
-        english = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/before.csv")}
+        english = {row["id"]: row["text"] for sheet in ("before.csv", "after.csv", "mutual.csv")
+                   for row in read_rows(CATALOG / "en" / sheet)}
         check_phone(written, english)
+        live = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/speech.csv")}
+        assert len(live) == 8526 and all(text and text not in live for text in live.values())
+        check_table(written, "SpeechBubble", "speech.csv", "SpeechBubbleData", "MessageTextId",
+                    original, english=live)
         logs = {row["id"]: row["text"] for row in read_rows(CATALOG / "en/relationship-log.csv")}
         check_table(written, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId", english=logs)
         # Only display text may differ. Native row IDs, menu declarations,
@@ -243,10 +264,11 @@ def test():
         assert written.keys() == preview.keys()
         changed = {name for name in written if written[name].read_bytes() != preview[name].read_bytes()}
         assert changed == {"lua/B2/PhoneOpeners.lua",
+                           "non_ufs/StringTableExport/RuntimeText_SpeechBubble.json",
                            "non_ufs/StringTableExport/RuntimeText_CustomMobileMessage.json",
                            "non_ufs/StringTableExport/RuntimeText_RelationshipRecord.json"}
 
 
 if __name__ == "__main__":
     test()
-    print("English phone texts and Relationship Log, ID-only writing, witness speech and public build isolation passed.")
+    print("English speech, phone texts and Relationship Log, ID-only writing, witness speech and public build isolation passed.")

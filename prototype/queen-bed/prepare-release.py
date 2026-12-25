@@ -277,8 +277,7 @@ def main():
     preview.add_argument("--id-preview", action="store_true",
                          help="Show only encounter writing IDs for local routing tests")
     preview.add_argument("--writing-preview", action="store_true",
-                         help="Playtest English pre-encounter texts and Relationship Log entries, "
-                              "retaining IDs for unfinished channels")
+                         help="Playtest English speech bubbles, phone messages and Relationship Log entries")
     staging.set_defaults(action=stage)
     filtering = commands.add_parser("filter")
     filtering.add_argument("--modkit-root", type=Path, required=True, help="ModKit root used for the cook")

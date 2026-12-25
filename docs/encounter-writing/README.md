@@ -1,7 +1,7 @@
 # Writing for HZoi Gameplay
 
 The [design proposal](../encounter-memories.md) explains when each line
-can appear. The four assignment sheets list **16,196 IDs**. Keep their
+can appear. The five assignment sheets list **17,906 IDs**. Keep their
 text fields blank so regenerating the catalog cannot overwrite English copy.
 
 ### English writing preview
@@ -12,6 +12,11 @@ an outcome and 196 recall an event. The two partners can remember the
 same act differently. Keep each account in first person and refer to the
 other Zoi as they, them or their.
 
+[In-session speech](en/speech.csv) contains **8,526** lines across 35
+moments. A Zoi can speak one of 1,834 standalone remarks or start an
+exchange with one of 2,842 openings. The partner answers from 3,850
+replies using [the matching rules](#match-live-openings-and-replies).
+
 [Pre-encounter messages](en/before.csv) contains all **722** lines for
 this channel. Each ID has one English line. The 608 opening texts include
 76 fresh approaches and 532 callbacks to a verified act. The recipient
@@ -20,19 +25,34 @@ message in the original sender’s voice. The game displays a blank bubble
 when a branch has no closing line, even if the key is set to `None`.
 Leave all three keys populated. Silence gets no acknowledgment.
 
+[Post-encounter messages](en/after.csv) contains **4,189** lines.
+The sender recalls one verified act in one of 2,536 opening messages.
+The 1,596 replies cover 14 actions, both sides, 19 voices and three
+choices. Each choice gets a short closing from the original sender.
+The 57 closings work across actions because each branch has one purpose.
+For example, every question asks if the sender could tell what their
+partner felt or wanted. The sender can answer how much they sensed
+without assuming a particular gesture, outcome or feeling.
+
+[Mutual follow-ups](en/mutual.csv) add **1,653** lines to the same
+`after.send` openers. When both partners finished, the recipient can
+praise, tease or challenge the sender. An opener about a witness or low
+hygiene keeps the original three choices even if both finished. Each
+thread uses one set of three choices and its matching sender closings.
+
 Use `prepare-release.py stage --writing-preview` for this local test.
-Staging turns the opening texts into a Lua lookup and puts the 57 choices
-and 57 acknowledgments in the native phone table. The native Relationship
-Log uses the English wording for each record. Its ID stays the same for
-saved records and diagnostics. All locales currently use English for these
-two channels. The remaining **12,658** speech and follow-up assignments
-still display IDs. Use `--id-preview` to check routing with IDs throughout.
+Staging turns 3,144 openers into a Lua lookup and puts 3,249 choices
+and 171 closings in the native phone table. Participant speech, the
+Relationship Log and both phone channels use English in every locale.
+Witness and arrival bubbles retain their translations. Saved records
+and diagnostics keep their IDs. Use `--id-preview` to check routing with
+IDs throughout.
 Standard builds leave these features off.
 
 When editing copy, keep the ID and the role it describes. Use UTF-8 CSV
 with the header `id,text` and a single line per message. Run
 `python -B test-preview-assets.py` from `prototype/queen-bed` after
-editing. Check a new phone thread and both partners’ logs on a test save.
+editing. Check a spoken exchange, a new phone thread and both partners’ logs on a test save.
 Existing messages can retain the text originally sent.
 
 ## Approved second pilot workflow
@@ -51,7 +71,7 @@ is an inventory fixture. It predates both reviews.
 | Acknowledgment | Give the sender the actual replies for one branch at a time. Match interest, accept a delay or close after a refusal. Leave plans open. |
 | Standalone speech | Read a short reaction with no preceding line or answer. It must work on its own. |
 | Follow-up | Say what the sender wants to admit about the verified act. Distinguish a whole-encounter outcome from a finish during that action. |
-| Three follow-up choices | Give the recipient’s own reaction, a question and a closing thought. Test them after contrasting outcomes, including disappointment. |
+| Three follow-up choices | Give the recipient’s own reaction, a question about whether their partner could tell what they felt or wanted, and a closing thought. Test each under contrasting outcomes, including disappointment. Check the sender’s acknowledgment after each choice. |
 
 1. **Send numbered assignments.** Keep the number-to-ID map locally.
    The internal ID for Visionary previously led to repeated painting
@@ -112,7 +132,7 @@ back to back.
    sending any requests. Keep the ID map local and turn numbered answers
    back into ID rows for review. Each packet includes
    [the instructions](instructions.md) and up to 24 assignments.
-   The 779 files include the pilot once. The other 778
+   The 871 files include the pilot once. The other 870
    files group IDs by channel, moment and turn. Look for `ask-extra`
    and `reply-extra` in the 126 additional action packets. Gather
    complementary openings and replies across files by intent and
@@ -140,7 +160,8 @@ by design. Return just the ID and text in a separate file.
 | [Relationship Log](relationship-log.csv) | 2,816 | One private account, with another selected independently for the partner |
 | [Speech bubbles](speech.csv) | 8,526 | A standalone line or an opening and compatible reply in the same visit |
 | [Before an encounter](before.csv) | 722 | A new opening or a verified callback, three reply options and one sender acknowledgment for the chosen branch |
-| [After an encounter](after.csv) | 4,132 | One recollection and three possible replies from the opposite side |
+| [After an encounter](after.csv) | 4,189 | One recollection, three possible replies from the opposite side and a closing for each choice |
+| [Mutual follow-ups](mutual.csv) | 1,653 | Three alternative replies for the same act and a closing for each choice |
 
 ## Read a row
 
@@ -225,8 +246,8 @@ combination the table allows. Check whether the answer makes sense
 immediately after that opening, with the right Zoi doing the movement.
 A rejected pairing can leave both lines available in other exchanges.
 
-For the blank ID preview, a moment without a review uses the table.
-For finished English copy, use [speech_pairs.py](speech_pairs.py) to
+Both previews use the table for moments without a review. To restrict
+the combinations for a moment, use [speech_pairs.py](speech_pairs.py) to
 create a review sheet for the moment. Mark each ordered pair `yes`
 or `no` and save the complete sheet as `pair-reviews/<moment>.csv`.
 The sheet contains the two IDs, a fingerprint of both lines and the decision.
@@ -278,8 +299,8 @@ The [action table](actions.csv) defines each side’s body role and a
 
 ## How the list is sized
 
-Each of the 14 action families has a full set of **842 assignments**,
-421 per side. This includes the five additions `breast_job`, `tribadism`,
+Each of the 14 action families has a full set of **956 assignments**,
+478 per side. This includes the five additions `breast_job`, `tribadism`,
 `penis_to_penis_rubbing`, `anal_fingering` and `anilingus`. A writing set can be ready
 before a content pack provides a playable scene.
 
@@ -288,11 +309,12 @@ before a content pack provides a playable scene.
 | Private memories | 136 | 1,904 |
 | Live openings, replies and remarks | 438 | 6,132 |
 | References to an earlier encounter | 38 | 532 |
-| Follow-up messages and reply choices | 230 | 3,220 |
-| **Action-only total** | **842** | **11,788** |
+| Follow-up messages and both sets of reply choices | 344 | 4,816 |
+| **Action-only total** | **956** | **13,384** |
 
-The 21 detailed situations add 4,218 assignments. Another 152 phone
-assignments need no past action. The pilot draws from this inventory.
+The 21 detailed situations add 4,218 assignments. Another 304 phone
+lines are shared across actions, including 190 for pre-encounter
+messages and 114 for follow-up closings. The pilot draws from this inventory.
 
 - **Speech.** Each turn begins with 1,330 voice assignments across 35
   moments and both roles, plus 504 characteristic assignments. The 18
@@ -318,8 +340,9 @@ assignments need no past action. The pilot draws from this inventory.
   requires an earlier verified action with this partner. Each follow-up
   has three alternative replies from the opposite perspective. Write them
   to fit any compatible opener about that action, even when the opener
-  includes a detail the recipient’s assignment lacks. A player can also
-  leave a thread unanswered.
+  includes a detail the recipient’s assignment lacks. The sender’s
+  closing uses their voice at dispatch, even when a moodlet or event
+  determined the opener. An unanswered message gets no closing.
 
 ## Characteristic voices
 
@@ -360,7 +383,7 @@ taunts. Keep existing placements and IDs stable when adding an action.
 ## Maintain the catalog
 
 Run `python catalog.py` to rebuild the expected ID list in memory and
-compare it to the four blank sheets. To change the list, edit the source
+compare it to the five blank sheets. To change the list, edit the source
 tables or selection rules, move the affected **blank templates** aside and
 run `python catalog.py --create-missing`. It leaves existing files alone.
 Review the ID diff before accepting changes. Retire an ID if its meaning

@@ -269,9 +269,12 @@ local function selectVisits(record, snapshot)
                 if linked or seconds >= 2 then
                     local group = groups[act.pair]
                     if not group then
-                        group = {totals = {}, options = {}}
+                        group = {totals = {}, options = {}, completed = {}}
                         groups[act.pair], ordered[#ordered + 1] = group, group
                     end
+                    -- Preserve pair evidence across visits without changing
+                    -- which completions are linked to the remembered act.
+                    for id in pairs(completed) do group.completed[id] = true end
                     local total = group.totals[act.key]
                     if not total then
                         total = {seconds = 0}
@@ -418,6 +421,17 @@ local function otherMoment(record, group)
     return thread
 end
 
+local function bothCompleted(record, group)
+    local act = group.best.act
+    for _, id in ipairs({act.actor, act.target}) do
+        if (record.completions[id].excitement or 0) == 0 then return false end
+        -- In a larger roster, a ledger count alone cannot tell us who
+        -- shared that completion. Require a verified link for each Zoi.
+        if #record.participants > 2 and not group.completed[id] then return false end
+    end
+    return true
+end
+
 function M.finish(record, snapshot, result)
     local state = record.memory
     if not state or not result.apply_outcome or record.session_id ~= (snapshot.session_id or snapshot.id) then return end
@@ -428,7 +442,11 @@ function M.finish(record, snapshot, result)
     local memories = {}
     for _, group in ipairs(selectVisits(record, snapshot)) do
         local memory = memoryFor(record, group.best, reason, incidents)
-        if next(memory.after) then memory.follow = otherMoment(record, group) end
+        if next(memory.after) then
+            memory.follow = otherMoment(record, group)
+            local thread = memory.follow or memory
+            thread.bothCompleted = bothCompleted(record, group)
+        end
         memories[#memories + 1] = memory
     end
     if #memories > 0 then state.selection = memories end
@@ -444,8 +462,26 @@ local free = {
     ["before.close"] = "sender", ["before.ack"] = "sender",
     ["before.ack_later"] = "sender", ["before.ack_no"] = "sender", ["before.yes"] = "recipient",
     ["before.later"] = "recipient", ["before.no"] = "recipient",
+    ["after.ack_echo"] = "sender", ["after.ack_ask"] = "sender", ["after.ack_end"] = "sender",
+    ["mutual.ack_praise"] = "sender", ["mutual.ack_tease"] = "sender", ["mutual.ack_challenge"] = "sender",
 }
-local replies = {["after.echo"] = true, ["after.ask"] = true, ["after.end"] = true}
+M.followupTurns = {
+    after = {positive="after.echo", normal="after.ask", negative="after.end", ack="after.ack_echo"},
+    mutual = {positive="mutual.praise", normal="mutual.tease", negative="mutual.challenge", ack="mutual.ack_praise"},
+}
+
+-- An ordinary sighting or low hygiene can still be the subject of one
+-- sender's text after both finished. Keep the original replies for those.
+local positiveOutcomes = {all_completed=true, all_furniture=true, self_completed=true}
+function M.mutualTopic(id)
+    local focus = id and id:match("%.([%w_%-]+)$")
+    return voices[focus] or focus == "plain" or events[focus] or positiveOutcomes[Catalog.moodlets[focus]]
+end
+
+local replies = {}
+for family, turns in pairs(M.followupTurns) do
+    replies[turns.positive], replies[turns.normal], replies[turns.negative] = family, family, family
+end
 local base = {}
 for action, venues in pairs(Catalog.contexts) do
     base[action] = action
@@ -481,7 +517,7 @@ function M.phone(turn, voice, memory, sender)
         return lineId(turn, memory.action, viewpoint(memory, sender), tone(voice))
     end
     if turn == "after.send" then return memory.after[sender] end
-    if replies[turn] and memory.after[sender] then
+    if replies[turn] and memory.after[sender] and (replies[turn] ~= "mutual" or memory.bothCompleted) then
         return lineId(turn, memory.action, viewpoint(memory, sender), tone(voice))
     end
 end

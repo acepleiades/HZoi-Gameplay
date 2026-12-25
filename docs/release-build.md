@@ -60,10 +60,12 @@ HZoi Gameplay GPLv3 license as `LICENSE.txt` and the SceneZOI SDK's separate lic
 `LICENSE-SceneZOI-SDK.txt`, then prints the finished ZIP's SHA-256.
 
 Use the default stage command for a public release. It keeps witness
-speech and reactions, disables the writing preview and excludes its six
-Lua modules. Only local builds with `--id-preview` get the unfinished
-messages, Relationship Log entries and participant speech. Run
-`python test-preview-assets.py` to check both builds.
+speech and reactions and excludes the writing preview. For a local
+test, `--writing-preview` shows English participant speech, phone messages
+and Relationship Log entries. Both follow-up reply sets
+use the same openers. Use `--id-preview` for IDs throughout. Run
+`python -B test-preview-assets.py` to check the public build and both
+preview modes.
 
 If you are changing text, update and reimport the source StringTables first. [Localization and source checks](../prototype/queen-bed/README.md#update-player-text)
 

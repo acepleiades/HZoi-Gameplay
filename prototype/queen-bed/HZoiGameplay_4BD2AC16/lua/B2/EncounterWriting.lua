@@ -222,10 +222,13 @@ local function dispatch(pair, now, who, other, a, b, after, origin)
     if after then
         fact = fact.follow or fact
         id = fact.after[who]
+        local mutual = fact.bothCompleted and Memory.mutualTopic(id)
+        local turns = Memory.followupTurns[mutual and "mutual" or "after"]
         choices = {
-            positive=Memory.phone("after.echo", recipient, fact, other),
-            normal=Memory.phone("after.ask", recipient, fact, other),
-            negative=Memory.phone("after.end", recipient, fact, other)}
+            positive=Memory.phone(turns.positive, recipient, fact, other),
+            normal=Memory.phone(turns.normal, recipient, fact, other),
+            negative=Memory.phone(turns.negative, recipient, fact, other),
+            ack=Memory.phone(turns.ack, sender)}
     else
         turn = pair.turn + 1
         local callback = fact and fact.callback and fact.callback[who]

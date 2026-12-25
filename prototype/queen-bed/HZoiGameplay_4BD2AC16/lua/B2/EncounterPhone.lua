@@ -137,11 +137,14 @@ local function choicePrefix(phase, moment, side, choices)
     end
     local role = side == "actor" and "target" or "actor"
     local action = Memory.baseAction(moment)
-    if not action or choices.ack then return end
+    if not action then return end
     local suffix = "." .. action .. "." .. role .. "." .. voice
-    if choices.positive ~= "after.echo"..suffix or choices.normal ~= "after.ask"..suffix
-        or choices.negative ~= "after.end"..suffix then return end
-    return "HZoiGameplay_after_" .. action .. "_" .. role .. "_" .. voice
+    for family, turns in pairs(Memory.followupTurns) do
+        if choices.positive == turns.positive..suffix and choices.normal == turns.normal..suffix
+            and choices.negative == turns.negative..suffix then
+            return "HZoiGameplay_" .. family .. "_" .. action .. "_" .. role .. "_" .. voice, family
+        end
+    end
 end
 
 local before = {hint = true, suggest = true, play = true, close = true, callback = true}
@@ -154,8 +157,8 @@ local function responseFor(id, choices)
     local reply = inzoi.FB1MobileMessageCustomResponse()
     reply.ResponseTimeout = -1
     if not choices then return reply end
-    local template = choicePrefix(phase, moment, side, choices)
-    if not template then return end
+    local template, family = choicePrefix(phase, moment, side, choices)
+    if not template or family == "mutual" and not Memory.mutualTopic(id) then return end
     reply.DtId = template
     -- Native replies require an existing reward row. None_0 awards zero
     -- points on all three branches. An empty ID leaves the chat stuck.
@@ -164,15 +167,23 @@ local function responseFor(id, choices)
     reply.PositiveAnswerStrId = key .. "PositiveAnswerStrId"
     reply.NormalAnswerStrId = key .. "NormalAnswerStrId"
     reply.NegativeAnswerStrId = key .. "NegativeAnswerStrId"
+    -- inZOI appends a final message on every answered branch, even for an
+    -- empty key. The sender owns that message, the recipient owns the buttons.
+    if not valid(choices.ack) then return end
+    local sender
     if phase == "before" then
-        if not valid(choices.ack) or choices.ack ~= "before.ack.free.sender." .. voice then return end
-        -- inZOI appends a final message on every branch, even for an empty
-        -- key. The opener's voice owns that message, the recipient owns the buttons.
-        local sender = prefix .. "HZoiGameplay_before_free_recipient_" .. voice .. "_"
-        reply.PositiveReplyStrId = sender .. "PositiveAnswerReplyStrId"
-        reply.NormalReplyStrId = sender .. "NormalAnswerReplyStrId"
-        reply.NegativeReplyStrId = sender .. "NegativeAnswerReplyStrId"
+        if choices.ack ~= "before.ack.free.sender." .. voice then return end
+        sender = prefix .. "HZoiGameplay_before_free_recipient_" .. voice .. "_"
+    else
+        -- The opener can end in a moodlet or event. Use the sender's
+        -- current voice captured by dispatch instead of inferring it.
+        local nature = choices.ack:match("%.([%w_%-]+)$")
+        if not nature or choices.ack ~= Memory.followupTurns[family].ack .. ".free.sender." .. nature then return end
+        sender = prefix .. "HZoiGameplay_" .. family .. "_free_sender_" .. nature .. "_"
     end
+    reply.PositiveReplyStrId = sender .. "PositiveAnswerReplyStrId"
+    reply.NormalReplyStrId = sender .. "NormalAnswerReplyStrId"
+    reply.NegativeReplyStrId = sender .. "NegativeAnswerReplyStrId"
     return reply
 end
 

@@ -181,10 +181,12 @@ during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGam
 ### Texting before an encounter (local ID preview)
 
 **Local preview only.** Stage with `--writing-preview` to read the
-[722 pre-encounter messages](encounter-writing/en/before.csv) and
+[722 pre-encounter messages](encounter-writing/en/before.csv),
+[4,189 follow-up texts](encounter-writing/en/after.csv),
+[1,653 additional replies and closings](encounter-writing/en/mutual.csv),
+[8,526 participant speech lines](encounter-writing/en/speech.csv) and
 [2,816 Relationship Log entries](encounter-writing/en/relationship-log.csv)
 in English. Each line keeps its ID for diagnostics.
-Follow-ups and speech bubbles still show IDs.
 Use `--id-preview` for an entirely ID-based run. Use a test save because
 inZOI can retain the messages and relationship records.
 The [preview walkthrough](encounter-memories.md#play-the-id-preview) covers
@@ -407,8 +409,15 @@ them. Temporary phone failures get another check after 15 minutes. The
 draft expires after six hours. Dispatch starts a 24-hour wait for another
 follow-up or automatic opener between these Zois. A follow-up can recall
 a different verified action from the log. All three reply options refer
-to that action from the recipient’s perspective. Follow-up replies have
-no effect on invitation odds.
+to that action from the recipient’s perspective.
+
+When the game confirms both partners finished, the recipient can praise,
+tease or challenge the sender. If either completion is unconfirmed or the
+opener is about a witness or low hygiene, they can share their own impression,
+ask if their partner could tell what they felt or wanted, or close the
+conversation. The sender responds once in their own voice. Leaving the
+message unanswered ends it there. Follow-up replies have no effect on
+invitation odds.
 
 A witness stop or a partner catching the pair can change their memories
 and suppresses both the follow-up and future references to that encounter.

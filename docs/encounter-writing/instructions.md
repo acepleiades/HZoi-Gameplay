@@ -64,7 +64,10 @@ Write something this person would actually type in private. Give them a reason t
 - **before.ack_later** — The original sender accepts a delay. Keep it short and leave the timing open. A maybe is still a maybe.
 - **before.ack_no** — The original sender accepts the refusal and ends the conversation. Keep their personality without asking again or pressing for a reason.
 - **after.send** — Admit one specific thing about the past act that stayed with me. Let the outcome shape the emotion. If I was disappointed, be honest about it.
-- **after.echo / ask / end** — Alternate final messages from the opposite side of that act. Give my account, ask a genuine question or close the thread. Each has to work after any compatible opener. Even the question has no scripted answer.
+- **after.echo / ask / end** — Give three choices from the opposite side of that act. Share my own take, ask whether they could tell what I felt or wanted, or close the thread. Each choice must work after any compatible opener.
+- **after.ack_echo / ack_ask / ack_end** — The original sender closes the chosen branch. Acknowledge their perspective, answer how much I could tell, or sign off. Keep all three short. The same line can follow any action or outcome, so avoid references to a particular physical sign, feeling or arrangement.
+- **mutual.praise / tease / challenge** — These choices follow an **after.send** message when both partners finished. The recipient replies from their side of the act. Openers about a witness or low hygiene use the original **after** choices.
+- **mutual.ack_praise / ack_tease / ack_challenge** — The original sender closes the selected branch. Each closing can follow any act and any recipient voice on that branch.
 
 ## Relationship Log
 

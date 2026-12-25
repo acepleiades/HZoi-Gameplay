@@ -9,7 +9,8 @@ import runpy
 CATALOG = Path(__file__).resolve().parents[2] / "docs/encounter-writing"
 LOCALES = "en ko de-DE es-ES fr-FR it-IT ja-JP nl-NL pl-PL pt-BR pt-PT ru-RU tr-TR zh-CN zh-TW".split()
 FIELDS = ("Positive", "Normal", "Negative")
-BRANCHES = {"before": ("yes", "later", "no"), "after": ("echo", "ask", "end")}
+BRANCHES = {"before": ("yes", "later", "no"), "after": ("echo", "ask", "end"),
+            "mutual": ("praise", "tease", "challenge")}
 ACKS = ("ack", "ack_later", "ack_no")
 
 
@@ -35,6 +36,17 @@ def reply_sets():
                    [acks[voice, turn] for turn in ACKS] if phase == "before" else None)
 
 
+def after_closings():
+    # Each action and viewpoint shares the sender's three final lines.
+    # Derive the IDs from the voice catalog so a missing voice cannot be staged.
+    with (CATALOG / "voices.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            voice = row["voice"]
+            for phase in ("after", "mutual"):
+                yield (f"HZoiGameplay_{phase}_free_sender_{voice}",
+                       [f"{phase}.ack_{turn}.free.sender.{voice}" for turn in BRANCHES[phase]])
+
+
 def stage(mod, lines=None):
     # The native plain-text API has no string key for an opener. All locales
     # use English for this preview, including the matching native buttons.
@@ -48,6 +60,12 @@ def stage(mod, lines=None):
     table = {"Struct": "CustomMobileMessage", "BaseVersion": base["BaseVersion"],
              "SaveVersion": base["SaveVersion"], "PatchList": []}
     strings = {}
+
+    def add_closings(template, acknowledgments):
+        for name, ack in zip(FIELDS, acknowledgments):
+            key = f"mod_CustomMobileMessage_MessageData_{template}_{name}AnswerReplyStrId"
+            strings[key] = openers.pop(ack) if writing_preview else ack
+
     # Only DtId and button labels require a row. Each acknowledgment key is bound
     # separately from the original sender's voice by EncounterPhone.lua.
     for template, options, acknowledgments in reply_sets():
@@ -61,18 +79,19 @@ def stage(mod, lines=None):
             key = prefix + name + "AnswerStrId"
             row[name + "AnswerButtonStrId"] = button
             data[name + "AnswerStrId"] = key
-            strings[button] = strings[key] = openers.pop(option) if writing_preview and acknowledgments else option
+            strings[button] = strings[key] = openers.pop(option) if writing_preview else option
         if acknowledgments:
-            for name, ack in zip(FIELDS, acknowledgments):
-                strings[prefix + name + "AnswerReplyStrId"] = openers.pop(ack) if writing_preview else ack
+            add_closings(template, acknowledgments)
         table["PatchList"].append({"Enabled": True, "Method": "Append", "Query": "CustomMobileMessage",
                                    "Value": row})
+    for template, acknowledgments in after_closings():
+        add_closings(template, acknowledgments)
     if writing_preview:
-        # Every before.* ID left after taking out the choices and acknowledgments
-        # is a sender's plain-text opener. The Lua path uses catalog IDs internally.
+        # The remaining lines are approaches, callbacks and follow-up messages.
+        # The Lua path uses catalog IDs internally.
         lua = runpy.run_path(str(Path(__file__).with_name("prepare-localization.py")))["lua"]
         (Path(mod) / "lua/B2/PhoneOpeners.lua").write_text(
-            "-- Generated from docs/encounter-writing/en/before.csv.\nreturn " + lua(openers) + "\n",
+            "-- Generated from docs/encounter-writing/en/{before,after}.csv.\nreturn " + lua(openers) + "\n",
             encoding="utf-8", newline="\n")
         print(f"Staged {len(openers)} English openers and {len(lines) - len(openers)} native reply texts.")
     texts = {"TableId": "ST_CustomMobileMessage_4BD2AC16", "Entries": strings,

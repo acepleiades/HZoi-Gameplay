@@ -74,7 +74,7 @@ end
 
 local hand = {type = "handjob", actor = "a", target = "b", performer = "a"}
 local hold = {type = "holding_waist", actor = "b", target = "a", performer = "b"}
-local function session()
+local function session(counts)
     local attempt = {initiator = "1", partner = "2", kind = "sofa.pair", sessionSpeech = true,
         actionDefinitions = {handjob = {sexual_activity = "non_penetrative"}}}
     local record = Ledger.new("req", "client", attempt, {"1", "2"})
@@ -93,8 +93,8 @@ local function session()
             event_index = seq, revision = seq, node_id = scene, phase = mode == "end" and "ended" or "playing",
             participants = {{role = "a", id = "1"}, {role = "b", id = "2"}},
             actions = {hand, hold}, result_facts = facts, tags = {"eye_contact"}, focused = focus ~= false,
-            task_state = {{participant_id = "1", task_id = "excitement", completions = 1},
-                {participant_id = "2", task_id = "excitement", completions = 1}}, game_scale = scale or 1}
+            task_state = {{participant_id = "1", task_id = "excitement", completions = counts and counts[1] or 1},
+                {participant_id = "2", task_id = "excitement", completions = counts and counts[2] or 1}}, game_scale = scale or 1}
         local accepted, complete = Ledger.observe(record, s, function() end)
         assert(accepted and complete)
         Writing.observe(attempt, s, actor)
@@ -107,7 +107,7 @@ local function session()
         facts.cleanup_complete = cleanup ~= false
         local s = observe("end")
         local result = Ledger.finish(record, s, true)
-        if record.memoryOutcomes then
+        if record.memoryOutcomes and not counts then
             record.memoryOutcomes["1"] = {outcome = "HZoiGameplay_PerfectImprovisation"}
             record.memoryOutcomes["2"] = {outcome = "HZoiGameplay_TheWorldWentQuiet"}
         end
@@ -152,9 +152,10 @@ do
     assert(writes[2].owner == "2" and writes[2].partner == "1")
     assert(writes[2].row == "HZoiGameplay_log_sofa_handjob_target_TheWorldWentQuiet")
     assert(manual("2", "1") == "sent" and sent[1].id == "after.send.sofa_handjob.target.TheWorldWentQuiet")
-    assert(sent[1].choices.positive == "after.echo.handjob.actor.Artist")
-    assert(sent[1].choices.normal == "after.ask.handjob.actor.Artist")
-    assert(sent[1].choices.negative == "after.end.handjob.actor.Artist")
+    assert(sent[1].choices.positive == "mutual.praise.handjob.actor.Artist")
+    assert(sent[1].choices.normal == "mutual.tease.handjob.actor.Artist")
+    assert(sent[1].choices.negative == "mutual.challenge.handjob.actor.Artist")
+    assert(sent[1].choices.ack == "mutual.ack_praise.free.sender.Dreamer")
     tick(95)
     assert(#sent == 1, "Manual follow-up consumed the pending draft")
     -- A changed or temporarily unavailable trait must not invalidate the
@@ -171,6 +172,41 @@ do
         remaining[name] = nil
         assert(manual() == "sent" and sent[#sent].id == "before.callback.handjob.actor.Artist")
     end
+end
+
+-- An opener without a moodlet can cover several outcomes. Choose replies
+-- from the two ledger entries and the partners' voices at dispatch.
+for _, counts in ipairs({{0,0}, {1,0}, {0,1}, {1,1}}) do
+    reset()
+    local _, _, _, finish = session(counts)
+    finish()
+    actors["1"].nature, actors["2"].nature = "Helper", nil
+    assert(manual() == "sent" and sent[1].id == "after.send.sofa_handjob.actor.Artist")
+    local choices = sent[1].choices
+    if counts[1] == 1 and counts[2] == 1 then
+        assert(choices.positive == "mutual.praise.handjob.target.plain")
+        assert(choices.normal == "mutual.tease.handjob.target.plain")
+        assert(choices.negative == "mutual.challenge.handjob.target.plain")
+        assert(choices.ack == "mutual.ack_praise.free.sender.Helper")
+    else
+        assert(choices.positive == "after.echo.handjob.target.plain")
+        assert(choices.normal == "after.ask.handjob.target.plain")
+        assert(choices.negative == "after.end.handjob.target.plain")
+        assert(choices.ack == "after.ack_echo.free.sender.Helper")
+    end
+end
+
+-- Both completed, but the sender is talking about being seen or feeling
+-- unclean. Keep those specific messages and their original branches.
+for _, topic in ipairs({"NowhereToHide", "PlayedItCool", "CouldUseAShower"}) do
+    reset()
+    local attempt, _, _, finish = session({1,1})
+    local field = topic == "CouldUseAShower" and "outcome" or "witness"
+    attempt.encounter.memoryOutcomes["1"] = {[field] = "HZoiGameplay_" .. topic}
+    finish()
+    assert(manual() == "sent" and sent[1].id:match("%." .. topic .. "$"))
+    assert(sent[1].choices.positive == "after.echo.handjob.target.Dreamer")
+    assert(sent[1].choices.ack == "after.ack_echo.free.sender.Artist")
 end
 
 reset()
@@ -247,6 +283,7 @@ do
     tick(due + 1)
     assert(#sent == 1 and sent[1].sender == "2" and sent[1].recipient == "1")
     assert(sent[1].id == "after.send.sofa_handjob.target.TheWorldWentQuiet")
+    assert(sent[1].choices.ack == "mutual.ack_praise.free.sender.Dreamer")
     diagnostics.text_scheduled = nil
     local _, _, _, finish = session()
     finish()
@@ -352,7 +389,7 @@ do
     -- Recency still varies the memory while preserving its outcome and perspective.
     assert(writes[1].row == "HZoiGameplay_log_sofa_handjob_actor_PerfectImprovisation")
     assert(writes[3].row == "HZoiGameplay_log_handjob_actor_PerfectImprovisation")
-    assert(manual() == "sent" and sent[1].choices.positive == "after.echo.handjob.target.Dreamer")
+    assert(manual() == "sent" and sent[1].choices.positive == "mutual.praise.handjob.target.Dreamer")
 end
 
 -- Exercise the running selector through real ledger snapshots and delivery

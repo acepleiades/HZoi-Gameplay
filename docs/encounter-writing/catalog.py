@@ -9,7 +9,8 @@ from speech_punctuation import MESSAGE, missing_ending
 import speech_pairs
 
 ROOT = Path(__file__).resolve().parent
-CHANNELS = {"log": "relationship-log", "live": "speech", "before": "before", "after": "after"}
+CHANNELS = {"log": "relationship-log", "live": "speech", "before": "before", "after": "after",
+            "mutual": "mutual"}
 FIELDS = "id turn moment view voice moodlet event text".split()
 
 
@@ -121,7 +122,9 @@ insult_turns = {
 }
 phone_replies = {"before.ack", "before.ack_later", "before.ack_no",
                  "before.yes", "before.later", "before.no",
-                 "after.echo", "after.ask", "after.end"}
+                 "after.echo", "after.ask", "after.end",
+                 "after.ack_echo", "after.ack_ask", "after.ack_end"}
+phone_replies.update(turn for turn in turns if turn.startswith("mutual."))
 
 # Preserve the gameplay moodlets. Writing for a partial ending shares one
 # action-level entry per perspective, independent of venue or trait.
@@ -151,6 +154,9 @@ def slots():
                 if base:
                     for turn in ("before.callback", "after.echo", "after.ask", "after.end"):
                         yield slot(turn, key, view, voice=voice)
+                    # Mutual satisfaction can follow any action, including directed contact.
+                    for turn in ("mutual.praise", "mutual.tease", "mutual.challenge"):
+                        yield slot(turn, key, view, voice=voice)
             for moodlet in selected:
                 trigger = outcomes[moodlet]["trigger"]
                 yield slot("log", key, view, moodlet=moodlet)
@@ -178,7 +184,8 @@ def slots():
                         row["id"] += "." + intent
                         yield row
     for turn in turns:
-        if turn.startswith("before.") and turn != "before.callback":
+        if ((turn.startswith("before.") and turn != "before.callback")
+                or turn.startswith(("after.ack_", "mutual.ack_"))):
             view = "recipient" if turn in ("before.yes", "before.later", "before.no") else "sender"
             for voice in voices:
                 yield slot(turn, "free", view, voice=voice)
