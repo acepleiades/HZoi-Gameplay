@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Por surpreender Zois enquanto transavam]"
   },
   "messages": {
+    "Send a Flirty Text": "Flertar por mensagem",
+    "Text sent.": "Mensagem enviada.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Não foi possível confirmar a entrega. Confira as mensagens antes de enviar de novo.",
+    "These Zois can’t flirt by text right now.": "Esses Zois não podem flertar por mensagem agora.",
+    "These Zois need each other’s phone numbers.": "Esses Zois precisam trocar números de telefone.",
+    "One of these Zois has blocked the other.": "Um desses Zois bloqueou o outro.",
+    "This conversation is waiting for a reply.": "Ainda falta uma resposta nessa conversa.",
+    "This Zoi can’t receive texts right now.": "Esse Zoi não pode receber mensagens agora.",
+    "Couldn’t send the text.": "Não foi possível enviar a mensagem.",
     "Invite to Have Sex": "Convidar para transar",
     "Have Sex": "Transar",
     "Have Sex Here": "Transar aqui",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Ah. Não faço ideia do que dizer.",
     "Oh. I’ll pretend I didn’t notice.": "Ah. Vou fingir que nem percebi.",
     "Oh. I’ll just be quiet over here.": "Ah. Vou ficar em silêncio aqui no meu canto."
+  },
+  "textReactions": {
+    "cause": "[Por receber uma mensagem depois do sexo]",
+    "Cherished": [
+      "Essa é pra guardar",
+      "Você abre a mensagem de novo. É tão bom saber que a outra pessoa continuou pensando em você depois."
+    ],
+    "Thrilled": [
+      "Coração disparado",
+      "Bastou uma mensagem pra você reviver aquele momento. Dá até pra sentir o coração acelerar."
+    ],
+    "Determined": [
+      "Decisão tomada",
+      "Depois de ler a mensagem, você se decidiu. Se rolar de novo, vai dizer exatamente o que quer."
+    ],
+    "SecondGuessing": [
+      "Será que foi isso mesmo?",
+      "Você lê a última frase de novo e de novo. Será que soaria diferente se desse pra ouvir o tom de voz da outra pessoa?"
+    ],
+    "Stung": [
+      "Essa doeu",
+      "Por mensagem, é fácil fingir que não ligou. Mas doeu mais do que você quer admitir."
+    ],
+    "Amused": [
+      "Rindo à toa",
+      "Você guarda o celular e imagina a cara que a outra pessoa fez ao digitar aquilo. Pronto, lá vem o riso de novo."
+    ]
   }
 }

@@ -1040,7 +1040,7 @@ local function sendPreviewText(who, bag, target, queueId)
     if not who or who ~= controlledId() then return end
     local entry = nativeEntry(who, bag, target, queueId)
     if not entry or (entry.reason ~= nil and not playerInitiated(entry)) then return end
-    local status = preview("manual", who, entry.target, actor, witnessBusy) or "error"
+    local status = preview("manual", who, entry.target, actor) or "error"
     History.record("text_preview", {sender=who, recipient=entry.target, status=status, queue_id=queueId})
     inzoi.message.send_to_client(entity(who), "HZoiGameplay.TextStatus", "preview.text." .. status)
 end

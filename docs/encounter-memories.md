@@ -399,7 +399,7 @@ The game can retain the original messages and Relationship Log records
 even after you change builds.
 
 1. Click an eligible partner and scroll to the bottom of **More → Romance**.
-   Choose **Text (HZoi ID preview)**.
+   Choose **Send a Flirty Text**.
    Each Zoi needs the other's number. Switch to the recipient and open
    **Messages** to try a reply. Each answer to an opener gets one
    acknowledgment in the original sender’s voice. Leave the recipient uncontrolled with autonomy on
@@ -415,7 +415,7 @@ even after you change builds.
    the `actor` and `target` roles independently of who invited whom or
    who performs the motion. Mutual roles have equal standing.
    The last part can identify a personality, a moodlet or an event.
-4. Use **Text (HZoi ID preview)** again to try the pending follow-up right
+4. Use **Send a Flirty Text** again to try the pending follow-up right
    away. Otherwise the invited partner can send it after 30–90 game minutes
    if autonomy and phone availability allow, once the pair is at least
    three metres apart. When both partners belong to the active household,
@@ -471,7 +471,7 @@ prevent it. A pending follow-up takes priority.
   hours. It watches for player replies for up to 24 hours, until a newer
   exchange, shared playback or a reload. This applies to pre-encounter
   texts only.
-- See [the reply rules](encounter-design.md#texting-before-an-encounter-local-id-preview)
+- See [the reply rules](encounter-design.md#texting-before-an-encounter-local-preview)
   for the one-use cooldown bypass and the two deferrals. Check
   `text_opener`, `text_auto_reply`, `text_reply`, `initiative_interest`
   and `text_interest_used` in the diagnostic history. Only a confirmed
@@ -603,7 +603,10 @@ private log.
 6. **Avoid repeating the same thought.** Use the last three selected log
    IDs and last three confirmed follow-ups per speaker and partner. Log
    ranking stays stable. After an initial follow-up, choose randomly
-   among fresh, equally valid variants. An automatic pre-encounter text
+   among fresh, equally valid variants. If the selected activity would
+   repeat a recent opening for either speaker, try the other verified
+   activities for this pair before repeating. Keep both perspectives and
+   all three answers on the chosen activity. An automatic pre-encounter text
    still uses mood and nature weights. Manual openers draw from all four
    styles before repeating. Keep all writing decisions separate from
    the encounter outcome and store one decision per draft.
@@ -870,14 +873,22 @@ That segment can name a moodlet or event. An unanswered message gets
 no closing. The game adds the closing after an answer, so there is no
 separate scheduled send.
 
+Follow-up answers now have [private reactions](encounter-design.md#how-a-follow-up-lands).
+The original sender can sound confident while feeling uncertain. Read
+previous completed replies in this direction from the phone, choose an
+alternative closing on repeat branches and apply only the effect of the
+answer actually received. Silence, stale threads and old messages never
+pay a reward. Test both autonomous and controlled replies.
+
 - [x] Keep texting separate from starting an encounter. A positive reply
   can continue the flirting. Later and No each get one closing acknowledgment.
   The native phone shows an empty bubble when the closing key is missing.
   Silence ends the exchange. Never accept an invitation,
   move either Zoi or spend an encounter cooldown on the player's behalf.
-- [ ] Recheck both identities, current relationship, willingness to exchange
-  intimate messages and phone availability at dispatch. Keep sexting opt-in for both
-  partners. Check autonomy settings before a Zoi initiates a text. Check `HasContact`, `IsBlockingContact` and
+- [x] Use `IsLovable` and the directional relationship threshold for manual
+  texts. Leave message delivery to the native phone. Keep automatic sender,
+  distance, social event and cooldown rules separate. Check autonomy before
+  automatic dispatch. Check `HasContact`, `IsBlockingContact` and
   `IsWaitingReply` on both sides, plus `CanSendMessage(senderId)` and
   `CanReceiveMobilMessage(receiverId)` (native spelling). Preserve any pending
   native response or appointment. Drop the send if the state is unknown.

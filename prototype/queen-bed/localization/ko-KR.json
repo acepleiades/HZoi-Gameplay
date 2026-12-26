@@ -1,5 +1,14 @@
 {
   "messages": {
+    "Send a Flirty Text": "설레는 문자 보내기",
+    "Text sent.": "문자를 보냈습니다.",
+    "Delivery unconfirmed. Check Messages before sending again.": "전송 여부를 확인할 수 없습니다. 다시 보내기 전에 메시지 앱을 확인하세요.",
+    "These Zois can’t flirt by text right now.": "두 Zoi는 지금 문자로 호감을 표현할 수 없습니다.",
+    "These Zois need each other’s phone numbers.": "두 Zoi가 서로의 전화번호를 알고 있어야 합니다.",
+    "One of these Zois has blocked the other.": "두 Zoi 중 한 명이 상대방을 차단했습니다.",
+    "This conversation is waiting for a reply.": "이 대화에는 아직 답장이 오지 않았습니다.",
+    "This Zoi can’t receive texts right now.": "이 Zoi는 지금 문자를 받을 수 없습니다.",
+    "Couldn’t send the text.": "문자를 보내지 못했습니다.",
     "Invite to Have Sex": "성관계 제안하기",
     "Have Sex": "성관계하기",
     "Have Sex Here": "여기서 성관계하기",
@@ -326,6 +335,33 @@
     "SawEncounter": [
       "뜻밖에 마주친 순간",
       "한 박자 늦게 무슨 일이 벌어지고 있는지 알아차렸다. 다들 좀 더 편히 있을 수 있게 자리를 비켜 줬으면 좋았을 텐데."
+    ]
+  },
+  "textReactions": {
+    "cause": "[관계 후 문자를 받아서]",
+    "Cherished": [
+      "또 읽고 싶은 말",
+      "메시지를 다시 열었다. 그 뒤에도 내 생각을 해 줬다니 마음이 따뜻해진다."
+    ],
+    "Thrilled": [
+      "다시 두근두근",
+      "문자 한 통에 그때의 느낌이 생생하게 되살아났다. 또 가슴이 두근거린다."
+    ],
+    "Determined": [
+      "다음엔 말할 거야",
+      "문자를 읽고 마음을 정했다. 다음에 기회가 생기면 내가 뭘 원하는지 솔직하게 말해야지."
+    ],
+    "SecondGuessing": [
+      "괜히 신경 쓰여",
+      "자꾸 마지막 문장을 다시 읽게 된다. 목소리로 들었으면 느낌이 달랐을까?"
+    ],
+    "Stung": [
+      "은근히 아픈 말",
+      "문자로는 아무렇지 않은 척하기 쉽다. 사실은 생각보다 꽤 속이 상했다."
+    ],
+    "Amused": [
+      "자꾸 웃음이 나",
+      "휴대폰을 넣고 나서도 그 문자를 쓸 때 상대가 어떤 표정이었을지 떠올리니 또 웃음이 터졌다."
     ]
   }
 }

@@ -28,6 +28,13 @@ INTERACTION_NAMESPACE = "ST_InteractionBag_4bd2ac16"
 FURNITURE_TRIGGER = "_UIMod_" + MOD.name + "/venue-invitation~scenezoi_furniture"
 HEART_ICON = "/Game/UI/Icon/Conversation/Conversation_Icon_Mood.Conversation_Icon_Mood"
 MOOD_LOCKS = ("Sad", "Uneasy", "Cringing", "Irritated", "Worried")
+PHONE_LABEL = "Send a Flirty Text"
+# These moodlets are staged in the preview's runtime table only.
+TEXT_REACTIONS = {
+    "Cherished": ("Touched", 2), "Thrilled": ("Excited", 2),
+    "Determined": ("Convinced", 2), "SecondGuessing": ("Uneasy", 1),
+    "Stung": ("Irritated", 1), "Amused": ("Funny", 1),
+}
 
 
 def require(condition, message):
@@ -68,7 +75,9 @@ def placeholders(value):
 
 def validate(catalogs, buffs, dialog):
     english = catalogs["en-US"]
-    require(set(english) == {"moodlets", "causes", "messages"}, "Unexpected fields in the English catalog")
+    require(set(english) == {"moodlets", "causes", "messages", "textReactions"},
+            "Unexpected fields in the English catalog")
+    require(set(english["textReactions"]) == {"cause", *TEXT_REACTIONS}, "Unexpected text reaction keys")
     identifiers = {
         key.removeprefix(PREFIX).removesuffix("_DisplayTextId")
         for key in buffs if key.startswith(PREFIX) and key.endswith("_DisplayTextId")
@@ -98,6 +107,14 @@ def validate(catalogs, buffs, dialog):
             require(single_line(value) and placeholders(value) == placeholders(key), f"{culture} invalid message: {key}")
         for key, value in catalog["causes"].items():
             require(single_line(value) and value.startswith("[") and value.endswith("]"), f"{culture} invalid cause: {key}")
+        reactions = catalog["textReactions"]
+        cause = reactions["cause"]
+        require(single_line(cause) and cause.startswith("[") and cause.endswith("]"),
+                f"{culture} invalid text reaction cause")
+        for identifier in TEXT_REACTIONS:
+            pair = reactions[identifier]
+            require(isinstance(pair, list) and len(pair) == 2 and all(single_line(v) for v in pair),
+                    f"{culture} invalid text reaction: {identifier}")
         for identifier, pair in catalog["moodlets"].items():
             require(isinstance(pair, list) and len(pair) == 2 and all(single_line(v) for v in pair),
                     f"{culture} invalid moodlet: {identifier}")
@@ -207,7 +224,7 @@ def generate():
         folded = culture.lower()
         runtime[folded] = {
             key: value for key, value in messages.items()
-            if key not in stop_keys and key not in native_messages and key not in {"Have Sex Here", "Have Sex"}
+            if key not in stop_keys and key not in native_messages and key not in {"Have Sex Here", "Have Sex", PHONE_LABEL}
         }
         stop_reasons[folded] = {
             reason: {variant: messages[source] for variant, source in variants.items()}

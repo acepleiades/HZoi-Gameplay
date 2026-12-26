@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Per aver sorpreso dei Zoi mentre facevano sesso]"
   },
   "messages": {
+    "Send a Flirty Text": "Invia un messaggio malizioso",
+    "Text sent.": "Messaggio inviato.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Consegna non confermata. Controlla i messaggi prima di inviarlo di nuovo.",
+    "These Zois can’t flirt by text right now.": "Questi Zoi non possono flirtare via messaggio al momento.",
+    "These Zois need each other’s phone numbers.": "Questi Zoi devono scambiarsi i numeri di telefono.",
+    "One of these Zois has blocked the other.": "Uno di questi Zoi ha bloccato l’altro.",
+    "This conversation is waiting for a reply.": "Questa conversazione è ancora in attesa di una risposta.",
+    "This Zoi can’t receive texts right now.": "Questo Zoi non può ricevere messaggi al momento.",
+    "Couldn’t send the text.": "Impossibile inviare il messaggio.",
     "Invite to Have Sex": "Invita a fare sesso",
     "Have Sex": "Fai sesso",
     "Have Sex Here": "Fai sesso qui",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Oh. Non so proprio cosa dire.",
     "Oh. I’ll pretend I didn’t notice.": "Oh. Faccio finta di niente.",
     "Oh. I’ll just be quiet over here.": "Oh. Me ne sto qui in silenzio."
+  },
+  "textReactions": {
+    "cause": "[Per un messaggio ricevuto dopo aver fatto sesso]",
+    "Cherished": [
+      "Da conservare",
+      "Riapri il messaggio. È bello sapere che anche dopo continuava a pensare a te."
+    ],
+    "Thrilled": [
+      "Batticuore",
+      "Basta un messaggio e ti sembra di essere di nuovo lì. Senti il cuore battere più forte."
+    ],
+    "Determined": [
+      "È deciso",
+      "Dopo aver letto quel messaggio non hai più dubbi. Se ci sarà una prossima volta, dirai esattamente cosa vuoi."
+    ],
+    "SecondGuessing": [
+      "Ci penso troppo?",
+      "Continui a rileggere l’ultima frase. L’avresti presa diversamente se avessi sentito il tono della sua voce?"
+    ],
+    "Stung": [
+      "Che colpo",
+      "Per messaggio è facile far finta di niente. In realtà ti ha fatto più male di quanto vorresti ammettere."
+    ],
+    "Amused": [
+      "Mi viene da ridere",
+      "Metti via il telefono e ti immagini la faccia che avrà fatto scrivendo quel messaggio. Ti scappa di nuovo da ridere."
+    ]
   }
 }

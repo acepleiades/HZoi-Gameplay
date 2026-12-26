@@ -141,6 +141,7 @@ def stage_records(mod, logs=None, live=None):
 
 def stage(mod, writing_preview=False):
     import preview_phone_assets
+    import preview_reactions
     import preview_text_menu
 
     mod = mod.resolve()
@@ -155,6 +156,7 @@ def stage(mod, writing_preview=False):
             phone.update(localized_text(f"{phase}.csv"))
     stage_records(mod, logs, live)
     preview_phone_assets.stage(mod, phone)
+    preview_reactions.stage(mod)
     preview_text_menu.stage_menu(mod)
     if writing_preview:
         (mod / "lua/B1/WritingLocaleEnabled.lua").write_text(

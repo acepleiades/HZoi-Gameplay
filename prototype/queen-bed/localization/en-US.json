@@ -1,5 +1,14 @@
 {
   "messages": {
+    "Send a Flirty Text": "Send a Flirty Text",
+    "Text sent.": "Text sent.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Delivery unconfirmed. Check Messages before sending again.",
+    "These Zois can’t flirt by text right now.": "These Zois can’t flirt by text right now.",
+    "These Zois need each other’s phone numbers.": "These Zois need each other’s phone numbers.",
+    "One of these Zois has blocked the other.": "One of these Zois has blocked the other.",
+    "This conversation is waiting for a reply.": "This conversation is waiting for a reply.",
+    "This Zoi can’t receive texts right now.": "This Zoi can’t receive texts right now.",
+    "Couldn’t send the text.": "Couldn’t send the text.",
     "Invite to Have Sex": "Invite to Have Sex",
     "Have Sex": "Have Sex",
     "Have Sex Here": "Have Sex Here",
@@ -327,5 +336,32 @@
     "[From getting caught cheating]": "[From getting caught cheating]",
     "[From feeling sweaty after sex]": "[From feeling sweaty after sex]",
     "[From walking in on Zois having sex]": "[From walking in on Zois having sex]"
+  },
+  "textReactions": {
+    "cause": "[From a text after sex]",
+    "Cherished": [
+      "Worth Saving",
+      "You open the message again. It feels good to know you were still on their mind."
+    ],
+    "Thrilled": [
+      "Heart Racing",
+      "One text and you’re right back there. You can feel your pulse pick up."
+    ],
+    "Determined": [
+      "Mind Made Up",
+      "Reading that settled it. If there’s a next time, you’ll say exactly what you want."
+    ],
+    "SecondGuessing": [
+      "Reading Into It",
+      "You keep rereading that last line. Would it sound different if you could hear their voice?"
+    ],
+    "Stung": [
+      "That Stung",
+      "It’s easy to play it cool over text. That hurt more than you want to admit."
+    ],
+    "Amused": [
+      "Still Grinning",
+      "You put your phone away, then picture their face as they typed that. There goes your straight face."
+    ]
   }
 }

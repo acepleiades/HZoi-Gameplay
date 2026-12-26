@@ -25,6 +25,13 @@ such as `{partner}`, `{first}` and `{second}`. Translators can put names in
 the order that fits their language. The catalogs generate the shared menus,
 toasts, ending reasons and native translation files.
 
+In the writing preview, edit `textReactions` in each language catalog for
+the six follow-up moodlets and their shared cause. Keep the title first
+and the description second. Edit [phone-closings.csv](phone-closings.csv)
+for the original sender's alternate replies. Keep both the bold and soft
+version for every branch. Staging reads these translations directly.
+Run `python -B test-preview-assets.py` to check the native keys and languages.
+
 For native text, update the matching source CSV and reimport it into the
 StringTable in ModKit. The tables live in [`Content/String/`](HZoiGameplay_4BD2AC16/Content/String/).
 

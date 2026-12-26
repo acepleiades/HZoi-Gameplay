@@ -13,11 +13,8 @@ local MINUTE, MAX_PAIRS = 600000000, 64
 local pairsById, order, lastTime, poll, pending = {}, {}, nil, 0, 0
 local Selection = require("DialogueSelection")
 
-local function adult(person)
-    if not person then return false end
-    local step, ages = person:GetGrowthStep(), inzoi.EB1GrowthStep
-    return step ~= nil and (step == ages.Youth or step == ages.Adult or step == ages.Old or step == ages.Elderly)
-        and not Native.isGhost(person)
+local function canText(person)
+    return person and not Native.isGhost(person)
 end
 
 local function voice(person)
@@ -272,6 +269,7 @@ local function dispatch(pair, now, who, other, a, b, after, origin)
     if result.attempted then
         if after then
             if result.code == "sent" then Memory.sent(who,other,id) end
+            if result.ticket then Texts.followup(who,other,now,result.ticket) end
             clearDue(pair)
             pair.cooldown = now + 1440*MINUTE
         else
@@ -307,11 +305,11 @@ end
 function M.opportunity(now,current,members)
     if lastTime and now < lastTime then M.reset() end
     lastTime = now
-    return Texts.scan(now,current,members,canOpen,adult,sendOpener)
+    return Texts.scan(now,current,members,canOpen,canText,sendOpener)
 end
 
-function M.manual(who, other, actor, busy)
-    if not who or not other or who==other or busy(who) or busy(other) then return "unavailable" end
+function M.manual(who, other, actor)
+    if not who or not other or who==other then return "unavailable" end
     local a,b = actor(who),actor(other)
     if not a or not b then return "unavailable" end
     local now = clock()

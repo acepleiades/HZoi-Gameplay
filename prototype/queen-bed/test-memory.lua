@@ -505,4 +505,25 @@ do
     assert(actions.handjob and actions.vaginal_sex)
 end
 
+-- A distinctive outcome can leave one opening per activity. Even if the
+-- random draw lands on the old opening, prefer another verified moment.
+for _, who in ipairs({"1", "2"}) do
+    for seed = 1, 32 do
+        local e, visit, finish = session()
+        Memory.reset(seed)
+        e.memoryOutcomes = {[who]={outcome="HZoiGameplay_FoundOurPace_Romantic"}}
+        local other = who=="1" and "2" or "1"
+        local side = who=="1" and "actor" or "target"
+        Memory.sent(who, other, "after.send.handjob."..side..".FoundOurPace")
+        visit("one", {hand}, 15, {who="1"})
+        visit("two", {intercourse}, 4, {who="2"})
+        local m = finish()
+        assert(m.action == "handjob" and m.actor == "1")
+        local f = m.follow or m
+        assert(f.action=="vaginal_sex" and f.actor=="2" and f.bothCompleted, "Repeated a recent opener despite a fresh option")
+        assert(Memory.phone("mutual.challenge", "Artist", f, other) ==
+            "mutual.challenge.vaginal_sex."..side..".Artist")
+    end
+end
+
 print("Encounter memory evidence, perspective, speech, interruptions and phone IDs passed.")

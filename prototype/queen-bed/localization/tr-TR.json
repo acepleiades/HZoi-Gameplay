@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Seks yapan Zoilere denk geldiğin için]"
   },
   "messages": {
+    "Send a Flirty Text": "Flörtöz bir mesaj gönder",
+    "Text sent.": "Mesaj gönderildi.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Mesajın ulaştığı doğrulanamadı. Tekrar göndermeden önce mesajlarını kontrol et.",
+    "These Zois can’t flirt by text right now.": "Bu Zoiler şu anda mesajlaşarak flört edemez.",
+    "These Zois need each other’s phone numbers.": "Bu Zoilerin birbirlerinin telefon numaralarını bilmesi gerekiyor.",
+    "One of these Zois has blocked the other.": "Bu Zoilerden biri diğerini engelledi.",
+    "This conversation is waiting for a reply.": "Bu konuşmada hâlâ yanıt bekleniyor.",
+    "This Zoi can’t receive texts right now.": "Bu Zoi şu anda mesaj alamıyor.",
+    "Couldn’t send the text.": "Mesaj gönderilemedi.",
     "It’s... hard to concentrate like this.": "Böyle... odaklanmak zor.",
     "That’s... a little distracting.": "Bu... biraz dikkatimi dağıtıyor.",
     "It’s... somewhat unsettling to be seen like this.": "Böyle görülmek... beni biraz huzursuz ediyor.",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Aa, ne diyeceğimi hiç bilmiyorum.",
     "Oh. I’ll pretend I didn’t notice.": "Aa, fark etmemiş gibi yapayım.",
     "Oh. I’ll just be quiet over here.": "Aa, ben şurada sessizce durayım."
+  },
+  "textReactions": {
+    "cause": "[Seksten sonra mesaj aldığın için]",
+    "Cherished": [
+      "Bu Mesajı Saklarım",
+      "Mesajı bir daha açıyorsun. Sonrasında da aklında kaldığını bilmek ne güzel."
+    ],
+    "Thrilled": [
+      "Kalbim Küt Küt",
+      "Tek bir mesajla o ana geri döndün. Kalbinin hızlandığını hissediyorsun."
+    ],
+    "Determined": [
+      "Kararımı Verdim",
+      "Mesajı okuyunca kararını verdin. Bir dahası olursa ne istediğini açık açık söyleyeceksin."
+    ],
+    "SecondGuessing": [
+      "Fazla mı Anlam Yüklüyorum?",
+      "Son cümleyi dönüp dönüp okuyorsun. Acaba onun sesinden duysan kulağına başka türlü mü gelirdi?"
+    ],
+    "Stung": [
+      "Bu Biraz Koydu",
+      "Mesajda hiç umursamıyormuş gibi yapmak kolay. Aslında bu sözler kabul etmek istediğinden daha çok canını yaktı."
+    ],
+    "Amused": [
+      "Yine Gülümsüyorum",
+      "Telefonu bir kenara bıraktın. O mesajı yazarken nasıl bir surat takındığını hayal edince yine gülmeye başladın."
+    ]
   }
 }

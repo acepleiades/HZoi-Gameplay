@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Après avoir surpris des Zois en train de faire l’amour]"
   },
   "messages": {
+    "Send a Flirty Text": "Envoyer un texto coquin",
+    "Text sent.": "Message envoyé.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Réception non confirmée. Vérifiez vos messages avant de renvoyer ce texto.",
+    "These Zois can’t flirt by text right now.": "Ces Zois ne peuvent pas flirter par message pour le moment.",
+    "These Zois need each other’s phone numbers.": "Ces Zois doivent échanger leurs numéros de téléphone.",
+    "One of these Zois has blocked the other.": "L’un de ces Zois a bloqué l’autre.",
+    "This conversation is waiting for a reply.": "Une réponse est encore attendue dans cette conversation.",
+    "This Zoi can’t receive texts right now.": "Ce Zoi ne peut pas recevoir de messages pour le moment.",
+    "Couldn’t send the text.": "Impossible d’envoyer le message.",
     "Invite to Have Sex": "Proposer de faire l’amour",
     "Have Sex": "Faire l’amour",
     "Have Sex Here": "Faire l’amour ici",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Oh. Je sais pas du tout quoi dire.",
     "Oh. I’ll pretend I didn’t notice.": "Oh. Je vais faire comme si je n’avais rien remarqué.",
     "Oh. I’ll just be quiet over here.": "Oh. Je vais rester dans mon coin sans rien dire."
+  },
+  "textReactions": {
+    "cause": "[Message reçu après un rapport sexuel]",
+    "Cherished": [
+      "Un message à garder",
+      "Vous rouvrez le message. Ça fait chaud au cœur de savoir qu’après ça, vous étiez encore dans ses pensées."
+    ],
+    "Thrilled": [
+      "Le cœur qui s’emballe",
+      "Un seul message et vous y êtes de nouveau. Vous sentez votre cœur battre plus vite."
+    ],
+    "Determined": [
+      "C’est décidé",
+      "En lisant ce message, vous avez pris une décision. S’il y a une prochaine fois, vous direz exactement ce dont vous avez envie."
+    ],
+    "SecondGuessing": [
+      "Et si… ?",
+      "Vous lisez et relisez la dernière phrase. Auriez-vous compris la même chose en entendant le ton de sa voix ?"
+    ],
+    "Stung": [
+      "Ça fait mal",
+      "Par message, c’est facile de faire comme si de rien n’était. En fait, ça vous a fait plus de mal que vous ne voulez l’admettre."
+    ],
+    "Amused": [
+      "Le sourire aux lèvres",
+      "Vous rangez votre téléphone et vous imaginez la tête que l’autre a dû faire en écrivant ça. Impossible de garder votre sérieux !"
+    ]
   }
 }

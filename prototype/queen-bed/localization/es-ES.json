@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Por sorprender a unos Zois mientras tenían sexo]"
   },
   "messages": {
+    "Send a Flirty Text": "Enviar un mensaje para ligar",
+    "Text sent.": "Mensaje enviado.",
+    "Delivery unconfirmed. Check Messages before sending again.": "No se ha podido confirmar la entrega. Revisa Mensajes antes de volver a enviarlo.",
+    "These Zois can’t flirt by text right now.": "Estos Zois no pueden coquetear por mensaje ahora mismo.",
+    "These Zois need each other’s phone numbers.": "Estos Zois necesitan intercambiar sus números de teléfono.",
+    "One of these Zois has blocked the other.": "Uno de estos Zois ha bloqueado al otro.",
+    "This conversation is waiting for a reply.": "Hay una respuesta pendiente en esta conversación.",
+    "This Zoi can’t receive texts right now.": "Este Zoi no puede recibir mensajes ahora mismo.",
+    "Couldn’t send the text.": "No se ha podido enviar el mensaje.",
     "Invite to Have Sex": "Invitar a tener sexo",
     "Have Sex": "Tener sexo",
     "Have Sex Here": "Tener sexo aquí",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Ah. No sé ni qué decir.",
     "Oh. I’ll pretend I didn’t notice.": "Ah. Haré como si no me hubiera dado cuenta.",
     "Oh. I’ll just be quiet over here.": "Ah. Mejor me quedo aquí en silencio."
+  },
+  "textReactions": {
+    "cause": "[Por recibir un mensaje después de tener sexo]",
+    "Cherished": [
+      "Para guardar",
+      "Vuelves a abrir el mensaje. Qué bien sienta saber que después de aquello seguía pensando en ti."
+    ],
+    "Thrilled": [
+      "El corazón a mil",
+      "Con un solo mensaje vuelves a sentirte como en aquel momento. Se te acelera el pulso."
+    ],
+    "Determined": [
+      "Decisión tomada",
+      "Al leer el mensaje lo has tenido claro. Si hay una próxima vez, vas a decir exactamente lo que te apetece."
+    ],
+    "SecondGuessing": [
+      "¿Le doy demasiadas vueltas?",
+      "No paras de releer la última frase. ¿Te habría sonado distinta si hubieras oído su voz?"
+    ],
+    "Stung": [
+      "Eso ha dolido",
+      "Por mensaje es fácil hacer como si nada. Te ha dolido más de lo que quieres admitir."
+    ],
+    "Amused": [
+      "Sonrisa inevitable",
+      "Guardas el móvil y te imaginas la cara que pondría al escribir eso. ¡Ya se te ha escapado otra sonrisa!"
+    ]
   }
 }

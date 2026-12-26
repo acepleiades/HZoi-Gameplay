@@ -133,7 +133,7 @@ end
 
 local function manual(from, to)
     local n = #sent
-    assert(Writing.manual(from, to, actor, busy) == "sent" and #sent == n + 1)
+    assert(Writing.manual(from, to, actor) == "sent" and #sent == n + 1)
     local msg = sent[#sent]
     assert(msg.from == from and msg.to == to and Memory.validPhone(msg.id))
     return msg

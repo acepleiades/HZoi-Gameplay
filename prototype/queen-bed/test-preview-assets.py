@@ -127,7 +127,7 @@ def stage(folder, sdk, switch=None):
             imports.update(re.findall(r"""\brequire\s*\(?\s*["']([^"']+)["']""",
                                       path.read_text(encoding="utf-8")))
     for name in ("EncounterWriting", "EncounterMemory", "EncounterPhone",
-                 "MemoryCatalog", "DialogueSelection", "PhoneOpeners", "TextAutonomy", "TextPersonality"):
+                 "MemoryCatalog", "DialogueSelection", "PhoneOpeners", "PostText", "TextAutonomy", "TextPersonality"):
         assert (f"lua/B2/{name}.lua" in files) == preview, name
         assert (name in imports) == preview, name
     menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
@@ -348,7 +348,27 @@ def check_phone(files, copy=None):
             for slot, branch in zip(("Positive", "Normal", "Negative"), branches):
                 token = f"mod_CustomMobileMessage_MessageData_{template}_{slot}AnswerReplyStrId"
                 check_string(token, f"{phase}.ack_{branch}.free.sender.{sender}")
-    assert len(strings["Entries"]) == len(rows) * 6 + len(voices) * 9
+    alternate = {(r["family"], r["variant"], r["branch"]): r
+                 for r in read_rows(HERE / "phone-closings.csv")}
+    assert len(alternate) == 12 and len(LOCALES) == 15
+    for phase, branches in FOLLOWUPS.items():
+        for variant in ("bold", "soft"):
+            for slot, branch in zip(("Positive", "Normal", "Negative"), branches):
+                token = f"mod_CustomMobileMessage_MessageData_HZoiGameplay_{phase}_alternate_{variant}_{slot}AnswerReplyStrId"
+                key = f"{phase}.ack_{branch}.alternate.{variant}"
+                values = strings["Texts"][token]
+                assert values["en"] == strings["Entries"][token] and all(values.values())
+                assert (values["en"] == key) == (copy is None)
+                row = alternate[phase, variant, branch]
+                if copy:
+                    assert values == {locale: row[locale] for locale in LOCALES}
+                    for locale, text in values.items():
+                        assert (text == values["en"]) == (locale == "en"), (key, locale)
+                        if variant == "bold":
+                            assert text != alternate[phase, "soft", branch][locale], (key, locale)
+                else:
+                    assert values == dict.fromkeys(LOCALES, key)
+    assert len(strings["Entries"]) == len(rows) * 6 + len(voices) * 9 + 12
 
 
 def check_menu(files):
@@ -366,6 +386,13 @@ def check_menu(files):
     assert all(step["Method"] == "Append" and step["Enabled"] for step in romance)
     assert [step["Value"] for step in romance] == [["HZoiGameplay_FindVenue"], [bag]]
     command = lookup("InteractionBag", "Id")
+    invitation = lookup("InteractionBag", "Id", "HZoiGameplay_FindVenue")
+    assert invitation["InteractionBagTags"] and "Not_FromRemoteCity_SelfTarget" in invitation["InteractionEnableConditionIds"]
+    assert command["InteractionVisibleConditionIds"] == command["InteractionEnableConditionIds"] == [
+        "HZoiGameplay_CanFindVenue"]
+    assert not command.get("EnqueueConditionIds") and not command.get("InteractionBagTags")
+    assert command["PostureGroupId"] == "AllGroup" and command["bGhostAvailable"]
+    assert command["AgingConditionFlags"] == 511 and not command["bAddSameInteractionToGroupMember"]
     sequence, = command["InteractionSequence"]
     action, = sequence["InteractionInfos"]
     assert action["InteractionId"] == bag and not command["DisplayInfo"]["bHideUI"]
@@ -376,7 +403,22 @@ def check_menu(files):
     assert lookup("Action_Interaction", "id", "HZoiGameplay_WaitForClock")["actions"][0]["f1"] == 1440
     ui = lookup("Text_UI", "Id", "SceneZOI_Declaration_hzoi-gameplay__interaction_menu__invitations")
     entry, = [v for v in json.loads(ui["Text"])["data"]["entries"] if v["id"] == bag]
-    assert entry["menu"] == "talk" and entry["label"] and len(entry["translations"]) == 15
+    assert entry["menu"] == "talk" and entry["label"] == "Send a Flirty Text" and not entry.get("mood_locks")
+    strings = RELEASE["load"](files["non_ufs/StringTableExport/RuntimeText_InteractionBag.json"])
+    assert strings["TableId"] == "ST_InteractionBag_4BD2AC16"
+    token = command["DisplayInfo"]["DisplayTextId"]
+    assert token == command["DisplayInfo"]["OverrideQueueTextId"]
+    assert strings["Entries"][token] == entry["label"]
+    assert strings["Entries"][invitation["DisplayInfo"]["DisplayTextId"]] == "Invite to Have Sex"
+    catalogs = runpy.run_path(str(HERE / "prepare-localization.py"))["load_catalogs"]()
+    assert entry["translations"].keys() == {lang.lower() for lang in catalogs}
+    for lang, catalog in catalogs.items():
+        translation = entry["translations"][lang.lower()]
+        assert translation == catalog["messages"][entry["label"]]
+        assert (translation == entry["label"]) == (lang == "en-US")
+        native = {"en-US": "en", "ko-KR": "ko"}.get(lang, lang)
+        for key, title in strings["Entries"].items():
+            assert strings["Texts"][key][native] == catalog["messages"][title]
 
 
 def test():
@@ -398,6 +440,7 @@ def test():
         normal = stage(base / "normal", sdk)
         preview = stage(base / "preview", sdk, "--id-preview")
         written = stage(base / "written", sdk, "--writing-preview")
+        runpy.run_path(str(HERE / "test-preview-reactions.py"))["check_reactions"](normal, preview, written)
         assert not any(key.startswith("non_ufs/StringTableExport/") for key in normal)
         for name in ("RelationshipRecord", "CustomMobileMessage"):
             key = f"non_ufs/JsonPatch/{name}_patch.json"
@@ -409,6 +452,7 @@ def test():
         check_table(preview, "RelationshipRecord", "relationship-log.csv", "DataList", "DescTextId")
         check_phone(preview)
         check_menu(preview)
+        check_menu(written)
         check_phone(written, writing_copy("before.csv", "after.csv", "mutual.csv"))
         live = writing_copy("speech.csv")
         for lines in live.values():
@@ -430,3 +474,4 @@ def test():
 if __name__ == "__main__":
     test()
     print("English, Japanese, Korean and Simplified Chinese writing, ID-only writing, witness speech and public build isolation passed.")
+    print("15 locales passed for the phone menu, queue label, alternate closings and six private reactions.")

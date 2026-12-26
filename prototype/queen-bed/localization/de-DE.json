@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Weil du Zois beim Sex überrascht hast]"
   },
   "messages": {
+    "Send a Flirty Text": "Flirtnachricht senden",
+    "Text sent.": "Nachricht gesendet.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Zustellung unbestätigt. Prüfe vor dem erneuten Senden deine Nachrichten.",
+    "These Zois can’t flirt by text right now.": "Diese Zois können gerade nicht per Nachricht flirten.",
+    "These Zois need each other’s phone numbers.": "Diese Zois müssen erst ihre Telefonnummern austauschen.",
+    "One of these Zois has blocked the other.": "Einer der beiden Zois hat den anderen blockiert.",
+    "This conversation is waiting for a reply.": "In diesem Chat steht noch eine Antwort aus.",
+    "This Zoi can’t receive texts right now.": "Dieser Zoi kann gerade keine Nachrichten empfangen.",
+    "Couldn’t send the text.": "Die Nachricht konnte nicht gesendet werden.",
     "It’s... hard to concentrate like this.": "So kann ich mich ... schlecht konzentrieren.",
     "That’s... a little distracting.": "Das lenkt mich ... ein bisschen ab.",
     "It’s... somewhat unsettling to be seen like this.": "Es verunsichert mich ... ein bisschen, so gesehen zu werden.",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Oh. Ich weiß gar nicht, was ich sagen soll.",
     "Oh. I’ll pretend I didn’t notice.": "Oh. Ich tu einfach so, als hätte ich nichts bemerkt.",
     "Oh. I’ll just be quiet over here.": "Oh. Ich bleib hier und sag einfach nichts."
+  },
+  "textReactions": {
+    "cause": "[Weil du nach dem Sex eine Nachricht bekommen hast]",
+    "Cherished": [
+      "Die heb ich auf",
+      "Du öffnest die Nachricht noch mal. Es tut gut zu wissen, dass du deinem Gegenüber auch danach noch durch den Kopf gehst."
+    ],
+    "Thrilled": [
+      "Herzklopfen",
+      "Eine einzige Nachricht und du bist in Gedanken wieder mittendrin. Du spürst, wie dein Herz schneller schlägt."
+    ],
+    "Determined": [
+      "Jetzt steht’s fest",
+      "Nach dieser Nachricht bist du dir sicher. Wenn es ein nächstes Mal gibt, sagst du genau, was du willst."
+    ],
+    "SecondGuessing": [
+      "Wie war das gemeint?",
+      "Du liest den letzten Satz immer wieder. Würde er anders klingen, wenn du die Stimme dazu hören könntest?"
+    ],
+    "Stung": [
+      "Das hat gesessen",
+      "Beim Schreiben kannst du leicht so tun, als wär’s dir egal. Dabei hat dich das mehr getroffen, als du zugeben willst."
+    ],
+    "Amused": [
+      "Schon wieder am Grinsen",
+      "Du legst dein Handy weg und stellst dir vor, wie dein Gegenüber beim Tippen geguckt hat. Schon musst du wieder grinsen."
+    ]
   }
 }

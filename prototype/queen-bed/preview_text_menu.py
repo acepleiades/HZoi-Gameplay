@@ -1,8 +1,12 @@
-"""Add a player-only text command to the isolated ID preview build."""
+# SPDX-License-Identifier: GPL-3.0-only
+"""Add the player-only text command to the staged writing and ID builds."""
 import copy
 import json
+from pathlib import Path
+import runpy
 
 BAG = "HZoiGameplay_TextPreview"
+QUEUE_TEXT = f"mod_InteractionBag_DisplayInfo_{BAG}_OverrideQueueTextId"
 
 
 def stage_menu(mod):
@@ -35,8 +39,16 @@ def stage_menu(mod):
         row["ActionIdList"] = [BAG]
 
     def visible(row):
+        # CanFindVenue is the shared IsLovable + directional score condition.
+        # A text needs no conversation posture, invitation mood or local city.
+        row["PostureGroupId"] = "AllGroup"
+        row["bGhostAvailable"] = True
+        row["bAddSameInteractionToGroupMember"] = False
+        row["InteractionBagTags"] = []
+        row["InteractionVisibleConditionIds"] = ["HZoiGameplay_CanFindVenue"]
+        row["InteractionEnableConditionIds"] = ["HZoiGameplay_CanFindVenue"]
         row["InteractionSequence"][0]["InteractionInfos"][0]["InteractionId"] = BAG
-        row["DisplayInfo"]["bHideUI"] = False
+        row["DisplayInfo"].update(bHideUI=False, DisplayTextId=QUEUE_TEXT, OverrideQueueTextId=QUEUE_TEXT)
 
     clone("Action_Interaction", "HZoiGameplay_WaitForClock", "id", short_delay)
     clone("Interaction", "HZoiGameplay_SelectVenue", "ID", interaction)
@@ -53,9 +65,24 @@ def stage_menu(mod):
                if r["Value"]["Id"] == "SceneZOI_Declaration_hzoi-gameplay__interaction_menu__invitations")
     declaration = json.loads(row["Text"])
     entries = declaration["data"]["entries"]
-    base = next(r for r in entries if r["id"] == "HZoiGameplay_FindVenue")
-    label = "Text (HZoi ID preview)"
+    localization = runpy.run_path(str(Path(__file__).with_name("prepare-localization.py")))
+    catalogs = localization["load_catalogs"]()
+    label = localization["PHONE_LABEL"]
     entries.append({"id": BAG, "menu": "talk", "label": label,
-                    "translations": {lang: label for lang in base["translations"]}})
+                    "translations": {lang.lower(): c["messages"][label] for lang, c in catalogs.items()}})
     row["Text"] = json.dumps(declaration, ensure_ascii=False, separators=(",", ":"))
     save(path, data)
+
+    # The native task queue reads the InteractionBag table, independently of
+    # the SceneZOI menu. Preserve the existing invitation in the runtime table.
+    titles = localization["read_csv"]("interaction-text.csv")
+    titles[QUEUE_TEXT] = label
+    native = {"en-US": "en", "ko-KR": "ko"}
+    strings = mod / "Content" / "StringTableExport"
+    strings.mkdir(exist_ok=True)
+    save(strings / "RuntimeText_InteractionBag.json", {
+        "TableId": "ST_InteractionBag_4BD2AC16",
+        "Entries": titles,
+        "Texts": {key: {native.get(lang, lang): c["messages"][title] for lang, c in catalogs.items()}
+                  for key, title in titles.items()},
+    })

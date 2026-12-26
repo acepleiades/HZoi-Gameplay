@@ -3,6 +3,7 @@
 local Memory = require("EncounterMemory")
 local Eligibility = require("InvitationEligibility")
 local Native = require("WitnessNative")
+local Post = require("PostText")
 local Openers = require("PhoneOpeners")
 local M = {}
 
@@ -19,12 +20,6 @@ local function messageText(id, locale)
     return (lines and lines[id]) or (Openers.en and Openers.en[id]) or id
 end
 
-local function adult(person)
-    local step = person:GetGrowthStep()
-    local stages = inzoi.EB1GrowthStep
-    return step ~= nil and (step == stages.Youth or step == stages.Adult
-        or step == stages.Old or step == stages.Elderly)
-end
 
 -- Native TMap:Find compares entity IDs by value. Plain Lua tables in tests
 -- and converted maps can have separate FB1EntityId objects as keys.
@@ -85,10 +80,9 @@ local function prepare(sender, recipient, ctx)
     ctx.step = "identity"
     ctx.from, ctx.to = sender:GetEntityId(), recipient:GetEntityId()
     if ctx.from.Value <= 0 or ctx.to.Value <= 0 or ctx.from.Value == ctx.to.Value then return "invalid_pair" end
-    if not adult(sender) or not adult(recipient) then return "ineligible" end
-    if Native.isGhost(sender) or Native.isGhost(recipient) then return "ineligible" end
+    if not ctx.manual and (Native.isGhost(sender) or Native.isGhost(recipient)) then return "ineligible" end
     ctx.step = "relationship"
-    if not Eligibility.canSelect(sender, recipient) then return "relationship" end
+    if not Eligibility.canText(sender, recipient) then return "relationship" end
     ctx.step = "component"
     local kind = inzoi.EB2ComponentType.MobileMessage
     ctx.outbox, ctx.inbox = sender:GetComponent(kind), recipient:GetComponent(kind)
@@ -157,6 +151,48 @@ end
 local before = {hint = true, suggest = true, play = true, close = true, callback = true}
 local prefix = "mod_CustomMobileMessage_MessageData_"
 
+local names = {"Positive","Normal","Negative"}
+local function slotMap(family)
+    local map = {}
+    for i,name in ipairs(names) do map[Post.slots[family][i]] = name end
+    return map
+end
+local families = {mutual=slotMap("mutual"),after=slotMap("after")}
+
+-- Read the last exchanges in this save, in this direction. Never replay a
+-- past reward. Only the other Zoi's answers to our own verified follow-ups
+-- inform the next turn. No save-specific data leaves the native phone.
+local function priorAnswers(component,partner)
+    local history = {lastAck={},streak=0}
+    local thread = threadFor(component,partner)
+    if not thread then return history end
+    local count,get = list(thread)
+    local consecutive=true
+    for i=count-1,math.max(2,count-95),-1 do
+        local msg=get(i)
+        if msg and msg.bIsSend==false and type(msg.MessageId)=="string" then
+            local template,family,slot=msg.MessageId:match("^"..prefix.."(HZoiGameplay_(%a+)_[%w_%-]+)_(%a+)AnswerStrId$")
+            local slots=families[family]
+            if slots then
+                local start,closing=get(i-1),get(i+1)
+                local key=closing and closing.MessageId
+                if start and start.bIsSend and start.CustomResponse and start.CustomResponse.DtId==template
+                    and closing and closing.bIsSend and type(key)=="string" and key:find(prefix.."HZoiGameplay_"..family.."_",1,true)==1 then
+                    for branch,name in pairs(slots) do
+                        if name==slot then
+                            history.lastAck[branch]=history.lastAck[branch] or key:match("_alternate_(%a+)_") or "primary"
+                            history.previous=history.previous or branch
+                            consecutive=consecutive and history.previous==branch
+                            if consecutive then history.streak=math.min(history.streak+1,3) end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return history
+end
+
 local function responseFor(id, choices)
     if not valid(id) then return end
     local phase, turn, moment, side, voice = id:match("^(%w+)%.(%w+)%.(%w[%w_]*)%.(%w+)%.([%w_%-]+)$")
@@ -207,6 +243,20 @@ local function dispatch(sender, recipient, id, choices, ctx, outcome)
     ctx.followup = id:match("^after%.send%.") ~= nil
     local reason = prepare(sender, recipient, ctx)
     if reason then return reason end
+    local plan
+    if ctx.followup and choices then
+        local family=choices.positive:match("^(%a+)%.")
+        local voice=choices.ack:match("%.([%w_%-]+)$")
+        local second=choices.positive:match("%.([%w_%-]+)$")
+        local history=priorAnswers(ctx.outbox,ctx.to)
+        plan=Post.plan(sender,recipient,voice,second,family,history)
+        for branch,slot in pairs(families[family]) do
+            local variant=plan.variants[branch]
+            if variant and variant~="primary" then
+                reply[slot.."ReplyStrId"]=prefix.."HZoiGameplay_"..family.."_alternate_"..variant.."_"..slot.."AnswerReplyStrId"
+            end
+        end
+    end
     ctx.step = "dispatch"
     -- Never resend after an exception or missing receipt. This native call
     -- returns void and the second thread can update on a later tick.
@@ -222,8 +272,8 @@ local function dispatch(sender, recipient, id, choices, ctx, outcome)
         outcome.needs_response = inbox.needsAnswer
         outcome.can_chat = inbox.canChat
     end
-    if outcome.recipient_seen and inbox.needsAnswer and not ctx.followup and reply.DtId then
-        outcome.ticket = {index=inbox.count, stamp=inbox.stamp, template=reply.DtId, id=id, language=language}
+    if outcome.recipient_seen and inbox.needsAnswer and reply.DtId then
+        outcome.ticket = {index=inbox.count, stamp=inbox.stamp, template=reply.DtId, id=id, language=language, post=plan}
     end
     if outcome.sender_seen and outcome.recipient_seen then return "sent" end
     return "submitted"
@@ -255,6 +305,7 @@ local function response(sender, recipient, ticket, choice)
     local thread = threadFor(inbox, from)
     if not thread then return "stale" end
     local n, get = list(thread)
+    local branches = ticket.post and families[ticket.post.family] or branches
     local i = ticket.index
     if not i or i < 1 or n == 0 then return "stale" end
     -- A full phone history drops its oldest entries as the reply and its
@@ -262,17 +313,18 @@ local function response(sender, recipient, ticket, choice)
     -- recover it by text alone, as a later exchange may repeat the same line.
     if i > n and not ticket.stamp then return "stale" end
     i = math.min(i, n)
+    local expected = messageText(ticket.id, ticket.language)
     local opener = get(i)
-    if ticket.stamp then
-        while timestamp(opener) ~= ticket.stamp do
-            if i == 1 then return "stale" end
-            i = i - 1
-            opener = get(i)
-        end
+    -- A reply while paused can give all three messages the same timestamp.
+    -- Check the complete opener identity before accepting a shifted index.
+    while not (opener and (not ticket.stamp or timestamp(opener) == ticket.stamp)
+        and opener.bIsSend == false and opener.MessageText == expected
+        and opener.CustomResponse and opener.CustomResponse.DtId == ticket.template) do
+        if not ticket.stamp or i == 1 then return "stale" end
+        i = i - 1
+        opener = get(i)
     end
-    if not opener or opener.bIsSend ~= false or opener.MessageText ~= messageText(ticket.id, ticket.language)
-        or opener.bIsIgnored or not opener.CustomResponse
-        or opener.CustomResponse.DtId ~= ticket.template then return "stale" end
+    if opener.bIsIgnored then return "stale" end
     if inbox:IsBlockingContact(from) ~= false or outbox:IsBlockingContact(to) ~= false
         or inbox:HasContact(from) ~= true or outbox:HasContact(to) ~= true then return "blocked" end
     if n > i then
@@ -293,8 +345,8 @@ local function response(sender, recipient, ticket, choice)
     local branch = branches[choice]
     if not branch or thread.CustomResponse[branch.."AnswerStrId"] ~=
         prefix .. ticket.template .. "_" .. branch .. "AnswerStrId" then return "stale" end
-    if not adult(sender) or not adult(recipient) or Native.isGhost(sender) or Native.isGhost(recipient)
-        or not Eligibility.canSelect(sender,recipient) or not Eligibility.canSelect(recipient,sender)
+    if Native.isGhost(sender) or Native.isGhost(recipient)
+        or not Eligibility.canText(sender,recipient) or not Eligibility.canText(recipient,sender)
         or outbox:CanReceiveMobilMessage(from) ~= true or inbox:CanReceiveMobilMessage(to) ~= true then
         return "blocked"
     end

@@ -14,7 +14,7 @@ Animation packs supply the scenes for each pair and venue.
 | --- | --- |
 | How do I invite someone? | [Player actions](#player-interaction) · [Eligibility and scores](#who-can-invite-whom) · [Invitation and answer](#content-check-and-invitation) |
 | When do Zois take the initiative? | [Social events](#social-events-during-invitations) · [Autonomy and cooldowns](#npc-initiative) |
-| What can I try in the ID preview? | [Texts and invitation odds](#texting-before-an-encounter-local-id-preview) · [Speech, memories and follow-ups](#speech-and-memories-local-id-preview) |
+| What can I try in the local preview? | [Texts and invitation odds](#texting-before-an-encounter-local-preview) · [Speech, memories and follow-ups](#speech-and-memories-local-preview) |
 | Where will the pair go? | [Venue selection](#automatic-venue-selection) · [Walking and waiting](#venue-arrival-and-pathfinding) · [Privacy](#arrival-privacy-check) |
 | What happens if someone walks in? | [Witness behavior](#what-the-witness-does) · [Stop votes](#how-the-participants-react) · [Cheating](#native-cheating-reaction) |
 | What carries over afterward? | [Playback and consequences](#playback-and-consequences) · [Moodlets](#outcome-moodlets-and-personality) |
@@ -178,7 +178,7 @@ the controlled Zoi or on opposite sides of a property boundary.
 Player invitations never consume an autonomous roll and can still be made
 during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NpcInitiative.lua).
 
-### Texting before an encounter (local ID preview)
+### Texting before an encounter (local preview)
 
 **Local preview only.** Stage with `--writing-preview` to read the
 [722 pre-encounter messages](encounter-writing/en/before.csv),
@@ -192,8 +192,11 @@ inZOI can retain the messages and relationship records.
 The [preview walkthrough](encounter-memories.md#play-the-id-preview) covers
 the controls and the [writing catalog](encounter-writing/README.md).
 
-Choose **More → Romance → Text (HZoi ID preview)** on a partner to send a
-message. Both Zois need each other's number. A block or a thread waiting
+Choose **More → Romance → Send a Flirty Text** on a partner. The manual
+command uses the game's `IsLovable` condition and the sender's directional
+relationship threshold. It has no independent growth stage, body, ghost,
+mood, social event, venue, or city filter. The game handles phone availability.
+Both Zois need each other's number. A block or a thread waiting
 for a reply prevents another message. A pending follow-up takes priority
 over a new opening message.
 
@@ -348,7 +351,7 @@ optional add-ons handle their own decisions and outcomes.
 [Install the companion add-ons](../README.md#optional-add-ons) ·
 [Invitation origin and stage data](autonomous-scene-start.md#read-the-invitations-origin)
 
-### Speech and memories (local ID preview)
+### Speech and memories (local preview)
 
 These features follow HZoi Gameplay encounters, including those started
 autonomously. A SceneZOI debug start bypasses this system.
@@ -405,6 +408,11 @@ invites her, Xinyu gets that perspective. Mutual actions use stable
 viewpoints without implying a leader. Personality, outcome moodlets and
 what each partner experienced can give them different accounts.
 
+inZOI can decline an identical entry already in that partner's log. The
+earlier entry can remain as the only copy even when the other partner gets
+a new one. Each direction is recorded separately in diagnostics. A declined
+entry leaves the encounter outcome and follow-up text intact.
+
 The [larger-roster preview](encounter-memories.md#pair-evidence-in-a-larger-roster)
 groups observed actions by pair. Each verified pair gets separate logs,
 speech and phone history. Invitations still start with two Zois.
@@ -414,17 +422,55 @@ same Romance menu. Otherwise the invited partner can send it after 30–90
 in-game minutes with autonomy enabled and at least three metres between
 them. Temporary phone failures get another check after 15 minutes. The
 draft expires after six hours. Dispatch starts a 24-hour wait for another
-follow-up or automatic opener between these Zois. A follow-up can recall
-a different verified action from the log. All three reply options refer
+follow-up or automatic opener between these Zois. The phone can recall a
+different verified action from the log. If a draft would repeat one of the
+last three openings sent in either direction, the game first looks for a
+fresher moment from that same encounter. All three reply options refer
 to that action from the recipient’s perspective.
 
 When the game confirms both partners finished, the recipient can praise,
 tease or challenge the sender. If either completion is unconfirmed or the
 opener is about a witness or low hygiene, they can share their own impression,
 ask if their partner could tell what they felt or wanted, or close the
-conversation. The sender responds once in their own voice. Leaving the
-message unanswered ends it there. Follow-up replies have no effect on
-invitation odds.
+conversation. The sender responds once. Leaving the message unanswered
+produces no closing or emotional effect.
+
+### How a follow-up lands
+
+The controlled recipient chooses their reply. For an uncontrolled recipient
+with autonomy on, the same 5–30 minute delay and six-hour opportunity as
+other texts apply. The recipient's nature, mood, partner and past replies
+influence the choice. The phone still offers all three options to the player.
+
+The sender can put on a brave face. A competitive Zoi may relish a challenge,
+while a proud Zoi may reply confidently and privately feel hurt. The sender's
+nature, characteristics, mood, relationship and the recipient's personality
+inform the possible reactions when the message is sent. Only the verified
+answer triggers a moodlet, once, on the **original sender**. This does not
+pay encounter rewards again or change the pre-encounter invitation rules.
+
+| Private response | Emotion for 90 in-game minutes | Relative weight of this partner for the sender's next automatic texts |
+|---|---|---:|
+| Worth Saving | Touched | ×1.5 |
+| Heart Racing | Excited | ×1.5 |
+| Mind Made Up | Convinced | ×2 |
+| Still Grinning | Funny | ×1.5 |
+| Reading Into It | Uneasy | ×0.5 |
+| That Stung | Irritated | ×0.5 |
+
+Weights last 72 game hours or until the simulation resets. They apply when
+choosing among eligible contacts, alongside distance. They grant no cooldown
+bypass. The other partner can feel differently.
+
+The game stores the answer and closing on the phones. The next follow-up
+checks up to 96 recent messages in that direction for completed exchanges.
+Repeating a challenge can wear thin. The first closing uses the sender's
+authored voice. Later replies rotate in direct or guarded alternatives,
+avoiding the previous closing for that branch. The history can survive a
+reload as long as the native messages remain. Reading it never awards old
+moodlets again. Active timers and pending replies are simulation-local.
+
+[Personality and reaction rules](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/PostText.lua) · [Reply tracking](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/TextAutonomy.lua)
 
 A witness stop or a partner catching the pair can change their memories
 and suppresses both the follow-up and future references to that encounter.

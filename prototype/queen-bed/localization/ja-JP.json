@@ -1,5 +1,14 @@
 {
   "messages": {
+    "Send a Flirty Text": "甘いメッセージを送る",
+    "Text sent.": "メッセージを送りました。",
+    "Delivery unconfirmed. Check Messages before sending again.": "届いたかどうか確認できません。再送する前にメッセージアプリを確認してください。",
+    "These Zois can’t flirt by text right now.": "この二人の Zoi は、今は甘いメッセージをやり取りできません。",
+    "These Zois need each other’s phone numbers.": "お互いの電話番号を知っている必要があります。",
+    "One of these Zois has blocked the other.": "どちらかの Zoi が相手をブロックしています。",
+    "This conversation is waiting for a reply.": "このやり取りはまだ返信待ちです。",
+    "This Zoi can’t receive texts right now.": "この Zoi は今、メッセージを受け取れません。",
+    "Couldn’t send the text.": "メッセージを送れませんでした。",
     "Invite to Have Sex": "セックスに誘う",
     "Have Sex": "セックスする",
     "Have Sex Here": "ここでセックスする",
@@ -326,6 +335,33 @@
     "SawEncounter": [
       "思いがけない鉢合わせ",
       "何が起きているのか気づくのが一瞬遅かった。もう少しそっとしておけばよかった。"
+    ]
+  },
+  "textReactions": {
+    "cause": "[セックスのあとにメッセージが届いたため]",
+    "Cherished": [
+      "何度でも読みたい",
+      "またメッセージを開いた。あのあとも自分のことを考えてくれていたのがうれしい。"
+    ],
+    "Thrilled": [
+      "またドキドキ",
+      "たった一通で、あのときの感覚がよみがえった。また胸が高鳴っている。"
+    ],
+    "Determined": [
+      "次はちゃんと言おう",
+      "メッセージを読んで、心が決まった。次の機会があったら、自分がどうしたいかはっきり伝えよう。"
+    ],
+    "SecondGuessing": [
+      "考えすぎかな",
+      "最後の一文を何度も読み返してしまう。直接聞いたら、違う意味に取れたのかな。"
+    ],
+    "Stung": [
+      "ちょっと刺さった",
+      "メッセージなら平気なふりもできる。ほんとは、思ったより傷ついてる。"
+    ],
+    "Amused": [
+      "思い出し笑い",
+      "スマホをしまったのに、あのメッセージを打っていたときの相手の顔を想像したら、また吹き出した。"
     ]
   }
 }

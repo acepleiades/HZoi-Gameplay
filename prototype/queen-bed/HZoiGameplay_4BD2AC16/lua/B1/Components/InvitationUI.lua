@@ -8,6 +8,20 @@ local nativeInvitations = {
     HZoiGameplay_QueuedFurniture = true,
     HZoiGameplay_FindVenue = true,
 }
+local textNotices = {
+    sent = "Text sent.",
+    submitted = "Delivery unconfirmed. Check Messages before sending again.",
+    unconfirmed = "Delivery unconfirmed. Check Messages before sending again.",
+    relationship = "These Zois can’t flirt by text right now.",
+    sender_no_contact = "These Zois need each other’s phone numbers.",
+    recipient_no_contact = "These Zois need each other’s phone numbers.",
+    sender_blocked = "One of these Zois has blocked the other.",
+    recipient_blocked = "One of these Zois has blocked the other.",
+    sender_waiting = "This conversation is waiting for a reply.",
+    recipient_waiting = "This conversation is waiting for a reply.",
+    pending = "This conversation is waiting for a reply.",
+    cannot_receive = "This Zoi can’t receive texts right now.",
+}
 local notices = {
     picker_unavailable = "The partner picker could not open.",
     picker_busy = "Close the open picker before choosing a partner.",
@@ -88,9 +102,10 @@ function M.on_lua_message(self, component, kind, content)
     end
     if kind == "HZoiGameplay.TextStatus" then
         local ok, recipient, controlled = pcall(noticeRecipients, self.actor)
-        if ok and controlled and controlled == recipient and type(content) == "string"
-            and content:match("^preview%.text%.[%w_]+$") then
-            inzoi.cli.execute("toast.show immediate=true message=" .. Json.encode(content))
+        local status = type(content) == "string" and content:match("^preview%.text%.([%w_]+)$")
+        if ok and controlled and controlled == recipient and status then
+            local message = Localization.text(textNotices[status] or "Couldn’t send the text.")
+            inzoi.cli.execute("toast.show immediate=true message=" .. Json.encode(message))
         end
         return
     end

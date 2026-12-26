@@ -408,17 +408,29 @@ end
 
 -- A phone thread can remember another real moment, but its three replies
 -- must all refer to the same action as the sender, from the opposite side.
-local function otherMoment(record, group)
-    if #group.options < 2 then return end
-    local key = group.best.act.pair
-    local i = Selection.draw(key, #group.options)
-    local choice = group.options[i]
-    if choice == group.best then return end
-    local act = choice.act
-    local thread = {action = act.action, actor = act.actor, target = act.target, after = {}}
-    thread.after[act.actor] = retrospect("after.send", record, choice, act.actor, act.target)
-    thread.after[act.target] = retrospect("after.send", record, choice, act.target, act.actor)
-    return thread
+local function otherMoment(record, group, memory)
+    local count = #group.options
+    if count < 2 then return end
+    local first = Selection.draw(group.best.act.pair, count)
+    local best, least
+    -- Either partner can text first. Keep the original random pick unless
+    -- one of its openers was sent recently. Never change the log selection.
+    for offset = 0, count - 1 do
+        local choice = group.options[(first - 1 + offset) % count + 1]
+        local act = choice.act
+        local a, b = act.actor, act.target
+        local thread = memory
+        if choice ~= group.best then
+            thread = {action = act.action, actor = a, target = b, after = {}}
+            thread.after[a] = retrospect("after.send", record, choice, a, b)
+            thread.after[b] = retrospect("after.send", record, choice, b, a)
+        end
+        local age = (ageIn(history("after.send", a, b), thread.after[a]) or 0)
+                  + (ageIn(history("after.send", b, a), thread.after[b]) or 0)
+        if not least or age < least then best, least = thread, age end
+        if least == 0 then break end
+    end
+    if best ~= memory then return best end
 end
 
 local function bothCompleted(record, group)
@@ -443,7 +455,7 @@ function M.finish(record, snapshot, result)
     for _, group in ipairs(selectVisits(record, snapshot)) do
         local memory = memoryFor(record, group.best, reason, incidents)
         if next(memory.after) then
-            memory.follow = otherMoment(record, group)
+            memory.follow = otherMoment(record, group, memory)
             local thread = memory.follow or memory
             thread.bothCompleted = bothCompleted(record, group)
         end

@@ -10,7 +10,6 @@ local function actor(id) return actors[id] end
 local function busy(id) return occupied[id] end
 local function person(id, nature, x)
     local p = {id = id, nature = nature, x = x}
-    function p:GetGrowthStep() return inzoi.EB1GrowthStep.Adult end
     function p:GetEntityId() return {Value = tonumber(self.id)} end
     function p:GetLocation() return {X = self.x, Y = 0, Z = 0} end
     function p:GetComponent(kind)
@@ -25,7 +24,7 @@ local function person(id, nature, x)
 end
 
 inzoi = {
-    EB1GrowthStep = {Adult = 1}, EB2ComponentType = {Relationship = "relationship"},
+    EB2ComponentType = {Relationship = "relationship"},
     FB2TimeManager = {StaticGetCurrentTicks = function() return now end},
 }
 package.loaded.WitnessNative = {
@@ -65,7 +64,7 @@ local function tick(minutes)
     Writing.tick(1, actor, busy)
 end
 local function manual(sender, recipient)
-    return Writing.manual(sender or "1", recipient or "2", actor, busy)
+    return Writing.manual(sender or "1", recipient or "2", actor)
 end
 local function request(_, _, operation, args)
     assert(operation == "queue_speech" and args.priority == 10 and args.expires_in == 4)
@@ -287,7 +286,9 @@ assert(sent[1].choices.ack == "before.ack.free.sender.Artist")
 phoneBlock = "contact_blocked"
 assert(manual() == phoneBlock and #sent == 1)
 occupied["2"] = true
-assert(manual() == "unavailable" and #sent == 1)
+phoneBlock = nil
+assert(manual() == "sent" and #sent == 2)
+assert(manual("1", "1") == "unavailable" and manual("1", "3") == "unavailable")
 
 local function schedule()
     local _, _, _, finish = session()

@@ -160,7 +160,7 @@ def stage(args):
     # unfinished catalog nor the optional writing and phone implementations.
     preview_only = shutil.ignore_patterns(
         "EncounterWriting.lua", "EncounterMemory.lua", "EncounterPhone.lua", "DialogueSelection.lua",
-        "MemoryCatalog.lua", "PhoneOpeners.lua", "TextAutonomy.lua", "TextPersonality.lua",
+        "MemoryCatalog.lua", "PhoneOpeners.lua", "TextAutonomy.lua", "TextPersonality.lua", "PostText.lua",
     )
     shutil.copytree(source, mod, ignore=None if preview else preview_only)
     # Record the exact packaged version even when players send only history.cfg.

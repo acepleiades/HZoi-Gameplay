@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Omdat je Zois betrapte terwijl ze seks hadden]"
   },
   "messages": {
+    "Send a Flirty Text": "Flirterig bericht sturen",
+    "Text sent.": "Bericht verstuurd.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Het is nog niet zeker of het bericht is bezorgd. Kijk eerst bij Berichten voordat je het opnieuw stuurt.",
+    "These Zois can’t flirt by text right now.": "Deze Zois kunnen nu niet via berichten flirten.",
+    "These Zois need each other’s phone numbers.": "Deze Zois hebben elkaars telefoonnummer nodig.",
+    "One of these Zois has blocked the other.": "Een van deze Zois heeft de ander geblokkeerd.",
+    "This conversation is waiting for a reply.": "In dit gesprek wordt nog op een antwoord gewacht.",
+    "This Zoi can’t receive texts right now.": "Deze Zoi kan nu geen berichten ontvangen.",
+    "Couldn’t send the text.": "Het bericht kon niet worden verstuurd.",
     "It’s... hard to concentrate like this.": "Het is... lastig om me zo te concentreren.",
     "That’s... a little distracting.": "Dat leidt... een beetje af.",
     "It’s... somewhat unsettling to be seen like this.": "Ik word er... een beetje onzeker van om zo gezien te worden.",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "O. Ik weet even niet wat ik moet zeggen.",
     "Oh. I’ll pretend I didn’t notice.": "O. Ik doe wel alsof ik niks heb gemerkt.",
     "Oh. I’ll just be quiet over here.": "O. Ik hou me hier wel stil."
+  },
+  "textReactions": {
+    "cause": "[Omdat je na de seks een berichtje kreeg]",
+    "Cherished": [
+      "Die bewaar ik",
+      "Je opent het berichtje nog eens. Fijn om te weten dat de ander daarna nog aan je dacht."
+    ],
+    "Thrilled": [
+      "Bonzend hart",
+      "Eén berichtje en je beleeft het allemaal opnieuw. Je voelt je hart sneller kloppen."
+    ],
+    "Determined": [
+      "Je bent eruit",
+      "Na dat berichtje weet je het zeker. Als er een volgende keer komt, zeg je precies wat je wilt."
+    ],
+    "SecondGuessing": [
+      "Hoe was dat bedoeld?",
+      "Je blijft die laatste zin maar lezen. Zou die anders klinken als je de stem van de ander erbij hoorde?"
+    ],
+    "Stung": [
+      "Die kwam aan",
+      "In een berichtje kun je makkelijk doen alsof het je niks uitmaakt. Maar dat deed meer pijn dan je wilt toegeven."
+    ],
+    "Amused": [
+      "Weer die grijns",
+      "Je legt je telefoon weg en ziet ineens voor je hoe de ander keek bij het typen. Probeer dan maar eens serieus te blijven."
+    ]
   }
 }

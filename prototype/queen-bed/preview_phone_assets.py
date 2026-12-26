@@ -93,6 +93,35 @@ def stage(mod, lines=None):
                                    "Value": row})
     for template, acknowledgments in after_closings():
         add_closings(template, acknowledgments)
+    # Keep the original voice keys intact for old threads. Repeat conversations
+    # can use a more direct or a more guarded closing in the same branch.
+    alternatives = set()
+    with (Path(__file__).with_name("phone-closings.csv")).open(encoding="utf-8-sig", newline="") as f:
+        rows = csv.DictReader(f, strict=True)
+        fields = {"family", "variant", "branch", *LOCALES}
+        if set(rows.fieldnames or []) != fields or len(rows.fieldnames) != len(fields):
+            raise ValueError("Expected one phone closing column per game language")
+        for row in rows:
+            family, variant, branch = row["family"], row["variant"], row["branch"]
+            if family not in ("after", "mutual") or variant not in ("bold", "soft"):
+                raise ValueError(row)
+            slot = FIELDS[BRANCHES[family].index(branch)]
+            token = f"mod_CustomMobileMessage_MessageData_HZoiGameplay_{family}_alternate_{variant}_{slot}AnswerReplyStrId"
+            if token in strings or None in row:
+                raise ValueError(f"Invalid or duplicate phone closing: {token}")
+            for locale in LOCALES:
+                text = row[locale]
+                if not text or text != text.strip() or not text.isprintable():
+                    raise ValueError(f"Invalid {locale} closing: {family}/{branch}/{variant}")
+            alternatives.add(token)
+            if writing_preview:
+                strings[token] = row["en"]
+                translated[token] = {locale: row[locale] for locale in LOCALES}
+            else:
+                strings[token] = f"{family}.ack_{branch}.alternate.{variant}"
+                translated[token] = dict.fromkeys(LOCALES, strings[token])
+    if len(alternatives) != 12:
+        raise ValueError("Missing follow-up closings")
     if writing_preview:
         # The remaining lines are approaches, callbacks and follow-up messages.
         # The Lua path uses catalog IDs internally.

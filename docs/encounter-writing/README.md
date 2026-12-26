@@ -42,7 +42,15 @@ thread uses one set of three choices and its matching sender closings.
 
 Use `prepare-release.py stage --writing-preview` for this local test.
 Staging turns 3,144 openers into a Lua lookup and puts 3,249 choices
-and 171 closings in the native phone table. Every ID has a matching
+and 171 primary closings in the native phone table. An additional
+[12 alternate closings](../../prototype/queen-bed/phone-closings.csv) cover
+repeat follow-ups. They are separate from the 17,906 assignment IDs.
+[Private reactions](../encounter-design.md#how-a-follow-up-lands) are also
+separate from the dialogue catalog. The alternate closings, menu label,
+phone notices and six private moodlets cover all 15 game locales.
+The sender can sound confident in a closing and still feel hurt in private.
+
+Every assignment ID has a matching
 [Japanese translation](ja-JP/). Japanese uses the same role and outcome
 as [English](en/). In Japanese logs, write from the owner's perspective
 and omit pronouns when the subject is clear. For messages and speech,
@@ -54,7 +62,8 @@ tables. The phone saves the opening message as plain text in the current
 language. Changing language leaves that message intact and the pending
 reply usable. [Japanese](ja-JP/), [Korean](ko-KR/) and
 [Simplified Chinese](zh-CN/) each cover all four channels in the writing
-preview. The preview uses English in other game languages.
+preview. Other game languages use English for those 17,906 assignments.
+A follow-up in English can therefore end with a localized alternate closing.
 Use casual speech in Korean texts. Put in honorifics or gendered forms of address only
 when the assignment supports them. Korean logs use past tense and use
 상대 for the other Zoi when the subject needs to be explicit.

@@ -1,5 +1,14 @@
 {
   "messages": {
+    "Send a Flirty Text": "傳送曖昧簡訊",
+    "Text sent.": "簡訊已傳送。",
+    "Delivery unconfirmed. Check Messages before sending again.": "無法確認簡訊是否送達。再次傳送前，請先查看訊息紀錄。",
+    "These Zois can’t flirt by text right now.": "這兩位 Zoi 目前無法互傳曖昧簡訊。",
+    "These Zois need each other’s phone numbers.": "兩位 Zoi 需要先交換電話號碼。",
+    "One of these Zois has blocked the other.": "其中一位 Zoi 已封鎖對方。",
+    "This conversation is waiting for a reply.": "這段對話仍在等候回覆。",
+    "This Zoi can’t receive texts right now.": "這位 Zoi 目前無法接收簡訊。",
+    "Couldn’t send the text.": "簡訊傳送失敗。",
     "Invite to Have Sex": "邀請做愛",
     "Have Sex": "做愛",
     "Have Sex Here": "在這裡做愛",
@@ -326,6 +335,33 @@
     "SawEncounter": [
       "意外撞見",
       "你慢了一拍才明白自己撞見了什麼。早知道就該悄悄走開，讓他們多一點私人空間。"
+    ]
+  },
+  "textReactions": {
+    "cause": "[因為做愛後收到了簡訊]",
+    "Cherished": [
+      "捨不得刪的簡訊",
+      "你又點開了那封簡訊。原來那之後，對方還在想著你。心裡暖暖的。"
+    ],
+    "Thrilled": [
+      "心跳加速",
+      "一封簡訊就讓你彷彿回到了那一刻，連心跳都跟著快了起來。"
+    ],
+    "Determined": [
+      "想好了",
+      "看完簡訊，你下定了決心。要是還有下次，你會直接說出自己想要什麼。"
+    ],
+    "SecondGuessing": [
+      "是我想太多嗎？",
+      "最後那句話，你看了一遍又一遍。要是能聽到對方的語氣，感覺會不會不一樣？"
+    ],
+    "Stung": [
+      "有點受傷",
+      "隔著螢幕，裝沒事很容易。其實你比自己想承認的還要難過。"
+    ],
+    "Amused": [
+      "又忍不住笑了",
+      "手機都收起來了，一想到對方打那幾個字時的表情，你又忍不住笑了出來。"
     ]
   }
 }

@@ -52,20 +52,31 @@ function M.meetsRelationshipThreshold(owner, partner)
     return meetsScore(owner, owner:GetEntityId(), partner:GetEntityId())
 end
 
--- Use the same directional scores and compatibility as Set the Mood.
+-- The Romance menu and the phone use the sender's relationship with the target.
+local function relationshipContext(owner, partner)
+    if not owner or not partner then return end
+    local ownerId, partnerId = owner:GetEntityId(), partner:GetEntityId()
+    if ownerId.Value == partnerId.Value or not meetsScore(owner, ownerId, partnerId) then return end
+
+    local context = inzoi.FB2ScriptContext(ownerId, partnerId, inzoi.EB1ScriptReason.Coop)
+    if check(context, inzoi.FB2Script_Relationship.Condition_IsLovable, "IsLovable",
+        inzoi.EB1BaseObject.Self, inzoi.EB1CompareType.Equal) then return context end
+end
+
+function M.canText(owner, partner)
+    return relationshipContext(owner, partner) ~= nil
+end
+
+-- Physical encounters also need compatible bodies and local participants.
 function M.canSelect(owner, partner)
     if not owner or not partner then return false end
     local adult = inzoi.EB1BodyAgeType.Adult
     if adult == nil or owner:GetBodyAgeType() ~= adult or partner:GetBodyAgeType() ~= adult then return false end
-    local ownerId, partnerId = owner:GetEntityId(), partner:GetEntityId()
-    if ownerId.Value == partnerId.Value then return false end
-    if not meetsScore(owner, ownerId, partnerId) then return false end
-
-    local context = inzoi.FB2ScriptContext(ownerId, partnerId, inzoi.EB1ScriptReason.Coop)
+    local context = relationshipContext(owner, partner)
+    if not context then return false end
     local base, compare = inzoi.EB1BaseObject, inzoi.EB1CompareType
     local remote = inzoi.FB2Script_City.Condition_IsFromRemoteCity
-    return check(context, inzoi.FB2Script_Relationship.Condition_IsLovable, "IsLovable", base.Self, compare.Equal)
-        and check(context, remote, "IsFromRemoteCity", base.Self, compare.NotEqual)
+    return check(context, remote, "IsFromRemoteCity", base.Self, compare.NotEqual)
         and check(context, remote, "IsFromRemoteCity", base.Target, compare.NotEqual)
 end
 

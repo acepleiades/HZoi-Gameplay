@@ -1,15 +1,16 @@
 -- SPDX-License-Identifier: GPL-3.0-only
--- In-memory state for the ID preview. No phone action invites anyone, claims
+-- Short-lived scheduling for both native phone channels. No phone action invites anyone, claims
 -- a venue, modifies native cooldowns, or retains a character across ticks.
 local Initiative = require("NpcInitiative")
 local Phone = require("EncounterPhone")
 local Style = require("TextPersonality")
+local Post = require("PostText")
 local History = require("GameplayDiagnostics")
 local M = {}
 local MINUTE = 600000000
 local duration = {yes=360, later=120, no=1440}
 local conversations, effects, senderUntil, pairUntil, opportunities
-local nextScan, cursor, lastTick
+local nextScan, cursor, lastTick, impressions
 
 local function key(a,b)
     return a < b and a.."|"..b or b.."|"..a
@@ -17,6 +18,7 @@ end
 
 function M.reset()
     conversations, effects, senderUntil, pairUntil, opportunities = {}, {}, {}, {}, {}
+    impressions = {}
     nextScan, cursor, lastTick = 0, 0, nil
 end
 M.reset()
@@ -28,7 +30,7 @@ function M.interest(a,b,now)
     -- Don't interrupt a fresh exchange with a simultaneous in-person offer.
     -- An unanswered phone must not lock the pair out indefinitely.
     local c = conversations[k]
-    if c and now < c.untilQuiet then return "wait" end
+    if c and c.untilQuiet and now < c.untilQuiet then return "wait" end
 end
 
 function M.played(a,b,now)
@@ -41,6 +43,15 @@ function M.played(a,b,now)
         effects[k] = nil
     end
     conversations[k] = nil
+end
+
+function M.followup(a,b,now,ticket)
+    if not ticket or not ticket.post then return end
+    local delay = math.random(5,30)
+    conversations[key(a,b)] = {from=a,to=b,ticket=ticket,at=now+delay*MINUTE,
+        autoUntil=now+360*MINUTE,expires=now+1440*MINUTE}
+    History.record("text_followup_pending",{sender=a,recipient=b,template=ticket.id,
+        family=ticket.post.family,previous=ticket.post.previous,streak=ticket.post.streak,delay=delay})
 end
 
 function M.sent(a,b,now,ticket,auto)
@@ -76,7 +87,8 @@ local function checkReply(c,now,actor,busy,controlled,voice)
     if c.attempted or now < c.at or now >= c.autoUntil then return end
     if not controlled or controlled == c.to or not Initiative.canAct(b) then return end
     if busy(c.from) or busy(c.to) or not awake(b) or not awake(a) or not allowed(a,b) then return end
-    local choice = Style.reply(voice(b), Style.getMood(b), c.ticket.id)
+    local choice = c.ticket.post and Post.choose(c.ticket.post,b)
+        or Style.reply(voice(b), Style.getMood(b), c.ticket.id)
     -- Mark before the native call. Never retry if it throws after delivery.
     c.attempted = true
     status = Phone.response(a,b,c.ticket,choice)
@@ -97,11 +109,30 @@ function M.tick(now,actor,busy,controlled,voice)
             conversations[k] = nil
         elseif status and status ~= "pending" then
             conversations[k] = nil
-            if duration[status] then
-                effects[k] = {choice=status,untilTick=now + duration[status]*MINUTE}
+            if c.ticket.post then
+                local plan=c.ticket.post
+                local feeling,applied
+                if plan.results[status] then
+                    -- The ticket is gone before any side effect. A later closing,
+                    -- reloaded conversation or failed buff cannot pay twice.
+                    local a,b=actor(c.from),actor(c.to)
+                    if a and b then feeling,applied=Post.apply(plan,status,a,b) end
+                    if feeling then
+                        local direction=c.from.."|"..c.to
+                        impressions[direction]={untilTick=now+4320*MINUTE,feeling=feeling}
+                    end
+                end
+                History.record("text_followup_reply",{sender=c.to,recipient=c.from,template=c.ticket.id,
+                    family=plan.family,branch=status,voice=plan.recipient,reactor=plan.sender,
+                    autonomous=c.attempted==true,feeling=feeling,applied=applied,
+                    closing=plan.variants[status] or "primary",prior_streak=plan.streak,mood=plan.feeling})
+            else
+                if duration[status] then
+                    effects[k] = {choice=status,untilTick=now + duration[status]*MINUTE}
+                end
+                History.record("text_reply", {sender=c.to,recipient=c.from,status=status,
+                    autonomous=c.attempted == true,minutes=duration[status]})
             end
-            History.record("text_reply", {sender=c.to,recipient=c.from,status=status,
-                autonomous=c.attempted == true,minutes=duration[status]})
         end
     end
 end
@@ -120,9 +151,18 @@ local function distanceWeight(site,p,q)
     return 1
 end
 
-local function choose(sender,members,now,canOpen,adult)
+-- Only affects whom the original sender would text next. An impression
+-- never waives a cooldown, eligibility check, or in-person invitation.
+function M.preference(a,b,now)
+    local entry=impressions[a.."|"..b]
+    if not entry or now>=entry.untilTick then return 2 end
+    if entry.feeling=="Stung" or entry.feeling=="SecondGuessing" then return 1 end
+    return entry.feeling=="Determined" and 4 or 3
+end
+
+local function choose(sender,members,now,canOpen,canText)
     local a = sender.person
-    if not adult(a) or not awake(a) then return end
+    if not canText(a) or not awake(a) then return end
     local phone = a:GetComponent(inzoi.EB2ComponentType.MobileMessage)
     if not phone then return end
     local eligibility = require("InvitationEligibility")
@@ -134,8 +174,9 @@ local function choose(sender,members,now,canOpen,adult)
             and not effects[k] and not pairUntil[k] and canOpen(sender.id,candidate.id)
             and phone:HasContact(b:GetEntityId()) then
             local weight = distanceWeight(site,sender.location,candidate.location)
-            if weight > 0 and adult(b) and awake(b) and eligibility.canInvite(a,b)
+            if weight > 0 and canText(b) and awake(b) and eligibility.canInvite(a,b)
                 and eligibility.canSelect(b,a) and allowed(a,b) then
+                weight = weight * M.preference(sender.id,candidate.id,now)
                 total = total + weight
                 if math.random(total) <= weight then selected = candidate end
             end
@@ -150,13 +191,14 @@ end
 
 -- Piggyback on initiative's spawned roster. Ordinary activities do not
 -- reserve participants. Stagger phone work and bound expensive checks.
-function M.scan(now,current,members,canOpen,adult,send)
+function M.scan(now,current,members,canOpen,canText,send)
     if lastTick and now < lastTick then M.reset() end
     lastTick = now
     if now < nextScan or #members == 0 then return end
     nextScan = now + 5*MINUTE
     prune(senderUntil,now)
     prune(pairUntil,now)
+    for id,entry in pairs(impressions) do if now>=entry.untilTick then impressions[id]=nil end end
     for k,e in pairs(effects) do if e.untilTick <= now then effects[k] = nil end end
     local loaded = {}
     for _,m in ipairs(members) do loaded[m.id] = true end
@@ -173,7 +215,7 @@ function M.scan(now,current,members,canOpen,adult,send)
                 opportunities[m.id] = now + math.random(45,120)*MINUTE
                 if Initiative.canAct(m.person,current.autonomy) then
                     checked = checked + 1
-                    local other = choose(m,members,now,canOpen,adult)
+                    local other = choose(m,members,now,canOpen,canText)
                     if other then
                         local status,attempted = send(m,other,now)
                         History.record("text_auto_opener",{sender=m.id,recipient=other.id,status=status})

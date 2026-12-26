@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Po przyłapaniu Zoi podczas seksu]"
   },
   "messages": {
+    "Send a Flirty Text": "Wyślij zalotną wiadomość",
+    "Text sent.": "Wiadomość wysłana.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Brak potwierdzenia doręczenia. Sprawdź wiadomości przed ponownym wysłaniem.",
+    "These Zois can’t flirt by text right now.": "Te Zois nie mogą teraz flirtować przez SMS-y.",
+    "These Zois need each other’s phone numbers.": "Te Zois muszą wymienić się numerami telefonów.",
+    "One of these Zois has blocked the other.": "Jedno z tych Zois zablokowało drugie.",
+    "This conversation is waiting for a reply.": "Ostatnia wiadomość w tej rozmowie czeka na odpowiedź.",
+    "This Zoi can’t receive texts right now.": "Ten Zoi nie może teraz odbierać wiadomości.",
+    "Couldn’t send the text.": "Nie udało się wysłać wiadomości.",
     "It’s... hard to concentrate like this.": "Tak... trudno się skupić.",
     "That’s... a little distracting.": "To... trochę rozprasza.",
     "It’s... somewhat unsettling to be seen like this.": "Kiedy ktoś mnie tak widzi, robi mi się... trochę nieswojo.",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "O. Nie mam pojęcia, co powiedzieć.",
     "Oh. I’ll pretend I didn’t notice.": "O. Udam, że nic nie widzę.",
     "Oh. I’ll just be quiet over here.": "O. Po prostu będę cicho."
+  },
+  "textReactions": {
+    "cause": "[Wiadomość po seksie]",
+    "Cherished": [
+      "Zachowam na pamiątkę",
+      "Znów otwierasz tę wiadomość. Miło wiedzieć, że po wszystkim nadal jesteś w czyichś myślach."
+    ],
+    "Thrilled": [
+      "Serce mi wali",
+      "Jedna wiadomość i znów czujesz się jak wtedy. Serce wyraźnie przyspiesza."
+    ],
+    "Determined": [
+      "Postanowione",
+      "Po przeczytaniu tej wiadomości nie masz już wątpliwości. Jeśli będzie następny raz, powiesz wprost, czego chcesz."
+    ],
+    "SecondGuessing": [
+      "Może za dużo sobie dopowiadam?",
+      "Po raz kolejny czytasz ostatnie zdanie. Ciekawe, czy na żywo zabrzmiałoby inaczej."
+    ],
+    "Stung": [
+      "Zabolało",
+      "W wiadomości łatwo udawać, że nic cię nie rusza. A to zabolało bardziej, niż chcesz przyznać."
+    ],
+    "Amused": [
+      "I znowu ten uśmiech",
+      "Odkładasz telefon i wyobrażasz sobie minę drugiej osoby przy pisaniu tych słów. No i jak tu zachować powagę?"
+    ]
   }
 }

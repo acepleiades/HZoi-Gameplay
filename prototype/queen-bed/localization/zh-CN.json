@@ -1,5 +1,14 @@
 {
   "messages": {
+    "Send a Flirty Text": "发送暧昧短信",
+    "Text sent.": "短信已发送。",
+    "Delivery unconfirmed. Check Messages before sending again.": "无法确认短信是否送达。再次发送前，请先查看消息记录。",
+    "These Zois can’t flirt by text right now.": "这两位 Zoi 现在无法互发暧昧短信。",
+    "These Zois need each other’s phone numbers.": "两位 Zoi 需要先交换电话号码。",
+    "One of these Zois has blocked the other.": "其中一位 Zoi 已拉黑对方。",
+    "This conversation is waiting for a reply.": "这段对话还在等待回复。",
+    "This Zoi can’t receive texts right now.": "这位 Zoi 现在无法接收短信。",
+    "Couldn’t send the text.": "短信发送失败。",
     "Invite to Have Sex": "邀请做爱",
     "Have Sex": "做爱",
     "Have Sex Here": "在这里做爱",
@@ -326,6 +335,33 @@
     "SawEncounter": [
       "意外撞见",
       "你晚了一拍才明白自己撞见了什么。早知道就该悄悄走开，给他们留点私人空间。"
+    ]
+  },
+  "textReactions": {
+    "cause": "[因为做爱后收到了消息]",
+    "Cherished": [
+      "被惦记着",
+      "你又点开了那条消息。原来那之后，对方心里还惦记着你。"
+    ],
+    "Thrilled": [
+      "心跳加速",
+      "一条消息就让你想起了当时的感觉。心跳又快了起来。"
+    ],
+    "Determined": [
+      "拿定主意",
+      "读完消息，你拿定了主意。要是还有下次，你就直说自己想要什么。"
+    ],
+    "SecondGuessing": [
+      "是你想多了吗",
+      "最后那句话，你翻来覆去看了好几遍。要是听对方亲口说出来，感觉会不会不一样？"
+    ],
+    "Stung": [
+      "有点扎心",
+      "隔着屏幕，装作不在意很容易。其实那句话让你难受了好一阵。"
+    ],
+    "Amused": [
+      "又笑了",
+      "手机都收起来了，一想到对方打那行字时的表情，你又忍不住笑了。"
     ]
   }
 }

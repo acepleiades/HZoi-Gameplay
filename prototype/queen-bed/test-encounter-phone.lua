@@ -2,6 +2,7 @@
 -- Isolate the phone bindings. Use the real preview catalog to test valid
 -- branches, including a recipient with a different nature from the sender.
 package.loaded.InvitationEligibility = {canSelect = function(a, b) return a.allowed and b.allowed end}
+package.loaded.InvitationEligibility.canText = package.loaded.InvitationEligibility.canSelect
 package.loaded.WitnessNative = {isGhost = function(person) return person.ghost end}
 inzoi = {
     EB1GrowthStep = {Youth = 32, Adult = 64, Old = 128, Elderly = 256},
@@ -105,11 +106,12 @@ end
 assert(Phone.check(a, a) == "invalid_pair")
 assert(Phone.check(nil, b) == "unavailable")
 b.growth = 16
-assertBlocked("ineligible")
+assert(Phone.check(a,b) == nil)
 b.growth = nil
-assertBlocked("ineligible")
+assert(Phone.check(a,b) == nil)
 b.growth = 64
 a.ghost = true
+assert(Phone.check(a,b,true) == nil)
 assertBlocked("ineligible")
 a.ghost = false
 a.allowed = false
@@ -219,7 +221,7 @@ a.phone.available = false
 assert(Phone.send(b,a,after,responses).code == "cannot_receive")
 a.phone.available = true
 local followup = Phone.send(b,a,after,responses)
-assert(followup.code == "sent" and followup.household and not followup.ticket and calls == 2)
+assert(followup.code == "sent" and followup.household and followup.ticket.post.family == "after" and calls == 2)
 b.phone.npcOnly = false
 assert(answer.DtId == "HZoiGameplay_after_handjob_target_Dreamer")
 for _, branch in ipairs({"Positive", "Normal", "Negative"}) do
@@ -285,8 +287,7 @@ end
 recipient.home = 77
 assert(Phone.send(sender, recipient, before, options, "autonomous").code == "cannot_send")
 recipient.home = 42
--- Follow-up answers use the native thread directly. They have no invitation
--- ticket or side effects, but both phones still receive a final bubble.
+-- Verify both follow-up families use their own ticket and native closing.
 local Memory = require("EncounterMemory")
 local mutual = {
     positive = "mutual.praise.handjob.actor.Helper",
@@ -313,7 +314,7 @@ local function checkFollowup(id, choices, template, family, voice)
     for kind, branch in pairs(names) do
         outbox.history[4], inbox.history[3] = nil, nil
         local sent = Phone.send(sender, recipient, id, choices)
-        assert(sent.code == "sent" and not sent.ticket)
+        assert(sent.code == "sent" and sent.ticket.post.family==family)
         assert(answer.DtId == template)
         local list = inbox.history[3].MobileMessageList
         assert(#list == 1 and list[1].bNeedResponse)
@@ -321,6 +322,8 @@ local function checkFollowup(id, choices, template, family, voice)
         local expected = prefix .. "HZoiGameplay_" .. family .. "_free_sender_" .. voice .. "_" .. branch .. "AnswerReplyStrId"
         local other = outbox.history[4].MobileMessageList
         assert(#list == 3 and #other == 3 and not list[1].bNeedResponse)
+        local branchName = ({Positive=1,Normal=2,Negative=3})[branch]
+        assert(Phone.response(sender,recipient,sent.ticket)==require("PostText").slots[family][branchName])
         assert(list[2].MessageId == prefix .. template .. "_" .. branch .. "AnswerStrId")
         assert(list[3].MessageId == expected and not list[3].bIsSend)
         assert(other[3].MessageId == expected and other[3].bIsSend)
@@ -331,6 +334,19 @@ for _, voice in ipairs({"plain", table.unpack(require("MemoryCatalog").voices)})
     checkFollowup(after, responses, "HZoiGameplay_after_handjob_target_Dreamer", "after", voice)
     mutual.ack = Memory.phone("mutual.ack_praise", voice)
     checkFollowup(fromTarget, mutual, "HZoiGameplay_mutual_handjob_actor_Helper", "mutual", voice)
+end
+-- Two fresh sends after the same Challenge must see the native history.
+-- Generated text, reply and acknowledgment are three distinct messages.
+outbox.history[4], inbox.history[3] = nil,nil
+local last
+for turn=1,4 do
+    local sent=Phone.send(sender,recipient,fromTarget,mutual)
+    assert(sent.ticket and sent.ticket.post.streak==math.min(turn-1,3))
+    if turn>1 then assert(sent.ticket.post.previous=="challenge") end
+    assert(answer.NegativeReplyStrId~=last)
+    last=answer.NegativeReplyStrId
+    assert(Phone.response(sender,recipient,sent.ticket,"challenge")=="submitted")
+    assert(Phone.response(sender,recipient,sent.ticket)=="challenge")
 end
 for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kinds.Negative}) do
     local ticket, thread = opener()
@@ -362,6 +378,10 @@ for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kind
     local list = inbox.history[3].MobileMessageList
     assert(Phone.response(sender, recipient, current) == "pending")
     inbox:SendMessageResponse(recipient.id, sender.id, "None", kind)
+    -- Paused phones can give all three entries exactly the same timestamp.
+    -- In both eviction snapshots an answer or closing now sits at ticket.index.
+    list[#list-1].TimeStamp = {Ticks=current.stamp}
+    list[#list].TimeStamp = {Ticks=current.stamp}
     local final = table.remove(list)
     table.remove(list,1)
     assert(#list == 30 and Phone.response(sender, recipient, current) == choice)

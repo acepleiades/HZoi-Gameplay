@@ -63,7 +63,10 @@ Use the default stage command for a public release. It keeps witness
 speech and reactions and excludes the writing preview. For a local
 test, `--writing-preview` localizes participant speech, phone messages and
 Relationship Log entries in English, Japanese, Korean and Simplified Chinese.
-Other game languages use English. Both follow-up reply sets use the same openers. Use `--id-preview` for IDs throughout. Run
+The other languages use English for the main dialogue catalog. The phone
+command, notices, alternate closings and private moodlets cover all 15 game
+locales. Both follow-up reply sets use the same openers. Use `--id-preview`
+for dialogue IDs. Run
 `python -B test-preview-assets.py` to check the public build and both
 preview modes.
 

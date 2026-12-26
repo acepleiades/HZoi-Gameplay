@@ -68,4 +68,36 @@ for _, notice in ipairs({
     assert(toasts[#toasts] == "toast.show immediate=true message=" .. string.format('%q', notice[2]))
 end
 
-print("Privacy and picker toasts follow the initiating Zoi at receipt time.")
+local function textStatus(status)
+    UI.on_lua_message(state, nil, "HZoiGameplay.TextStatus", "preview.text." .. status)
+end
+local before = #toasts
+controlled = bystander
+textStatus("sent")
+controlled = initiator
+textStatus("unknown status")
+assert(#toasts == before, "Suppress delayed text notices for other Zois and malformed payloads")
+local messages = require("Translations")["ja-jp"]
+package.loaded.Localization.text = function(key) return assert(messages[key]) end
+for status, label in pairs({
+    sent = "Text sent.",
+    submitted = "Delivery unconfirmed. Check Messages before sending again.",
+    unconfirmed = "Delivery unconfirmed. Check Messages before sending again.",
+    relationship = "These Zois can’t flirt by text right now.",
+    sender_no_contact = "These Zois need each other’s phone numbers.",
+    recipient_no_contact = "These Zois need each other’s phone numbers.",
+    sender_blocked = "One of these Zois has blocked the other.",
+    recipient_blocked = "One of these Zois has blocked the other.",
+    sender_waiting = "This conversation is waiting for a reply.",
+    recipient_waiting = "This conversation is waiting for a reply.",
+    pending = "This conversation is waiting for a reply.",
+    cannot_receive = "This Zoi can’t receive texts right now.",
+    unavailable = "Couldn’t send the text.",
+    unknown_thread = "Couldn’t send the text.",
+}) do
+    before = #toasts
+    textStatus(status)
+    assert(#toasts == before + 1 and toasts[#toasts]:find(messages[label], 1, true), status)
+end
+
+print("Privacy, picker and localized text notices follow the initiating Zoi at receipt time.")

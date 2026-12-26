@@ -227,6 +227,15 @@
     "[From walking in on Zois having sex]": "[Por teres apanhado Zois a fazer sexo]"
   },
   "messages": {
+    "Send a Flirty Text": "Enviar uma mensagem atrevida",
+    "Text sent.": "Mensagem enviada.",
+    "Delivery unconfirmed. Check Messages before sending again.": "Não foi possível confirmar a entrega. Verifica as mensagens antes de voltares a enviar o SMS.",
+    "These Zois can’t flirt by text right now.": "Estes Zois não podem namoriscar por mensagem neste momento.",
+    "These Zois need each other’s phone numbers.": "Estes Zois precisam de trocar números de telefone.",
+    "One of these Zois has blocked the other.": "Um destes Zois bloqueou o outro.",
+    "This conversation is waiting for a reply.": "Esta conversa ainda aguarda uma resposta.",
+    "This Zoi can’t receive texts right now.": "Este Zoi não pode receber mensagens neste momento.",
+    "Couldn’t send the text.": "Não foi possível enviar a mensagem.",
     "Invite to Have Sex": "Convidar para fazer sexo",
     "Have Sex": "Fazer sexo",
     "Have Sex Here": "Fazer sexo aqui",
@@ -327,5 +336,32 @@
     "Oh. I have no idea what to say.": "Ah. Não faço ideia do que dizer.",
     "Oh. I’ll pretend I didn’t notice.": "Ah. Vou fingir que nem reparei.",
     "Oh. I’ll just be quiet over here.": "Ah. Fico aqui no meu canto, sem dizer nada."
+  },
+  "textReactions": {
+    "cause": "[Por teres recebido uma mensagem depois do sexo]",
+    "Cherished": [
+      "Uma mensagem para guardar",
+      "Voltas a abrir a mensagem. Que bom saber que, mesmo depois, ainda pensava em ti."
+    ],
+    "Thrilled": [
+      "Coração aos saltos",
+      "Bastou uma mensagem para voltares àquele momento. Sentes o coração a bater mais depressa."
+    ],
+    "Determined": [
+      "Está decidido",
+      "Ao leres a mensagem, deixaste de ter dúvidas. Se houver uma próxima vez, vais dizer exatamente o que queres."
+    ],
+    "SecondGuessing": [
+      "Estarei a pensar demais?",
+      "Não paras de reler a última frase. Será que a terias interpretado de outra maneira se tivesses ouvido o tom de voz?"
+    ],
+    "Stung": [
+      "Essa doeu",
+      "Por mensagem é fácil fingir que não se passa nada. A verdade é que te custou mais do que queres admitir."
+    ],
+    "Amused": [
+      "Outra vez a sorrir",
+      "Guardas o telemóvel e imaginas a cara que fez ao escrever aquilo. Lá se vai a cara séria!"
+    ]
   }
 }
