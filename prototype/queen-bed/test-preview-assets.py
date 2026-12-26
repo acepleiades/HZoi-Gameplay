@@ -24,6 +24,36 @@ def read_rows(path):
         return list(csv.DictReader(stream))
 
 
+def check_korean_copy(korean):
+    # A skipped group of lines can leave every ID populated but assign the next
+    # speaker's question to a reply. Check the dialogue function as well as IDs.
+    previous = {}
+    window = []
+    for key, text in korean.items():
+        if key.startswith("live."):
+            window = (window + [text])[-4:]
+            if len(window) == 4:
+                sequence = tuple(window)
+                assert sequence not in previous, (previous.get(sequence), key)
+                previous[sequence] = key
+        if key.startswith("live.reply.") and key.endswith((".steady", ".sensation", ".warm")):
+            assert not text.endswith("?"), key
+        if key.startswith("after.ask."):
+            assert text.endswith("?"), key
+        if key.startswith(("after.end.", "after.echo.")):
+            assert not text.endswith("?"), key
+        if key.startswith("log."):
+            assert text.endswith(".") and not re.search("당신|그녀|네가|너의|[?!]", text), key
+            event = key.rsplit(".", 1)[-1]
+            cue = {"linked_self": "내가 절정", "linked_partner": "상대[가는].*절정",
+                   "linked_both": "둘 다 절정", "caught_self": "내 (파트너|연인)",
+                   "caught_other": "상대의 (파트너|연인)", "seen_stop": "멈|그만|중단"}.get(event)
+            if cue:
+                assert re.search(cue, text), key
+            # Only a linked event can place the outcome during a particular act.
+            assert not re.search(r"(?:하다가?|핥다가|문지르다|삽입했다가|삽입할 때) (?:누군가|내 연인|내 파트너)", text), key
+
+
 def writing_copy(*sheets):
     result = {}
     for locale in ("en", "ja-JP"):
@@ -40,7 +70,9 @@ def writing_copy(*sheets):
             if key.startswith("live."):
                 assert text.endswith((".", "?", "!", "…")), key
             korean[key] = text
-    result["ko"] = result["en"] | korean
+    assert korean.keys() == result["en"].keys()
+    check_korean_copy(korean)
+    result["ko"] = korean
     for key, text in result["ja-JP"].items():
         assert re.search(r"[ぁ-んァ-ヶ一-龠]", text), key
         assert text != result["en"][key], key
@@ -383,4 +415,4 @@ def test():
 
 if __name__ == "__main__":
     test()
-    print("English, Japanese and partial Korean writing, ID-only writing, witness speech and public build isolation passed.")
+    print("English, Japanese and Korean writing, ID-only writing, witness speech and public build isolation passed.")

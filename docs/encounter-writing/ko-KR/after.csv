@@ -1,8 +1,8 @@
 id,text
 after.send.standing_handjob.actor.plain,서서 널 꼭 안고 네 좆을 손으로 감싸 쥐니까 딱 좋더라.
 after.send.standing_handjob.actor.Perfectionist,서로 안고 서서 네 좆을 쓸어 주던 손 움직임이 딱 좋았어.
-after.send.standing_handjob.actor.Activist,네 좆 잡았던 손이랑 서서 내 몸에 붙어 있던 느낌이 자꾸 생각나.
-after.send.standing_handjob.actor.Helper,그땐 말 못 했는데. 서 있는 네 좆을 어떻게 만져야 할지 네가 알려 줬으면 했어.
+after.send.standing_handjob.actor.Activist,서서 네가 나한테 딱 붙어 있던 거랑 네 좆 쥐었을 때 그 감촉이 자꾸 생각나.
+after.send.standing_handjob.actor.Helper,그땐 말 못 했는데... 서서 네 좆 만져 줄 때 네가 어떻게 해 달라고 알려 줬으면 했어.
 after.send.standing_handjob.actor.Popular,내 손만으로 네가 얼마나 단단해지는지 보고 싶어서 서서 해 준 거야.
 after.send.standing_handjob.actor.Achiever,네 좆 다시 잡고 싶어. 서서 하니까 나까지 달아올라서 좋더라.
 after.send.standing_handjob.actor.Artist,솔직히 서로 꼭 안고 서서 네 좆 쥐던 게 제일 좋았어.
@@ -18,7 +18,7 @@ after.send.standing_handjob.actor.Leader,다음에 서서 손으로 해 줄 땐 
 after.send.standing_handjob.actor.Peacemaker,서서 널 안고 네 좆에 손 대고 있으니 은근히 좋더라.
 after.send.standing_handjob.actor.Dreamer,"서서 서로 안고 네 좆 쥐고 있으니까, 천천히 서는 걸 느껴 보고 싶었어."
 after.send.standing_handjob.actor.Romantic,서서 널 안은 채 네 좆 잡고 있었던 그 순간이 참 따뜻했어.
-after.send.standing_handjob.actor.InSync,서서 네 좆을 손으로 감싸 쥐었을 때 딱 맞았어. 둘 다 갔고 나랑 네가 같은 기분인 것 같았어.
+after.send.standing_handjob.actor.InSync,서서 네 좆을 손으로 감쌌을 때 딱 맞더라. 둘 다 갔잖아. 우리 마음도 좀 통했나 봐.
 after.send.standing_handjob.actor.PerfectImprovisation,서서 널 안고 손으로 해 줬잖아. 불쑥 닿던 네 몸이 좋더라. 둘 다 갔네.
 after.send.standing_handjob.target.plain,서 있는 내 좆에 네 손이 닿고 말없이 눈만 마주쳤잖아. 그때가 제일 잘 기억나.
 after.send.standing_handjob.target.Perfectionist,"네 손은 내 좆에, 시선은 내 눈에. 그 눈빛, 그 손에 딱 들어간 힘."
@@ -374,7 +374,7 @@ after.send.shower_rear.actor.WorthTheRush,"뒤에서 네 안에 있는 채로 �
 after.send.shower_rear.actor.FoundABetterRhythm,샤워실에서 네 가슴 잡고 뒤에서 박았잖아. 둘 다 갔는데 아직도 더 알아보고 싶어.
 after.send.shower_rear.target.plain,"샤워실에서 등을 보이고 네 손에 가슴을 맡기고, 네 자지가 내 보지에 들어온 거 딱 좋았어."
 after.send.shower_rear.target.Perfectionist,샤워실에서 자지를 내 보지에 넣은 채 뒤에서 내 가슴 잡던 그 느낌이 자꾸 떠올라.
-after.send.shower_rear.target.Activist,"샤워실에서 뒤로 내 가슴 잡아 주니까, 네 자지가 내 가슴 사이에 있으면 어떨까 싶었어."
+after.send.shower_rear.target.Activist,샤워실에서 네가 뒤에서 내 가슴 잡았잖아. 그 사이에 네 자지 끼우면 어떤 느낌일까 궁금해졌어.
 after.send.shower_rear.target.Helper,그 샤워실에서 너를 안에 느꼈던 거 아직도 생각나… 내가 등을 보이니까 넌 날 잡아 줬지.
 after.send.shower_rear.target.Popular,샤워실에서 돌아섰을 때 내 엉덩이 좀 봐 줬으면 했어. 다시 가슴 잡고 들어와.
 after.send.shower_rear.target.Achiever,"지금 당장 다시 내 안에 들어와 줘. 샤워실에서 내가 등을 보이고, 넌 내 가슴 잡고, 자지는 내 보지에."
@@ -989,9 +989,9 @@ after.ask.handjob.actor.Romantic,손에 쥔 네 좆이 굳어질 때 내가 숨�
 after.end.handjob.actor.Romantic,널 손으로 쓸어 줬을 때 네가 낸 소리가 계속 생각나.
 after.send.handjob.actor.InSync,"네 좆을 손에 쥐고 있으니까 나한테 딱 맞더라. 둘 다 갔고, 조용히 너랑 호흡이 맞는 기분이었어."
 after.send.handjob.actor.Satisfied,"지금 당장 네 좆에 손을 대고 싶어. 난 갔는데 넌 못 갔잖아. 아, 너도 갔으면 좋았을 텐데!"
-after.send.handjob.actor.OutOfSync,"내 손을 네 좆에 두게 놔뒀잖아. 넌 갔고 난 못 갔지만, 난 시간이 조금 더 필요했을 뿐이야. 별일 아니야."
+after.send.handjob.actor.OutOfSync,네 좆 만지는데 그냥 나한테 맡겨 주더라. 넌 갔고 난 못 갔지만 괜찮아. 난 시간이 좀 더 필요했거든.
 after.send.handjob.actor.UnfinishedMoment,네 좆에 손 대고 싶어 죽겠더니 드디어 댔지. 중간에 멈춰서 우리 둘 다 못 간 건 솔직히 아쉬워.
-after.send.handjob.actor.OutOfOrder,내 손이 네 좆에 딱 앉은 그 느낌이었어. 우리 중 한 사람만 갔지. 솔직히 둘 다 갔으면 했어.
+after.send.handjob.actor.OutOfOrder,네 좆 쥘 때 손에 힘은 딱 알맞게 줬는데... 한 명만 간 게 아쉽네. 둘 다 갔으면 좋았을 텐데.
 after.send.handjob.actor.FoundABetterRhythm,"네 좆을 손에 쥐고 그대로 있고 싶었어. 둘 다 갔고, 우리한테 맞는 박자를 찾은 것 같아."
 after.send.handjob.actor.NowhereToHide,내가 널 손으로 해 줬잖아. 누가 보는 바람에 쥐구멍이라도 들어가고 싶었어.
 after.send.handjob.actor.PlayedItCool,"네 좆에 손을 댄 거, 나한테도 꽤 강렬했어. 누가 봤을 때 나 아무렇지 않은 척 잘한 거 눈치챘으려나."
@@ -1100,7 +1100,7 @@ after.ask.handjob.target.Dreamer,네 손으로 내 좆을 만져 주는 걸 얼�
 after.end.handjob.target.Dreamer,날 감싸 쥐던 네 손이 계속 떠올라.
 after.send.handjob.target.Romantic,벌써 내 좆에 닿던 네 손이 그리워. 정말 색달랐어.
 after.echo.handjob.target.Romantic,내 좆에 닿던 네 손이 아직 느껴지는 것 같아서 다시 따뜻해져.
-after.ask.handjob.target.Romantic,네가 내 좆을 손으로 해 줄 때 따뜻하게 느낀 거 알아챘어?
+after.ask.handjob.target.Romantic,내 좆 잡고 흔들어 줄 때 네 손이 얼마나 따뜻하게 느껴졌는지 너도 알았어?
 after.end.handjob.target.Romantic,네 손길 때문에 내 좆이 아직도 움찔거려.
 after.send.handjob.target.InSync,"네가 내 좆에 손을 대던 방식이 궁금해지더라. 둘 다 갔고, 우리 사이에선 참 자연스러웠어."
 after.send.handjob.target.Satisfied,네 손이 내 좆에 닿으니 참 좋더라. 난 갔는데 넌 못 갔지. 너도 갔으면 했어. 그냥 그래.
@@ -1298,7 +1298,7 @@ after.ask.fellatio.target.Intellect,내가 원한 건 딱 네 입에 내 좆을 
 after.end.fellatio.target.Intellect,네 입에 내 좆이 있었는데도 어떻게든 날 웃기더라.
 after.send.fellatio.target.Risk-averse,네가 내 좆을 입으로 빨아 줬던 건 우리 둘만의 비밀로 하고 싶어.
 after.echo.fellatio.target.Risk-averse,네 입에 내 좆을 물려 주는 게 생각보다 더 친밀하게 느껴졌어.
-after.ask.fellatio.target.Risk-averse,네 입에 내 좆을 넣고 싶다고 털어놓기가 조심스러웠던 거 알아챘어?
+after.ask.fellatio.target.Risk-averse,네가 내 좆 물어 줬으면 좋겠다고 말하기까지 나 엄청 망설인 거 눈치챘어?
 after.end.fellatio.target.Risk-averse,"쑥스러워서 말을 아끼는데, 네 입에 내 좆이 있을 때가 제일 좋았어."
 after.send.fellatio.target.Cooperator,내 좆을 입에 문 채로 엄청 뿌듯해 보이더라.
 after.echo.fellatio.target.Cooperator,내 좆이 네 입에 있을 때 더 깊이 밀어 넣고 싶었어. 야하지.
@@ -1405,10 +1405,10 @@ after.ask.vulval_rubbing.actor.Independent,네 클리를 문지르는 내 손끝
 after.end.vulval_rubbing.actor.Independent,네 클리를 손가락으로 문질러 준 건 내가 하고 싶어서야.
 after.send.vulval_rubbing.actor.Observer,"네 보지가 그렇게 미끄러우니까, 네가 내 손을 거기 잡아 주면 어떤 느낌일지 자꾸 궁금해."
 after.echo.vulval_rubbing.actor.Observer,네 클리를 손가락으로 문지르면서 나까지 신음할 줄은 몰랐어.
-after.ask.vulval_rubbing.actor.Observer,네 클리를 문지르니까 내가 얼마나 놀라는지 알아챘어?
+after.ask.vulval_rubbing.actor.Observer,네 클리 문지르면서 내가 얼마나 놀랐는지 눈치챘어?
 after.end.vulval_rubbing.actor.Observer,"아직 내 손에 네 냄새가 남았는데, 난 싫지 않아."
 after.send.vulval_rubbing.actor.Intellect,네 보지가 내 손끝에 닿으면서 점점 젖던 느낌을 계속 생각했어.
-after.echo.vulval_rubbing.actor.Intellect,그 자리에서 손 그대로였어. 뗄 생각도 없었지.
+after.echo.vulval_rubbing.actor.Intellect,거기서 손 하나 안 움직였어. 뗄 생각도 없었고.
 after.ask.vulval_rubbing.actor.Intellect,네 클리를 문지르면서 내가 좀 재미있어한 거 티 났어?
 after.end.vulval_rubbing.actor.Intellect,아직도 네 덕분에 손이 따뜻해.
 after.send.vulval_rubbing.actor.Risk-averse,우리 둘만 알고 있자. 자꾸 네 클리 문지르던 내 손가락이 떠올라.
@@ -1588,7 +1588,7 @@ after.send.vulval_rubbing.target.CouldUseAShower,"네 손가락으로 내 클리
 after.send.vulval_rubbing.target.CouldntKeepAStraightFace,"네 손가락으로 내 클리 문질러 준 거, 야해서 좋았어. 누가 봤는데, 들켰을 때처럼 자꾸 키득거리게 돼."
 after.send.vulval_rubbing.target.ALittleLuxury,"네 손가락이 내 클리를 문질러 주던 모습이 참 좋았어. 둘 다 갔고, 이상하게 마음이 편하더라."
 after.send.vulval_rubbing.target.ABreakWellSpent,네가 내 클리를 문질러 주니까 너무 좋았어. 둘 다 갔잖아. 정말 그렇게 좀 쉬고 싶었어.
-after.send.vulval_rubbing.target.CoolUnderPressure,네가 내 클리를 문질러 주는데 누가 보긴 했어. 그래도 내겐 우리 둘만의 일이야.
+after.send.vulval_rubbing.target.CoolUnderPressure,네가 내 클리 문질러 준 거 말이야. 우리 들키긴 했어도 그건 우리 둘만의 기억으로 간직하고 싶어.
 after.send.vulval_rubbing.target.WorthTheDetour,"네 손가락이 내 클리를 딱 그렇게 문질러 주길 원했어. 둘 다 갔네. 예상 못 했는데, 좋다."
 after.send.vulval_rubbing.target.AGoodImpression,네 손가락이 내 클리를 문지르는데 참 애태우더라. 또 해 줘. 둘 다 갔고 너도 좋았으면 해.
 after.send.vulval_rubbing.target.SweetFinish,"네 손끝으로 내 클리 문질러 준 거, 또 해도 좋아. 둘 다 갔고, 지금은 느긋하게 있고 싶어."
@@ -1687,8 +1687,8 @@ after.send.vaginal_sex.actor.NowhereToHide,네 안에 들어가 보니 또 그�
 after.send.vaginal_sex.actor.PlayedItCool,네 안에 있으니까 전기가 통하는 기분이었어. 또 하고 싶어. 누가 우릴 봤을 땐 나도 잠깐 굳었다가 그냥 아무렇지 않은 척했어.
 after.send.vaginal_sex.actor.UnfinishedBusiness,네 안에 있으니 느긋하고 따뜻하고 가까웠어. 일찍 멈춰서 둘 다 못 갔네. 난 더 하고 싶었는데.
 after.send.vaginal_sex.actor.PerfectImprovisation,"네 안에 들어가다니, 내가 그럴 용기를 낼 줄은 몰랐어. 우리 둘 다 갔고, 생각보다 훨씬 좋았어."
-after.send.vaginal_sex.actor.AtMyOwnPace,"네가 날 안에 받아 줄 줄은 몰랐어. 서두르지 않아도 돼서 마음이 놓였고, 나도 갔어."
-after.send.vaginal_sex.actor.SomethingToThinkAbout,"그렇게 네 안에 있고 싶었는데 진짜 들어갔잖아. 나도 갔고, 좋았던 거 더 하고 싶어."
+after.send.vaginal_sex.actor.AtMyOwnPace,"네가 날 안에 받아 줄 줄은 몰랐어. 서두르지 않아도 돼서 마음이 놓였고, 난 갔어."
+after.send.vaginal_sex.actor.SomethingToThinkAbout,"그렇게 네 안에 있고 싶었는데 진짜 들어갔잖아. 난 갔고, 좋았던 거 더 하고 싶어."
 after.send.vaginal_sex.actor.ExactlyWhatIWorriedAbout,네가 날 안에 받아 준 거 또 하고 싶어. 누가 우리 본 건? 하나도 안 놀랐어.
 after.send.vaginal_sex.actor.WhatAnEntrance,네 안에 있었을 때 딱 내가 바라던 대로였어. 누가 우릴 보긴 했는데 그 타이밍이 어이없어서 웃겼어.
 after.send.vaginal_sex.actor.WorthTheRush,아무래도 네 안이 내가 제일 좋아하는 자리가 됐나 봐. 둘 다 갔잖아. 내가 먼저 하자고 하길 잘했지.
@@ -1700,7 +1700,7 @@ after.send.vaginal_sex.actor.ALittleLight,네가 날 안에 받아 준 거 생�
 after.send.vaginal_sex.actor.AChapterWorthKeeping,네 안에 있는 건 딱 내가 바라던 거였어. 둘 다 갔잖아. 그건 기억에 남을 것 같아.
 after.send.vaginal_sex.actor.FoundOurPace,네 안에 있는 거 정말 좋았어. 둘 다 갔는데 아직도 들떠서 가만히 못 있겠어.
 after.send.vaginal_sex.actor.CouldUseAShower,"네 안에 들어갔을 때 딱 맞는 느낌이 아직도 남아 있어. 난 갔고, 이젠 나한테서 냄새날까 봐 신경 쓰여."
-after.send.vaginal_sex.actor.CouldntKeepAStraightFace,원하던 대로 네 안에 있었는데 누가 우릴 봤잖아. 어찌나 웃었는지 목소리까지 떨렸어.
+after.send.vaginal_sex.actor.CouldntKeepAStraightFace,네 안에 들어가는 거 진짜 원했거든. 근데 우리 들켰을 땐 목소리가 떨릴 만큼 웃었어.
 after.send.vaginal_sex.actor.ALittleLuxury,"네 안에 있던 그 순간은 우리 둘만 아는 거야. 둘 다 갔고, 생각보다 마음도 편하네."
 after.send.vaginal_sex.actor.ABreakWellSpent,"네 안에 들어가니 기분 전환이 되더라. 둘 다 갔고, 나한테도 그런 휴식이 필요했어."
 after.send.vaginal_sex.actor.CoolUnderPressure,네 안에 쑥 들어간 건 내가 한 일 중 제일 야한 일이었어. 누가 보긴 했는데 별로 신경 안 써.
@@ -1774,7 +1774,7 @@ after.ask.vaginal_sex.target.Adventurer,네 자지가 내 보지에 들어왔을
 after.end.vaginal_sex.target.Adventurer,네가 내 안에 있었던 거 생각하면 아직도 좀 떨려.
 after.send.vaginal_sex.target.Arrogant,"네 자지가 내 보지 안에 있을 때, 내가 원하는 만큼 그대로 있었으면 했어."
 after.echo.vaginal_sex.target.Arrogant,"널 내 안에 넣고 싶었고, 결국 내 뜻대로 했어."
-after.ask.vaginal_sex.target.Arrogant,끝까지 들어왔잖아. 내가 가기 직전인 건 몰랐지?
+after.ask.vaginal_sex.target.Arrogant,끝까지 넣었을 때 나 거의 갈 뻔한 거 너도 알아챘어?
 after.end.vaginal_sex.target.Arrogant,네가 있어야 할 자리는 딱 내 안이었어.
 after.send.vaginal_sex.target.Leader,네가 들어올 때 더 세게 하라고 말하고 싶었어. 내가 속도 정하는 게 좋더라.
 after.echo.vaginal_sex.target.Leader,네 자지가 내 보지에 딱 맞았어.
@@ -1803,7 +1803,7 @@ after.send.vaginal_sex.target.PlayedItCool,"네가 내 안에 있는 거, 내가
 after.send.vaginal_sex.target.UnfinishedBusiness,"네가 내 안에 있었던 거, 딱 내가 바라던 거였어. 일찍 멈춰서 둘 다 못 갔고, 난 더 하고 싶었어."
 after.send.vaginal_sex.target.PerfectImprovisation,네가 내 안에 있다니 우리 좀 대담했지? 아직도 괜히 으쓱해. 둘 다 갔고 생각보다 더 좋았어.
 after.send.vaginal_sex.target.AtMyOwnPace,네가 내 안에 있는 게 딱 내가 원하던 거였어. 나 갔잖아. 내 속도대로 할 수 있어서 좋았어.
-after.send.vaginal_sex.target.SomethingToThinkAbout,"네가 내 안에 있는 게 내가 원한 거였어. 나도 갔고, 내가 정말 좋아하는 걸 알게 됐어."
+after.send.vaginal_sex.target.SomethingToThinkAbout,"네가 내 안에 있는 게 내가 원한 거였어. 난 갔고, 내가 정말 좋아하는 걸 알게 됐어."
 after.send.vaginal_sex.target.ExactlyWhatIWorriedAbout,네가 내 안에 있는 건 정말 좋았어. 근데 누가 우릴 봤잖아. 내가 계속 걱정하던 일이었는데.
 after.send.vaginal_sex.target.WhatAnEntrance,네가 내 안에 있는 거 야하고 좋았어. 누가 우리 봤는데 타이밍이 너무 웃겨서 피식했어.
 after.send.vaginal_sex.target.WorthTheRush,"네가 내 안에 있으니 뜻밖에 더 좋더라. 둘 다 갔고, 그렇게까지 잘 맞을 줄은 몰랐어."
@@ -1814,7 +1814,7 @@ after.send.vaginal_sex.target.TooManyEyes,네가 내 안에 있는 거 진짜 �
 after.send.vaginal_sex.target.ALittleLight,네가 내 안으로 들어오니까 기분이 풀리더라. 둘 다 갔고 마음이 좀 가벼워졌어.
 after.send.vaginal_sex.target.AChapterWorthKeeping,"네가 그렇게 내 안에 있으니까 좀 더 대담해지고 싶더라. 둘 다 갔고, 그건 나 혼자 간직할래."
 after.send.vaginal_sex.target.FoundOurPace,네가 내 안에 있을 때 그 리듬 있잖아. 둘 다 갔는데 아직도 몸에 기운이 돌아.
-after.send.vaginal_sex.target.CouldUseAShower,"네가 내 안에 들어오는 건 내가 원하던 거고, 또 그렇게 하고 싶어. 나도 갔지만 나한테서 냄새날까 봐 자꾸 신경 쓰여."
+after.send.vaginal_sex.target.CouldUseAShower,"네가 내 안에 들어오는 건 내가 원하던 거고, 또 그렇게 하고 싶어. 난 갔지만 나한테서 냄새날까 봐 자꾸 신경 쓰여."
 after.send.vaginal_sex.target.CouldntKeepAStraightFace,네가 내 안에 있었던 건 내가 바라던 조용하고 다정한 일이었어. 누가 봐서 당황했는데도 좋았는지 자꾸 웃음이 나.
 after.send.vaginal_sex.target.ALittleLuxury,"네가 그렇게 내 안에 있으니까 더 대담해지고 싶더라. 둘 다 갔고, 나 이제 이렇게 편안해졌잖아."
 after.send.vaginal_sex.target.ABreakWellSpent,"네가 내 안에 있는 건 완벽했어. 둘 다 갔고, 그래, 나한텐 그 기분 전환이 필요했어."
@@ -1918,18 +1918,18 @@ after.send.cunnilingus.actor.PlayedItCool,네 보지 핥아 주는 게 정말 �
 after.send.cunnilingus.actor.UnfinishedBusiness,"네 보지 핥아 주는 거 좋았어. 일찍 멈춰서 둘 다 못 갔고, 난 더 하고 싶었는데."
 after.send.cunnilingus.actor.PerfectImprovisation,"내가 네 보지 핥아 준 거? 당연히 또 할 수 있지. 둘 다 갔고, 그렇게까지 좋을 줄은 몰랐어."
 after.send.cunnilingus.actor.AtMyOwnPace,네 보지 핥아 주면서 내 속도대로 할 수 있었어. 서두르지 않으니까 어찌나 마음이 놓이던지. 나 갔어.
-after.send.cunnilingus.actor.SomethingToThinkAbout,"내가 네 보지 핥아 주는 모습 꽤 괜찮았잖아. 솔직히 나도 갔고, 또 하고 싶어졌어."
+after.send.cunnilingus.actor.SomethingToThinkAbout,"내가 네 보지 핥아 주는 모습 꽤 괜찮았잖아. 솔직히 난 갔고, 또 하고 싶어졌어."
 after.send.cunnilingus.actor.ExactlyWhatIWorriedAbout,네 보지 핥는 게 그렇게까지 좋을 줄은 몰랐어. 누가 우릴 봤잖아. 처음부터 그게 걱정이었는데.
 after.send.cunnilingus.actor.WhatAnEntrance,아까 네 보지 핥아 주는 거 편하고 달콤하고 좋았어. 누가 우릴 본 타이밍은 어이가 없어서 웃겼고.
 after.send.cunnilingus.actor.WorthTheRush,"아까 내가 네 보지 핥아 준 건 우리끼리만 아는 거야. 둘 다 갔고, 나 아주 으쓱해."
 after.send.cunnilingus.actor.WhoLetThemIn,"내가 네 보지 핥아 줄 때 꽤 보기 좋았지. 누가 우리 봤는데, 솔직히 그건 짜증 나."
 after.send.cunnilingus.actor.TheWorldWentQuiet,"내 혀로 네 보지를 핥아 줬잖아. 둘 다 갔고, 다른 건 전부 잊었어."
 after.send.cunnilingus.actor.LetsLaughAboutIt,네 보지 핥아 주는 거 즐거웠어. 누가 우릴 보긴 했는데 웃고 넘길 수 있어.
-after.send.cunnilingus.actor.TooManyEyes,내가 네 보지 핥을 때 누가 봤잖아. 다음엔 사람 눈에 덜 띄는 데로 갈래.
+after.send.cunnilingus.actor.TooManyEyes,네 보지 핥아 준 건 우리끼리만 기억하고 싶었는데... 우리 들켰잖아. 다음엔 내가 더 은밀한 데로 고를래.
 after.send.cunnilingus.actor.ALittleLight,"네 보지 핥아 주면서 기분이 좀 풀렸어. 둘 다 갔고, 좋았네."
 after.send.cunnilingus.actor.AChapterWorthKeeping,"내가 네 보지 핥아 줬잖아. 둘 다 갔고, 네 맛은 기억해 두고 싶어."
 after.send.cunnilingus.actor.FoundOurPace,그렇게 네 보지를 핥아 주는데 네가 어떤 맛일지 궁금했어. 우리 둘 다 갔잖아. 아직도 들떠 있는데 난 좋아.
-after.send.cunnilingus.actor.CouldUseAShower,네 보지 핥아 주는 거 더 하고 싶었어. 나도 갔고. 이제 나한테서 냄새날까 봐 자꾸 신경 쓰여.
+after.send.cunnilingus.actor.CouldUseAShower,네 보지 핥아 주는 거 더 하고 싶었어. 난 갔고. 이제 나한테서 냄새날까 봐 자꾸 신경 쓰여.
 after.send.cunnilingus.actor.CouldntKeepAStraightFace,시키기만 하면 네 보지 또 핥아 줄게. 우리 들킨 거 생각하니까 톡 쓰면서도 자꾸 웃음이 나.
 after.send.cunnilingus.actor.ALittleLuxury,"네 보지 핥게 해 줬잖아. 아직도 내가 좀 으쓱해. 둘 다 갔고, 솔직히 생각보다 더 좋았어."
 after.send.cunnilingus.actor.ABreakWellSpent,"내가 네 보지 핥아 준 거, 당연히 또 할 수 있지. 둘 다 갔고, 음, 난 그런 기분 전환이 필요했어."
@@ -2032,8 +2032,8 @@ after.send.cunnilingus.target.NowhereToHide,네 입이 딱 거기 닿아서 핥�
 after.send.cunnilingus.target.PlayedItCool,아까 네가 내 보지 핥아 준 거 진짜 좋았어. 누가 우리 봤을 땐 눈을 내리깔고 태연한 척했어.
 after.send.cunnilingus.target.UnfinishedBusiness,"너한테 맡기고 내 보지 핥아 달라고 한 거 좋았어. 일찍 멈춰서 둘 다 못 갔고, 난 계속하고 싶었는데."
 after.send.cunnilingus.target.PerfectImprovisation,아까 네가 내 보지 핥아 준 얘기 하려고 톡해. 둘 다 갔잖아. 나 아직도 사고 치고 안 들킨 사람처럼 실실 웃어.
-after.send.cunnilingus.target.AtMyOwnPace,"네가 내 보지에 입을 대 줘서 내 속도대로 느낄 수 있었어. 나도 갔고, 진짜 마음이 놓였어."
-after.send.cunnilingus.target.SomethingToThinkAbout,"복잡하게 할 것도 없이 네 입으로 내 보지만 핥아 줬던 거 좋았어. 나도 갔고, 솔직히 또 하고 싶어."
+after.send.cunnilingus.target.AtMyOwnPace,"네가 내 보지에 입을 대 줘서 내 속도대로 느낄 수 있었어. 난 갔고, 진짜 마음이 놓였어."
+after.send.cunnilingus.target.SomethingToThinkAbout,"복잡하게 할 것도 없이 네 입으로 내 보지만 핥아 줬던 거 좋았어. 난 갔고, 솔직히 또 하고 싶어."
 after.send.cunnilingus.target.ExactlyWhatIWorriedAbout,네가 내 보지 핥아 줬던 거 말이야. 누가 우릴 봤잖아. 내가 딱 그게 걱정이었는데.
 after.send.cunnilingus.target.WhatAnEntrance,아까 네가 내 보지 핥아 준 거 있잖아… 누가 우릴 봤는데 타이밍이 너무 기가 막혀서 웃음이 났어.
 after.send.cunnilingus.target.WorthTheRush,"내 보지를 별일 아니라는 듯 핥다니, 너 참 짓궂네. 둘 다 갔잖아. 내가 얼마나 좋았는지는 앞으로 계속 듣게 될 거야."
@@ -2044,7 +2044,7 @@ after.send.cunnilingus.target.TooManyEyes,내 보지를 더 일찍 핥아 줬으
 after.send.cunnilingus.target.ALittleLight,"내 보지를 별일 아니라는 듯 핥다니, 짓궂네. 둘 다 갔어. 지금은 뭐든 다 괜찮게 느껴져."
 after.send.cunnilingus.target.AChapterWorthKeeping,네가 내 보지를 그렇게 핥아 주는 건 나한테도 새로운 경험이었어. 둘 다 갔잖아. 그 기억은 나 혼자 간직할래.
 after.send.cunnilingus.target.FoundOurPace,네가 내 보지 핥아 주는 거 기분 좋게 놀랐어. 둘 다 갔는데 아직도 그때처럼 들떠 있어.
-after.send.cunnilingus.target.CouldUseAShower,네가 내 보지를 천천히 핥아 주는 게 좋았어. 나도 갔는데 지금은 나한테서 냄새날까 봐 신경 쓰여.
+after.send.cunnilingus.target.CouldUseAShower,네가 내 보지를 천천히 핥아 주는 게 좋았어. 난 갔는데 지금은 나한테서 냄새날까 봐 신경 쓰여.
 after.send.cunnilingus.target.CouldntKeepAStraightFace,내가 원하는 대로 핥아 줬어. 근데 들킨 뒤로 긴장해서 그런가 자꾸 웃음이 나.
 after.send.cunnilingus.target.ALittleLuxury,네가 알아서 내 보지 핥아 주는 거 정말 좋았어. 둘 다 갔잖아. 아직 기분 좋은데 마음은 편해.
 after.send.cunnilingus.target.ABreakWellSpent,네 입으로 내 보지 핥는 거 완전 야했어. 난 좋았고. 둘 다 갔잖아. 솔직히 그런 기분 전환이 필요했어.
@@ -2143,7 +2143,7 @@ after.send.vaginal_fingering.actor.OutOfSync,손가락 넣는 거 좋았는데 �
 after.send.vaginal_fingering.actor.UnfinishedMoment,"아까 네 보지에 손가락 넣고 있던 나, 꽤 멋있었지. 둘 다 못 가고 그만뒀는데, 더 할 걸 그랬나 싶기도 해."
 after.send.vaginal_fingering.actor.OutOfOrder,"아까 네 보지에 손가락 넣으니까 진짜 흥분되더라. 한 명만 쌌지만, 둘 다 갔으면 했어."
 after.send.vaginal_fingering.actor.FoundABetterRhythm,네 보지에 손가락 넣을 때 솔직히 나 좀 멋있었어. 내 리듬도 찾았고 둘 다 갔잖아.
-after.send.vaginal_fingering.actor.NowhereToHide,네 보지에 손가락 넣고 있었는데… 누가 봤어. 쪽팔려 죽겠어.
+after.send.vaginal_fingering.actor.NowhereToHide,아까 네 보지에 손가락 넣어 줬잖아... 근데 누가 우릴 봤대. 쪽팔려 죽겠어.
 after.send.vaginal_fingering.actor.PlayedItCool,"아까 네 보지가 내 손가락을 꽉 조이더라. 누가 우리 보고 좀 놀랐는데, 아무렇지도 않은 척했어."
 after.send.vaginal_fingering.actor.UnfinishedBusiness,"네 보지에 손가락 넣고 있던 거, 우리 둘만의 일이라 좋았어. 둘 다 못 가고 일찍 멈췄는데 난 더 하고 싶었어."
 after.send.vaginal_fingering.actor.PerfectImprovisation,"네 보지에 손가락 넣으면서 나 씩 웃은 거 너도 알지. 둘 다 갔는데, 기대했던 것보다 좋더라."
@@ -2160,10 +2160,10 @@ after.send.vaginal_fingering.actor.ALittleLight,네 보지에 손가락 넣으�
 after.send.vaginal_fingering.actor.AChapterWorthKeeping,네 보지에 손가락 넣고 둘 다 쌌지. 다음에 놀려 먹을 거니까 기억해 둘게.
 after.send.vaginal_fingering.actor.FoundOurPace,네 보지에 손가락 넣는 게 최고였어. 우리 둘 다 쌌는데 나 아직도 들떠 있어.
 after.send.vaginal_fingering.actor.CouldUseAShower,"아까 네 보지에 손가락 넣던 거 좋았어. 난 갔는데, 내 냄새가 좀 신경 쓰여."
-after.send.vaginal_fingering.actor.CouldntKeepAStraightFace,"아까 네 보지에 손가락 넣으면서 좋았는데, 그걸 누가 봤잖아… 아, 자꾸 실실 웃게 돼."
+after.send.vaginal_fingering.actor.CouldntKeepAStraightFace,"아까 네 보지에 손가락 넣을 때 진짜 좋았어. 근데 우리 들켰잖아... 아, 자꾸 웃음이 새어 나와."
 after.send.vaginal_fingering.actor.ALittleLuxury,네 보지에 손가락 넣는 게 신선해서 더 하고 싶었어. 둘 다 갔는데 아직도 기분이 이상할 정도로 편안해.
 after.send.vaginal_fingering.actor.ABreakWellSpent,네 보지에 손가락 넣고 있으니 기분 전환도 되고 좋더라. 둘 다 갔잖아. 딱 그런 시간이 필요했어.
-after.send.vaginal_fingering.actor.CoolUnderPressure,"네 보지에 손가락 넣던 걸 누가 봤는데, 난 눈 하나 깜빡 안 했어."
+after.send.vaginal_fingering.actor.CoolUnderPressure,네 보지에 손가락 넣어 준 거 기억나지. 누가 우릴 봤을 때도 난 눈 하나 깜짝 안 했어.
 after.send.vaginal_fingering.actor.WorthTheDetour,"네 보지에 손가락 천천히 넣는 느낌이 좋았어. 둘 다 가게 될 줄은 몰랐는데, 기분 좋은 놀라움이었어."
 after.send.vaginal_fingering.actor.AGoodImpression,"네 보지에 손가락 넣는 거 좋았어. 둘 다 갔지만, 너한테도 나만큼 좋았으면 해."
 after.send.vaginal_fingering.actor.SweetFinish,"지금이라도 네 보지에 또 손가락 넣을 수 있어. 둘 다 갔고, 난 그 여운을 최대한 오래 느꼈어."
@@ -2258,14 +2258,14 @@ after.send.vaginal_fingering.target.OutOfSync,내 보지에 손가락 넣고 아
 after.send.vaginal_fingering.target.UnfinishedMoment,아까 네 손가락이 내 보지 안에 들어오니까 너무 흥분했어. 둘 다 못 가고 중간에 멈춘 건 우리끼리만 알자.
 after.send.vaginal_fingering.target.OutOfOrder,"내 보지에 천천히 부드럽게 손가락 들어오는 게 좋았어. 한 명만 갔지만, 솔직히 둘 다 갔으면 했어."
 after.send.vaginal_fingering.target.FoundABetterRhythm,네 손가락이 내 보지에 들어오니까 더 대담해지고 싶더라. 우리한테 맞는 속도를 찾아서 둘 다 갔어.
-after.send.vaginal_fingering.target.NowhereToHide,네 손가락이 내 보지에 들어가 있는 걸 누가 봤잖아… 진짜 쪽팔려 죽겠어.
+after.send.vaginal_fingering.target.NowhereToHide,내 보지에 들어오던 네 손가락 생각나... 근데 우리 들켰잖아. 진짜 쪽팔려 죽겠어.
 after.send.vaginal_fingering.target.PlayedItCool,네 손가락이 다시 내 안에 있으면 어떨지 자꾸 생각나. 아까 누가 봤을 땐 그냥 아무렇지 않은 척했어.
 after.send.vaginal_fingering.target.UnfinishedBusiness,"아까 네 손가락이 내 보지에 들어왔으면 좋겠어서 죽겠었어. 지금도 그래. 둘 다 못 가고 멈췄는데, 더 했으면 어땠을까?"
 after.send.vaginal_fingering.target.PerfectImprovisation,"내 보지 안에서 그 손가락 진짜 느낌 다르더라. 둘 다 갔고, 생각한 것보다 훨씬 좋았어."
 after.send.vaginal_fingering.target.AtMyOwnPace,네 손가락이 내 보지에 들어오는 게 좋았어. 부끄럽지도 않아. 시간에 쫓기지 않고 가니까 한결 편하던데.
 after.send.vaginal_fingering.target.SomethingToThinkAbout,"네 손가락이 내 보지에 들어간 거 좋았어. 갔고, 이제 그런 거 좋아하는 거 확실히 알겠어."
-after.send.vaginal_fingering.target.ExactlyWhatIWorriedAbout,네 손가락이 내 보지에 들어오는 거 잘해 줄 줄 알았어. 근데 역시나 우릴 본 사람이 있더라.
-after.send.vaginal_fingering.target.WhatAnEntrance,내 보지에 네 손가락 들어가 있을 때 누가 봤잖아. 하필 그때라니 웃기더라.
+after.send.vaginal_fingering.target.ExactlyWhatIWorriedAbout,역시 손가락으로 내 보지 만지는 거 잘하더라. 근데 걱정했던 대로 누가 우릴 봤네.
+after.send.vaginal_fingering.target.WhatAnEntrance,네 손가락이 내 보지에 들어오던 거 생각나. 근데 우리 들켰잖아. 그 타이밍이 너무 웃겼어.
 after.send.vaginal_fingering.target.WorthTheRush,솔직히 아까 내 보지 안에 네 손가락 있던 거 진짜 좋았어. 둘 다 갔잖아. 나한테 딱 필요했던 거야.
 after.send.vaginal_fingering.target.WhoLetThemIn,내 보지에 손가락 넣어 주다니 야하네. 내가 원하던 거긴 했어. 누가 우리 본 건 정말 싫었지만.
 after.send.vaginal_fingering.target.TheWorldWentQuiet,내 보지에 네 손가락이 들어가니까 꼼짝없이 넘어갔어. 둘 다 가고 나니까 다른 생각이 싹 사라졌어.
@@ -2300,7 +2300,7 @@ after.echo.penile_licking.actor.Perfectionist,네 자지 끝 바로 밑을 천�
 after.ask.penile_licking.actor.Perfectionist,네 자지에 혀 대고 싶어서 죽겠던 거 내 얼굴에 써 있었어?
 after.end.penile_licking.actor.Perfectionist,빼먹는 데 없이 구석구석 천천히 핥았어.
 after.send.penile_licking.actor.Activist,네 자지를 핥으니까 통째로 입에 넣으면 어떤 느낌일지 궁금해지더라.
-after.echo.penile_licking.actor.Activist,네가 숨 넘어갈 만큼 핥아 주면 어떨까?
+after.echo.penile_licking.actor.Activist,네 숨이 턱 막힐 때까지 핥아 주고 싶어졌어.
 after.ask.penile_licking.actor.Activist,네 자지를 핥으면서 이것저것 해 보고 싶었던 거 눈치챘어?
 after.end.penile_licking.actor.Activist,혀로 네 자지에 새로운 걸 좀 해 봤어.
 after.send.penile_licking.actor.Helper,네 자지에 혀 대는 거 정말 좋았어. 또 하고 싶어.
@@ -2342,7 +2342,7 @@ after.end.penile_licking.actor.Cooperator,거기 한 군데 핥고 나서 아직
 after.send.penile_licking.actor.Entertainer,"네 자지에 내 혀가 닿던 순간… 네, 아직도 그 생각 중입니다 ㅋㅋ"
 after.echo.penile_licking.actor.Entertainer,내 혀에 네 자지가 닿는 게 재밌었어. 아직도 씩 웃게 돼.
 after.ask.penile_licking.actor.Entertainer,한 번 핥고 끝내기 싫은 거 그렇게 티 났어?
-after.end.penile_licking.actor.Entertainer,아직도 네 자지에 닿던 내 혀 생각하고 있지? ㅋㅋ
+after.end.penile_licking.actor.Entertainer,아직도 네 자지에 닿던 내 혀 생각하고 있을걸 ㅋㅋ
 after.send.penile_licking.actor.Adventurer,네 자지 핥으니까 완전 흥분됐어. 다음엔 진짜 천천히 할래.
 after.echo.penile_licking.actor.Adventurer,"와, 네 자지에 혀 댔던 거. 아직도 몸이 떨려. 장난 아니었어!"
 after.ask.penile_licking.actor.Adventurer,네 자지 핥을 때 내가 얼마나 흥분했는지 눈치챘어?
@@ -2367,7 +2367,7 @@ after.send.penile_licking.actor.Romantic,네 자지에 혀 댈 수 있어서 선
 after.echo.penile_licking.actor.Romantic,네 맛이 좋으니까 계속 핥고 싶었어.
 after.ask.penile_licking.actor.Romantic,네 자지를 핥으면서 내가 달아오른 거 눈치챘어?
 after.end.penile_licking.actor.Romantic,솔직히 네 자지를 혀로 핥는 동안 너무 행복했어.
-after.send.penile_licking.actor.InSync,네 자지 핥고 있다가 둘 다 갔잖아. 우리 파장이 좀 맞나 봐.
+after.send.penile_licking.actor.InSync,네 자지 핥아 준 거 좋았어. 우리 둘 다 갔잖아. 은근히 잘 맞나 봐.
 after.send.penile_licking.actor.Satisfied,네 자지에 혀 대는 거 너무 좋았어. 나만 갔는데 너도 같이 가 줬으면 했지.
 after.send.penile_licking.actor.OutOfSync,"내 혀는 딱 거기, 네 자지에 닿아 있는 게 좋았어. 넌 갔지만 난 못 갔고, 난 내 쪽은 급하지 않아."
 after.send.penile_licking.actor.UnfinishedMoment,"네 자지에 혀 대게 해 줘서 득의양양했는데, 일찍 멈춰서 둘 다 못 갈 줄은 몰랐어."
@@ -2385,11 +2385,11 @@ after.send.penile_licking.actor.WorthTheRush,네 자지 핥으니까 뜻밖에 �
 after.send.penile_licking.actor.WhoLetThemIn,"솔직히 네 자지 핥는 게 그렇게 좋을 줄 몰랐어. 그리고 누가 우리 봤잖아. 아주 잘됐네, 정말."
 after.send.penile_licking.actor.TheWorldWentQuiet,네 자지에 혀 대고 있으면 우리 둘뿐인 것 같아서 좋더라. 둘 다 갔잖아. 솔직히 다른 생각은 하나도 안 났어.
 after.send.penile_licking.actor.LetsLaughAboutIt,네 자지에 혀를 대는데 내내 자신 있었어. 누가 우리 본 건 그냥 웃어넘겼고.
-after.send.penile_licking.actor.TooManyEyes,내가 네 자지 핥는 걸 누가 봤잖아. 이런 건 우리 둘만 알고 싶은데.
+after.send.penile_licking.actor.TooManyEyes,네 자지에 혀 대던 거 생각나네. 누가 우리 본 건 좀 그래. 이런 건 둘만 알고 싶은데.
 after.send.penile_licking.actor.ALittleLight,네 자지에 혀 대는 게 생각보다 수월했어. 둘 다 가고 나니까 기분이 훨씬 좋아졌어.
-after.send.penile_licking.actor.AChapterWorthKeeping,네 자지를 핥다가 둘 다 갔잖아. 난 자지 끝 바로 밑을 핥던 게 자꾸 생각나더라.
+after.send.penile_licking.actor.AChapterWorthKeeping,우리 둘 다 갔네. 난 네 자지 핥을 때 귀두 바로 밑에 혀가 닿던 느낌이 자꾸 생각나.
 after.send.penile_licking.actor.FoundOurPace,네 자지에 혀 대는 게 나한텐 큰일이었는데 좋았어. 둘 다 갔으니 아직도 머릿속에 해 보고 싶은 게 많아.
-after.send.penile_licking.actor.CouldUseAShower,네 자지 핥다가 나 갔잖아. 근데 혹시 나한테 냄새 났을까 봐 아직도 신경 쓰여.
+after.send.penile_licking.actor.CouldUseAShower,네 자지 핥아 준 거 생각나네. 난 갔는데... 혹시 나한테 냄새 났을까 봐 아직 신경 쓰여.
 after.send.penile_licking.actor.CouldntKeepAStraightFace,솔직히 네 자지 핥는 게 그렇게 좋을 줄 몰랐어. 누가 우릴 봤던 거 생각하면 아직도 혼자 피식 웃게 돼.
 after.send.penile_licking.actor.ALittleLuxury,네 자지 핥게 해 줘서 좋았어. 둘 다 갔고 기대했던 것보다 마음이 훨씬 편해!
 after.send.penile_licking.actor.ABreakWellSpent,나 네 자지 핥을 때 꽤 근사했지. 둘 다 가고 나니까 기분 전환이 확 되더라. 딱 필요했어!
@@ -2488,7 +2488,7 @@ after.send.penile_licking.target.OutOfSync,"내 자지에 네 혀 닿던 거 끝
 after.send.penile_licking.target.UnfinishedMoment,"내 자지에 네 혀가 닿던 바로 그 느낌 있잖아. 일찍 멈춰서 둘 다 못 갔는데, 계속했으면 어땠을지 궁금해."
 after.send.penile_licking.target.OutOfOrder,내 자지에 네 혀가 닿길 원했는데 정말 해 줬잖아. 한 사람만 간 건 좀 아쉬워.
 after.send.penile_licking.target.FoundABetterRhythm,당장 네 혀가 다시 내 자지에 닿았으면 좋겠어. 둘 다 갔고 그때 내가 맞출 만한 호흡을 찾았잖아.
-after.send.penile_licking.target.NowhereToHide,내 자지에 네 혀가 닿아 있는 걸… 누가 봤잖아. 창피해 죽겠어.
+after.send.penile_licking.target.NowhereToHide,내 자지에 닿던 네 혀가 자꾸 생각나... 근데 우리 들킨 거 진짜 창피해 죽겠어.
 after.send.penile_licking.target.PlayedItCool,네 혀가 내 자지에 닿으니까 기분이 확 나아지더라. 누가 봤을 땐 침착하게 있었어.
 after.send.penile_licking.target.UnfinishedBusiness,"네 혀가 내 자지에 닿는 거 좋았어. 중간에 멈추고 둘 다 못 갔는데, 좀 더 하고 싶었어."
 after.send.penile_licking.target.PerfectImprovisation,내 자지에 혀 댄 거 야했는데 좋더라. 둘 다 갔잖아. 그렇게 좋을 줄 몰랐어.
@@ -2564,7 +2564,7 @@ after.end.vulval_licking.actor.Intellect,혀에 아직 네 감촉이 남아 있�
 after.send.vulval_licking.actor.Risk-averse,네 보지 핥았을 때 맛이 어땠는지는 둘만 있을 때 말할 수 있어.
 after.echo.vulval_licking.actor.Risk-averse,네 보지에 혀를 대니까 얼굴이 확 달아올랐어.
 after.ask.vulval_licking.actor.Risk-averse,내가 전부터 네 보지에 혀 대고 싶어 했다는 거 티 났어?
-after.end.vulval_licking.actor.Risk-averse,네 보지 핥았던 건 우리 둘만 아는 거야. 알았지?
+after.end.vulval_licking.actor.Risk-averse,내가 네 보지 핥아 준 건 우리 둘만 아는 걸로 하자.
 after.send.vulval_licking.actor.Cooperator,내가 네 보지에 혀 댔더니 계속 핥게 내버려 두더라. 존나 야해.
 after.echo.vulval_licking.actor.Cooperator,네가 말도 못 할 때까지 핥아 보고 싶어. 시도하는 것만으로도 재밌겠네.
 after.ask.vulval_licking.actor.Cooperator,네 보지 핥으면서 좀 못된 짓 하는 기분이었던 거 눈치챘어?
@@ -2598,16 +2598,16 @@ after.echo.vulval_licking.actor.Romantic,"자기야, 네 보지 핥은 게 계�
 after.ask.vulval_licking.actor.Romantic,네 보지 핥으면서 내가 얼마나 좋았는지 티 났어?
 after.end.vulval_licking.actor.Romantic,네 보지를 핥으니까 달더라. 너처럼.
 after.send.vulval_licking.actor.InSync,"네 보지 핥기를 참 잘했어. 둘 다 갔고, 너랑 하나하나 다 같이 느꼈어!"
-after.send.vulval_licking.actor.Satisfied,네 보지 핥다가 나만 갔네. 만족스럽긴 한데 네가 못 간 게 좀 마음에 걸려.
+after.send.vulval_licking.actor.Satisfied,네 보지 핥아 준 거 좋았어. 난 만족했는데 나만 간 게 좀 마음에 걸리네.
 after.send.vulval_licking.actor.OutOfSync,"네 보지 핥은 게 제일 야하고 좋았어. 넌 갔고 난 못 갔지만, 난 좀 기다려도 괜찮아."
 after.send.vulval_licking.actor.UnfinishedMoment,네 보지 핥은 건 우리끼리만 아는 거야. 중간에 멈춰서 둘 다 못 갔으니까 난 아직 끝난 걸로 안 쳐.
 after.send.vulval_licking.actor.OutOfOrder,"네 보지에 혀 대니까 좀 더 대담해지고 싶더라. 한 명만 갔는데, 난 둘 다 갔으면 좋았을 텐데."
 after.send.vulval_licking.actor.FoundABetterRhythm,네 보지 핥는 거 좋았어. 우리 둘 다 갔잖아. 나 우리한테 딱 맞는 속도를 찾은 것 같아.
-after.send.vulval_licking.actor.NowhereToHide,네 보지 핥고 있었는데... 누가 우리 봤잖아. 아직도 얼굴 화끈거려.
+after.send.vulval_licking.actor.NowhereToHide,네 보지 핥아 준 거 생각나... 우리 들킨 건 아직도 얼굴이 화끈거려.
 after.send.vulval_licking.actor.PlayedItCool,네 보지에 혀 대고 있었잖아. 누가 봤을 때 난 아무렇지 않은 척했어.
 after.send.vulval_licking.actor.UnfinishedBusiness,네 보지 핥으니까 이것저것 더 해 보고 싶더라. 중간에 멈춰서 둘 다 못 갔는데 난 아직 끝내기 싫었어.
 after.send.vulval_licking.actor.PerfectImprovisation,네 보지에 혀 대는 게 그렇게 좋을 줄은 몰랐어. 우리 둘 다 갔잖아. 솔직히 나도 놀랐어.
-after.send.vulval_licking.actor.AtMyOwnPace,"느긋하게 네 보지 핥다가 나 갔어. 하, 이제야 속이 후련하네."
+after.send.vulval_licking.actor.AtMyOwnPace,"네 보지 천천히 핥을 수 있어서 좋았어. 하, 가고 나니까 속이 다 후련하더라."
 after.send.vulval_licking.actor.SomethingToThinkAbout,"내가 원해서 네 보지 핥았고, 또 하고 싶어. 나 갔잖아. 이렇게 좋은 건 줄 몰랐어."
 after.send.vulval_licking.actor.ExactlyWhatIWorriedAbout,조용히 네 보지에 혀 대고 있는 것만으로 좋았어. 누가 우리 본 건 내가 걱정했던 그대로였고.
 after.send.vulval_licking.actor.WhatAnEntrance,네 보지는 내가 꽤 야하게 핥아 줬지. 누가 하필 그때 봐서 지금 생각해도 웃겨.
@@ -2619,7 +2619,7 @@ after.send.vulval_licking.actor.TooManyEyes,네 보지 핥았던 거 솔직히 �
 after.send.vulval_licking.actor.ALittleLight,내가 혀 대고 싶었던 데 딱 대고 핥았어. 우리 둘 다 가고 나니까 마음이 한결 편해졌어.
 after.send.vulval_licking.actor.AChapterWorthKeeping,"네 보지 핥을 때 맛 잊고 싶지 않아. 우리 둘 다 갔고, 그게 이렇게 기억에 남을 줄은 몰랐어."
 after.send.vulval_licking.actor.FoundOurPace,네 보지 핥다가 너무 달아올랐어. 둘 다 갔는데 아직도 좀 들떠. 뭐든 더 할 수 있겠어.
-after.send.vulval_licking.actor.CouldUseAShower,"그때 네 보지를 너무 핥고 싶었어. 난 갔는데, 내 냄새가 네게 났을까 봐 찜찜하네."
+after.send.vulval_licking.actor.CouldUseAShower,그때 네 보지 진짜 핥고 싶었어. 난 갔는데 혹시 나한테 냄새 났을까 봐 찜찜해.
 after.send.vulval_licking.actor.CouldntKeepAStraightFace,네 보지를 조용히 부드럽게 핥는 게 좋았어. 누가 본 생각을 하니까 웃음소리까지 떨리더라.
 after.send.vulval_licking.actor.ALittleLuxury,네 보지 핥은 게 제일 야하고 좋았어. 둘 다 갔는데 생각보다 마음이 차분해.
 after.send.vulval_licking.actor.ABreakWellSpent,네 보지 핥은 게 딱 필요하던 기분 전환이었어. 우리 둘 다 가고 나니 마음이 가벼워.
@@ -2805,7 +2805,7 @@ after.ask.anal_sex.actor.Entertainer,네 뒤 안에 싸고 싶어서 안달 난 
 after.end.anal_sex.actor.Entertainer,네 뒤에 자지를 넣는데 무슨 배짱 시험이라도 하는 것처럼 짜릿했어.
 after.send.anal_sex.actor.Adventurer,"네 뒤에 들어갈 때 느낀 짜릿함, 더 느끼고 싶어."
 after.echo.anal_sex.actor.Adventurer,그렇게 네 뒤 깊이 들어가 있으니까 빼기 싫더라.
-after.ask.anal_sex.actor.Adventurer,네 뒤에 자지 넣고 싶었던 거 얼굴에 다 쓰여 있었어?
+after.ask.anal_sex.actor.Adventurer,네 뒤에 내 자지 넣고 싶어서 안달 난 거 많이 티 났어?
 after.end.anal_sex.actor.Adventurer,네 엉덩이 생각만 해도 아직 반은 서.
 after.send.anal_sex.actor.Arrogant,내 자지를 얼마나 깊이 넣을지는 내가 정하고 싶어. 내 속도에 맞춰 딱 잘 받아 줬어.
 after.echo.anal_sex.actor.Arrogant,네 뒤에 자지 밀어 넣고 그대로 뒀어.
@@ -2833,7 +2833,7 @@ after.send.anal_sex.actor.OutOfSync,"네 뒤에 내 자지 넣고 싶어 죽겠�
 after.send.anal_sex.actor.UnfinishedMoment,솔직히 네 뒤에 내 자지 또 넣고 싶어. 중간에 멈춰서 둘 다 못 갔으니 난 아직 끝난 걸로 안 쳐.
 after.send.anal_sex.actor.OutOfOrder,내 자지가 네 뒤에 들어갔던 그 순간은 완벽했어. 한 명만 가서 나 아직도 좀 삐쳤어.
 after.send.anal_sex.actor.FoundABetterRhythm,"아까 내 자지를 네 뒤에 넣은 게 야하고 좋았어. 둘 다 갔고, 우리한테 딱 맞는 속도를 찾았어."
-after.send.anal_sex.actor.NowhereToHide,내 자지가 네 뒤에 들어갔을 때 누가 우리 봤잖아. 창피해서 정말 숨고 싶어.
+after.send.anal_sex.actor.NowhereToHide,네 뒤에 자지 넣었던 거 말이야. 우리 들킨 거 생각하면 창피해서 숨고 싶어.
 after.send.anal_sex.actor.PlayedItCool,네 뒤에 내 자지 넣은 거 좋았어. 또 하고 싶어. 누가 봤을 땐 나 눈 하나 깜짝 안 했어.
 after.send.anal_sex.actor.UnfinishedBusiness,"내 자지가 네 뒤에 있는 게 너무 좋았어. 더 하자고 할 뻔했는데, 일찍 멈춰서 둘 다 못 갔잖아."
 after.send.anal_sex.actor.PerfectImprovisation,"네 뒤에 내 자지가 들어간 거 정말 좋더라. 둘 다 갔고, 내가 생각했던 것보다 훨씬 좋았어."
@@ -2856,7 +2856,7 @@ after.send.anal_sex.actor.ABreakWellSpent,아까 내 자지가 네 뒤에 들어
 after.send.anal_sex.actor.CoolUnderPressure,"내가 딱 원하던 대로 네 뒤에 자지 넣었고, 좋았어. 누가 우리 봤는데 그게 나한테 뭐 달라질 일은 아니야."
 after.send.anal_sex.actor.WorthTheDetour,아까 내 자지가 네 뒤에 들어간 게 제일 좋았어. 둘 다 갔잖아. 그럴 줄 몰랐는데 기뻐.
 after.send.anal_sex.actor.AGoodImpression,"네 뒤에 자지 넣은 게 제일 좋았어. 둘 다 갔는데, 너한테도 꽤 인상적이었으면 좋겠어."
-after.send.anal_sex.actor.SweetFinish,네 뒤에 자지 넣는 게 좋았어. 다음엔 조금 더 대담해지고 싶어. 천천히 하는 동안 우리 둘 다 갔잖아.
+after.send.anal_sex.actor.SweetFinish,네 뒤에 내 자지 넣는 거 좋았어. 천천히 즐겼고 둘 다 갔잖아. 다음엔 좀 더 대담하게 해 보고 싶어.
 after.send.anal_sex.actor.AMemoryToKeep,아까 내 자지를 네 뒤에 넣었을 때 끝내줬어. 더 하고 싶었어. 둘 다 간 그 느낌을 기억해 둘래.
 after.send.anal_sex.actor.BetterLuckNextTime,아까 내 자지가 네 뒤에 들어간 거 참 좋았는데. 중간에 멈춰서 둘 다 못 가니까 좀 김이 샜어.
 after.send.anal_sex.actor.FoundTheFit,네 뒤에 자지 넣고 놀랐어. 우리 둘 다 갔잖아. 이렇게 잘 맞을 줄 몰랐어.
@@ -3014,7 +3014,7 @@ after.echo.breast_job.actor.Independent,내가 원하는 대로 가슴을 모아
 after.ask.breast_job.actor.Independent,"내가 티 낸 것보다 가슴에 네 자지를 끼우는 데 훨씬 빠져 있었던 거, 눈치챘어?"
 after.end.breast_job.actor.Independent,난 네 자지 내 가슴에 끼우는 거 딱 좋았어. 진심으로.
 after.send.breast_job.actor.Observer,네 자지를 내 가슴 사이에 두는 게 이렇게 좋을 줄 몰랐어.
-after.echo.breast_job.actor.Observer,네 자지를 가슴으로 감싼 채로 내가 얼마나 더 아래까지 내려갈 수 있었을까?
+after.echo.breast_job.actor.Observer,네 자지 가슴 사이에 끼우고 어디까지 더 내려갈 수 있었을지 궁금하네.
 after.ask.breast_job.actor.Observer,"내 가슴 사이에서 네가 갔으면 좋겠다고 생각한 거, 눈치챘어?"
 after.end.breast_job.actor.Observer,가슴 사이에서 네 자지가 미끄러지던 느낌이 아직도 나.
 after.send.breast_job.actor.Intellect,네 자지 내 가슴 사이로 잘만 들어가더라. 안 맞을 거라던 내 가설은 틀렸네.
@@ -3085,7 +3085,7 @@ after.send.breast_job.actor.ALittleLuxury,"가슴에 네 자지 끼우니까 나
 after.send.breast_job.actor.ABreakWellSpent,"네 자지를 가슴에 끼워 보는 거 새롭더라. 둘 다 갔고, 딱 그런 기분 전환이 필요했어."
 after.send.breast_job.actor.CoolUnderPressure,네 자지를 가슴 사이에 끼우는 게 뜻밖에 좋더라. 누가 우리 보긴 했지만 내 기분엔 별 상관 없었어.
 after.send.breast_job.actor.WorthTheDetour,"아까 가슴 사이에 네 자지가 있던 건 진짜 끝내줬어. 둘 다 갔고, 기대했던 것보다 훨씬 좋더라."
-after.send.breast_job.actor.AGoodImpression,내가 가슴으로 네 자지 문질러 주다가 우리 둘 다 갔잖아. 너한테 좋은 인상 남겼으면 좋겠다.
+after.send.breast_job.actor.AGoodImpression,내 가슴 사이에 네 자지 끼워서 문질러 줬잖아. 우리 둘 다 갔는데 나 꽤 괜찮아 보였으면 좋겠다.
 after.send.breast_job.actor.SweetFinish,"네 자지를 내 가슴에 끼우기로 한 건 나고, 잘한 선택이었어. 둘 다 갔고, 난 아직 기분이 좋아."
 after.send.breast_job.actor.AMemoryToKeep,가슴에 네 자지를 끼웠을 때 내 모습 진짜 야했을 거야. 둘 다 갔고. 그 기억은 오래 가져가고 싶어.
 after.send.breast_job.actor.BetterLuckNextTime,가슴에 네 자지 끼우던 건 좋았는데. 일찍 그만둬서 둘 다 못 간 건 조금 아쉬워.
@@ -3244,7 +3244,7 @@ after.echo.tribadism.actor.Independent,넌 천천히 하는 게 좋아 보였는
 after.ask.tribadism.actor.Independent,우리 보지 맞대고 비빌 때 내가 어떤 느낌이었는지 전해졌어?
 after.end.tribadism.actor.Independent,너랑 편하게 보지 맞대고 비빈 게 좋았어. 꾸미는 데 없이 편하더라.
 after.send.tribadism.actor.Observer,"잠깐만, 우리 보지 맞대고 비빌 때 진짜 생각보다 훨씬 좋았어."
-after.echo.tribadism.actor.Observer,네가 내 골반을 눌러 놓고 좀 더 세게 비비면 어떤 느낌일까?
+after.echo.tribadism.actor.Observer,네가 내 골반을 잡고 좀 더 세게 비비면 어떤 느낌일지 궁금해.
 after.ask.tribadism.actor.Observer,보지끼리 비비는데 내가 놀랐던 거 눈치챘어?
 after.end.tribadism.actor.Observer,네 보지를 내 보지에 맞댔을 때 그렇게 부드러울 줄 몰랐어.
 after.send.tribadism.actor.Intellect,우리가 보지를 맞대고 비벼 보길 잘했지. 예상대로 좋았고.
@@ -3415,7 +3415,7 @@ after.send.tribadism.target.PerfectImprovisation,"보지 비비는 게 그렇게
 after.send.tribadism.target.AtMyOwnPace,"보지 그렇게 비벼 본 건 색다르고 좋았어. 나는 천천히 하다가 갔는데, 그때 나 꽤 괜찮았을걸."
 after.send.tribadism.target.SomethingToThinkAbout,보지 맞대고 비비는데 온몸에 전기가 오는 것 같았어. 더 하고 싶어. 내가 가고 보니 내 취향이라는 걸 확실히 알겠더라.
 after.send.tribadism.target.ExactlyWhatIWorriedAbout,우리 보지 비빈 얘기는 나만 알고 있을래. 누가 우릴 봤잖아. 딱 내가 걱정하던 일이야.
-after.send.tribadism.target.WhatAnEntrance,"보지 맞대고 비비다가 누가 우릴 봤는데, 하필 그때 들어온 게 웃겨서 나도 모르게 웃음 났어."
+after.send.tribadism.target.WhatAnEntrance,보지 맞대고 비빈 거 자꾸 생각나. 근데 우리 들켰잖아. 그 타이밍이 너무 웃겨서 나도 모르게 웃었어.
 after.send.tribadism.target.WorthTheRush,"우리 그렇게 보지 비비는 거 진짜 좋았어. 둘 다 갔고, 그럴 만한 가치가 있었지."
 after.send.tribadism.target.WhoLetThemIn,우리 보지 그렇게 비비는 거 야해서 좋았어. 누가 우릴 본 건 그냥 짜증 나고.
 after.send.tribadism.target.TheWorldWentQuiet,우리 보지 비비는데 너무 야해서 더 하고 싶었어. 둘 다 갔는데 다른 건 머릿속에 하나도 안 들어오더라.
@@ -3487,10 +3487,10 @@ after.ask.penis_to_penis_rubbing.actor.Risk-averse,우리 자지 비빌 때 내�
 after.end.penis_to_penis_rubbing.actor.Risk-averse,네가 내 몸에 닿을 때 예상보다 기분 좋았어.
 after.send.penis_to_penis_rubbing.actor.Cooperator,우리 자지 비비면서 내가 좀 야하게 구는 게 좋더라. 너도 좋았을걸.
 after.echo.penis_to_penis_rubbing.actor.Cooperator,내 좆에 네 좆 또 비벼 줘. 다음엔 아무리 엉망이 돼도 안 참을래.
-after.ask.penis_to_penis_rubbing.actor.Cooperator,우리 자지 맞대고 비비는 게 얼마나 하고 싶었는지 티 났어?
+after.ask.penis_to_penis_rubbing.actor.Cooperator,우리 자지 맞대고 비비고 싶어서 나 얼마나 안달 났는지 티 났어?
 after.end.penis_to_penis_rubbing.actor.Cooperator,우리 자지 비비는데 그렇게 야한 느낌이 들 줄 몰랐어.
 after.send.penis_to_penis_rubbing.actor.Entertainer,우리 자지 맞대고 비비는 거 너 진짜 좋아하는 것 같던데.
-after.echo.penis_to_penis_rubbing.actor.Entertainer,내 자지가 네 자지에 닿아서 얼마나 씰룩였는지 느꼈지?
+after.echo.penis_to_penis_rubbing.actor.Entertainer,네 자지랑 맞닿을 때 내 자지 얼마나 씰룩거렸는지 너도 느꼈을걸 ㅋㅋ
 after.ask.penis_to_penis_rubbing.actor.Entertainer,"비비다가 무슨 말 할 뻔했는데, 내가 삼킨 거 눈치챘어?"
 after.end.penis_to_penis_rubbing.actor.Entertainer,우리 자지 비비는 게 생각보다 훨씬 좋았어.
 after.send.penis_to_penis_rubbing.actor.Adventurer,솔직히 네 자지에 내 자지 비비는데 엄청 달아올랐어.
@@ -3872,7 +3872,7 @@ after.send.anal_fingering.target.NowhereToHide,"내 엉덩이에 손가락을 �
 after.send.anal_fingering.target.PlayedItCool,내 엉덩이에 손가락 넣어 준 건 잘했어. 누가 우리를 봤지만 난 아무 일 아닌 것처럼 웃었지.
 after.send.anal_fingering.target.UnfinishedBusiness,내 엉덩이 안에 네 손가락이 딱 있어야 할 데 있었어. 일찍 멈춰서 둘 다 못 갔는데 난 아직 끝낼 마음이 아니었어.
 after.send.anal_fingering.target.PerfectImprovisation,"네 손가락을 내 엉덩이에 너무 받고 싶었어. 우리 둘 다 갔는데, 그렇게까지 좋았다는 게 아직도 놀라워."
-after.send.anal_fingering.target.AtMyOwnPace,네 손가락을 엉덩이에 받고 나니 더 원하게 되더라. 내가 갈 때까지 서두르지 않아서 더 좋았어.
+after.send.anal_fingering.target.AtMyOwnPace,네가 내 엉덩이에 손가락 넣어 주니까 더 받고 싶더라. 서두르지 않아서 그런지 갈 때 더 좋았어.
 after.send.anal_fingering.target.SomethingToThinkAbout,"내 엉덩이에 손가락 넣어 줘서 좋았어. 난 갔고, 그걸 또 해 보고 싶어졌어."
 after.send.anal_fingering.target.ExactlyWhatIWorriedAbout,처음부터 내 엉덩이에 네 손가락을 받고 싶었어. 우려했던 대로 누가 우리를 봤네.
 after.send.anal_fingering.target.WhatAnEntrance,네 손가락을 내 엉덩이에 너무 받고 싶었는데 진짜 그렇게 됐어. 누가 우리를 본 타이밍이 너무 안 좋아서 웃음이 났어.
@@ -3952,7 +3952,7 @@ after.end.anilingus.actor.Cooperator,네 엉덩이 맛을 한 번 보고 알았�
 after.send.anilingus.actor.Entertainer,네 농담보다 네 엉덩이가 더 맛있어. 기꺼이 한 번 더 핥아 주지.
 after.echo.anilingus.actor.Entertainer,네 엉덩이에 내가 혀를 대게 해 줬잖아. 솔직히 아직도 들떠 있어.
 after.ask.anilingus.actor.Entertainer,내가 네 엉덩이를 혀로 살살 애태운 거 눈치챘어?
-after.end.anilingus.actor.Entertainer,내가 네 엉덩이에 혀를 대니까 몸을 비틀었잖아. 그렇지?
+after.end.anilingus.actor.Entertainer,내가 네 엉덩이 핥아 줄 때 너 막 몸 비틀던 거 다 봤어 ㅋㅋ
 after.send.anilingus.actor.Adventurer,"지금 당장 네 엉덩이에 다시 혀를 대고 싶어. 아, 진짜 야했어!"
 after.echo.anilingus.actor.Adventurer,"네 엉덩이에 혀를 댔던 거... 아 씨, 더 하고 싶어!"
 after.ask.anilingus.actor.Adventurer,내가 네 엉덩이 핥는 데 얼마나 빠져 있었는지 티 났어?
@@ -4161,13 +4161,13 @@ after.ack_ask.free.sender.Independent,뭔가 있는 것 같긴 했어.
 after.ack_ask.free.sender.Observer,네가 말하기 전엔 확신이 없었어.
 after.ack_ask.free.sender.Intellect,솔직히 모를 수가 없었어.
 after.ack_ask.free.sender.Risk-averse,아무래도 그런 것 같더라.
-after.ack_ask.free.sender.Cooperator,"아, 내가 알고 있었지..."
-after.ack_ask.free.sender.Entertainer,눈치챘을지도. 모를 일이지.
+after.ack_ask.free.sender.Cooperator,"아, 나도 눈치챘지..."
+after.ack_ask.free.sender.Entertainer,"글쎄, 내가 눈치챘을 수도 있고..."
 after.ack_ask.free.sender.Adventurer,"응, 당연히 알았지!"
 after.ack_ask.free.sender.Arrogant,당연하지. 다 알아챘어.
 after.ack_ask.free.sender.Leader,그럴 것 같았어.
-after.ack_ask.free.sender.Peacemaker,"응, 나한테 전해졌어."
-after.ack_ask.free.sender.Dreamer,내가 널 제대로 본 거였으면 했어...
+after.ack_ask.free.sender.Peacemaker,"응, 나한테도 다 느껴졌어."
+after.ack_ask.free.sender.Dreamer,내가 제대로 눈치챈 게 맞았으면 했어...
 after.ack_ask.free.sender.Romantic,"자기야, 다 티 났어."
 after.ack_end.free.sender.plain,그렇게 말해 줘서 좋네.
 after.ack_end.free.sender.Perfectionist,딱 듣고 싶었던 말이야.
@@ -4178,8 +4178,8 @@ after.ack_end.free.sender.Achiever,"응, 아직도 실실 웃고 있어!"
 after.ack_end.free.sender.Artist,이건 입 밖에 내긴 어려웠을 거야.
 after.ack_end.free.sender.Independent,들어서 좋네.
 after.ack_end.free.sender.Observer,"아, 그건 뜻밖이네."
-after.ack_end.free.sender.Intellect,"이런, 나 넘어갔어."
-after.ack_end.free.sender.Risk-averse,그리고 이건 너한테만 하는 말이야.
+after.ack_end.free.sender.Intellect,"이런, 나 지금 좀 설렜어."
+after.ack_end.free.sender.Risk-averse,이 얘긴 우리끼리만 하자.
 after.ack_end.free.sender.Cooperator,짓궂긴. 그런 점이 좋아.
 after.ack_end.free.sender.Entertainer,너 참 위험한 사람인 거 알아?...
 after.ack_end.free.sender.Adventurer,솔직히 아직도 두근거려!

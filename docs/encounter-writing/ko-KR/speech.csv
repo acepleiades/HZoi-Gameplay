@@ -57,7 +57,7 @@ live.ask.standing_handjob.actor.Romantic,내 손만 대도 제대로 달아오�
 live.reply.standing_handjob.actor.Romantic,"이런, 표정에 다 나왔네."
 live.remark.standing_handjob.actor.Romantic,너랑 이러는 게 좋아.
 live.ask.standing_handjob.target.plain,내 얼굴 보는 거 좋아?
-live.reply.standing_handjob.target.plain,응. 이렇게.
+live.reply.standing_handjob.target.plain,"응, 딱 이렇게 해 줘."
 live.remark.standing_handjob.target.plain,내가 서면 네 표정 바뀌는 게 좋아.
 live.ask.standing_handjob.target.Perfectionist,딱 그렇게 계속 만져 줘.
 live.reply.standing_handjob.target.Perfectionist,"아, 완벽해. 멈추지 마, 제발."
@@ -234,7 +234,7 @@ live.ask.standing_rear.actor.Perfectionist,"아, 딱 거기. 그대로 해."
 live.reply.standing_rear.actor.Perfectionist,딱 그렇게 뒤에서 계속 박아 줄게.
 live.remark.standing_rear.actor.Perfectionist,네 허리 잡는 게 정말 좋아.
 live.ask.standing_rear.actor.Activist,"자기야, 너 매번 티가 나."
-live.reply.standing_rear.actor.Activist,깊이 들어가서 조일 때마다 다 느껴져.
+live.reply.standing_rear.actor.Activist,이렇게 깊이 넣으니까 네가 조일 때마다 다 느껴져.
 live.remark.standing_rear.actor.Activist,"아, 이렇게 하니까 느낌이 다르네."
 live.ask.standing_rear.actor.Helper,"우리 둘이라서 좋아, 자기야…"
 live.reply.standing_rear.actor.Helper,"응, 딱 그대로, 자기야…"
@@ -406,7 +406,7 @@ live.reply.sofa_handjob.target.Perfectionist,이대로 있을게. 그 속도로 
 live.remark.sofa_handjob.target.Perfectionist,나 똑바로 봐. 완벽해…
 live.ask.sofa_handjob.target.Activist,그 눈빛 알아. 즐기고 있네.
 live.reply.sofa_handjob.target.Activist,"단단한데… 아, 끝에 느껴져."
-live.remark.sofa_handjob.target.Activist,그거 할 때 계속 내 눈 봐 봐.
+live.remark.sofa_handjob.target.Activist,그러면서 내 눈 계속 봐.
 live.ask.sofa_handjob.target.Helper,네가 날 봐 주는 게 좋아…
 live.reply.sofa_handjob.target.Helper,응… 계속 그렇게 날 잡아 줘.
 live.remark.sofa_handjob.target.Helper,나 얼굴 빨개졌어… 시선 돌리지 마.
@@ -657,7 +657,7 @@ live.ask.sofa_rear.target.Intellect,내가 그렇게 움직이면 어떤 느낌�
 live.reply.sofa_rear.target.Intellect,등줄기 끝까지 소름이 쫙 돋아.
 live.remark.sofa_rear.target.Intellect,이렇게 내 밑에 네가 있는 느낌이 좋아.
 live.ask.sofa_rear.target.Risk-averse,네 무릎에 앉으니까 내가 예뻐진 기분이야…
-live.reply.sofa_rear.target.Risk-averse,아… 나 다 가져도 돼.
+live.reply.sofa_rear.target.Risk-averse,아… 나 전부 네 거야.
 live.remark.sofa_rear.target.Risk-averse,음… 생각보다 훨씬 더…
 live.ask.sofa_rear.target.Cooperator,"씨, 너 존나 급하네!"
 live.reply.sofa_rear.target.Cooperator,"그래, 말할게. 존나 좋아!"
@@ -2406,7 +2406,7 @@ live.ask.handjob.actor.Helper,내 손… 이렇게 하면 좋아?
 live.reply.handjob.actor.Helper,"아, 그거… 진짜 좋다."
 live.remark.handjob.actor.Helper,어떻게 하는 게 좋은지 좀 보여 줘. 응?
 live.ask.handjob.actor.Popular,내가 이 손으로 해 주는 거 너무 좋잖아.
-live.reply.handjob.actor.Popular,당연하지. 내가 가지고 노는 걸 봐 봐!
+live.reply.handjob.actor.Popular,당연하지. 내가 지금 뭘 갖고 노는데!
 live.remark.handjob.actor.Popular,널 이렇게 단단하게 만드는 게 너무 좋아!
 live.ask.handjob.actor.Achiever,난 멈추지 않을 거야!
 live.reply.handjob.actor.Achiever,"당연하지, 나 이거 너무 좋아."
@@ -2518,7 +2518,7 @@ live.reply.fellatio.actor.Activist,"음, 넌 내 속을 다 아는구나."
 live.remark.fellatio.actor.Activist,끝에 한번 해 보고 싶은 게 있어…
 live.ask.fellatio.actor.Helper,나… 네가 좋아하는 식으로 하고 있어?
 live.reply.fellatio.actor.Helper,나… 좋아. 정말 많이.
-live.remark.fellatio.actor.Helper,더 해 줬으면 좋겠으면 말해 줘.
+live.remark.fellatio.actor.Helper,더 원하면... 나한테 말해 줘.
 live.ask.fellatio.actor.Popular,이거 너무 좋잖아. 인정해.
 live.reply.fellatio.actor.Popular,"응, 내가 티를 좀 많이 내나 봐."
 live.remark.fellatio.actor.Popular,얼마나 하고 싶은지 다 보이네.
@@ -2600,7 +2600,7 @@ live.remark.fellatio.target.Risk-averse,"더 깊이, 제발."
 live.ask.fellatio.target.Cooperator,내 좆 가지고 너무 즐기는 거 아니야?
 live.reply.fellatio.target.Cooperator,너 때문에 존나 애타.
 live.remark.fellatio.target.Cooperator,이제 참을 필요 없어.
-live.ask.fellatio.target.Entertainer,그 입으로 재밌게 하고 있어?
+live.ask.fellatio.target.Entertainer,"그 입으로 나한테 해 주는 거, 너도 좋지?"
 live.reply.fellatio.target.Entertainer,"응, 안 그래도 좋은데 실컷 더 놀려 봐."
 live.remark.fellatio.target.Entertainer,그 혀로 사람을 애태우네…
 live.ask.fellatio.target.Adventurer,날 더 갖고 싶겠지.
@@ -2661,7 +2661,7 @@ live.ask.vulval_rubbing.actor.Entertainer,내가 만져 주니까 좋아?
 live.reply.vulval_rubbing.actor.Entertainer,완전히 들켰네.
 live.remark.vulval_rubbing.actor.Entertainer,그렇게 살짝 움찔하는 거 좋아.
 live.ask.vulval_rubbing.actor.Adventurer,내 손가락이 네 클리에 닿았으면 해서 안달 났지!
-live.reply.vulval_rubbing.actor.Adventurer,"아, 그래. 네가 몸을 뒤척이게 하는 거 좋아!"
+live.reply.vulval_rubbing.actor.Adventurer,"아, 응! 너 그렇게 몸 비틀게 만드는 거 좋아!"
 live.remark.vulval_rubbing.actor.Adventurer,그 클리가 뛰는 게 느껴졌으면 좋겠어!
 live.ask.vulval_rubbing.actor.Arrogant,이 손가락 대 달라고 네가 빌걸.
 live.reply.vulval_rubbing.actor.Arrogant,당연히 내가 욕심 많지!
@@ -2744,7 +2744,7 @@ live.remark.vaginal_sex.actor.Perfectionist,"아, 이 각도가 딱 맞네."
 live.ask.vaginal_sex.actor.Activist,우리 이렇게 움직이는 게 좋아?
 live.reply.vaginal_sex.actor.Activist,"응, 사실 조금 더 하고 싶어…"
 live.remark.vaginal_sex.actor.Activist,"아, 조금 더 천천히 해 보자…"
-live.ask.vaginal_sex.actor.Helper,내가… 너도 기분 좋게 해 주고 있어?
+live.ask.vaginal_sex.actor.Helper,내가 이렇게 하니까… 너도 좋아?
 live.reply.vaginal_sex.actor.Helper,응… 나 정신이 하나도 없어.
 live.remark.vaginal_sex.actor.Helper,이렇게 있으니까 네가 정말 가깝다…
 live.ask.vaginal_sex.actor.Popular,내가 너한테만 신경 쓰니까 좋잖아.
@@ -2999,7 +2999,7 @@ live.remark.vaginal_fingering.actor.Risk-averse,손가락을 온통 뜨겁게 �
 live.ask.vaginal_fingering.actor.Cooperator,"씨, 좋으면서 아닌 척하지 마!"
 live.reply.vaginal_fingering.actor.Cooperator,"당연하지, 다 원해!"
 live.remark.vaginal_fingering.actor.Cooperator,내 손을 안으로 끌어당기는 것 같아!
-live.ask.vaginal_fingering.actor.Entertainer,내 손가락 재미 좀 보고 있어?
+live.ask.vaginal_fingering.actor.Entertainer,"내 손가락이 꽤 맘에 드나 봐, 응?"
 live.reply.vaginal_fingering.actor.Entertainer,"응, 너한테 잘해 주는 게 좋거든."
 live.remark.vaginal_fingering.actor.Entertainer,"음, 나 푹 빠졌나 봐."
 live.ask.vaginal_fingering.actor.Adventurer,내 손가락 들어가니까 너무 좋지!
@@ -3056,7 +3056,7 @@ live.remark.vaginal_fingering.target.Risk-averse,배 속 깊이까지 느껴져�
 live.ask.vaginal_fingering.target.Cooperator,좋아하는 거 알아. 말해!
 live.reply.vaginal_fingering.target.Cooperator,그것보다 더 원해!
 live.remark.vaginal_fingering.target.Cooperator,내 안 깊숙한 데까지 닿는 것 같아!
-live.ask.vaginal_fingering.target.Entertainer,재미 좀 보고 있지?
+live.ask.vaginal_fingering.target.Entertainer,너도 은근히 즐기고 있지?
 live.reply.vaginal_fingering.target.Entertainer,"응, 네가 손가락 쓰는 방식 좋아."
 live.remark.vaginal_fingering.target.Entertainer,그렇게 살짝 굽히면 온몸이 떨려.
 live.ask.vaginal_fingering.target.Adventurer,내 안에 손가락 넣는 거 좋지!
@@ -3164,7 +3164,7 @@ live.remark.penile_licking.target.Observer,간지러운데 너무 좋아.
 live.ask.penile_licking.target.Intellect,딱 거기야. 계속해.
 live.reply.penile_licking.target.Intellect,처음엔 따뜻하다가 살짝 소름이 돋아.
 live.remark.penile_licking.target.Intellect,네 혀가 너무 뜨거워.
-live.ask.penile_licking.target.Risk-averse,혀로 거기 해 주는 거 재미있어?
+live.ask.penile_licking.target.Risk-averse,거기 핥아 주는 거... 너도 좋아?
 live.reply.penile_licking.target.Risk-averse,"응, 네가 핥는 방식이 너무 좋아…"
 live.remark.penile_licking.target.Risk-averse,딱 그렇게…
 live.ask.penile_licking.target.Cooperator,내 좆 맛 좋아하잖아!
@@ -3212,7 +3212,7 @@ live.remark.vulval_licking.actor.Achiever,네가 꿈틀거리는 느낌 너무 �
 live.ask.vulval_licking.actor.Artist,내 혀가 바로 거기 닿으니까 어떤 느낌이야?
 live.reply.vulval_licking.actor.Artist,네가 꿈틀대는 게 느껴지면 자꾸 더 하고 싶어…
 live.remark.vulval_licking.actor.Artist,네 보지 핥는 거 너무 좋아…
-live.ask.vulval_licking.actor.Independent,내 혀가 네 보지에 닿는 거 아무리 해도 모자라지.
+live.ask.vulval_licking.actor.Independent,네 보지 아무리 핥아 줘도 더 해 줬으면 좋겠지.
 live.reply.vulval_licking.actor.Independent,"나도 어쩔 수 없어, 너무 좋아."
 live.remark.vulval_licking.actor.Independent,이게 참 좋아… 네 맛.
 live.ask.vulval_licking.actor.Observer,"음, 이번엔 뭐가 느껴져?"
@@ -3274,7 +3274,7 @@ live.reply.vulval_licking.target.Independent,"음, 이제 숨기지도 않으려
 live.remark.vulval_licking.target.Independent,그거 좋아.
 live.ask.vulval_licking.target.Observer,네 혀에는 어떤 느낌이 들어?
 live.reply.vulval_licking.target.Observer,이제 내 클리가 너무 예민해.
-live.remark.vulval_licking.target.Observer,"아, 내가 뭘 좋아하는지 알아낸 게 너무 좋아."
+live.remark.vulval_licking.target.Observer,"아, 내가 뭘 좋아하는지 알아냈구나. 너무 좋아."
 live.ask.vulval_licking.target.Intellect,아… 리듬 바꾸지 마.
 live.reply.vulval_licking.target.Intellect,"따뜻하고 촉촉하고, 힘도 딱 맞게 들어가."
 live.remark.vulval_licking.target.Intellect,머릿속에 생각이 하나도 안 남아.
@@ -3341,7 +3341,7 @@ live.remark.anal_sex.actor.Risk-averse,네가 이렇게 내 좆을 받아 주는
 live.ask.anal_sex.actor.Cooperator,내가 천천히 해 주는 거 좋지!
 live.reply.anal_sex.actor.Cooperator,"숨길 필요 없잖아, 자기야!"
 live.remark.anal_sex.actor.Cooperator,네 엉덩이에 박는 게 좋아!
-live.ask.anal_sex.actor.Entertainer,"어라, 누가 재미 좀 보나?"
+live.ask.anal_sex.actor.Entertainer,"어라, 누구 지금 꽤 신났나 봐?"
 live.reply.anal_sex.actor.Entertainer,"아, 나도 한 번 더 할래."
 live.remark.anal_sex.actor.Entertainer,네 엉덩이에 박을 때 느낌이 너무 좋아.
 live.ask.anal_sex.actor.Adventurer,네가 얼마나 즐기는지 느껴져.
@@ -3398,7 +3398,7 @@ live.remark.anal_sex.target.Risk-averse,"응, 드디어 힘을 뺄 수 있겠어
 live.ask.anal_sex.target.Cooperator,내 엉덩이가 널 감싸는 거 너무 좋아하는 거 아니야?
 live.reply.anal_sex.target.Cooperator,네 좆 받는 게 아무리 해도 모자라!
 live.remark.anal_sex.target.Cooperator,"씨, 내가 생각한 것보다 더 받을 수 있겠어."
-live.ask.anal_sex.target.Entertainer,내 엉덩이가 널 감싸니까 재미있어?
+live.ask.anal_sex.target.Entertainer,내 뒤에 들어와 있으니까 그렇게 좋아?
 live.reply.anal_sex.target.Entertainer,네 좆 받는 거 익숙해질 수 있겠어.
 live.remark.anal_sex.target.Entertainer,설마 잘 생각은 아니었지.
 live.ask.anal_sex.target.Adventurer,끝까지 넣고 싶지!
@@ -3741,7 +3741,7 @@ live.ask.penis_to_penis_rubbing.target.Cooperator,너도 나만큼 이거 좋아
 live.reply.penis_to_penis_rubbing.target.Cooperator,네 자지 느낌 좋아하는 건 맞아!
 live.remark.penis_to_penis_rubbing.target.Cooperator,내 옆에서 닿는 느낌이 진짜 매끈해!
 live.ask.penis_to_penis_rubbing.target.Entertainer,"야, 나 하는 거 좋아?"
-live.reply.penis_to_penis_rubbing.target.Entertainer,"들켰네, 자기야. 더 있어?"
+live.reply.penis_to_penis_rubbing.target.Entertainer,"들켰네, 자기야. 더 놀려 봐."
 live.remark.penis_to_penis_rubbing.target.Entertainer,불알까지 다 느껴져.
 live.ask.penis_to_penis_rubbing.target.Adventurer,너 나한테 비비는 거 좋지!
 live.reply.penis_to_penis_rubbing.target.Adventurer,"응! 더 하고 싶어, 자기야!"
@@ -3770,7 +3770,7 @@ live.remark.anal_fingering.actor.Perfectionist,네 똥꼬에 손가락 넣는 �
 live.ask.anal_fingering.actor.Activist,내 손가락이 거기 있는 게 좋아?
 live.reply.anal_fingering.actor.Activist,"아, 네가 내 손가락을 조일 때마다 좋아."
 live.remark.anal_fingering.actor.Activist,네가 조이는 거 느껴져...
-live.ask.anal_fingering.actor.Helper,이렇게?
+live.ask.anal_fingering.actor.Helper,이렇게 하면... 좋아?
 live.reply.anal_fingering.actor.Helper,응. 네 똥꼬에 손가락 넣는 거 좋아...
 live.remark.anal_fingering.actor.Helper,좋아... 네가 내 손가락 조이는 느낌.
 live.ask.anal_fingering.actor.Popular,네 똥꼬 안에 내 손가락 있는 게 좋지?
@@ -3797,7 +3797,7 @@ live.remark.anal_fingering.actor.Risk-averse,이렇게 우리 둘만 있는 게 
 live.ask.anal_fingering.actor.Cooperator,"젠장, 너 이거 진짜 원했구나!"
 live.reply.anal_fingering.actor.Cooperator,"미치겠네, 네가 생각하는 것보다 훨씬 더 원해!"
 live.remark.anal_fingering.actor.Cooperator,네가 내 손가락을 꽉 조이는 걸 느끼고 싶어!
-live.ask.anal_fingering.actor.Entertainer,내 손가락 뒤에 넣어 주니까 재밌어?
+live.ask.anal_fingering.actor.Entertainer,네 뒤에 손가락 넣어 주니까 꽤 좋지?
 live.reply.anal_fingering.actor.Entertainer,"아, 이렇게 좋은 걸 마다하겠어, 자기야?"
 live.remark.anal_fingering.actor.Entertainer,한 번 더 하고 싶어지겠어.
 live.ask.anal_fingering.actor.Adventurer,내가 네 뒤에 손가락 넣는 거 좋지!
@@ -3855,7 +3855,7 @@ live.ask.anal_fingering.target.Cooperator,나한테 이렇게 천천히 해 주�
 live.reply.anal_fingering.target.Cooperator,"당연하지, 자기야! 그렇게 더 해 줘!"
 live.remark.anal_fingering.target.Cooperator,바로 안쪽이 눌리는 그 느낌이야!
 live.ask.anal_fingering.target.Entertainer,내 뒤에 손가락 넣는 게 좋아?
-live.reply.anal_fingering.target.Entertainer,"얼마나 좋은지까지 꼭 말해야 돼, 자기야?"
+live.reply.anal_fingering.target.Entertainer,"자기야, 얼마나 좋은지는 비밀이야."
 live.remark.anal_fingering.target.Entertainer,처음엔 좀 간지럽더라.
 live.ask.anal_fingering.target.Adventurer,"아, 할 수만 있으면 온종일 나한테 이럴 거잖아!"
 live.reply.anal_fingering.target.Adventurer,"아, 생각했던 것보다 더 좋아!"
@@ -3968,8 +3968,8 @@ live.remark.anilingus.target.Risk-averse,온몸에 소름이 돋았어…
 live.ask.anilingus.target.Cooperator,"내 엉덩이에 혀 대는 거 좋잖아, 인정해!"
 live.reply.anilingus.target.Cooperator,"아, 씨, 당연하지! 다 해 줘!"
 live.remark.anilingus.target.Cooperator,바로 거기에 촉촉하게 입 맞춰 주는 것 같아!
-live.ask.anilingus.target.Entertainer,내 엉덩이에 혀 대고 있으니까 재밌어?
-live.reply.anilingus.target.Entertainer,"아, 이렇게 맛있는 걸 마다하겠어?"
+live.ask.anilingus.target.Entertainer,"내 엉덩이 핥는 거, 너도 꽤 좋지?"
+live.reply.anilingus.target.Entertainer,"아, 이렇게 좋은 걸 내가 마다할 리가."
 live.remark.anilingus.target.Entertainer,"아, 나 이거 너무 재밌는데."
 live.ask.anilingus.target.Adventurer,"아, 씨, 너 이거 못 참겠지!"
 live.reply.anilingus.target.Adventurer,"아, 씨, 좋다, 자기야!"
@@ -4387,7 +4387,7 @@ live.ask.vaginal_sex.target.characteristic_Flirt,이렇게 살짝 조이는 거 
 live.ask.vaginal_sex.target.characteristic_Faithful,너만큼 나한테 맞는 사람은 없어.
 live.reply.vaginal_sex.target.characteristic_Extrovert,"응! 그래, 너 느낌 끝내줘!"
 live.reply.vaginal_sex.target.characteristic_Introvert,지금은 너만 원해.
-live.reply.vaginal_sex.target.characteristic_Cheerful,"세상에, 응! 나 소리 그렇게 컸어...?"
+live.reply.vaginal_sex.target.characteristic_Cheerful,"아, 응! 나 목소리 엄청 컸나 봐..."
 live.reply.vaginal_sex.target.characteristic_Gloomy,"으음... 응, 이렇게 있는 게 좋아."
 live.reply.vaginal_sex.target.characteristic_Clumsy,나... 이거 너무 좋은 거 너도 알잖아.
 live.reply.vaginal_sex.target.characteristic_Bookworm,어떻게 말해야 할지 모르겠어... 네가 날 꽉 채워.
@@ -4617,7 +4617,7 @@ live.reply.vaginal_fingering.target.characteristic_Lazy,"아, 딱 그렇게 계�
 live.reply.vaginal_fingering.target.characteristic_Snob,더 해 달라고 해야겠네.
 live.reply.vaginal_fingering.target.characteristic_Mean,좋아. 가르친 보람이 있네!
 live.reply.vaginal_fingering.target.characteristic_Workaholic,"거기, 딱 그렇게 계속해."
-live.reply.vaginal_fingering.target.characteristic_Flirt,나 속이 훤히 보였어?
+live.reply.vaginal_fingering.target.characteristic_Flirt,"아, 내 속을 다 읽었네."
 live.reply.vaginal_fingering.target.characteristic_Faithful,아… 네가 그렇게 말해 주니 좋아.
 live.remark.vaginal_fingering.target.characteristic_Extrovert,"아, 거기가 좋은 데야…"
 live.remark.vaginal_fingering.target.characteristic_Introvert,아… 너랑 있으면 마음 놓고 풀어져도 돼서 좋아.
@@ -4762,7 +4762,7 @@ live.ask.vulval_licking.actor.characteristic_Snob,내가 거길 핥아 주는 �
 live.ask.vulval_licking.actor.characteristic_Mean,"나 참, 내 혀에 욕심내는 것 좀 봐."
 live.ask.vulval_licking.actor.characteristic_Workaholic,"이 속도 그대로 갈게, 자기야."
 live.ask.vulval_licking.actor.characteristic_Flirt,"있지, 그 작은 소리에 다 티 나."
-live.ask.vulval_licking.actor.characteristic_Faithful,내 혀에 닿는 건 너뿐이면 좋겠어…
+live.ask.vulval_licking.actor.characteristic_Faithful,내 혀로 느끼고 싶은 건 너뿐이야…
 live.reply.vulval_licking.actor.characteristic_Extrovert,"아 씨, 너무 좋아!"
 live.reply.vulval_licking.actor.characteristic_Introvert,아… 나도 같은 마음이야.
 live.reply.vulval_licking.actor.characteristic_Cheerful,"아, 네 보지 핥는 거에 푹 빠졌어!"
@@ -5128,7 +5128,7 @@ live.ask.tribadism.target.characteristic_Introvert,아... 우리 둘이 이러�
 live.ask.tribadism.target.characteristic_Cheerful,나한테 비비니까 신난 사람이 있네!
 live.ask.tribadism.target.characteristic_Gloomy,너도 나한테 비비는 거 좋아?
 live.ask.tribadism.target.characteristic_Clumsy,"아, 이렇게 하면 좋아?"
-live.ask.tribadism.target.characteristic_Bookworm,내 클리에 뭐가 닿는지 느껴져? 말해 줘.
+live.ask.tribadism.target.characteristic_Bookworm,내 클리에 닿을 때 넌 어떤 느낌인지 말해 줘.
 live.ask.tribadism.target.characteristic_Needy,"자기야, 너 나만 갖고 싶어."
 live.ask.tribadism.target.characteristic_Active,"으음, 바로 그렇게 같은 리듬으로!"
 live.ask.tribadism.target.characteristic_Energetic,아! 나한테 비비는 거 좋아?
@@ -5157,7 +5157,7 @@ live.reply.tribadism.target.characteristic_Lazy,"으음, 계속 같이 움직이
 live.reply.tribadism.target.characteristic_Snob,"자기야, 나 한 번 더 받을래."
 live.reply.tribadism.target.characteristic_Mean,그래. 말로 망치지 마!
 live.reply.tribadism.target.characteristic_Workaholic,"아, 그래, 계속해."
-live.reply.tribadism.target.characteristic_Flirt,"으음, 들켰네. 더 있어?"
+live.reply.tribadism.target.characteristic_Flirt,"으음, 들켰네. 어디 더 해 봐."
 live.reply.tribadism.target.characteristic_Faithful,아... 그냥 네가 여기 있었으면 좋겠어.
 live.remark.tribadism.target.characteristic_Extrovert,진짜 너무 좋아.
 live.remark.tribadism.target.characteristic_Introvert,"아, 좋다..."
@@ -5182,7 +5182,7 @@ live.ask.penis_to_penis_rubbing.actor.characteristic_Introvert,아... 난 네가
 live.ask.penis_to_penis_rubbing.actor.characteristic_Cheerful,"아, 딱 좋은 데 맞았네. 다 티 나!"
 live.ask.penis_to_penis_rubbing.actor.characteristic_Gloomy,거기가 좋아?
 live.ask.penis_to_penis_rubbing.actor.characteristic_Clumsy,"어, 그러니까... 네 자지에 내 자지 닿는 거 좋아?"
-live.ask.penis_to_penis_rubbing.actor.characteristic_Bookworm,내 자지에 뭐가 닿는지 느껴져? 말해 줘.
+live.ask.penis_to_penis_rubbing.actor.characteristic_Bookworm,내 자지랑 맞닿을 때 넌 어떤 느낌인지 말해 줘.
 live.ask.penis_to_penis_rubbing.actor.characteristic_Needy,"자기야, 너 좋아하는 마음이 좀 지나친 것 같아."
 live.ask.penis_to_penis_rubbing.actor.characteristic_Active,"바로 그렇게, 멈추지 마."
 live.ask.penis_to_penis_rubbing.actor.characteristic_Energetic,나랑 자지 비비는 거 좋아?
@@ -5297,7 +5297,7 @@ live.ask.anal_fingering.actor.characteristic_Energetic,아! 네 뒤에 손가락
 live.ask.anal_fingering.actor.characteristic_CleanFreak,"자기야, 손가락 계속 움직여 줄게."
 live.ask.anal_fingering.actor.characteristic_Childish,손가락 하나 들어갔다고 누가 이렇게 좋아할까!
 live.ask.anal_fingering.actor.characteristic_Genius,"아, 지금 어떤 느낌이 나?"
-live.ask.anal_fingering.actor.characteristic_Lazy,"아, 계속해 볼래."
+live.ask.anal_fingering.actor.characteristic_Lazy,"아, 그냥 이대로 계속할래."
 live.ask.anal_fingering.actor.characteristic_Snob,내가 네 뒤에 손가락 넣어 주는 게 좋지. 취향 좋네.
 live.ask.anal_fingering.actor.characteristic_Mean,손가락 하나 가지고 욕심부리는 것 좀 봐.
 live.ask.anal_fingering.actor.characteristic_Workaholic,바로 거기에 계속 둘게.
@@ -5475,7 +5475,7 @@ live.reply.anilingus.target.characteristic_Needy,"응, 좋아. 너 너무 갖고
 live.reply.anilingus.target.characteristic_Active,응! 똥꼬 계속 핥아 줘!
 live.reply.anilingus.target.characteristic_Energetic,당연히 좋지!
 live.reply.anilingus.target.characteristic_CleanFreak,아... 나도 이렇게 하는 게 좋아.
-live.reply.anilingus.target.characteristic_Childish,"아, 들켰네. 더 해 줄 거야?"
+live.reply.anilingus.target.characteristic_Childish,"아, 들켰다. 한 번 더 해 줘!"
 live.reply.anilingus.target.characteristic_Genius,간지러워... 그러다 온몸에 퍼져.
 live.reply.anilingus.target.characteristic_Lazy,"아, 너무 좋아... 계속해 줘."
 live.reply.anilingus.target.characteristic_Snob,"아, 한 번 더 해 달라고 해야겠어."
@@ -5509,7 +5509,7 @@ live.reply.handjob.actor.Perfectionist.warm,이렇게 너랑 딱 붙어 있으�
 live.reply.handjob.actor.Perfectionist.yes,응. 네 게 내 손에 딱 맞아.
 live.ask.handjob.actor.Activist.tease,네 새 약점을 찾았네.
 live.ask.handjob.actor.Activist.feeling,내가 이렇게 하면 느낌이 어때?
-live.reply.handjob.actor.Activist.sensation,단단한 데다 비단을 씌운 느낌이야.
+live.reply.handjob.actor.Activist.sensation,속은 단단한데 겉은 비단같이 부드러워.
 live.reply.handjob.actor.Activist.steady,"좋아, 지금처럼 할게!"
 live.reply.handjob.actor.Activist.warm,너한테 더 가까이 붙을 방법을 찾고 싶어.
 live.reply.handjob.actor.Activist.yes,"응, 벌써 더 해 보고 싶은 게 생겼어..."
@@ -5537,7 +5537,7 @@ live.reply.handjob.actor.Artist.sensation,"아, 손바닥까지 맥박이 느껴
 live.reply.handjob.actor.Artist.steady,"아, 계속하고 싶다..."
 live.reply.handjob.actor.Artist.warm,아... 손 놓기 싫어.
 live.reply.handjob.actor.Artist.yes,아! 생각보다 훨씬 더...
-live.ask.handjob.actor.Independent.feeling,나 얼마나 꽉 쥐면 좋은지 말해 줘.
+live.ask.handjob.actor.Independent.feeling,내가 이렇게 쥐니까 느낌이 어때?
 live.ask.handjob.actor.Independent.pace,딱 이렇게 해 줄게.
 live.reply.handjob.actor.Independent.sensation,단단하고 묵직해서 좋아.
 live.reply.handjob.actor.Independent.steady,이렇게 문질러 주는 게 나도 좋아.
@@ -5641,7 +5641,7 @@ live.reply.handjob.target.Achiever.steady,그렇게 좀 더 해 줘.
 live.reply.handjob.target.Achiever.warm,"자기야, 난 네 거야. 이리 와."
 live.ask.handjob.target.Artist.closeness,너랑 있으면 다른 건 다 잊어.
 live.ask.handjob.target.Artist.tease,"아, 그렇게 꽉 쥐는 게 무슨 뜻인지 알지..."
-live.reply.handjob.target.Artist.sensation,배를 타고 확 올라오는 느낌이야...
+live.reply.handjob.target.Artist.sensation,아랫배에서부터 확 치밀어 올라...
 live.reply.handjob.target.Artist.steady,"아, 계속 이렇게 느끼게 해 줘..."
 live.reply.handjob.target.Artist.warm,나도 미치도록 네가 필요해...
 live.reply.handjob.target.Artist.yes,아! 척추를 타고 끝까지 느껴져!
@@ -5686,7 +5686,7 @@ live.ask.handjob.target.Adventurer.feeling,나를 한 손 가득 쥐고 있으�
 live.reply.handjob.target.Adventurer.play,그래! 전부 다 받고 싶어!
 live.reply.handjob.target.Adventurer.sensation,다리를 타고 끝까지 전율이 와!
 live.reply.handjob.target.Adventurer.steady,더 해 줘. 계속해.
-live.reply.handjob.target.Adventurer.warm,"너무 갖고 싶어, 너."
+live.reply.handjob.target.Adventurer.warm,"아, 너 진짜 갖고 싶어."
 live.ask.handjob.target.Arrogant.pace,내 좆 계속 문질러. 바로 그렇게.
 live.ask.handjob.target.Arrogant.reaction,내 좆이 네 손에 들어 있으니까 좋아?
 live.reply.handjob.target.Arrogant.sensation,내 좆을 딱 좋게 꽉 감싸네.
@@ -5704,7 +5704,7 @@ live.ask.handjob.target.Peacemaker.feeling,네가 날 거기 만질 때 어떤 �
 live.reply.handjob.target.Peacemaker.play,솔직히 나는 못 참아.
 live.reply.handjob.target.Peacemaker.sensation,따뜻해... 네가 날 통째로 안아 주는 것 같아.
 live.reply.handjob.target.Peacemaker.steady,네 손길이 너무 좋아. 멈추지 마.
-live.reply.handjob.target.Peacemaker.yes,"자기야, 내가 어떻게 해 주면 좋아하는지 너무 잘 아네."
+live.reply.handjob.target.Peacemaker.yes,"응, 자기야. 내가 뭘 좋아하는지 너무 잘 아네."
 live.ask.handjob.target.Dreamer.closeness,나 너한테 정들고 있나 봐...
 live.ask.handjob.target.Dreamer.feeling,나를 네 손에 쥐고 있으니 어떤 느낌이야?
 live.reply.handjob.target.Dreamer.play,그렇게 단번에 눈치챌 줄 몰랐어...
@@ -5748,7 +5748,7 @@ live.reply.fellatio.actor.Achiever.sensation,너무 굵어서 턱이 운동을 �
 live.reply.fellatio.actor.Achiever.steady,딱 그렇게 빨아 줄 거야.
 live.reply.fellatio.actor.Achiever.warm,네가 너무 갖고 싶어서 가슴이 아려.
 live.ask.fellatio.actor.Artist.closeness,아... 너 진짜 좋아.
-live.ask.fellatio.actor.Artist.tease,"아, 그렇게 해 주는 게 진짜 좋구나..."
+live.ask.fellatio.actor.Artist.tease,"아, 내가 이렇게 해 주니까 진짜 좋구나..."
 live.reply.fellatio.actor.Artist.sensation,"너무 굵어, 내 입에 다 못..."
 live.reply.fellatio.actor.Artist.steady,딱 거기서 계속할게...
 live.reply.fellatio.actor.Artist.warm,너한테 키스하는 게 자꾸 생각나...
@@ -5766,7 +5766,7 @@ live.reply.fellatio.actor.Observer.steady,"좋아, 그럼 더 해 줄게!"
 live.reply.fellatio.actor.Observer.warm,이렇게 너를 조금씩 알아 가는 게 좋아.
 live.reply.fellatio.actor.Observer.yes,응! 네가 그렇게 달아오르는 게 좋아.
 live.ask.fellatio.actor.Intellect.feeling,정확히 어떤 느낌인지 말해 줘.
-live.ask.fellatio.actor.Intellect.reaction,"효과가 좀 있나 봐, 응?"
+live.ask.fellatio.actor.Intellect.reaction,"아, 이렇게 하니까 좀 좋은가 봐?"
 live.reply.fellatio.actor.Intellect.play,내가 침 흘리는 거 보면 다 알겠네.
 live.reply.fellatio.actor.Intellect.steady,"으음, 아까처럼..."
 live.reply.fellatio.actor.Intellect.warm,너랑은 이렇게 하는 게 편해서 좋아.
@@ -5803,7 +5803,7 @@ live.reply.fellatio.actor.Arrogant.warm,바로 여기 나랑 같이 있어 줘.
 live.reply.fellatio.actor.Arrogant.yes,좋아하는 거 알잖아.
 live.ask.fellatio.actor.Leader.reaction,"자기야, 좋지?"
 live.ask.fellatio.actor.Leader.closeness,지금은 네가 제일 갖고 싶어.
-live.reply.fellatio.actor.Leader.play,좋아하니까 잘하잖아.
+live.reply.fellatio.actor.Leader.play,좋아서 하는 거니까 잘하지.
 live.reply.fellatio.actor.Leader.sensation,네가 내 입안을 가득 채우니까 느낌 좋아.
 live.reply.fellatio.actor.Leader.warm,"자기야, 내가 잘해 줄게."
 live.reply.fellatio.actor.Leader.yes,당연하지. 나 마저 할게.
@@ -5839,7 +5839,7 @@ live.reply.fellatio.target.Activist.warm,너랑은 뭐든 해 보고 싶어져.
 live.reply.fellatio.target.Activist.yes,"응, 네가 하는 건 뭐든 좋아!"
 live.ask.fellatio.target.Helper.closeness,나 그냥... 너랑 있으니까 기분이 너무 좋아.
 live.ask.fellatio.target.Helper.feeling,나 네 입에 들어가 있으니까... 어떤 느낌이야?
-live.reply.fellatio.target.Helper.play,그렇게... 티가 나?
+live.reply.fellatio.target.Helper.play,그렇게... 티 났구나...
 live.reply.fellatio.target.Helper.sensation,몸이 둥실 떠오르는 것 같아.
 live.reply.fellatio.target.Helper.steady,"아, 응. 바로 이렇게."
 live.reply.fellatio.target.Helper.warm,난 네 거야.
@@ -5909,7 +5909,7 @@ live.reply.fellatio.target.Arrogant.sensation,뜨겁고 젖어 있어. 딱 내 �
 live.reply.fellatio.target.Arrogant.steady,입 바로 거기 그대로 둬.
 live.reply.fellatio.target.Arrogant.warm,너를 나 혼자 다 갖고 싶어.
 live.reply.fellatio.target.Arrogant.yes,바로 그거야. 계속해.
-live.ask.fellatio.target.Leader.reaction,이렇게 입으로 해 주는 게 좋아?
+live.ask.fellatio.target.Leader.reaction,나한테 이렇게 입으로 해 주는 거 좋아?
 live.ask.fellatio.target.Leader.closeness,너랑 이렇게 가까이 있는 게 좋아.
 live.reply.fellatio.target.Leader.play,좋고말고. 계속해.
 live.reply.fellatio.target.Leader.sensation,끝부분을 감싸니까 끝내주게 좋아.
@@ -6218,7 +6218,7 @@ live.reply.vaginal_sex.actor.Cooperator.yes,이 안에 있는 게 존나 좋아.
 live.ask.vaginal_sex.actor.Entertainer.tease,애써도 좋은 티 못 숨길걸.
 live.ask.vaginal_sex.actor.Entertainer.pace,"그래, 지금은 못 멈춰!"
 live.reply.vaginal_sex.actor.Entertainer.sensation,장갑처럼 딱 맞아... 아주 축축한 장갑.
-live.reply.vaginal_sex.actor.Entertainer.steady,이제 와서 날 멈출 수 있겠어?
+live.reply.vaginal_sex.actor.Entertainer.steady,이제 나도 못 멈추겠어!
 live.reply.vaginal_sex.actor.Entertainer.warm,"거봐, 이러면 널 옆에 두고 싶어지잖아."
 live.reply.vaginal_sex.actor.Entertainer.yes,"응, 네 귀에도 다 들렸겠지."
 live.ask.vaginal_sex.actor.Adventurer.pace,"아, 응, 계속 그렇게 하자!"
@@ -6389,7 +6389,7 @@ live.reply.cunnilingus.actor.Popular.sensation,얼굴이 뜨거워지는 게 느
 live.reply.cunnilingus.actor.Popular.steady,안 바꾸려고 했어.
 live.reply.cunnilingus.actor.Popular.warm,너 때문에 얼굴 빨개지잖아.
 live.reply.cunnilingus.actor.Popular.yes,"응, 너 진짜 맛있어."
-live.ask.cunnilingus.actor.Achiever.reaction,이거 하니까 갈 것 같아?
+live.ask.cunnilingus.actor.Achiever.reaction,이렇게 해 주니까 흥분돼?
 live.ask.cunnilingus.actor.Achiever.tease,내 입이 닿는 게 아무리 해도 모자라지!
 live.reply.cunnilingus.actor.Achiever.play,네 맛이 좋긴 하지!
 live.reply.cunnilingus.actor.Achiever.sensation,온몸이 떨리는 것 같아!
@@ -6686,7 +6686,7 @@ live.reply.vaginal_fingering.actor.Dreamer.yes,생각할 수 있는 것보다 �
 live.ask.vaginal_fingering.actor.Romantic.tease,"으음, 그 조그만 소리에 딱 티 나."
 live.ask.vaginal_fingering.actor.Romantic.reaction,"있지, 네가 좋아하는 게 그거야?"
 live.reply.vaginal_fingering.actor.Romantic.play,인정. 나 존나 좋은 시간 보내고 있어.
-live.reply.vaginal_fingering.actor.Romantic.sensation,간질간질한데 그중 제일 기분 좋은 느낌이야.
+live.reply.vaginal_fingering.actor.Romantic.sensation,간질간질해. 딱 기분 좋을 만큼.
 live.reply.vaginal_fingering.actor.Romantic.steady,좋아. 난 이렇게 하는 게 좋아.
 live.reply.vaginal_fingering.actor.Romantic.warm,너 때문에 큰일 난 것 같아.
 live.ask.vaginal_fingering.target.Perfectionist.feeling,네 손가락을 내가 감싸니까 어떤 느낌이야?
@@ -6707,7 +6707,7 @@ live.reply.vaginal_fingering.target.Helper.play,내 속을 읽기 생각보다 �
 live.reply.vaginal_fingering.target.Helper.sensation,"온몸이 달아올라, 자기야..."
 live.reply.vaginal_fingering.target.Helper.steady,응... 제발 멈추지 마.
 live.reply.vaginal_fingering.target.Helper.warm,"네 거라서 좋아, 자기야..."
-live.ask.vaginal_fingering.target.Popular.reaction,"자기야, 너도 재미있지?"
+live.ask.vaginal_fingering.target.Popular.reaction,"자기야, 너도 즐기고 있지?"
 live.ask.vaginal_fingering.target.Popular.closeness,"자기야, 시간이 갈수록 네가 더 좋아져."
 live.reply.vaginal_fingering.target.Popular.sensation,"아, 내 보지가 네 손가락을 자꾸 조여."
 live.reply.vaginal_fingering.target.Popular.steady,너 정말 잘하고 있어. 계속해.
@@ -6852,7 +6852,7 @@ live.reply.penile_licking.actor.Intellect.steady,"아, 딱 네가 좋아하는 �
 live.reply.penile_licking.actor.Intellect.warm,"자기야, 나도 네 마음이랑 같아."
 live.reply.penile_licking.actor.Intellect.yes,응. 내가 아직 말할 수 있다는 게 신기해.
 live.ask.penile_licking.actor.Risk-averse.closeness,나 원래 이렇게 부끄럼 많은 것도 너랑 있으면 잊게 돼...
-live.ask.penile_licking.actor.Risk-averse.pace,"계속해도 좋아, 자기야..."
+live.ask.penile_licking.actor.Risk-averse.pace,"자기야, 난 좀 더 해 주고 싶어..."
 live.reply.penile_licking.actor.Risk-averse.play,"그래, 티가 난다는 거네..."
 live.reply.penile_licking.actor.Risk-averse.sensation,"으음, 심장이 온몸에서 뛰는 것 같아..."
 live.reply.penile_licking.actor.Risk-averse.steady,"그렇게 계속해 줄게, 자기야..."
@@ -6896,7 +6896,7 @@ live.reply.penile_licking.actor.Peacemaker.yes,"아, 응, 자기야..."
 live.ask.penile_licking.actor.Dreamer.closeness,"아, 너랑 이러니까 참 편해서 좋아..."
 live.ask.penile_licking.actor.Dreamer.feeling,"내 혀 아래에서 어떤 느낌이야, 자기야?"
 live.reply.penile_licking.actor.Dreamer.play,딱 이번만 인정할게...
-live.reply.penile_licking.actor.Dreamer.sensation,"아, 자꾸 전율이 일어나는 느낌이야..."
+live.reply.penile_licking.actor.Dreamer.sensation,아... 자꾸 몸이 부르르 떨려...
 live.reply.penile_licking.actor.Dreamer.steady,"아... 응, 바로 이렇게."
 live.reply.penile_licking.actor.Dreamer.yes,"응, 말로 다 못 할 만큼 좋아..."
 live.ask.penile_licking.actor.Romantic.tease,"내가 네 자지 핥아 주는 거 좋아하잖아, 자기야."
@@ -6924,7 +6924,7 @@ live.reply.penile_licking.target.Helper.sensation,나 소름 돋았어...
 live.reply.penile_licking.target.Helper.steady,좋아. 계속 핥아 줘...
 live.reply.penile_licking.target.Helper.warm,"아, 널 못 놓아줄 것 같아..."
 live.ask.penile_licking.target.Popular.reaction,"날 핥는 게 좋아, 자기야?"
-live.ask.penile_licking.target.Popular.closeness,"우리 둘이 이러고 있으면 너무 재밌어서 좋아, 자기야."
+live.ask.penile_licking.target.Popular.closeness,"너랑 이럴 때 진짜 신나, 자기야."
 live.reply.penile_licking.target.Popular.sensation,"세상에, 내 자지 전체가 찌릿찌릿해."
 live.reply.penile_licking.target.Popular.steady,나 때문에 멈출 필요 없어.
 live.reply.penile_licking.target.Popular.warm,"자기야, 너 때문에 나 큰일 난 것 같아."
@@ -7022,7 +7022,7 @@ live.reply.vulval_licking.actor.Perfectionist.yes,"나한텐 딱 좋아, 자기�
 live.ask.vulval_licking.actor.Activist.tease,"여기서 멈추면 싫겠지, 자기야."
 live.ask.vulval_licking.actor.Activist.feeling,너한테는 어떤 느낌이야?
 live.reply.vulval_licking.actor.Activist.sensation,내가 핥으면 네가 부풀어 오르는 느낌이 나.
-live.reply.vulval_licking.actor.Activist.steady,"자기야, 그래, 바로 그렇게."
+live.reply.vulval_licking.actor.Activist.steady,"응, 자기야. 그렇게 해 줄게."
 live.reply.vulval_licking.actor.Activist.warm,"아, 나 벌써 네 거인 것 같아."
 live.reply.vulval_licking.actor.Activist.yes,"자기야, 그거 좋아. 진짜 좋아."
 live.ask.vulval_licking.actor.Helper.closeness,너한테는 수줍어하는 모습도 보여 줄 수 있어...
@@ -7062,7 +7062,7 @@ live.reply.vulval_licking.actor.Observer.steady,아... 그렇게 계속할게.
 live.reply.vulval_licking.actor.Observer.warm,"아, 말해 줘서 좋아."
 live.reply.vulval_licking.actor.Observer.yes,"좋아, 그 느낌 또 느끼고 싶어, 자기야."
 live.ask.vulval_licking.actor.Intellect.feeling,내가 거길 핥으면 어때?
-live.ask.vulval_licking.actor.Intellect.reaction,"아, 재미 보고 있어?"
+live.ask.vulval_licking.actor.Intellect.reaction,"아, 꽤 즐기는 것 같은데, 맞아?"
 live.reply.vulval_licking.actor.Intellect.play,"내가 이거 너무 좋아하나 봐, 자기야."
 live.reply.vulval_licking.actor.Intellect.steady,"응, 그대로 할게."
 live.reply.vulval_licking.actor.Intellect.warm,아... 너랑 여기 있는 게 딱 좋아.
@@ -7082,7 +7082,7 @@ live.reply.vulval_licking.actor.Cooperator.yes,"아, 단 한순간도 빠짐없�
 live.ask.vulval_licking.actor.Entertainer.tease,"푹 빠질 줄 알았어, 자기야."
 live.ask.vulval_licking.actor.Entertainer.pace,너랑 하려면 아직 한참 남았어.
 live.reply.vulval_licking.actor.Entertainer.sensation,"나 달아오르고 있어, 자기야."
-live.reply.vulval_licking.actor.Entertainer.steady,"자기야, 더 그렇게 해 줄게."
+live.reply.vulval_licking.actor.Entertainer.steady,"자기야, 그렇게 더 해 줄게."
 live.reply.vulval_licking.actor.Entertainer.warm,"자기야, 정신 빼놓는 건 네가 최고야."
 live.reply.vulval_licking.actor.Entertainer.yes,"으음, 좀 좋나 봐... 그래, 많이."
 live.ask.vulval_licking.actor.Adventurer.pace,아직 안 끝났어!
@@ -7091,7 +7091,7 @@ live.reply.vulval_licking.actor.Adventurer.play,"아 씨, 기분 좋아. 우쭐�
 live.reply.vulval_licking.actor.Adventurer.sensation,"아 씨, 머리가 핑핑 돌아!"
 live.reply.vulval_licking.actor.Adventurer.steady,"이대로 계속할게, 자기야!"
 live.reply.vulval_licking.actor.Adventurer.warm,"아, 네 전부를 다 갖고 싶어!"
-live.ask.vulval_licking.actor.Arrogant.pace,나 힘 빼지 않을 거야!
+live.ask.vulval_licking.actor.Arrogant.pace,이대로 갈 거야. 안 멈춰!
 live.ask.vulval_licking.actor.Arrogant.reaction,좋지?
 live.reply.vulval_licking.actor.Arrogant.sensation,"아, 너무 좋아서 머리가 핑 돌아!"
 live.reply.vulval_licking.actor.Arrogant.steady,"아, 널 이렇게 느끼게 하는 게 너무 좋아! 이대로 계속할게!"
@@ -7107,7 +7107,7 @@ live.ask.vulval_licking.actor.Peacemaker.reaction,아... 거기가 좋아?
 live.ask.vulval_licking.actor.Peacemaker.feeling,"아, 우리가 이렇게 가까이 있으니까 어떤 기분이야?"
 live.reply.vulval_licking.actor.Peacemaker.play,"아, 숨기고 싶지 않아..."
 live.reply.vulval_licking.actor.Peacemaker.sensation,이래서 나 몸이 떨려...
-live.reply.vulval_licking.actor.Peacemaker.steady,아... 이렇게 하면 완벽해. 계속 이렇게 해 줘.
+live.reply.vulval_licking.actor.Peacemaker.steady,아... 지금 딱 좋아. 이대로 계속해 줄게.
 live.reply.vulval_licking.actor.Peacemaker.yes,"응, 좋아, 자기야..."
 live.ask.vulval_licking.actor.Dreamer.closeness,나 너 정말 좋아해...
 live.ask.vulval_licking.actor.Dreamer.feeling,"아, 너한테는 어떤 느낌이야?"
@@ -7177,61 +7177,61 @@ live.reply.vulval_licking.target.Intellect.warm,"아, 너랑 있으면 마음이
 live.reply.vulval_licking.target.Intellect.yes,"으음, 응. 사실 많이 좋아."
 live.ask.vulval_licking.target.Risk-averse.closeness,"아, 여기선 꾸미지 않아도 될 것 같아..."
 live.ask.vulval_licking.target.Risk-averse.pace,느낌 좋아. 내 보지 계속 핥아 줘...
-live.reply.vulval_licking.target.Risk-averse.play,계속 애태워 봐. 멈추지 마.
-live.reply.vulval_licking.target.Risk-averse.sensation,"이렇게 가까이 있으니 너무 좋아, 자기야!"
-live.reply.vulval_licking.target.Risk-averse.steady,"아 씨, 너무 좋아서 숨 참고 있잖아!"
-live.reply.vulval_licking.target.Risk-averse.warm,"아, 속도 늦추지 마!"
-live.ask.vulval_licking.target.Cooperator.pace,"넌 내 거고 난 네 거야, 자기야!"
-live.ask.vulval_licking.target.Cooperator.closeness,"아 씨, 당연히 좋지, 자기야!"
-live.reply.vulval_licking.target.Cooperator.sensation,내 보지 맛이 좋구나. 딱 걸렸네.
-live.reply.vulval_licking.target.Cooperator.steady,그렇게 한 번 더 하자.
-live.reply.vulval_licking.target.Cooperator.warm,"세상에, 네가 핥는 데마다 찌릿찌릿해."
-live.reply.vulval_licking.target.Cooperator.yes,"아, 거기 그대로 해 줘. 너무 좋아."
-live.ask.vulval_licking.target.Entertainer.tease,"우리 꽤 잘 맞는 것 같지, 자기야?"
-live.ask.vulval_licking.target.Entertainer.pace,"으음, 웃음 참는 중이야."
-live.reply.vulval_licking.target.Entertainer.sensation,그대로 해. 하나도 바꾸지 마.
-live.reply.vulval_licking.target.Entertainer.steady,말해 봐. 그렇게 하니까 넌 어때?
-live.reply.vulval_licking.target.Entertainer.warm,"아 씨, 난 그보다 더 원해!"
-live.reply.vulval_licking.target.Entertainer.yes,"살짝 간지럽다가 확 달아올라, 자기야!"
-live.ask.vulval_licking.target.Adventurer.pace,"아 씨, 지금 멈추지 마!"
-live.ask.vulval_licking.target.Adventurer.feeling,"아, 너한테 키스하고 싶어, 자기야!"
-live.reply.vulval_licking.target.Adventurer.play,"아, 그대로 계속해!"
-live.reply.vulval_licking.target.Adventurer.sensation,내 보지 핥는 게 좋아?
-live.reply.vulval_licking.target.Adventurer.steady,"아 씨, 배까지 울렁거려!"
-live.reply.vulval_licking.target.Adventurer.warm,"아 씨, 속도 늦추기만 해 봐!"
-live.ask.vulval_licking.target.Arrogant.pace,"아, 너 안 놓아줄 거야!"
-live.ask.vulval_licking.target.Arrogant.reaction,"아 씨, 그래. 딱 내가 원하는 거야!"
-live.reply.vulval_licking.target.Arrogant.sensation,그렇게 핥으니까 너도 느낌 좋지?
-live.reply.vulval_licking.target.Arrogant.steady,너 나만 갖고 싶어.
-live.reply.vulval_licking.target.Arrogant.warm,"아, 사실이잖아. 우리 둘 다 알지."
-live.reply.vulval_licking.target.Arrogant.yes,아... 간지러운데 믿기지 않게 좋아.
-live.ask.vulval_licking.target.Leader.reaction,아... 우리 잘 맞는 것 같아.
+live.reply.vulval_licking.target.Risk-averse.play,"자기야, 나를 너무 잘 아는 거 아냐..."
+live.reply.vulval_licking.target.Risk-averse.sensation,아... 순간 숨이 턱 막혀...
+live.reply.vulval_licking.target.Risk-averse.steady,이 속도로 쭉 해 줘...
+live.reply.vulval_licking.target.Risk-averse.warm,아... 이러고 있으니까 마음이 놓여.
+live.ask.vulval_licking.target.Cooperator.pace,계속 애태워 봐. 멈추지 마.
+live.ask.vulval_licking.target.Cooperator.closeness,"이렇게 가까이 있으니 너무 좋아, 자기야!"
+live.reply.vulval_licking.target.Cooperator.sensation,"아 씨, 너무 좋아서 나 숨도 안 쉬고 있었어!"
+live.reply.vulval_licking.target.Cooperator.steady,"아, 속도 늦추지 마!"
+live.reply.vulval_licking.target.Cooperator.warm,"넌 내 거고 난 네 거야, 자기야!"
+live.reply.vulval_licking.target.Cooperator.yes,"아 씨, 당연히 좋지, 자기야!"
+live.ask.vulval_licking.target.Entertainer.tease,내 보지 맛이 좋구나. 딱 걸렸네.
+live.ask.vulval_licking.target.Entertainer.pace,그렇게 한 번 더 하자.
+live.reply.vulval_licking.target.Entertainer.sensation,"세상에, 네가 핥는 데마다 찌릿찌릿해."
+live.reply.vulval_licking.target.Entertainer.steady,"아, 거기 그대로 해 줘. 너무 좋아."
+live.reply.vulval_licking.target.Entertainer.warm,"자기야, 우리 은근히 잘 맞네."
+live.reply.vulval_licking.target.Entertainer.yes,"으음, 좋은 티 안 내려고 웃음 참고 있잖아."
+live.ask.vulval_licking.target.Adventurer.pace,그대로 해. 하나도 바꾸지 마.
+live.ask.vulval_licking.target.Adventurer.feeling,말해 봐. 그렇게 하니까 넌 어때?
+live.reply.vulval_licking.target.Adventurer.play,"아 씨, 난 그보다 더 원해!"
+live.reply.vulval_licking.target.Adventurer.sensation,"살짝 간지럽다가 확 달아올라, 자기야!"
+live.reply.vulval_licking.target.Adventurer.steady,"아 씨, 지금 멈추지 마!"
+live.reply.vulval_licking.target.Adventurer.warm,"아, 너한테 키스하고 싶어, 자기야!"
+live.ask.vulval_licking.target.Arrogant.pace,"아, 그대로 계속해!"
+live.ask.vulval_licking.target.Arrogant.reaction,내 보지 핥는 게 좋아?
+live.reply.vulval_licking.target.Arrogant.sensation,"아 씨, 아랫배가 확 당겨!"
+live.reply.vulval_licking.target.Arrogant.steady,"아 씨, 속도 늦추기만 해 봐!"
+live.reply.vulval_licking.target.Arrogant.warm,"아, 너 안 놓아줄 거야!"
+live.reply.vulval_licking.target.Arrogant.yes,"아 씨, 그래. 딱 내가 원하는 거야!"
+live.ask.vulval_licking.target.Leader.reaction,그렇게 핥으니까 너도 느낌 좋지?
 live.ask.vulval_licking.target.Leader.closeness,널 나 혼자만 갖고 싶어.
-live.reply.vulval_licking.target.Leader.play,너도 이거 좋아?
-live.reply.vulval_licking.target.Leader.sensation,어떤 느낌인지 말해 줄래?
-live.reply.vulval_licking.target.Leader.warm,아... 비밀로 하긴 글렀네.
-live.reply.vulval_licking.target.Leader.yes,"녹아 버릴 것 같아, 자기야..."
-live.ask.vulval_licking.target.Peacemaker.reaction,아... 이렇게 계속해 줘.
-live.ask.vulval_licking.target.Peacemaker.feeling,"아... 너무 기분 좋아, 자기야."
-live.reply.vulval_licking.target.Peacemaker.play,"나 너 정말 좋아해, 자기야..."
-live.reply.vulval_licking.target.Peacemaker.sensation,아... 우리가 이렇게 가까우면 넌 어떤 기분이야?
-live.reply.vulval_licking.target.Peacemaker.steady,아... 이번만 인정할게.
-live.reply.vulval_licking.target.Peacemaker.yes,"온몸에서 심장이 뛰는 것 같아, 자기야..."
-live.ask.vulval_licking.target.Dreamer.closeness,"으음, 이대로 계속하고 싶어..."
-live.ask.vulval_licking.target.Dreamer.feeling,"아... 응, 말로 다 못 할 만큼 좋아."
-live.reply.vulval_licking.target.Dreamer.play,넌 매번 다 티가 나.
-live.reply.vulval_licking.target.Dreamer.sensation,기분이 좋은 모양이지?
-live.reply.vulval_licking.target.Dreamer.steady,"아, 그래. 알아챘네."
-live.reply.vulval_licking.target.Dreamer.yes,"으음, 몸이 자꾸 떨려."
-live.ask.vulval_licking.target.Romantic.tease,"응, 딱 거기가 너무 좋아, 자기야."
-live.ask.vulval_licking.target.Romantic.reaction,우리 둘만 있으면 기분이 참 좋아...
-live.reply.vulval_licking.target.Romantic.play,어떤 느낌이야?
-live.reply.vulval_licking.target.Romantic.sensation,"아, 기분 좋아?"
-live.reply.vulval_licking.target.Romantic.steady,아... 그렇게 티가 났어?
-live.reply.vulval_licking.target.Romantic.warm,깊숙한 데까지 네가 나를 꽉 감싸는 느낌이야.
-live.ask.anal_sex.actor.Perfectionist.feeling,너랑 이렇게 가까이 있어서 좋아.
-live.ask.anal_sex.actor.Perfectionist.reaction,"으음, 나한텐 완벽해."
-live.reply.anal_sex.actor.Perfectionist.play,아... 그렇게 티가 났어?
+live.reply.vulval_licking.target.Leader.play,"아, 사실이잖아. 우리 둘 다 알지."
+live.reply.vulval_licking.target.Leader.sensation,아... 간질간질한 게 너무 좋아.
+live.reply.vulval_licking.target.Leader.warm,아... 우리 잘 맞는 것 같아.
+live.reply.vulval_licking.target.Leader.yes,"응, 딱 좋아. 바로 그렇게."
+live.ask.vulval_licking.target.Peacemaker.reaction,너도 이거 좋아?
+live.ask.vulval_licking.target.Peacemaker.feeling,어떤 느낌인지 말해 줄래?
+live.reply.vulval_licking.target.Peacemaker.play,아... 비밀로 하긴 글렀네.
+live.reply.vulval_licking.target.Peacemaker.sensation,"녹아 버릴 것 같아, 자기야..."
+live.reply.vulval_licking.target.Peacemaker.steady,아... 이렇게 계속해 줘.
+live.reply.vulval_licking.target.Peacemaker.yes,"아... 너무 기분 좋아, 자기야."
+live.ask.vulval_licking.target.Dreamer.closeness,"나 너 정말 좋아해, 자기야..."
+live.ask.vulval_licking.target.Dreamer.feeling,아... 우리가 이렇게 가까우면 넌 어떤 기분이야?
+live.reply.vulval_licking.target.Dreamer.play,아... 이번만 인정할게.
+live.reply.vulval_licking.target.Dreamer.sensation,"온몸에서 심장이 뛰는 것 같아, 자기야..."
+live.reply.vulval_licking.target.Dreamer.steady,"으음, 이대로 계속하고 싶어..."
+live.reply.vulval_licking.target.Dreamer.yes,"아... 응, 말로 다 못 할 만큼 좋아."
+live.ask.vulval_licking.target.Romantic.tease,넌 매번 다 티가 나.
+live.ask.vulval_licking.target.Romantic.reaction,"꽤 좋은가 봐, 응?"
+live.reply.vulval_licking.target.Romantic.play,"아, 그래. 알아챘네."
+live.reply.vulval_licking.target.Romantic.sensation,"으음, 몸이 자꾸 떨려."
+live.reply.vulval_licking.target.Romantic.steady,"응, 딱 거기가 너무 좋아, 자기야."
+live.reply.vulval_licking.target.Romantic.warm,우리 둘만 있으면 기분이 참 좋아...
+live.ask.anal_sex.actor.Perfectionist.feeling,어떤 느낌이야?
+live.ask.anal_sex.actor.Perfectionist.reaction,"아, 기분 좋아?"
+live.reply.anal_sex.actor.Perfectionist.play,아... 그렇게 티 났구나.
 live.reply.anal_sex.actor.Perfectionist.sensation,깊숙한 데까지 네가 나를 꽉 감싸는 느낌이야.
 live.reply.anal_sex.actor.Perfectionist.warm,너랑 이렇게 가까이 있어서 좋아.
 live.reply.anal_sex.actor.Perfectionist.yes,"으음, 나한텐 완벽해."
@@ -7555,7 +7555,7 @@ live.reply.breast_job.actor.Romantic.steady,"아, 몇 시간이고 계속할 수
 live.reply.breast_job.actor.Romantic.warm,"이제 진짜 키스하고 싶어, 자기야."
 live.ask.breast_job.target.Perfectionist.feeling,네 가슴에 내가 닿으니까 어떤 느낌이야?
 live.ask.breast_job.target.Perfectionist.reaction,너도 그거 좋아?
-live.reply.breast_job.target.Perfectionist.play,아... 뭐가 그렇게 티 났어?
+live.reply.breast_job.target.Perfectionist.play,아... 어디서 티가 났지...
 live.reply.breast_job.target.Perfectionist.sensation,네 피부가 믿기지 않을 만큼 매끈해.
 live.reply.breast_job.target.Perfectionist.warm,"아, 너랑 이렇게 있으니까 딱 좋아."
 live.reply.breast_job.target.Perfectionist.yes,"아, 거기가 딱 좋아."
@@ -7764,7 +7764,7 @@ live.reply.tribadism.actor.Dreamer.sensation,"너무 좋아서 머리가 핑 돌
 live.reply.tribadism.actor.Dreamer.steady,아... 밤새 이대로 할 수 있겠어.
 live.reply.tribadism.actor.Dreamer.yes,"응, 바로 그거야... 응."
 live.ask.tribadism.actor.Romantic.tease,네가 그 부분을 제일 좋아할 줄 알았어.
-live.ask.tribadism.actor.Romantic.reaction,"있잖아, 너도 재밌는 거지?"
+live.ask.tribadism.actor.Romantic.reaction,"자기야, 너도 나만큼 좋아?"
 live.reply.tribadism.actor.Romantic.play,"어, 나 이런 걸 다 누리네."
 live.reply.tribadism.actor.Romantic.sensation,"세상에, 조금만 비벼도 몸이 떨려."
 live.reply.tribadism.actor.Romantic.steady,그거 좋아. 계속하자!
@@ -8501,9 +8501,9 @@ live.reply.anilingus.target.Arrogant.sensation,"몸이 찌릿해, 자기야!"
 live.reply.anilingus.target.Arrogant.steady,딱 그렇게 계속해. 난 네 거야.
 live.reply.anilingus.target.Arrogant.warm,"이리 와. 네가 필요해, 자기야!"
 live.reply.anilingus.target.Arrogant.yes,"아, 응. 그렇게 계속해!"
-live.ask.anilingus.target.Leader.reaction,"으음, 거기서 신났어?"
+live.ask.anilingus.target.Leader.reaction,"으음, 뒤에서 그렇게 해 주는 거 너도 좋지?"
 live.ask.anilingus.target.Leader.closeness,"우리 둘이 이렇게 잘 맞는 게 너무 좋아, 자기야."
-live.reply.anilingus.target.Leader.play,"으음, 그렇게 티 나, 응...?"
+live.reply.anilingus.target.Leader.play,"으음, 내가 너무 티 냈나 보네..."
 live.reply.anilingus.target.Leader.sensation,"아, 힘을 주는 게 너무 좋아."
 live.reply.anilingus.target.Leader.warm,내가 널 얼마나 필요로 하는지 느껴 봐.
 live.reply.anilingus.target.Leader.yes,"아, 딱 좋아, 자기야."

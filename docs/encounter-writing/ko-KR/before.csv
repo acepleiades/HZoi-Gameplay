@@ -156,7 +156,7 @@ before.callback.cunnilingus.actor.Perfectionist,내 입을 네 보지에 대고.
 before.callback.cunnilingus.actor.Activist,내가 또 입으로 해 주면 어때… 생각 있어?
 before.callback.cunnilingus.actor.Helper,또 입으로 해 주고 싶어… 말만 해.
 before.callback.cunnilingus.actor.Popular,내 입이 네 보지에 닿던 거 벌써 그리워? 해결해 줄 수 있는데.
-before.callback.cunnilingus.actor.Achiever,또 핥아 주게 해 줘!
+before.callback.cunnilingus.actor.Achiever,네 보지 또 핥게 해 줘!
 before.callback.cunnilingus.actor.Artist,"아, 진짜 써 버리네… 네 보지 또 핥고 싶어."
 before.callback.cunnilingus.actor.Independent,네 보지에 또 입 대고 싶은데. 너도 할래?
 before.callback.cunnilingus.actor.Observer,우리 그거 다시 해 볼까? 내가 입으로 해 주는 거 말이야.
@@ -535,16 +535,16 @@ before.hint.free.sender.plain,나 옷 벗는 거 좀 도와주면 좋겠는데..
 before.hint.free.sender.Perfectionist,네 손으로 나 좀 만져 줘. 천천히...
 before.hint.free.sender.Activist,네가 한 번만 만져도 나 정신 못 차릴걸. 볼래?
 before.hint.free.sender.Helper,내 손으로 뭘 할지 네가 좀 정해 줬으면 좋겠어...
-before.hint.free.sender.Popular,온몸에 네 손이 닿으면 보기 좋을 것 같은데.
+before.hint.free.sender.Popular,네가 나 여기저기 만지는 거 상상해 봤는데... 너 좀 섹시하더라.
 before.hint.free.sender.Achiever,네 입술을 내 몸에 대 줬으면 좋겠어.
 before.hint.free.sender.Artist,네 몸 생각이 안 멈춰. 어떻게 좀 해 볼래?
 before.hint.free.sender.Independent,네가 알몸인 걸 상상 중이야. 실제로도 좀 보고 싶고.
 before.hint.free.sender.Observer,내가 무릎 꿇으면 넌 뭘 할지 좀 궁금해...
-before.hint.free.sender.Intellect,네 이름 쓰는 것만으로도 흥분했어. 더 심하게 해 볼래?
+before.hint.free.sender.Intellect,네 이름만 쳤는데 벌써 흥분했어. 더 달아오르게 해 볼래?
 before.hint.free.sender.Risk-averse,솔직하게 말할게... 네가 옷을 다 벗었으면 좋겠어.
 before.hint.free.sender.Cooperator,내가 널 얼마나 크게 소리 내게 만들 수 있는지 궁금해?
 before.hint.free.sender.Entertainer,내 옷 벗는 거 도와줄래? 나도 네 옷 벗겨 줄게.
-before.hint.free.sender.Adventurer,널 침대로 데려가는 생각이 자꾸 나. 해 볼래?
+before.hint.free.sender.Adventurer,자꾸 너랑 침대에 있는 상상을 해. 진짜 해 볼래?
 before.hint.free.sender.Arrogant,해 달라고 비는 소리 듣고 싶어. 같이 놀아 볼래?
 before.hint.free.sender.Leader,너랑 단둘이 옷 벗고 있고 싶었어. 관심 있어?
 before.hint.free.sender.Peacemaker,우리 살을 맞대면 참 좋을 것 같아.
@@ -553,7 +553,7 @@ before.hint.free.sender.Romantic,네 목소리 말이야... 침대에서 내 귀
 before.suggest.free.sender.plain,이따 섹스할래?
 before.suggest.free.sender.Perfectionist,이따 하고 싶은 건 딱 정했어. 너랑 천천히 오래 섹스하는 거야.
 before.suggest.free.sender.Activist,이따 우리 한 판 하면 어때? 그냥 한번 생각해 봤어...
-before.suggest.free.sender.Helper,이따 네가 주도해서 나랑 해 볼래?
+before.suggest.free.sender.Helper,이따 나랑 할 땐 네가 이끌어 줄래...?
 before.suggest.free.sender.Popular,그래서... 나랑 얼마나 하고 싶어?
 before.suggest.free.sender.Achiever,꼴려. 나랑 잘래?
 before.suggest.free.sender.Artist,이따 우리 할 수 있어?
@@ -581,12 +581,12 @@ before.play.free.sender.Observer,궁금한데... 누가 누구 옷부터 벗기�
 before.play.free.sender.Intellect,침대에서 네가 먼저 소리 내게 만들 수 있을걸. 해 볼래?
 before.play.free.sender.Risk-averse,손 하나만 써도 네 정신 쏙 빼놓을 수 있을걸...
 before.play.free.sender.Cooperator,먼저 가는 사람이 지는 거야. 할래?
-before.play.free.sender.Entertainer,나랑 하면서 내 얼굴 빨갛게 만들 수 있겠어?
+before.play.free.sender.Entertainer,나랑 할 때 나 얼굴 빨개지게 만들 수 있겠어?
 before.play.free.sender.Adventurer,침대에서 누가 제일 오래 버티는지 보자!
 before.play.free.sender.Arrogant,침대에서 시키는 대로 할 수 있어?
 before.play.free.sender.Leader,느긋하게 해 볼게. 네가 얼마나 버티는지 보자.
 before.play.free.sender.Peacemaker,우리 키스만 하고 끝내기는 힘들걸. 해 볼래?
-before.play.free.sender.Dreamer,날 만지기만 해서 가게 할 수 있어?
+before.play.free.sender.Dreamer,손으로 만져 주기만 해도 나 가게 할 수 있을까?
 before.play.free.sender.Romantic,네가 그 입으로 해 주면 내가 빌게 될지도 몰라. 해 볼래?
 before.close.free.sender.plain,우리 할 때 너 꼭 안아도 돼?
 before.close.free.sender.Perfectionist,섹스하는 내내 맨살로 딱 붙는 거. 어때?
@@ -605,7 +605,7 @@ before.close.free.sender.Adventurer,내가 신음할 때마다 더 가까이 당
 before.close.free.sender.Arrogant,나랑 하는 동안 날 꽉 안아 줘.
 before.close.free.sender.Leader,우리 섹스할 때 내 등을 손가락으로 쓸어 내려 줘.
 before.close.free.sender.Peacemaker,우리 사랑 나눌 때 네 손을 잡고 싶어.
-before.close.free.sender.Dreamer,우리 할 때 목에 네 입술 닿는 느낌이 계속 그리웠어.
+before.close.free.sender.Dreamer,우리 할 때 네가 내 목에 입 맞춰 주면 좋겠어. 자꾸 상상하게 돼...
 before.close.free.sender.Romantic,"아, 그 예쁜 몸을 내 몸에 꽉 붙이고 싶어. 알몸으로."
 before.yes.free.recipient.plain,"응, 나도 널 원해."
 before.yes.free.recipient.Perfectionist,응. 딱 내가 원하는 거야.
@@ -613,33 +613,33 @@ before.yes.free.recipient.Activist,할래... 나도 해 보고 싶은 게 몇 �
 before.yes.free.recipient.Helper,응... 네가 이끌어 줘.
 before.yes.free.recipient.Popular,당연하지! 상대 잘 골랐어.
 before.yes.free.recipient.Achiever,하자.
-before.yes.free.recipient.Artist,"아 씨, 너 너무 원해..."
+before.yes.free.recipient.Artist,"아 씨, 나도 너랑 진짜 하고 싶어..."
 before.yes.free.recipient.Independent,"아 씨, 당연히 좋지."
 before.yes.free.recipient.Observer,"아, 응. 해 보자."
 before.yes.free.recipient.Intellect,응. 혹시 눈치 못 챘을까 봐 확실히 말해 두는 거야.
-before.yes.free.recipient.Risk-averse,"아, 너 진짜 원하고 있었어."
+before.yes.free.recipient.Risk-averse,아... 나도 사실 너랑 엄청 하고 싶었어.
 before.yes.free.recipient.Cooperator,"좋아, 나도 할래."
 before.yes.free.recipient.Entertainer,"응, 할래! 쿨한 척하긴 글렀네."
 before.yes.free.recipient.Adventurer,당연하지! 나 그거 하고 싶어!
 before.yes.free.recipient.Arrogant,그래. 나도 너만큼 간절해.
 before.yes.free.recipient.Leader,준비됐어. 하자.
-before.yes.free.recipient.Peacemaker,난 너를 원해.
+before.yes.free.recipient.Peacemaker,응. 나도 너랑 하고 싶어.
 before.yes.free.recipient.Dreamer,"아, 응... 부탁이야!"
 before.yes.free.recipient.Romantic,"응, 자기야. 난 널 원해."
-before.later.free.recipient.plain,다음에 할까.
+before.later.free.recipient.plain,다음에 하자.
 before.later.free.recipient.Perfectionist,나중으로 미뤄 두자.
 before.later.free.recipient.Activist,좀 끌리네. 나중에 해 보자.
-before.later.free.recipient.Helper,"음, 나중에 할까."
-before.later.free.recipient.Popular,"섹시한데, 나중에 할까."
-before.later.free.recipient.Achiever,나중이면 좋겠다.
+before.later.free.recipient.Helper,음... 나중에 하면 안 될까?
+before.later.free.recipient.Popular,좀 설레는데? 그래도 지금 말고 나중에.
+before.later.free.recipient.Achiever,지금 말고 좀 이따 하자.
 before.later.free.recipient.Artist,나중에 할까... 좀 끌려.
 before.later.free.recipient.Independent,다음에.
-before.later.free.recipient.Observer,궁금하긴 해. 나중에 할까.
-before.later.free.recipient.Intellect,내킬 때 다른 날에.
+before.later.free.recipient.Observer,궁금하긴 해. 나중에 해 볼까?
+before.later.free.recipient.Intellect,다음에 둘 다 내킬 때 하자.
 before.later.free.recipient.Risk-averse,지금은 말고... 나중에.
 before.later.free.recipient.Cooperator,나중에. 네가 배짱 있으면.
 before.later.free.recipient.Entertainer,다음에 하자. 그때까지 얌전히 있어.
-before.later.free.recipient.Adventurer,"다음에 하자. 아, 거 좋겠는데!"
+before.later.free.recipient.Adventurer,"와, 그거 진짜 좋겠다! 근데 다음에 하자."
 before.later.free.recipient.Arrogant,하고 싶긴 한데 지금은 아니야.
 before.later.free.recipient.Leader,나중에 다시 얘기하자.
 before.later.free.recipient.Peacemaker,나중에 할까...
@@ -653,12 +653,12 @@ before.no.free.recipient.Popular,"아니, 그래도 너 다정하다."
 before.no.free.recipient.Achiever,안 할래.
 before.no.free.recipient.Artist,별로 내키진 않아.
 before.no.free.recipient.Independent,"아니, 됐어."
-before.no.free.recipient.Observer,"아니, 난 빠질게."
+before.no.free.recipient.Observer,"아니, 지금은 별로 안 끌려."
 before.no.free.recipient.Intellect,아니. 그래도 시도는 좋았어.
 before.no.free.recipient.Risk-averse,"아니, 그냥 이 얘기는 여기까지 하자."
 before.no.free.recipient.Cooperator,"아냐, 난 완전 패스."
 before.no.free.recipient.Entertainer,아니야. 시도는 좋았는데.
-before.no.free.recipient.Adventurer,"아니, 이번엔 난 빠질래."
+before.no.free.recipient.Adventurer,"아냐, 이번엔 안 할래."
 before.no.free.recipient.Arrogant,싫어. 이 얘기 그만해.
 before.no.free.recipient.Leader,아니. 확실히 말하는 거야.
 before.no.free.recipient.Peacemaker,"아니, 난 하고 싶지 않아."
@@ -668,34 +668,34 @@ before.ack.free.sender.plain,"응, 나도 이거 정말 하고 싶어."
 before.ack.free.sender.Perfectionist,"으음, 딱 듣고 싶던 말이야."
 before.ack.free.sender.Activist,"아 씨, 벌써 뭐 해 볼지 생각나..."
 before.ack.free.sender.Helper,난 네 거야. 네가 이끌어 줘...
-before.ack.free.sender.Popular,네가 날 못 참을 줄 알았어!
+before.ack.free.sender.Popular,역시 내 매력엔 못 이기지!
 before.ack.free.sender.Achiever,"아 씨, 지금 당장 네가 필요해."
 before.ack.free.sender.Artist,"아 씨, 내가 제대로 해 줄게."
 before.ack.free.sender.Independent,"아, 너 진짜 사람 미치게 해."
-before.ack.free.sender.Observer,이제 진짜 네가 닿는 걸 느끼고 싶어.
+before.ack.free.sender.Observer,이젠 네 손이 내 몸에 닿으면 어떨지 더 궁금해.
 before.ack.free.sender.Intellect,"이런, 이제 집중은 다 했네."
 before.ack.free.sender.Risk-averse,나 이런 말 잘 안 하는데... 너무 꼴려.
 before.ack.free.sender.Cooperator,네가 날 감당할 수 있을지 보자.
-before.ack.free.sender.Entertainer,"젠장, 이제 내가 얼굴이 빨개졌어."
+before.ack.free.sender.Entertainer,"아 씨, 이젠 내 얼굴이 다 빨개졌잖아."
 before.ack.free.sender.Adventurer,"아 씨, 그래! 진짜 하고 싶었어!"
 before.ack.free.sender.Arrogant,좋아. 넌 내 거야.
 before.ack.free.sender.Leader,난 널 어떻게 갖고 싶은지 정확히 알아.
 before.ack.free.sender.Peacemaker,그냥 네 곁에 있고 싶어.
-before.ack.free.sender.Dreamer,빨리 네가 닿는 걸 느끼고 싶어...
+before.ack.free.sender.Dreamer,빨리 너랑 살 맞대고 싶어...
 before.ack.free.sender.Romantic,널 얼마나 원하는지 보여 줄게.
 before.ack_later.free.sender.plain,"그래, 다음에."
 before.ack_later.free.sender.Perfectionist,"응, 타이밍이 맞을 때 하자."
 before.ack_later.free.sender.Activist,더 근사한 제안을 생각할 시간이 생겼네.
 before.ack_later.free.sender.Helper,알았어... 내킬 때 문자해.
 before.ack_later.free.sender.Popular,좋아! 나중에 보자!
-before.ack_later.free.sender.Achiever,난 괜찮아. 나 어디 있는지 알잖아.
+before.ack_later.free.sender.Achiever,좋아. 하고 싶어지면 연락해.
 before.ack_later.free.sender.Artist,그럼 이제 잠깐 상상이나 해야겠다...
 before.ack_later.free.sender.Independent,그래. 난 내 일 할게.
 before.ack_later.free.sender.Observer,알았어. 그래도 아직 궁금하긴 해...
 before.ack_later.free.sender.Intellect,아직 가능성은 있다는 걸로 접수할게.
 before.ack_later.free.sender.Risk-averse,알았어. 네 연락 기다릴게.
 before.ack_later.free.sender.Cooperator,"좋아, 얌전히 있을게... 일단은."
-before.ack_later.free.sender.Entertainer,그때까진 거울 속의 나한테나 추파를 던져야겠네.
+before.ack_later.free.sender.Entertainer,그때까진 거울 보고 나한테나 작업 걸어야겠다.
 before.ack_later.free.sender.Adventurer,"하, 알았어! 그럴 기분이 들면 찾아와."
 before.ack_later.free.sender.Arrogant,좋아. 언제 할지는 네가 말해.
 before.ack_later.free.sender.Leader,알았어. 준비되면 네가 정해.
@@ -706,7 +706,7 @@ before.ack_no.free.sender.plain,"응, 괜찮아."
 before.ack_no.free.sender.Perfectionist,알았어. 이 얘긴 여기까지 할게.
 before.ack_no.free.sender.Activist,그럴 수 있지. 한번 물어볼 만했어!
 before.ack_no.free.sender.Helper,아... 알았어.
-before.ack_no.free.sender.Popular,"괜찮아, 우리 아무 일 없어!"
+before.ack_no.free.sender.Popular,괜찮아! 우리 사이에 뭘 신경 써.
 before.ack_no.free.sender.Achiever,알았어. 물어보길 잘했네.
 before.ack_no.free.sender.Artist,"알았어, 난 이제 현실로 돌아갈게!"
 before.ack_no.free.sender.Independent,그래. 싫다는 말도 받아들일 줄 알아.
@@ -714,10 +714,10 @@ before.ack_no.free.sender.Observer,"아, 알았어. 이제 알겠네."
 before.ack_no.free.sender.Intellect,확인. 내 가설은 틀렸네.
 before.ack_no.free.sender.Risk-averse,알았어. 우리끼리만 알자.
 before.ack_no.free.sender.Cooperator,"좋아, 이제 얌전히 있을게!"
-before.ack_no.free.sender.Entertainer,아. 관객들 한번 까다롭네!
+before.ack_no.free.sender.Entertainer,"앗, 오늘은 내 매력이 안 통하네!"
 before.ack_no.free.sender.Adventurer,"아, 뭐. 한 번 물어볼 만했잖아!"
 before.ack_no.free.sender.Arrogant,알았어. 그만할게.
 before.ack_no.free.sender.Leader,알았어. 이 얘긴 여기까지 하자.
 before.ack_no.free.sender.Peacemaker,괜찮아. 말해 줘서 고마워.
 before.ack_no.free.sender.Dreamer,아... 내가 조금 앞서갔네.
-before.ack_no.free.sender.Romantic,"알았어, 자기야. 우리 괜찮아."
+before.ack_no.free.sender.Romantic,"알았어, 자기야. 나 신경 안 써도 돼."
