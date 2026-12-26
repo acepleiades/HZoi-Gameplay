@@ -52,12 +52,17 @@ unless the assignment establishes it.
 The game resolves speech, logs, reply options and closings in its native
 tables. The phone saves the opening message as plain text in the current
 language. Changing language leaves that message intact and the pending
-reply usable. The [Korean catalog](ko-KR/) covers all four channels.
-The writing preview uses localized text in Japanese and Korean, with
-English for other game languages. Use casual speech
-in Korean texts. Put in honorifics or gendered forms of address only
+reply usable. [Japanese](ja-JP/), [Korean](ko-KR/) and
+[Simplified Chinese](zh-CN/) each cover all four channels in the writing
+preview. The preview uses English in other game languages.
+Use casual speech in Korean texts. Put in honorifics or gendered forms of address only
 when the assignment supports them. Korean logs use past tense and use
 상대 for the other Zoi when the subject needs to be explicit.
+
+Use the note writer’s perspective and 对方 for the other Zoi in Simplified
+Chinese Relationship Logs. The phone can be casual and more direct. Keep
+speech short enough to read in a bubble. Edit matching openings and replies
+together, and keep each phone reply set and its closing lines intact.
 
 Witness and arrival bubbles retain their translations. Saved records
 and diagnostics keep their IDs. Use `--id-preview` to check routing with

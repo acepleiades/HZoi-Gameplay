@@ -73,6 +73,20 @@ def writing_copy(*sheets):
     assert korean.keys() == result["en"].keys()
     check_korean_copy(korean)
     result["ko"] = korean
+    chinese = {}
+    for sheet in sheets:
+        for row in read_rows(CATALOG / "zh-CN" / sheet):
+            key, text = row["id"], row["text"]
+            assert key in result["en"] and key not in chinese, key
+            assert re.search(r"[\u4e00-\u9fff]", text) and text != result["en"][key], key
+            assert unicodedata.normalize("NFC", text) == text, key
+            if key.startswith("log."):
+                assert text.endswith("。") and not re.search(r"你|[?？!！]", text), key
+            if key.startswith("after.ask."):
+                assert text.endswith("？"), key
+            chinese[key] = text
+    assert chinese.keys() == result["en"].keys()
+    result["zh-CN"] = chinese
     for key, text in result["ja-JP"].items():
         assert re.search(r"[ぁ-んァ-ヶ一-龠]", text), key
         assert text != result["en"][key], key
@@ -415,4 +429,4 @@ def test():
 
 if __name__ == "__main__":
     test()
-    print("English, Japanese and Korean writing, ID-only writing, witness speech and public build isolation passed.")
+    print("English, Japanese, Korean and Simplified Chinese writing, ID-only writing, witness speech and public build isolation passed.")

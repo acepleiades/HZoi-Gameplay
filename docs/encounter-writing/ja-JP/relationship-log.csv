@@ -94,10 +94,10 @@ log.standing_rear.actor.Independent,立ったまま相手の腰に手を添え�
 log.standing_rear.actor.Observer,立ったまま相手の腰に手を添え、後ろから挿入した。二人とも立ったままするのもいいものだ。
 log.standing_rear.actor.Intellect,立ったまま相手の腰に手を添え、後ろから挿入した。こんなにも長く続けていたくなるなんて。
 log.standing_rear.actor.Risk-averse,立ったまま相手の腰に手を添え、後ろから挿入した。このことは誰にも知られたくない。
-log.standing_rear.actor.Cooperator,立ったまま相手の腰に手を添え、後ろから挿入した。自分からリードするなんて、私にしては大胆だった。
+log.standing_rear.actor.Cooperator,立ったまま相手の腰に手を添え、後ろから挿入した。私にしては大胆だった。
 log.standing_rear.actor.Entertainer,立ったまま相手の腰に手を添え、後ろから挿入した。あまりに真剣な自分に笑いそうになった。
 log.standing_rear.actor.Adventurer,立ったまま相手の腰に手を添え、後ろから挿入した。立ったままするのは刺激的だった。
-log.standing_rear.actor.Arrogant,立ったまま相手の腰に手を添え、後ろから挿入した。自分で速さを決められるのがよかった。
+log.standing_rear.actor.Arrogant,立ったまま相手の腰に手を添え、後ろから挿入した。ペースは自分で決めたいと思った。
 log.standing_rear.actor.Leader,立ったまま相手の腰に手を添え、後ろから挿入した。二人とも無理なく続けられるペースをつかみたかった。
 log.standing_rear.actor.Peacemaker,立ったまま相手の腰に手を添え、後ろから挿入した。二人にとって楽な体勢だといいなと思った。
 log.standing_rear.actor.Dreamer,立ったまま相手の腰に手を添え、後ろから挿入した。手のひらに触れた曲線を何度も思い出した。
@@ -158,7 +158,7 @@ log.sofa_handjob.target.Popular,ソファで手コキをしてもらい、相手
 log.sofa_handjob.target.Achiever,ソファで手コキをしてもらい、相手と目が合った。目をそらさずにいられた自分を褒めたい。
 log.sofa_handjob.target.Artist,ソファで手コキをしてもらい、相手と目が合った。目が合うだけでこんなに感じるなんて。
 log.sofa_handjob.target.Independent,ソファで手コキをしてもらい、相手と目が合った。相手の目をまっすぐ見られるのがよかった。
-log.sofa_handjob.target.Observer,ソファで手コキをしてもらい、相手と目が合った。見られるのが好きだと気づいた。
+log.sofa_handjob.target.Observer,ソファで手コキをしてもらい、相手と目が合った。相手にこうして見つめられるのが好きだと気づいた。
 log.sofa_handjob.target.Intellect,ソファで手コキをしてもらい、相手と目が合った。思いがけず照れてしまった。
 log.sofa_handjob.target.Risk-averse,ソファで手コキをしてもらい、相手と目が合った。あのまなざしを二人だけのものにしたかった。
 log.sofa_handjob.target.Cooperator,ソファで手コキをしてもらい、相手と目が合った。見つめ返すなんて私にしては大胆だった。
@@ -169,7 +169,7 @@ log.sofa_handjob.target.Leader,ソファで手コキをしてもらい、相手�
 log.sofa_handjob.target.Peacemaker,ソファで手コキをしてもらい、相手と目が合った。二人とも肩の力を抜けたらいいなと思った。
 log.sofa_handjob.target.Dreamer,ソファで手コキをしてもらい、相手と目が合った。あのときに交わした視線が頭から離れない。
 log.sofa_handjob.target.Romantic,ソファで手コキをしてもらい、相手と目が合った。ほんのひととき、二人だけの世界だった。
-log.sofa_handjob.target.PerfectImprovisation,ソファで手コキをしてもらい、相手と目が合った。二人ともイった。不意に触れられて、うれしい驚きだった。
+log.sofa_handjob.target.PerfectImprovisation,ソファで手コキをしてもらい、相手と目が合った。二人ともイった。あの眼差しにあんなにドキッとするとは思わなかった。
 log.sofa_handjob.target.TheWorldWentQuiet,ソファで手コキをしてもらい、相手と目が合った。二人ともイった。まっすぐなまなざしが頭から離れない。
 log.sofa_handjob.target.AChapterWorthKeeping,ソファで手コキをしてもらい、相手と目が合った。二人ともイった後も、あの表情は覚えておきたいと思った。
 log.sofa_handjob.target.ALittleLuxury,ソファで手コキをしてもらい、相手と目が合った。二人ともイった。こんなに居心地のいい場所があってよかった。
@@ -210,7 +210,7 @@ log.sofa_kneeling.target.Entertainer,ソファでフェラをしてもらいな�
 log.sofa_kneeling.target.Adventurer,ソファでフェラをしてもらいながら、相手の頭に手を添えた。頭に手を添えるだけで興奮した。
 log.sofa_kneeling.target.Arrogant,ソファでフェラをしてもらいながら、相手の頭に手を添えた。自分でペースを決められるのが気に入った。
 log.sofa_kneeling.target.Leader,ソファでフェラをしてもらいながら、相手の頭に手を添えた。何も言わずにもう少しゆっくりしたペースに導けたらと思った。
-log.sofa_kneeling.target.Peacemaker,相手の頭を支えながらフェラをしてもらった。
+log.sofa_kneeling.target.Peacemaker,ソファに座り、相手の頭を支えながらフェラをしてもらった。お互いに無理なく過ごせていたら嬉しいと思った。
 log.sofa_kneeling.target.Dreamer,ソファでフェラをしてもらった。相手の頭を支えたときの感触を何度も思い出した。
 log.sofa_kneeling.target.Romantic,ソファでフェラをしてもらいながら、相手の頭に手を添えた。そのとき、相手がたまらなく愛おしかった。
 log.sofa_kneeling.target.SomethingToThinkAbout,ソファでフェラをしてもらいながら、相手の頭に手を添えた。イったとき、そばに抱き寄せているのがどれほど好きか実感した。
@@ -365,7 +365,7 @@ log.shower_rear.actor.Risk-averse,シャワー室で相手の胸を包み、後�
 log.shower_rear.actor.Cooperator,シャワー室で相手の胸を包み、後ろから挿入した。私にとっては胸に手を伸ばすことが何より大胆な行動だった。
 log.shower_rear.actor.Entertainer,シャワー室で相手の胸を包み、後ろから挿入した。手の力加減ばかり気にする自分に笑いそうになった。
 log.shower_rear.actor.Adventurer,シャワー室で相手の胸を包み、後ろから挿入した。手のひらに伝わる胸の感触にゾクゾクした。
-log.shower_rear.actor.Arrogant,シャワー室で相手の胸を包み、後ろから挿入した。二人の動きを自分で決められるのがよかった。
+log.shower_rear.actor.Arrogant,シャワー室で相手の胸を包み、後ろから挿入した。二人の動きは自分で決めたかった。
 log.shower_rear.actor.Leader,シャワー室で相手の胸を包み、後ろから挿入した。ゆっくりしたペースに持っていきたかった。
 log.shower_rear.actor.Peacemaker,シャワー室で相手の胸を包み、後ろから挿入した。二人にとって穏やかな時間だったらいいと思った。
 log.shower_rear.actor.Dreamer,シャワー室で相手の胸を包み、後ろから挿入した。手の中にあった胸の温かさを何度も思い出した。
@@ -386,7 +386,7 @@ log.shower_rear.target.Risk-averse,シャワー室で相手に胸を抱えられ
 log.shower_rear.target.Cooperator,シャワー室で相手に胸を抱えられ、後ろから挿入された。相手に背を向けるのに少し勇気がいった。
 log.shower_rear.target.Entertainer,シャワー室で相手に胸を抱えられ、後ろから挿入された。優雅に見せようと必死な自分に笑いそうになった。
 log.shower_rear.target.Adventurer,シャワー室で相手に胸を抱えられ、後ろから挿入された。背中を向けているのが刺激的だった。
-log.shower_rear.target.Arrogant,シャワー室で相手に胸を抱えられ、後ろから挿入された。ペースを自分で決められて楽しかった。
+log.shower_rear.target.Arrogant,シャワー室で相手に胸を抱えられ、後ろから挿入された。ペースは自分で決めたかった。
 log.shower_rear.target.Leader,シャワー室で相手に胸を抱えられ、後ろから挿入された。二人でゆっくり進めたかった。
 log.shower_rear.target.Peacemaker,シャワー室で相手に胸を抱えられ、後ろから挿入された。お互いに心地よく過ごせていたらと思った。
 log.shower_rear.target.Dreamer,シャワー室で相手に胸を抱えられ、後ろから挿入された。相手の手の温もりがいつまでも残った。
@@ -484,7 +484,7 @@ log.bed_mounted.actor.Perfectionist,ベッドで私が挿入するとき、上�
 log.bed_mounted.actor.Activist,ベッドで私が挿入するとき、上に乗った相手がキスをしてくれた。腰を少し傾けたらどうなるか気になった。
 log.bed_mounted.actor.Helper,ベッドで私が挿入するとき、上に乗った相手がキスをしてくれた。ペースは相手に決めてほしかった。
 log.bed_mounted.actor.Popular,ベッドで私が挿入するとき、上に乗った相手がキスをしてくれた。あの角度から見た私が魅力的に映っていたらと思った。
-log.bed_mounted.actor.Achiever,ベッドで私が挿入するとき、上に乗った相手がキスをしてくれた。キスにぴったりタイミングを合わせられたのが誇らしかった。
+log.bed_mounted.actor.Achiever,ベッドで私が挿入している間、上に乗った相手がキスしてくれた。二人の動きがうまく合って嬉しかった。
 log.bed_mounted.actor.Artist,ベッドで上に乗った相手に挿入した。キスしてもらうことが私にとってこれほど大事だとは思わなかった。
 log.bed_mounted.actor.Independent,ベッドで私が挿入するとき、上に乗った相手がキスをしてくれた。相手に上に乗ってもらうのが性に合っていた。
 log.bed_mounted.actor.Observer,ベッドで私が挿入するとき、上に乗った相手がキスをしてくれた。自分が下になるのが好きだと気づいた。
@@ -1333,7 +1333,7 @@ log.vaginal_sex.actor.Risk-averse,相手の膣に挿入した。中にいる時�
 log.vaginal_sex.actor.Cooperator,相手の膣に挿入した。いつもより大胆になれた気がした。
 log.vaginal_sex.actor.Entertainer,相手の膣に挿入した。自信たっぷりに見せようと必死な自分に笑いそうになった。
 log.vaginal_sex.actor.Adventurer,相手の膣に挿入した。入った瞬間にぞくっとした。
-log.vaginal_sex.actor.Arrogant,相手の膣に挿入した。中にいるのが気持ちよく、ペースを自分で選べるのはもっとよかった。
+log.vaginal_sex.actor.Arrogant,相手の膣に挿入している感覚が好きだった。ペースも自分で決めたかった。
 log.vaginal_sex.actor.Leader,相手の膣に挿入した。少しずつ二人のリズムを整えていきたかった。
 log.vaginal_sex.actor.Peacemaker,相手の膣に挿入した。これをきっかけにもっと親しくなれたらと思った。
 log.vaginal_sex.actor.Dreamer,相手の膣に挿入した。入れた時の温かさが頭から離れなかった。
@@ -1901,7 +1901,7 @@ log.vulval_licking.actor.WhatAnEntrance,相手の外陰部を舐めた。人に�
 log.vulval_licking.actor.WorthTheRush,相手の外陰部を舐めた。二人ともイった。一緒に味わう高揚感がたまらなかった。
 log.vulval_licking.actor.WhoLetThemIn,相手の外陰部を舐めた。誰かに見られた。一瞬で二人の時間が台無しになったのが嫌だった。
 log.vulval_licking.actor.KeptItTogether,相手の外陰部を舐めた。人に見られて途中でやめた。内心ほどは動揺して見えなかったらいいと思った。
-log.vulval_licking.actor.TheWorldWentQuiet,相手の外陰部を舐めた。二人ともイった。肌が触れ合う感覚しか頭になかった。
+log.vulval_licking.actor.TheWorldWentQuiet,相手の外陰部を舐めた。二人ともイった。舌に伝わる温かさのことしか頭になかった。
 log.vulval_licking.actor.LetsLaughAboutIt,相手の外陰部を舐めた。人に見られた。あまりのばかばかしさに気が楽になった。
 log.vulval_licking.actor.TooManyEyes,相手の外陰部を舐めた。誰かに見られた。自分だけの静かな場所がほしかった。
 log.vulval_licking.actor.ALittleLight,相手の外陰部を舐めた。二人ともイった。一瞬心が軽くなった。

@@ -94,10 +94,10 @@ log.standing_rear.actor.Independent,상대 뒤에 서는 자세가 잘 맞았다
 log.standing_rear.actor.Observer,상대의 허리를 잡고 뒤에서 삽입했다. 둘 다 서서 하는 게 좋았다.
 log.standing_rear.actor.Intellect,둘 다 서서 상대의 허리를 잡고 뒤에서 삽입했다. 시간을 이렇게 늘리고 싶어질 줄 몰랐다.
 log.standing_rear.actor.Risk-averse,둘만의 비밀로 남기고 싶었다. 둘 다 서서 상대의 허리를 잡고 뒤에서 삽입했다.
-log.standing_rear.actor.Cooperator,상대 뒤에 서서 허리를 잡고 삽입했다. 그렇게 내가 이끌다니 꽤 대담했다.
+log.standing_rear.actor.Cooperator,상대 뒤에 서서 허리를 잡고 삽입했다. 나로서는 꽤 대담한 일이었다.
 log.standing_rear.actor.Entertainer,서서 상대의 허리를 잡고 뒤에서 삽입했다. 내가 너무 진지한 게 우스워 웃을 뻔했다.
 log.standing_rear.actor.Adventurer,서 있는 상대의 허리에 손을 대고 뒤에서 삽입했다. 둘 다 선 채로 하니 짜릿했다.
-log.standing_rear.actor.Arrogant,상대 뒤에 서서 허리를 잡고 삽입했다. 속도를 내가 정할 수 있는 게 좋았다.
+log.standing_rear.actor.Arrogant,상대 뒤에 서서 허리를 잡고 삽입했다. 속도는 내가 정하고 싶었다.
 log.standing_rear.actor.Leader,상대 뒤에 서서 허리를 잡고 삽입했다. 둘 다 맞출 수 있는 속도를 찾고 싶었다.
 log.standing_rear.actor.Peacemaker,서서 상대의 허리를 잡고 뒤에서 삽입했다. 둘 다 편한 자세였으면 했다.
 log.standing_rear.actor.Dreamer,상대 뒤에 서서 허리를 잡고 삽입했다. 손바닥에 닿던 굴곡이 자꾸 생각났다.
@@ -169,7 +169,7 @@ log.sofa_handjob.target.Leader,소파에서 상대가 내 성기를 손으로 �
 log.sofa_handjob.target.Peacemaker,소파에서 상대가 내 성기를 손으로 자극하는 동안 서로의 눈을 바라봤다. 둘 다 긴장을 풀 수 있으면 했다.
 log.sofa_handjob.target.Dreamer,소파에서 상대가 내 성기를 손으로 자극했다. 그때 마주친 눈빛이 자꾸 생각났다.
 log.sofa_handjob.target.Romantic,소파에서 상대가 내 성기를 손으로 자극하는 동안 눈이 마주쳤다. 잠깐이나마 둘만의 시간 같았다.
-log.sofa_handjob.target.PerfectImprovisation,소파에서 상대가 내 성기를 손으로 자극하는 동안 눈이 마주쳤다. 둘 다 절정에 이르렀고 뜻밖의 손길이 기분 좋았다.
+log.sofa_handjob.target.PerfectImprovisation,소파에서 상대가 내 성기를 손으로 자극하는 동안 눈이 마주쳤다. 둘 다 절정에 이르렀다. 그 눈빛에 그렇게 설렐 줄은 몰랐다.
 log.sofa_handjob.target.TheWorldWentQuiet,소파에서 상대가 내 성기를 손으로 자극하는 동안 눈이 마주쳤다. 둘 다 절정에 이르렀고 눈을 떼지 않던 상대의 모습이 계속 생각났다.
 log.sofa_handjob.target.AChapterWorthKeeping,소파에서 상대가 내 성기를 손으로 자극할 때 서로 눈을 맞췄다. 둘 다 절정에 이른 뒤에도 그 눈빛을 기억하고 싶었다.
 log.sofa_handjob.target.ALittleLuxury,소파에서 상대가 내 성기를 손으로 자극할 때 눈이 마주쳤다. 둘 다 절정에 이르렀고 이렇게 편한 곳이 있어서 좋았다.
@@ -210,7 +210,7 @@ log.sofa_kneeling.target.Entertainer,소파에서 상대에게 입으로 애무�
 log.sofa_kneeling.target.Adventurer,소파에서 상대에게 입으로 애무를 받으면서 상대의 머리를 받치는 것만으로 짜릿했다.
 log.sofa_kneeling.target.Arrogant,소파에서 상대에게 입으로 애무를 받으며 상대의 머리를 받쳤다. 속도를 내가 정할 수 있어서 좋았다.
 log.sofa_kneeling.target.Leader,소파에서 상대에게 입으로 애무를 받으면서 상대의 머리를 받쳤다. 말없이 좀 더 느린 속도로 이끌고 싶었다.
-log.sofa_kneeling.target.Peacemaker,상대가 나를 입으로 애무하는 동안 상대의 머리를 받쳤다.
+log.sofa_kneeling.target.Peacemaker,소파에 앉아 입으로 애무를 받으며 상대의 머리를 받쳤다. 둘 다 마음이 편했으면 했다.
 log.sofa_kneeling.target.Dreamer,소파에서 상대에게 입으로 애무를 받았다. 상대의 머리를 받쳤을 때의 감촉이 자꾸 생각났다.
 log.sofa_kneeling.target.Romantic,소파에서 상대에게 입으로 애무를 받으면서 상대의 머리를 받쳤다. 그 순간 상대가 무척 사랑스럽게 느껴졌다.
 log.sofa_kneeling.target.SomethingToThinkAbout,소파에서 상대에게 입으로 애무를 받으며 상대의 머리를 받쳤다. 나는 절정에 이르렀고 가까이 붙잡아 주는 게 참 좋다는 걸 느꼈다.
@@ -365,7 +365,7 @@ log.shower_rear.actor.Risk-averse,샤워실에서 상대의 가슴을 쥐고 뒤
 log.shower_rear.actor.Cooperator,샤워실에서 상대에게 뒤에서 삽입했다. 내게는 상대의 가슴을 쥐는 게 가장 대담한 일이었다.
 log.shower_rear.actor.Entertainer,샤워실에서 상대의 가슴을 감싸 쥐고 뒤에서 삽입했다. 그 와중에 쥐는 힘을 신경 쓰고 있는 내가 좀 웃겼다.
 log.shower_rear.actor.Adventurer,샤워실에서 상대의 가슴을 쥐고 뒤에서 삽입했다. 손바닥에 닿은 가슴의 감촉이 짜릿했다.
-log.shower_rear.actor.Arrogant,샤워실에서 상대의 가슴을 감싸 쥔 채 뒤에서 삽입했다. 어떻게 움직일지 내 마음대로 정할 수 있어 좋았다.
+log.shower_rear.actor.Arrogant,샤워실에서 상대의 가슴을 감싸 쥔 채 뒤에서 삽입했다. 어떻게 움직일지 내가 정하고 싶었다.
 log.shower_rear.actor.Leader,샤워실에서 상대의 가슴을 쥐고 뒤에서 삽입했다. 느린 속도로 이끌고 싶었다.
 log.shower_rear.actor.Peacemaker,샤워실에서 상대의 가슴을 감싸 쥐고 뒤에서 삽입했다. 둘 다 부드럽다고 느꼈으면 했다.
 log.shower_rear.actor.Dreamer,샤워실에서 상대의 가슴을 쥐고 뒤에서 삽입했다. 손에 닿았던 가슴의 온기가 자꾸 떠올랐다.
@@ -386,7 +386,7 @@ log.shower_rear.target.Risk-averse,샤워실에서 등을 돌린 채 상대가 �
 log.shower_rear.target.Cooperator,샤워실에서 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 그렇게 상대에게 등을 돌리고 있는 데는 조금 용기가 필요했다.
 log.shower_rear.target.Entertainer,샤워실에서 등을 돌린 채 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 우아해 보이려고 무던히 애쓰는 내가 우스워 웃음이 나올 뻔했다.
 log.shower_rear.target.Adventurer,샤워실에서 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 상대에게 등을 돌린 채로 있으니 짜릿했다.
-log.shower_rear.target.Arrogant,샤워실에서 등을 돌린 동안 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 속도를 내가 정할 수 있어 좋았다.
+log.shower_rear.target.Arrogant,샤워실에서 등을 돌린 동안 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 속도는 내가 정하고 싶었다.
 log.shower_rear.target.Leader,샤워실에서 등을 돌린 채 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 함께 천천히 했으면 했다.
 log.shower_rear.target.Peacemaker,샤워실에서 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 둘 다 편안했으면 했다.
 log.shower_rear.target.Dreamer,샤워실에서 등을 돌렸고 상대가 내 가슴을 감싸고 뒤에서 삽입했다. 상대의 손에서 느낀 온기가 오래 남았다.
@@ -484,7 +484,7 @@ log.bed_mounted.actor.Perfectionist,침대에서 내 위에 올라탄 상대에�
 log.bed_mounted.actor.Activist,침대에서 상대가 내 위에 올라타 키스할 때 삽입했다. 골반을 살짝 기울이면 달라지는 게 있을지 궁금했다.
 log.bed_mounted.actor.Helper,침대에서 내 위에 올라탄 상대가 키스하는 동안 삽입했다. 속도는 상대가 정해 줬으면 했다.
 log.bed_mounted.actor.Popular,침대에서 내 위에 올라탄 상대가 키스할 때 삽입했다. 그 각도에서 매력적으로 보였으면 했다.
-log.bed_mounted.actor.Achiever,침대에서 내 위에 올라탄 상대가 키스하는 순간에 맞춰 삽입했다. 때를 잘 맞춰서 뿌듯했다.
+log.bed_mounted.actor.Achiever,침대에서 내가 삽입한 채 내 위에 있던 상대가 키스해 주었다. 서로 움직임이 잘 맞아 뿌듯했다.
 log.bed_mounted.actor.Artist,침대에서 내 위에 올라탄 상대에게 삽입했다. 상대가 해 준 키스가 내게 이렇게 소중할 줄 몰랐다.
 log.bed_mounted.actor.Independent,침대에서 상대에게 삽입하자 내 위에 올라탄 상대가 키스했다. 상대가 위에 있는 자세가 나에게 잘 맞았다.
 log.bed_mounted.actor.Observer,침대에서 상대에게 삽입하는 동안 내 위에 올라탄 상대가 키스했다. 내가 아래에 있는 자세가 내 취향이었다.
@@ -1333,7 +1333,7 @@ log.vaginal_sex.actor.Risk-averse,상대의 질에 삽입했을 때의 느낌은
 log.vaginal_sex.actor.Cooperator,상대의 질에 삽입할 때 평소보다 용감해진 기분이었다.
 log.vaginal_sex.actor.Entertainer,상대의 질에 삽입했다. 애써 자신 있는 척하는 내가 우스워서 웃을 뻔했다.
 log.vaginal_sex.actor.Adventurer,상대의 질에 삽입한 순간 짜릿했다.
-log.vaginal_sex.actor.Arrogant,상대의 질에 삽입하고 있는 느낌이 좋았다. 속도를 내 마음대로 정하는 건 더 좋았다.
+log.vaginal_sex.actor.Arrogant,상대의 질 안에 있는 느낌이 좋았다. 속도도 내가 정하고 싶었다.
 log.vaginal_sex.actor.Leader,상대의 질에 삽입할 때 둘이 서서히 일정한 리듬을 찾고 싶었다.
 log.vaginal_sex.actor.Peacemaker,상대의 질에 삽입했다. 그 뒤로 둘이 더 가까워졌으면 했다.
 log.vaginal_sex.actor.Dreamer,상대의 질에 삽입할 때 느낀 온기가 자꾸 떠올랐다.
@@ -1712,7 +1712,7 @@ log.vaginal_fingering.target.CoolUnderPressure,상대가 내 질 안을 손가�
 log.vaginal_fingering.target.WhatHaveIDone,상대가 내 질 안을 손가락으로 애무했다. 함께 있는 걸 내 파트너에게 들켰다. 둘만 있을 수 있는지 더 신경 쓸 걸 그랬다.
 log.vaginal_fingering.target.QuietAgain,상대가 내 질 안을 손가락으로 애무했다. 누군가 우리를 봐서 그만뒀다. 오히려 마음이 놓였다는 게 조금 민망했다.
 log.vaginal_fingering.target.WorthTheDetour,"상대가 내 질 안을 손가락으로 애무했다. 둘 다 절정에 이르렀고, 상대가 세심하게 신경 써 준 게 뜻밖에 좋았다."
-log.vaginal_fingering.target.AGoodImpression,상대가 내 질 안을 손가락으로 애무했다. 둘 다 절정에 이르렀다. 상대도 나를 떠올리며 웃었으면 했다.
+log.vaginal_fingering.target.AGoodImpression,상대가 내 질 안을 손가락으로 애무했다. 둘 다 절정에 이르렀다. 상대가 나를 떠올리며 웃었으면 했다.
 log.vaginal_fingering.target.SweetFinish,"상대가 내 질 안을 손가락으로 애무했다. 둘 다 절정에 이르렀고, 서두르지 않아도 돼서 좋았다."
 log.vaginal_fingering.target.TakingItEasy,상대가 내 질 안을 손가락으로 애무했다. 누군가 우리를 봐서 그만두자 빠르게 뛰던 맥박이 곧 가라앉았다.
 log.vaginal_fingering.target.AMemoryToKeep,상대가 내 질 안을 손가락으로 애무했다. 둘 다 절정에 이르고 나서도 조심스럽게 닿던 손길이 자꾸 생각났다.
@@ -1901,7 +1901,7 @@ log.vulval_licking.actor.WhatAnEntrance,상대의 외음부를 핥았다. 함께
 log.vulval_licking.actor.WorthTheRush,"상대의 외음부를 핥았다. 둘 다 절정에 이르렀고, 그 짜릿함을 같이 느낀 게 좋았다."
 log.vulval_licking.actor.WhoLetThemIn,상대의 외음부를 핥았다. 함께 있는 걸 누군가에게 들켰다. 둘만의 시간이 그렇게 순식간에 사라진 게 싫었다.
 log.vulval_licking.actor.KeptItTogether,상대의 외음부를 핥았다. 누군가 우리를 봐서 그만뒀다. 속으로 당황한 것보다는 침착해 보였으면 했다.
-log.vulval_licking.actor.TheWorldWentQuiet,"상대의 외음부를 핥았다. 결국 둘 다 절정에 이르렀고, 상대가 닿는 감촉밖에는 아무 생각도 나지 않았다."
+log.vulval_licking.actor.TheWorldWentQuiet,"상대의 외음부를 핥았다. 결국 둘 다 절정에 이르렀고, 혀에 닿던 따뜻함밖에는 아무 생각도 나지 않았다."
 log.vulval_licking.actor.LetsLaughAboutIt,상대의 외음부를 핥았다. 함께 있는 걸 누군가에게 들켰다. 그 상황이 너무 어이없어 오히려 긴장이 덜해졌다.
 log.vulval_licking.actor.TooManyEyes,상대의 외음부를 핥았다. 함께 있는 걸 누군가에게 들켰다. 나 혼자 있을 조용한 곳이 필요했다.
 log.vulval_licking.actor.ALittleLight,"상대의 외음부를 핥았다. 결국 둘 다 절정에 이르렀고, 잠깐 마음이 가벼워졌다."

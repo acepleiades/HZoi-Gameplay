@@ -24,7 +24,7 @@ live.ask.standing_handjob.actor.Independent,こんなに体押しつけられて
 live.reply.standing_handjob.actor.Independent,うん、こんな近くで触るの好き
 live.remark.standing_handjob.actor.Independent,こっちまで鼓動が伝わってくる
 live.ask.standing_handjob.actor.Observer,まだこうしてるからね
-live.reply.standing_handjob.actor.Observer,うん、そうやって感じてくれるのがうれしい
+live.reply.standing_handjob.actor.Observer,うん、そうやって感じてくれるのがうれしい。このまま続けるね。
 live.remark.standing_handjob.actor.Observer,ここ、すべすべだね
 live.ask.standing_handjob.actor.Intellect,しごかれるとどんな感じ？
 live.reply.standing_handjob.actor.Intellect,しごくたびにピクッてするよ
@@ -230,14 +230,14 @@ live.remark.standing_kneeling.target.Romantic,もう立ってるのがやっと
 live.ask.standing_rear.actor.plain,こうやって腰に手を添えるの、気持ちいい？
 live.reply.standing_rear.actor.plain,うん、最高だよ
 live.remark.standing_rear.actor.plain,それ、すごく好きだな
-live.ask.standing_rear.actor.Perfectionist,あ、そこ。そのままで
+live.ask.standing_rear.actor.Perfectionist,うん、この角度がちょうどいい。このままいくね。
 live.reply.standing_rear.actor.Perfectionist,このまま後ろから突き続けるよ
 live.remark.standing_rear.actor.Perfectionist,腰を抱えるの、ほんと好き
 live.ask.standing_rear.actor.Activist,毎回バレバレだよ
 live.reply.standing_rear.actor.Activist,奥まで入ってるから、締まるたびにわかる
 live.remark.standing_rear.actor.Activist,あ、こうすると感触違うね
 live.ask.standing_rear.actor.Helper,二人でできてよかった…
-live.reply.standing_rear.actor.Helper,うん、そのままね…
+live.reply.standing_rear.actor.Helper,うん…このまま続けるね。
 live.remark.standing_rear.actor.Helper,うん…声、抑えてるんだ
 live.ask.standing_rear.actor.Popular,俺が後ろにいるの好き？
 live.reply.standing_rear.actor.Popular,お尻がくっつくの大好き
@@ -252,7 +252,7 @@ live.ask.standing_rear.actor.Independent,チンポが当たってるとこ、ど
 live.reply.standing_rear.actor.Independent,うん、後ろに立つの大好き
 live.remark.standing_rear.actor.Independent,ああ、後ろに立つのいいな
 live.ask.standing_rear.actor.Observer,もっと後ろから突いていたい
-live.reply.standing_rear.actor.Observer,こんなふうに感じさせるの、大好きだよ
+live.reply.standing_rear.actor.Observer,こうして気持ちよくなってくれるの、好きだよ。このまま続けるね。
 live.remark.standing_rear.actor.Observer,ああ、腰を抱くの好き
 live.ask.standing_rear.actor.Intellect,この角度で動くとどんな感じ？
 live.reply.standing_rear.actor.Intellect,うわ、この圧すごいね
@@ -579,7 +579,7 @@ live.ask.sofa_rear.actor.Activist,こうして手握るの大好きでしょ
 live.reply.sofa_rear.actor.Activist,手をぎゅっと握ってるのわかる
 live.remark.sofa_rear.actor.Activist,俺の手に手を重ねてくれるのいいね
 live.ask.sofa_rear.actor.Helper,俺の手に触れてるのが君の手でうれしい…
-live.reply.sofa_rear.actor.Helper,うん、それが一番いい…
+live.reply.sofa_rear.actor.Helper,うん…このペースがいい。そのまま続けるね。
 live.remark.sofa_rear.actor.Helper,顔がすごく赤くなってる…
 live.ask.sofa_rear.actor.Popular,あれ、いいとこ当たってる？
 live.reply.sofa_rear.actor.Popular,ああ…膝に乗ってくれるの大好き
@@ -594,7 +594,7 @@ live.ask.sofa_rear.actor.Independent,俺の膝に座るとどんな感じ？
 live.reply.sofa_rear.actor.Independent,ああ、一秒残らず最高だよ
 live.remark.sofa_rear.actor.Independent,欲しいよ
 live.ask.sofa_rear.actor.Observer,この動き続けてたい
-live.reply.sofa_rear.actor.Observer,俺もこれ好きだよ
+live.reply.sofa_rear.actor.Observer,俺もこれ好きだよ。このペースでいこう。
 live.remark.sofa_rear.actor.Observer,何が好きかわかってくるのが楽しい
 live.ask.sofa_rear.actor.Intellect,一緒に動くとどう感じる？
 live.reply.sofa_rear.actor.Intellect,ぴったりすぎて息止めちゃう
@@ -653,12 +653,12 @@ live.remark.sofa_rear.target.Independent,もっと、もっとちょうだい
 live.ask.sofa_rear.target.Observer,ん、同じペースで、そのまま
 live.reply.sofa_rear.target.Observer,うん、こういうの好きだよ
 live.remark.sofa_rear.target.Observer,いいとこに座ったな、私
-live.ask.sofa_rear.target.Intellect,こう動くとどう感じる？
+live.ask.sofa_rear.target.Intellect,こうして触れ合ってると、そっちはどんな感じ？
 live.reply.sofa_rear.target.Intellect,背中が下までゾクゾクする
 live.remark.sofa_rear.target.Intellect,こうして下に感じるの好き
 live.ask.sofa_rear.target.Risk-averse,膝に座るときれいになった気がする…
 live.reply.sofa_rear.target.Risk-averse,ああ…全部あげる
-live.remark.sofa_rear.target.Risk-averse,ん…思ってた以上に…
+live.remark.sofa_rear.target.Risk-averse,ん…思ってた以上に好きみたい。
 live.ask.sofa_rear.target.Cooperator,やば、めちゃくちゃ必死じゃん！
 live.reply.sofa_rear.target.Cooperator,あ、言っちゃう。めっちゃ好き！
 live.remark.sofa_rear.target.Cooperator,奥の奥まで感じる！
@@ -679,7 +679,7 @@ live.reply.sofa_rear.target.Peacemaker,私も感じてるよ…
 live.remark.sofa_rear.target.Peacemaker,こういう二人が好き…
 live.ask.sofa_rear.target.Dreamer,もう少しこうしてくっついていたいな…
 live.reply.sofa_rear.target.Dreamer,一緒なら素直でいられる…
-live.remark.sofa_rear.target.Dreamer,ん…すごく…あなただから
+live.remark.sofa_rear.target.Dreamer,ん…こんなに好きなのは、あなただからだよ。
 live.ask.sofa_rear.target.Romantic,ほんとわかりやすいね、素敵だよ
 live.reply.sofa_rear.target.Romantic,こうなったのはそっちのせいだよ
 live.remark.sofa_rear.target.Romantic,あ…自然にそうさせてくれるね
@@ -708,9 +708,9 @@ live.ask.shower_handjob.actor.Independent,今の握り具合どう？
 live.reply.shower_handjob.actor.Independent,うん、特に顔が見えるのがいい
 live.remark.shower_handjob.actor.Independent,これするときは向かい合うのが好き
 live.ask.shower_handjob.actor.Observer,ああ、何も変えないよ
-live.reply.shower_handjob.actor.Observer,ここに一緒にいるよ
+live.reply.shower_handjob.actor.Observer,うん、そのまま続けるね。
 live.remark.shower_handjob.actor.Observer,シャワーでしごくの好き
-live.ask.shower_handjob.actor.Intellect,お湯かかってるとどう？
+live.ask.shower_handjob.actor.Intellect,こうして向かい合ってると、どんな感じ？
 live.reply.shower_handjob.actor.Intellect,すべすべ…ピクピクしてるのわかる
 live.remark.shower_handjob.actor.Intellect,あ、これ…うん、すごくいい
 live.ask.shower_handjob.actor.Risk-averse,そばにいるだけで心地いい…
@@ -739,7 +739,7 @@ live.reply.shower_handjob.actor.Dreamer,ん…私もそう…
 live.remark.shower_handjob.actor.Dreamer,ん…こんなの好きになっちゃうよ…
 live.ask.shower_handjob.actor.Romantic,この手が好きなんでしょ。認めてよ
 live.reply.shower_handjob.actor.Romantic,ああ、今さらとぼけてもね
-live.remark.shower_handjob.actor.Romantic,その顔見られるならびしょ濡れでもいい
+live.remark.shower_handjob.actor.Romantic,その顔が見たくて、こんな近くまで来ちゃうんだよ。
 live.ask.shower_handjob.target.plain,ん、シャワーでこうするの好き？
 live.reply.shower_handjob.target.plain,うん。ぎゅって抱き寄せるの好き
 live.remark.shower_handjob.target.plain,ん、いいよ、うん
@@ -817,7 +817,7 @@ live.reply.shower_kneeling.actor.Achiever,好みどおりにしてあげるよ�
 live.remark.shower_kneeling.actor.Achiever,気持ちいい、そう、最高！
 live.ask.shower_kneeling.actor.Artist,見上げると欲しくてたまらなくなる…
 live.reply.shower_kneeling.actor.Artist,あ…言ってくれてうれしい…
-live.remark.shower_kneeling.actor.Artist,あ…急に周りの音が消えた…
+live.remark.shower_kneeling.actor.Artist,ああ…今、ほかのこと全部忘れちゃった…
 live.ask.shower_kneeling.actor.Independent,唇に当たる感じどう？
 live.reply.shower_kneeling.actor.Independent,うん。下にいるのがいい
 live.remark.shower_kneeling.actor.Independent,見上げてその顔見るの好き
@@ -847,13 +847,13 @@ live.reply.shower_kneeling.actor.Leader,あ、うん。これかなり好き
 live.remark.shower_kneeling.actor.Leader,お湯より熱い
 live.ask.shower_kneeling.actor.Peacemaker,こうして下にいるとどう感じる？
 live.reply.shower_kneeling.actor.Peacemaker,ん、口で言うよりずっと思ってるよ…
-live.remark.shower_kneeling.actor.Peacemaker,口の中でピクッとするの全部わかる…
+live.remark.shower_kneeling.actor.Peacemaker,口の中で触れてるの、気持ちいい…
 live.ask.shower_kneeling.actor.Dreamer,ああ…ここ以外行きたくない…
 live.reply.shower_kneeling.actor.Dreamer,そんなこと言われたらもっと欲しくなる…
 live.remark.shower_kneeling.actor.Dreamer,ああ…こんなに…君だから…
 live.ask.shower_kneeling.actor.Romantic,シャワーでひざまずかれるの好きだね
 live.reply.shower_kneeling.actor.Romantic,ここにいるのが好きすぎるかも
-live.remark.shower_kneeling.actor.Romantic,あ、今のご褒美にキスしたい
+live.remark.shower_kneeling.actor.Romantic,ああ、キスしたい。
 live.ask.shower_kneeling.target.plain,下からの眺めはどう？
 live.reply.shower_kneeling.target.plain,うん。チンポくわえてくれるの好き
 live.remark.shower_kneeling.target.plain,ずっと唇見ていたい
@@ -864,7 +864,7 @@ live.ask.shower_kneeling.target.Activist,俺の味、大好きだよね
 live.reply.shower_kneeling.target.Activist,それされると立ってられない
 live.remark.shower_kneeling.target.Activist,ね、それいいよ。すごくいい
 live.ask.shower_kneeling.target.Helper,目が合うと求められてる気がする…
-live.reply.shower_kneeling.target.Helper,このまましゃぶっててほしい…
+live.reply.shower_kneeling.target.Helper,お願い、このまましゃぶってて…
 live.remark.shower_kneeling.target.Helper,ああ、声抑えようとしてるのに…
 live.ask.shower_kneeling.target.Popular,ねえ、見上げるの好き？
 live.reply.shower_kneeling.target.Popular,うん、すごく上手だよ
@@ -886,7 +886,7 @@ live.reply.shower_kneeling.target.Intellect,先っぽにビリッとくる感じ
 live.remark.shower_kneeling.target.Intellect,その上目遣いがほんと好き
 live.ask.shower_kneeling.target.Risk-averse,目を見てるとすごく安心する…
 live.reply.shower_kneeling.target.Risk-averse,俺も感じてるよ…
-live.remark.shower_kneeling.target.Risk-averse,先っぽの裏に舌が当たってる…
+live.remark.shower_kneeling.target.Risk-averse,舌の感触が伝わってくる…
 live.ask.shower_kneeling.target.Cooperator,見られながらするのがたまんないんだね！
 live.reply.shower_kneeling.target.Cooperator,ああ、もちろん、全部欲しい！
 live.remark.shower_kneeling.target.Cooperator,やばい、気持ちよすぎる！
@@ -921,7 +921,7 @@ live.ask.shower_rear.actor.Activist,ああ、ちょっと楽しみすぎじゃ�
 live.reply.shower_rear.actor.Activist,手の下で震えてるの、わかるよ
 live.remark.shower_rear.actor.Activist,おっぱい抱えるの、すごく好き
 live.ask.shower_rear.actor.Helper,こうやってぴったりくっつくの好き…
-live.reply.shower_rear.actor.Helper,あ…うん、まさにそれ
+live.reply.shower_rear.actor.Helper,あ…うん、そのまま動くね。
 live.remark.shower_rear.actor.Helper,ちょっと恥ずかしいな…
 live.ask.shower_rear.actor.Popular,胸を包まれると気持ちいいでしょ？
 live.reply.shower_rear.actor.Popular,うん、特におっぱいつかんでるのがね
@@ -936,7 +936,7 @@ live.ask.shower_rear.actor.Independent,そっちからはどう感じる？
 live.reply.shower_rear.actor.Independent,ん、おっぱいつかむの好きだよ
 live.remark.shower_rear.actor.Independent,これだよ…おっぱい抱えるのがいい
 live.ask.shower_rear.actor.Observer,まだペース落とさないよ
-live.reply.shower_rear.actor.Observer,もう好きなとこわかったよ
+live.reply.shower_rear.actor.Observer,どこが好きか、もうわかった。そのままいくね。
 live.remark.shower_rear.actor.Observer,ああ、手の中に胸を感じる
 live.ask.shower_rear.actor.Intellect,後ろから抱かれるとどんな感じ？
 live.reply.shower_rear.actor.Intellect,締まりすぎて頭が回らない
@@ -1164,7 +1164,7 @@ live.ask.bed_fellatio.actor.Independent,そうやってもたれるとどう？
 live.reply.bed_fellatio.actor.Independent,うん、特に体に力入るとこ
 live.remark.bed_fellatio.actor.Independent,太ももに手を回すの好き
 live.ask.bed_fellatio.actor.Observer,ん、これ好き。このまま続けるね
-live.reply.bed_fellatio.actor.Observer,ん、こんなふうに感じさせるの大好き
+live.reply.bed_fellatio.actor.Observer,ん、そんなに気持ちよさそうだと、やめられない。このまま続けるね。
 live.remark.bed_fellatio.actor.Observer,ん、今太ももがピクッとした
 live.ask.bed_fellatio.actor.Intellect,くわえたときどんな感じ？
 live.reply.bed_fellatio.actor.Intellect,あ…気持ちよすぎて息できない
@@ -1319,7 +1319,7 @@ live.remark.bed_mounted.target.Perfectionist,この角度だと全部感じる
 live.ask.bed_mounted.target.Activist,もう、ちょっと楽しみすぎじゃない？
 live.reply.bed_mounted.target.Activist,奥のほうまで感じる
 live.remark.bed_mounted.target.Activist,こうやって乗るの、ほんと好き
-live.ask.bed_mounted.target.Helper,私にリードさせてくれるとこ、好き…
+live.ask.bed_mounted.target.Helper,上にいるとこんなに近くにいられるの、好き…
 live.reply.bed_mounted.target.Helper,うん…このまま上で動くよ…
 live.remark.bed_mounted.target.Helper,上だとぎゅっと抱きしめられて好き…
 live.ask.bed_mounted.target.Popular,ん、ちょっとは効いてる？
@@ -1364,7 +1364,7 @@ live.remark.bed_mounted.target.Peacemaker,ああ、ぎゅっと抱きしめる�
 live.ask.bed_mounted.target.Dreamer,何度も身をかがめてキスしたくなる…
 live.reply.bed_mounted.target.Dreamer,ずっとここにいるよ…
 live.remark.bed_mounted.target.Dreamer,上だと奥までいっぱいになる…
-live.ask.bed_mounted.target.Romantic,あ、いいとこ当たってるね
+live.ask.bed_mounted.target.Romantic,ああ、私が上なの、好きなのが伝わってくる。
 live.reply.bed_mounted.target.Romantic,もう、上に乗るのにハマっちゃった
 live.remark.bed_mounted.target.Romantic,上で動くこの感じ、大好き
 live.ask.bed_kissing.actor.plain,このキス、好き？
@@ -1513,7 +1513,7 @@ live.reply.bed_lying.actor.Intellect,震えるのが指に伝わるよ
 live.remark.bed_lying.actor.Intellect,手の下で震えてる
 live.ask.bed_lying.actor.Risk-averse,あ…そばにいると、ほっとする…
 live.reply.bed_lying.actor.Risk-averse,ああ…こっちも感じてるよ
-live.remark.bed_lying.actor.Risk-averse,あ…思ってたよりずっと…
+live.remark.bed_lying.actor.Risk-averse,あ…思ってたよりずっと好き。
 live.ask.bed_lying.actor.Cooperator,こうやってこすられるの大好きだろ！
 live.reply.bed_lying.actor.Cooperator,うん、こうして抱き寄せるの好き！
 live.remark.bed_lying.actor.Cooperator,あー、気持ちよすぎる！
@@ -1606,7 +1606,7 @@ live.reply.bed_spooning.actor.Activist,くっついた背中があったかく�
 live.remark.bed_spooning.actor.Activist,この体勢、好きだな
 live.ask.bed_spooning.actor.Helper,一緒にいてくれてよかった…
 live.reply.bed_spooning.actor.Helper,ん…ぴったりくっついて、このリズムのままでいるね…
-live.remark.bed_spooning.actor.Helper,あ…もう気づいてるよね…
+live.remark.bed_spooning.actor.Helper,ああ…どれだけ好きか、隠しきれないね…
 live.ask.bed_spooning.actor.Popular,お腹に手があるといいでしょ？
 live.reply.bed_spooning.actor.Popular,息するのがわかるの、すごく好き
 live.remark.bed_spooning.actor.Popular,ああ、今めちゃくちゃ楽しいよ
@@ -1714,7 +1714,7 @@ live.reply.bed_rear.actor.plain,うん、後ろもいいよ
 live.remark.bed_rear.actor.plain,ああ、この角度たまんない
 live.ask.bed_rear.actor.Perfectionist,腰支えてるよ。この角度のままね
 live.reply.bed_rear.actor.Perfectionist,角度変えないよ。完璧だ
-live.remark.bed_rear.actor.Perfectionist,両手に腰がぴったり収まる
+live.remark.bed_rear.actor.Perfectionist,腰に手を添えると、ぴったりだ。
 live.ask.bed_rear.actor.Activist,好きな角度見つけちゃったかな
 live.reply.bed_rear.actor.Activist,後ろからだとずっと奥まで入る
 live.remark.bed_rear.actor.Activist,後ろからもうちょい速くしてみたい…
@@ -1737,7 +1737,7 @@ live.ask.bed_rear.actor.Observer,あ、ここ…このままでいよう！
 live.reply.bed_rear.actor.Observer,俺もこの角度好き。このままで
 live.remark.bed_rear.actor.Observer,ああ、この角度だと全部伝わる
 live.ask.bed_rear.actor.Intellect,両手で腰押さえるとどんな感じ？
-live.reply.bed_rear.actor.Intellect,奥までずっと締めつけてくる
+live.reply.bed_rear.actor.Intellect,中でぎゅっと締まるのがわかる。
 live.remark.bed_rear.actor.Intellect,つかんでるのがこんなにいいなんて
 live.ask.bed_rear.actor.Risk-averse,手に温もりが伝わってきていいな
 live.reply.bed_rear.actor.Risk-averse,こうして両手で触れてるの大好き
@@ -1753,7 +1753,7 @@ live.reply.bed_rear.actor.Adventurer,当然。一晩中ここでヤれるよ！
 live.remark.bed_rear.actor.Adventurer,後ろからなら一晩中できる
 live.ask.bed_rear.actor.Arrogant,腰動かすなよ。そう、そのまま
 live.reply.bed_rear.actor.Arrogant,四つんばいのままでいろ。続けるぞ
-live.remark.bed_rear.actor.Arrogant,その尻、そこから動かすな
+live.remark.bed_rear.actor.Arrogant,そのケツ、そこから動かすな。
 live.ask.bed_rear.actor.Leader,この角度、気持ちいい？
 live.reply.bed_rear.actor.Leader,うん、俺もこの角度最高
 live.remark.bed_rear.actor.Leader,腰支えてるから力抜いて
@@ -1831,7 +1831,7 @@ live.reply.bed_lowered.actor.Perfectionist,うん、角度はこのままでい�
 live.remark.bed_lowered.actor.Perfectionist,ああ、ぴったり合って最高だな
 live.ask.bed_lowered.actor.Activist,腰に手を回されるの好きだろ
 live.reply.bed_lowered.actor.Activist,きつい…締めつけてくる
-live.remark.bed_lowered.actor.Activist,ああ、両手に収まる腰が好き
+live.remark.bed_lowered.actor.Activist,ああ、こうやって腰を支えるの、好きだな。
 live.ask.bed_lowered.actor.Helper,あ…どこにも行かないでほしい…
 live.reply.bed_lowered.actor.Helper,大丈夫、止めないよ…
 live.remark.bed_lowered.actor.Helper,こうして腰に手を置いてるの好き…
@@ -1845,7 +1845,7 @@ live.ask.bed_lowered.actor.Artist,ん…こうやって一緒にいるのいい�
 live.reply.bed_lowered.actor.Artist,ああ、俺もそうしたい…
 live.remark.bed_lowered.actor.Artist,ひじついていいよ、支えてるから
 live.ask.bed_lowered.actor.Independent,こんな奥まで入ってるの、どう？
-live.reply.bed_lowered.actor.Independent,両手で腰つかんでるのすごくいい
+live.reply.bed_lowered.actor.Independent,こうやって腰をつかむの、すごくいい。
 live.remark.bed_lowered.actor.Independent,ああ、腰に手を回すの好き
 live.ask.bed_lowered.actor.Observer,この角度で続けるね
 live.reply.bed_lowered.actor.Observer,うん、ぜひそうしよう
@@ -1858,7 +1858,7 @@ live.reply.bed_lowered.actor.Risk-averse,そう思ってくれてうれしいよ
 live.remark.bed_lowered.actor.Risk-averse,ああ、力抜けてくる…
 live.ask.bed_lowered.actor.Cooperator,腰つかまれるの大好きだよね！
 live.reply.bed_lowered.actor.Cooperator,そうだよ、ここ大好き！
-live.remark.bed_lowered.actor.Cooperator,手に腰の動きが伝わってくる！
+live.remark.bed_lowered.actor.Cooperator,腰に手を添えてるの、たまらない！
 live.ask.bed_lowered.actor.Entertainer,腰つかまれて喜んでるのバレてるよ
 live.reply.bed_lowered.actor.Entertainer,うん、クセになりそうだな
 live.remark.bed_lowered.actor.Entertainer,ん…もうハマったかも
@@ -1887,7 +1887,7 @@ live.ask.bed_lowered.target.Perfectionist,このまま続けて…お願い
 live.reply.bed_lowered.target.Perfectionist,いいよ。このまま続けて
 live.remark.bed_lowered.target.Perfectionist,ああ、こんな奥まで感じる
 live.ask.bed_lowered.target.Activist,ああ、ここで止めたくないでしょ
-live.reply.bed_lowered.target.Activist,深すぎて腕が震える
+live.reply.bed_lowered.target.Activist,深くて、腕で支えるのがやっと。
 live.remark.bed_lowered.target.Activist,ああ、うん。こうするの好き
 live.ask.bed_lowered.target.Helper,ずっとここにいたいな…
 live.reply.bed_lowered.target.Helper,うん、そうしてほしい…
@@ -1908,10 +1908,10 @@ live.ask.bed_lowered.target.Observer,気持ちいい。そのまま続けて
 live.reply.bed_lowered.target.Observer,ん、このままで完璧
 live.remark.bed_lowered.target.Observer,あっ、腰上げると違う！
 live.ask.bed_lowered.target.Intellect,お尻上げるとどんな感じ？
-live.reply.bed_lowered.target.Intellect,ひざが滑って力抜けそう
-live.remark.bed_lowered.target.Intellect,腕が震えてる
+live.reply.bed_lowered.target.Intellect,この姿勢、支えるのがやっとだよ。
+live.remark.bed_lowered.target.Intellect,腕で支えるのがやっとだよ。
 live.ask.bed_lowered.target.Risk-averse,ん…一緒なら照れてもいいよね…
-live.reply.bed_lowered.target.Risk-averse,離れないよ、ずっと…
+live.reply.bed_lowered.target.Risk-averse,このままずっとそばにいたいな…
 live.remark.bed_lowered.target.Risk-averse,お腹にまで響く…
 live.ask.bed_lowered.target.Cooperator,もう夢中だね、わかるよ！
 live.reply.bed_lowered.target.Cooperator,好きなの隠す気ないよ！
@@ -1928,7 +1928,7 @@ live.remark.bed_lowered.target.Arrogant,欲しくてたまんない！
 live.ask.bed_lowered.target.Leader,これだけ腰上げると気持ちいい？
 live.reply.bed_lowered.target.Leader,奥まで感じるの好き
 live.remark.bed_lowered.target.Leader,腰上げてるの好きだよ
-live.ask.bed_lowered.target.Peacemaker,こうやってかがむと、そっちはどう？
+live.ask.bed_lowered.target.Peacemaker,こうして体を低くしてると、気持ちいい？
 live.reply.bed_lowered.target.Peacemaker,こんなに近くにいられてうれしい…
 live.remark.bed_lowered.target.Peacemaker,ああ、中がいっぱいになるの好き…
 live.ask.bed_lowered.target.Dreamer,もっとぎゅっと抱きしめられたらな…
@@ -1936,22 +1936,22 @@ live.reply.bed_lowered.target.Dreamer,一晩中こうして一緒にいたい…
 live.remark.bed_lowered.target.Dreamer,ああ、奥まで感じるの好き…
 live.ask.bed_lowered.target.Romantic,こんなふうに腰上げるの好きでしょ
 live.reply.bed_lowered.target.Romantic,ふふ、まだまだこれからだよ
-live.remark.bed_lowered.target.Romantic,お礼にキスしたいくらいだよ
+live.remark.bed_lowered.target.Romantic,ねえ、キスしたいな。
 live.ask.bed_wrists.actor.plain,このつかみ方、好き？
 live.reply.bed_wrists.actor.plain,うん、特に手首つかんでるのがいい
 live.remark.bed_wrists.actor.plain,こうやって手首持たせて
 live.ask.bed_wrists.actor.Perfectionist,同じリズムで、そう、そのまま
 live.reply.bed_wrists.actor.Perfectionist,うん、このまま突き続けるよ
-live.remark.bed_wrists.actor.Perfectionist,そう、手首は二つ揃えて
+live.remark.bed_wrists.actor.Perfectionist,そう、手首はつかんでるよ。
 live.ask.bed_wrists.actor.Activist,手首つかむといつもそうなるね
-live.reply.bed_wrists.actor.Activist,引き寄せるともっと締まる
+live.reply.bed_wrists.actor.Activist,手首をつかんでると、ぎゅっと締まるのがわかる。
 live.remark.bed_wrists.actor.Activist,ただ手首をつかんでたい
 live.ask.bed_wrists.actor.Helper,一緒だとあんまり恥ずかしくない…
 live.reply.bed_wrists.actor.Helper,このままで最高だよ…
 live.remark.bed_wrists.actor.Helper,ああ…うん…いいな
 live.ask.bed_wrists.actor.Popular,手首つかむ強さ、気持ちいい？
 live.reply.bed_wrists.actor.Popular,うん、特に脈が伝わるのがいい
-live.remark.bed_wrists.actor.Popular,手首からドキドキが伝わってくる
+live.remark.bed_wrists.actor.Popular,手に触れる手首がすごく温かい。
 live.ask.bed_wrists.actor.Achiever,手首つかまれるの好き？
 live.reply.bed_wrists.actor.Achiever,ああ、よかった。俺もこれが好き！
 live.remark.bed_wrists.actor.Achiever,これだよ…手首つかむの最高！
@@ -1964,12 +1964,12 @@ live.remark.bed_wrists.actor.Independent,脈を感じるの好きだな
 live.ask.bed_wrists.actor.Observer,このまま突き続けるね
 live.reply.bed_wrists.actor.Observer,ん、そう、それがいい
 live.remark.bed_wrists.actor.Observer,手首つかむの好きだよ
-live.ask.bed_wrists.actor.Intellect,こうして引き寄せると何か変わる？
+live.ask.bed_wrists.actor.Intellect,こうして手首をつかまれて、どんな感じ？
 live.reply.bed_wrists.actor.Intellect,手首から脈が伝わる
 live.remark.bed_wrists.actor.Intellect,たまんないな…脈を感じるの
 live.ask.bed_wrists.actor.Risk-averse,ん…ここで一緒にいられて幸せ…
 live.reply.bed_wrists.actor.Risk-averse,一晩中抱いていられたらな…
-live.remark.bed_wrists.actor.Risk-averse,両手首ともこの手の中にあるのが好き
+live.remark.bed_wrists.actor.Risk-averse,こうやって手首をつかんでるの、好きだ。
 live.ask.bed_wrists.actor.Cooperator,ああ、もっとっておねだりしそうだね！
 live.reply.bed_wrists.actor.Cooperator,この脈の感触、クセになりそう！
 live.remark.bed_wrists.actor.Cooperator,脈が伝わってくるのたまんない！
@@ -1981,7 +1981,7 @@ live.reply.bed_wrists.actor.Adventurer,手首つかむのやめられない！
 live.remark.bed_wrists.actor.Adventurer,もっと、もっとくれよ…
 live.ask.bed_wrists.actor.Arrogant,そうだ、力抜くなよ！
 live.reply.bed_wrists.actor.Arrogant,ああ、任せとけ！
-live.remark.bed_wrists.actor.Arrogant,引き寄せるときっついな！
+live.remark.bed_wrists.actor.Arrogant,手首をつかんでると、きっついな！
 live.ask.bed_wrists.actor.Leader,手首つかむの、これでいい？
 live.reply.bed_wrists.actor.Leader,うん、手首つかむの大好きだよ
 live.remark.bed_wrists.actor.Leader,手首で脈がわかる
@@ -2001,7 +2001,7 @@ live.ask.bed_wrists.target.Perfectionist,その動きのままでね
 live.reply.bed_wrists.target.Perfectionist,そのまま動き続けてよ
 live.remark.bed_wrists.target.Perfectionist,その手首のつかみ方、好き
 live.ask.bed_wrists.target.Activist,あれ、欲張りになってきたのは誰？
-live.reply.bed_wrists.target.Activist,ちょっと引かれるたびにゾクッとする
+live.reply.bed_wrists.target.Activist,手首をつかまれると、全身がぞくっとする。
 live.remark.bed_wrists.target.Activist,ああ、つかまれてるのわかる
 live.ask.bed_wrists.target.Helper,手首握られると近くに感じる…
 live.reply.bed_wrists.target.Helper,もう少しだけ続けて…
@@ -2015,7 +2015,7 @@ live.remark.bed_wrists.target.Achiever,腕がジンジンする！
 live.ask.bed_wrists.target.Artist,一緒にこうしてるの好き…
 live.reply.bed_wrists.target.Artist,もっと近くに行きたくなるよ…
 live.remark.bed_wrists.target.Artist,前に傾くとすごい奥まで…
-live.ask.bed_wrists.target.Independent,引き寄せると私、どんな感じ？
+live.ask.bed_wrists.target.Independent,こうして手首をつかんでると、私、どんな感じ？
 live.reply.bed_wrists.target.Independent,あ…うん、楽しんでるよ
 live.remark.bed_wrists.target.Independent,ここにいたかったんだよ
 live.ask.bed_wrists.target.Observer,気持ちいい。このまま動いて
@@ -2058,7 +2058,7 @@ live.ask.bed_frontal.actor.Perfectionist,もう少しこの動きでいけそう
 live.reply.bed_frontal.actor.Perfectionist,このまま動き続けるよ
 live.remark.bed_frontal.actor.Perfectionist,あ…そう、完璧だね
 live.ask.bed_frontal.actor.Activist,俺のこの目つき、好きだよね
-live.reply.bed_frontal.actor.Activist,下で体中が動いてるの感じる
+live.reply.bed_frontal.actor.Activist,すぐ下にいるのが感じられる。
 live.remark.bed_frontal.actor.Activist,そんな目で見られるとキスしたくなる
 live.ask.bed_frontal.actor.Helper,あんな目で見られたらもう君のものだよ…
 live.reply.bed_frontal.actor.Helper,このままいくね…
@@ -2079,7 +2079,7 @@ live.ask.bed_frontal.actor.Observer,あ、そのリズム。そのままね
 live.reply.bed_frontal.actor.Observer,そうするの好きだよ
 live.remark.bed_frontal.actor.Observer,ああ、そのまなざしがたまらない
 live.ask.bed_frontal.actor.Intellect,教えて。俺が入ってる感じ、どう？
-live.reply.bed_frontal.actor.Intellect,ん、ちょっとした動きも全部わかる
+live.reply.bed_frontal.actor.Intellect,ん、ちょっとした動きまで全部伝わってくる。
 live.remark.bed_frontal.actor.Intellect,まっすぐ見られると全然違うな
 live.ask.bed_frontal.actor.Risk-averse,目を合わせるとすごく近くに感じる…
 live.reply.bed_frontal.actor.Risk-averse,俺もそばにいてほしいよ…
@@ -2089,7 +2089,7 @@ live.reply.bed_frontal.actor.Cooperator,うん、上になるのに弱いんだ�
 live.remark.bed_frontal.actor.Cooperator,周りが熱くて濡れてる！
 live.ask.bed_frontal.actor.Entertainer,俺が上にいるの大好きでしょ
 live.reply.bed_frontal.actor.Entertainer,うん、その見つめ方が好きだよ
-live.remark.bed_frontal.actor.Entertainer,顔に息がかかるのがわかる
+live.remark.bed_frontal.actor.Entertainer,この近さでずっといられそう。
 live.ask.bed_frontal.actor.Adventurer,俺のこの目つき大好きだろ！
 live.reply.bed_frontal.actor.Adventurer,上になるの好きなの知ってるだろ！
 live.remark.bed_frontal.actor.Adventurer,下に体全部感じるよ！
@@ -2134,7 +2134,7 @@ live.reply.bed_frontal.target.Independent,うん、お腹の手が特にね
 live.remark.bed_frontal.target.Independent,手のすぐ下に感じるよ
 live.ask.bed_frontal.target.Observer,それ続けて
 live.reply.bed_frontal.target.Observer,うん、もう一回して
-live.remark.bed_frontal.target.Observer,体の重み感じる
+live.remark.bed_frontal.target.Observer,すぐ上にいるのがわかる。
 live.ask.bed_frontal.target.Intellect,私の中で何を感じる？
 live.reply.bed_frontal.target.Intellect,あっ、くすぐったくて一気にゾクッとくる
 live.remark.bed_frontal.target.Intellect,何考えてたか忘れちゃった
@@ -2172,7 +2172,7 @@ live.ask.bed_prone.actor.Perfectionist,後ろからこのまま続けるよ
 live.reply.bed_prone.actor.Perfectionist,俺も後ろから続けたい
 live.remark.bed_prone.actor.Perfectionist,ああ、下にいてくれるのがいい
 live.ask.bed_prone.actor.Activist,腰を抱かれるの好きだろ、認めなよ
-live.reply.bed_prone.actor.Activist,ああ、ぺたんと寝るときついな
+live.reply.bed_prone.actor.Activist,ああ、君がうつ伏せになると、きゅっと締まるな。
 live.remark.bed_prone.actor.Activist,手に触れると柔らかいな…
 live.ask.bed_prone.actor.Helper,ああ…もっと近くにいたい…
 live.reply.bed_prone.actor.Helper,このまま続けるね…
@@ -2197,7 +2197,7 @@ live.reply.bed_prone.actor.Intellect,動くたびに締めつけてくる
 live.remark.bed_prone.actor.Intellect,全体がぎゅっと締まってくる
 live.ask.bed_prone.actor.Risk-averse,ああ…君のものになりたい…
 live.reply.bed_prone.actor.Risk-averse,ここでちゃんと抱いてるよ…
-live.remark.bed_prone.actor.Risk-averse,腰が手に押しつけられるのわかる…
+live.remark.bed_prone.actor.Risk-averse,手のひらに触れる腰の感じ、好き…
 live.ask.bed_prone.actor.Cooperator,たまんないんだろ。言って！
 live.reply.bed_prone.actor.Cooperator,ああ、もっと欲しいよ！
 live.remark.bed_prone.actor.Cooperator,おかげですっかりエロくなったよ！
@@ -2211,7 +2211,7 @@ live.ask.bed_prone.actor.Arrogant,後ろからもっと突きたい！
 live.reply.bed_prone.actor.Arrogant,ああ、手加減しないぞ！
 live.remark.bed_prone.actor.Arrogant,下に体感じるの最高だな！
 live.ask.bed_prone.actor.Leader,あ、こうするのは好き？
-live.reply.bed_prone.actor.Leader,ん、下にいてくれるのが好き
+live.reply.bed_prone.actor.Leader,ん、後ろから君にぴったりくっつくの、好きだな。
 live.remark.bed_prone.actor.Leader,あ、力抜いて。支えてるから
 live.ask.bed_prone.actor.Peacemaker,ぴったり伏せるとどんな感じ？
 live.reply.bed_prone.actor.Peacemaker,こんなに近いとしっくりくるね
@@ -2229,11 +2229,11 @@ live.ask.bed_prone.target.Perfectionist,ああ、後ろからそのまま突い�
 live.reply.bed_prone.target.Perfectionist,そう、その感じ忘れないで
 live.remark.bed_prone.target.Perfectionist,うつ伏せになるのすごく好き
 live.ask.bed_prone.target.Activist,私がうつ伏せになるの好きでしょ
-live.reply.bed_prone.target.Activist,下で体中震えちゃう
+live.reply.bed_prone.target.Activist,後ろに君がいると、体中が震えちゃう。
 live.remark.bed_prone.target.Activist,ああ、いい、すっごくいい
 live.ask.bed_prone.target.Helper,後ろから抱かれてるときが一番好き…
 live.reply.bed_prone.target.Helper,うん、後ろからそのまま突いて…
-live.remark.bed_prone.target.Helper,ああ…背中にぴったり感じる…
+live.remark.bed_prone.target.Helper,ああ…すぐ後ろにいるのがわかる…
 live.ask.bed_prone.target.Popular,私がぺたんと寝てるの、いい？
 live.reply.bed_prone.target.Popular,ああ、後ろに感じるの好き
 live.remark.bed_prone.target.Popular,ああ、求められるの大好き
@@ -2270,7 +2270,7 @@ live.remark.bed_prone.target.Arrogant,あなたでよかった！
 live.ask.bed_prone.target.Leader,こうやって寝てるの好き？
 live.reply.bed_prone.target.Leader,うん、後ろから抱かれるの大好き
 live.remark.bed_prone.target.Leader,後ろに感じるの、ほんとに好き
-live.ask.bed_prone.target.Peacemaker,腰下ろすとどんな感じ？
+live.ask.bed_prone.target.Peacemaker,ねえ、私がこうしてうつ伏せだとどんな感じ？
 live.reply.bed_prone.target.Peacemaker,思ったより近くに感じるよ…
 live.remark.bed_prone.target.Peacemaker,ん、うん、ちょうどいい…
 live.ask.bed_prone.target.Dreamer,一緒だと安心するよ…
@@ -2281,7 +2281,7 @@ live.reply.bed_prone.target.Romantic,ああ、私が欲張りかって？もち�
 live.remark.bed_prone.target.Romantic,うつ伏せでいるの大好き
 live.ask.bed_squatting.actor.plain,背中に手を当てるの、気持ちいい？
 live.reply.bed_squatting.actor.plain,うん、すごく気持ちいいよ
-live.remark.bed_squatting.actor.plain,背中が動いてるのわかる
+live.remark.bed_squatting.actor.plain,手のひらに背中が触れてる。
 live.ask.bed_squatting.actor.Perfectionist,このリズムでいくよ
 live.reply.bed_squatting.actor.Perfectionist,大丈夫、このリズムを保つよ
 live.remark.bed_squatting.actor.Perfectionist,そこ…背中に手を置くの好きだな
@@ -2293,17 +2293,17 @@ live.reply.bed_squatting.actor.Helper,うん…何も変えないよ
 live.remark.bed_squatting.actor.Helper,ああ、こうして抱くの好き…
 live.ask.bed_squatting.actor.Popular,俺がこうして上にいるの好き？
 live.reply.bed_squatting.actor.Popular,もちろん、ずっと最高だよ
-live.remark.bed_squatting.actor.Popular,そう、その声が聞きたかった
+live.remark.bed_squatting.actor.Popular,こんなに近くにいるの、好きだよ。
 live.ask.bed_squatting.actor.Achiever,背中支えてると気持ちいいだろ？
 live.reply.bed_squatting.actor.Achiever,それならあと何回かいけるよ！
 live.remark.bed_squatting.actor.Achiever,下にいてくれるのすごくいい！
 live.ask.bed_squatting.actor.Artist,ああ、こんな気持ちにさせてくれてうれしい…
 live.reply.bed_squatting.actor.Artist,あ、こっちおいで…
-live.remark.bed_squatting.actor.Artist,ああ、手に伝わるその動き好きだな…
+live.remark.bed_squatting.actor.Artist,ああ、手のひらに触れる背中の感触、好きだな…
 live.ask.bed_squatting.actor.Independent,下からだとこの角度どう？
 live.reply.bed_squatting.actor.Independent,ん、こうして抱くの好きだよ
 live.remark.bed_squatting.actor.Independent,手のひらで背中を感じてたい
-live.ask.bed_squatting.actor.Observer,あ、このリズム好き。そのままで
+live.ask.bed_squatting.actor.Observer,あ、このリズム好き。このままでいこう。
 live.reply.bed_squatting.actor.Observer,このまま続けてあげるよ
 live.remark.bed_squatting.actor.Observer,ここからだとすごくよく感じる
 live.ask.bed_squatting.actor.Intellect,俺が上で動くとどう感じる？
@@ -2314,14 +2314,14 @@ live.reply.bed_squatting.actor.Risk-averse,俺も君だけだよ…
 live.remark.bed_squatting.actor.Risk-averse,この角度、すごく気持ちいい…
 live.ask.bed_squatting.actor.Cooperator,この角度に興奮してるのわかるよ！
 live.reply.bed_squatting.actor.Cooperator,思ってるよりずっと欲しいよ！
-live.remark.bed_squatting.actor.Cooperator,手に押しつけてくるの感じる！
+live.remark.bed_squatting.actor.Cooperator,ああ、手に触れる背中が気持ちいい！
 live.ask.bed_squatting.actor.Entertainer,背中に手を当てるとほんと興奮するね
 live.reply.bed_squatting.actor.Entertainer,もう離すのが大変だよ！
-live.remark.bed_squatting.actor.Entertainer,手に体を押しつけて動くの好きだな
+live.remark.bed_squatting.actor.Entertainer,手のひらに触れる背中がたまらない。
 live.ask.bed_squatting.actor.Adventurer,ああ、好きなんだろ。言って！
 live.reply.bed_squatting.actor.Adventurer,ああ、いくらでも受けて立つよ！
 live.remark.bed_squatting.actor.Adventurer,欲しくてどうにかなりそう！
-live.ask.bed_squatting.actor.Arrogant,おい、ペース落とすなよ！
+live.ask.bed_squatting.actor.Arrogant,ああ、まだペースは落とさない！
 live.reply.bed_squatting.actor.Arrogant,好みはわかってる。そこにいろよ！
 live.remark.bed_squatting.actor.Arrogant,今は俺のものだぞ！
 live.ask.bed_squatting.actor.Leader,俺がこうして上にいるの、いい？
@@ -2642,7 +2642,7 @@ live.remark.vulval_rubbing.actor.Achiever,すごく濡れてくれるの好き�
 live.ask.vulval_rubbing.actor.Artist,今どんな感じ？
 live.reply.vulval_rubbing.actor.Artist,うん、よくわかってるね…
 live.remark.vulval_rubbing.actor.Artist,指にピクッて伝わった！
-live.ask.vulval_rubbing.actor.Independent,気持ちいいの腰でバレてるよ
+live.ask.vulval_rubbing.actor.Independent,どれだけ気持ちいいか、よくわかるよ。
 live.reply.vulval_rubbing.actor.Independent,正直言って大好き
 live.remark.vulval_rubbing.actor.Independent,これ感じてほしい
 live.ask.vulval_rubbing.actor.Observer,ああ、そこどんな感じ？
@@ -2781,7 +2781,7 @@ live.ask.vaginal_sex.actor.Arrogant,こうやってヤられるの大好きだ�
 live.reply.vaginal_sex.actor.Arrogant,当然。そのおまんこ全部欲しい
 live.remark.vaginal_sex.actor.Arrogant,今はお前は俺だけのものだ
 live.ask.vaginal_sex.actor.Leader,最高だよ、その調子で
-live.reply.vaginal_sex.actor.Leader,一緒だよ、息ぴったりだね
+live.reply.vaginal_sex.actor.Leader,ここにいるよ。このまま続けるね。
 live.remark.vaginal_sex.actor.Leader,力抜いて、俺に任せて
 live.ask.vaginal_sex.actor.Peacemaker,今すごく近くに感じるよ
 live.reply.vaginal_sex.actor.Peacemaker,一緒にいるのが君でよかった
@@ -2836,7 +2836,7 @@ live.reply.vaginal_sex.target.Adventurer,ああ、お願い、もっと！
 live.remark.vaginal_sex.target.Adventurer,全部ちょうだい
 live.ask.vaginal_sex.target.Arrogant,そんなに私の中に入りたいんだ
 live.reply.vaginal_sex.target.Arrogant,もちろん欲しいよ。さあ、もっと。
-live.remark.vaginal_sex.target.Arrogant,私が言うまでそこで止めて
+live.remark.vaginal_sex.target.Arrogant,私が言うまで、その位置のままでいて。
 live.ask.vaginal_sex.target.Leader,続けて、完璧だよ
 live.reply.vaginal_sex.target.Leader,その調子。一緒にいこう
 live.remark.vaginal_sex.target.Leader,いいね、もう少し深く
@@ -2863,7 +2863,7 @@ live.reply.cunnilingus.actor.Helper,実は大好き…
 live.remark.cunnilingus.actor.Helper,クンニしてるときの感触好き…
 live.ask.cunnilingus.actor.Popular,大好きでしょ
 live.reply.cunnilingus.actor.Popular,口でしてあげるの好きだよ
-live.remark.cunnilingus.actor.Popular,気持ちよさそうな声聞くの好き
+live.remark.cunnilingus.actor.Popular,こうやって夢中にさせるのが好き。
 live.ask.cunnilingus.actor.Achiever,もっとしてあげる！
 live.reply.cunnilingus.actor.Achiever,うん、いいとこ探すの大好き
 live.remark.cunnilingus.actor.Achiever,あー、クンニ好きだな！
@@ -3039,7 +3039,7 @@ live.ask.vaginal_fingering.target.Achiever,止めないで、気持ちよすぎ�
 live.reply.vaginal_fingering.target.Achiever,ああ、もっと欲しい！
 live.remark.vaginal_fingering.target.Achiever,指入れてくれるの好き！
 live.ask.vaginal_fingering.target.Artist,ねえ…指にどう感じる？
-live.reply.vaginal_fingering.target.Artist,どれくらいかバレてるよね…
+live.reply.vaginal_fingering.target.Artist,私がどれだけ好きか、もうバレてるよね…
 live.remark.vaginal_fingering.target.Artist,指がぴったり収まる…
 live.ask.vaginal_fingering.target.Independent,指でしてくれるの好きなんだね
 live.reply.vaginal_fingering.target.Independent,うん。ちょっとどころじゃないよ
@@ -3076,7 +3076,7 @@ live.reply.vaginal_fingering.target.Dreamer,ああ…ここで一緒にいられ
 live.remark.vaginal_fingering.target.Dreamer,ずっと続いたらな…
 live.ask.vaginal_fingering.target.Romantic,一日中その指を中で感じてたい
 live.reply.vaginal_fingering.target.Romantic,ん、うん、すごく気持ちいい
-live.remark.vaginal_fingering.target.Romantic,思ってるよりずっとだよ
+live.remark.vaginal_fingering.target.Romantic,思ってるよりずっと好きだよ。
 live.ask.penile_licking.actor.plain,チンポに舌当てると気持ちいい？
 live.reply.penile_licking.actor.plain,うん、これ大好き
 live.remark.penile_licking.actor.plain,チンポ舐めるのすごく好き
@@ -3091,7 +3091,7 @@ live.reply.penile_licking.actor.Helper,うん。チンポ舐めるの好き…
 live.remark.penile_licking.actor.Helper,舌に当たってるの硬い…
 live.ask.penile_licking.actor.Popular,ごまかせないよ、大好きでしょ
 live.reply.penile_licking.actor.Popular,ああ、演技下手みたいだね
-live.remark.penile_licking.actor.Popular,その声が聞きたかった
+live.remark.penile_licking.actor.Popular,舌でこんなに夢中にさせるの、好きだよ。
 live.ask.penile_licking.actor.Achiever,このまま続けるよ！
 live.reply.penile_licking.actor.Achiever,もうもっと欲しい！
 live.remark.penile_licking.actor.Achiever,あ、チンポが跳ねたのわかる！
@@ -3228,9 +3228,9 @@ live.ask.vulval_licking.actor.Cooperator,そこ舐められるの、好きでし
 live.reply.vulval_licking.actor.Cooperator,バレた？その反応がたまんない！
 live.remark.vulval_licking.actor.Cooperator,ああ、舌にじかに伝わってくる！
 live.ask.vulval_licking.actor.Entertainer,おや、舌が気に入った？
-live.reply.vulval_licking.actor.Entertainer,今さらしらばっくれてもね
+live.reply.vulval_licking.actor.Entertainer,ねえ、今さら知らないふりはできないね。
 live.remark.vulval_licking.actor.Entertainer,舌だけでこんなに身をよじらせるの、好き
-live.ask.vulval_licking.actor.Adventurer,一晩中でもいけそうだね！
+live.ask.vulval_licking.actor.Adventurer,一晩中だって舐めさせてくれそうだね！
 live.reply.vulval_licking.actor.Adventurer,うん、この味すっごく好き！
 live.remark.vulval_licking.actor.Adventurer,ああ、ずっと気持ちいい！
 live.ask.vulval_licking.actor.Arrogant,ほら、欲しくてたまんないくせに！
@@ -3262,13 +3262,13 @@ live.reply.vulval_licking.target.Helper,うん…舌が動くの、すごく好�
 live.remark.vulval_licking.target.Helper,舌が動くの、好き…
 live.ask.vulval_licking.target.Popular,あれ、もうおかわり？
 live.reply.vulval_licking.target.Popular,うん、全部お見通しだね
-live.remark.vulval_licking.target.Popular,ああ、その音が聞きたかったの
+live.remark.vulval_licking.target.Popular,ねえ、その舌の使い方、好きだよ。
 live.ask.vulval_licking.target.Achiever,ああっ、そう、そんな感じ！
 live.reply.vulval_licking.target.Achiever,その舐め方、すっごく好き！
 live.remark.vulval_licking.target.Achiever,ああ、もう全部あげる！
 live.ask.vulval_licking.target.Artist,あっ…そうやって舐めてる時、どんな感じ？
 live.reply.vulval_licking.target.Artist,ああ、だって…好きなんだもん！
-live.remark.vulval_licking.target.Artist,ああ、クリに舌が当たるの、好き…
+live.remark.vulval_licking.target.Artist,ああ、舌が触れる感じ、好き…
 live.ask.vulval_licking.target.Independent,ふふ、そっちも気持ちいいんでしょ
 live.reply.vulval_licking.target.Independent,ん…もう隠すのやめた
 live.remark.vulval_licking.target.Independent,それ、好き
@@ -3320,7 +3320,7 @@ live.remark.anal_sex.actor.Helper,これ…あっ、いい
 live.ask.anal_sex.actor.Popular,お尻に俺のちんこ入れるの好きだよね
 live.reply.anal_sex.actor.Popular,もうケツに突っ込むのにハマってるよ
 live.remark.anal_sex.actor.Popular,ああ、二人でこんなに楽しめるの最高
-live.ask.anal_sex.actor.Achiever,そう、そのまま続けて
+live.ask.anal_sex.actor.Achiever,そのまま。このまま続けるよ。
 live.reply.anal_sex.actor.Achiever,ああ、めちゃくちゃ！
 live.remark.anal_sex.actor.Achiever,たまんない…ケツ突くの最高！
 live.ask.anal_sex.actor.Artist,ああ、どんな感じ？
@@ -3328,7 +3328,7 @@ live.reply.anal_sex.actor.Artist,お尻に入れるの、クセになりそう�
 live.remark.anal_sex.actor.Artist,あっ、ちんこ締めつけられる…
 live.ask.anal_sex.actor.Independent,ケツに俺のちんこ欲しくて仕方ないんだろ
 live.reply.anal_sex.actor.Independent,ケツ突くの、いくらでもいける
-live.remark.anal_sex.actor.Independent,ああ…全部受け入れてくれるの、好き
+live.remark.anal_sex.actor.Independent,こうして中に入ってる感覚が好き。
 live.ask.anal_sex.actor.Observer,ん、そこはどう感じる？
 live.reply.anal_sex.actor.Observer,ちんこがぎゅっと締めつけられる。
 live.remark.anal_sex.actor.Observer,ああ、お尻に入れるの好き
@@ -3358,7 +3358,7 @@ live.reply.anal_sex.actor.Peacemaker,ん…こっちも同じ気持ちだよ…
 live.remark.anal_sex.actor.Peacemaker,中に引き止められてるみたい…
 live.ask.anal_sex.actor.Dreamer,一緒にこうするの、好き？
 live.reply.anal_sex.actor.Dreamer,ああ…そう思ってくれて嬉しい
-live.remark.anal_sex.actor.Dreamer,根元までぎゅっと締まるのがわかる…
+live.remark.anal_sex.actor.Dreamer,中でぎゅっと締まるのがわかる…
 live.ask.anal_sex.actor.Romantic,ねえ、好きになっちゃうよ
 live.reply.anal_sex.actor.Romantic,たまんないよ、きれいだね
 live.remark.anal_sex.actor.Romantic,こうしてるとほんとにすごいね…
@@ -3370,7 +3370,7 @@ live.reply.anal_sex.target.Perfectionist,うん、そのままお尻突いて
 live.remark.anal_sex.target.Perfectionist,ああ…中がいっぱい
 live.ask.anal_sex.target.Activist,どう？こうやって受け止めるの好き？
 live.reply.anal_sex.target.Activist,ああ、言う通りだよ
-live.remark.anal_sex.target.Activist,今ちょっとひねったの、いいね
+live.remark.anal_sex.target.Activist,ねえ、その感じが好き。
 live.ask.anal_sex.target.Helper,お尻が締まるの気持ちいい？
 live.reply.anal_sex.target.Helper,うん、こんなに奥まで入ってるの好き…
 live.remark.anal_sex.target.Helper,ずっとその深さで感じてたい…
@@ -3401,7 +3401,7 @@ live.remark.anal_sex.target.Cooperator,やばい、思ったより入る
 live.ask.anal_sex.target.Entertainer,お尻に入ってるの、楽しい？
 live.reply.anal_sex.target.Entertainer,そのちんこ、クセになりそう
 live.remark.anal_sex.target.Entertainer,まさかもう寝るつもりじゃないよね
-live.ask.anal_sex.target.Adventurer,奥まで全部入れたいでしょ！
+live.ask.anal_sex.target.Adventurer,これ、まだ続けたいでしょ！
 live.reply.anal_sex.target.Adventurer,うん、ちんこ入れられるの好き！
 live.remark.anal_sex.target.Adventurer,もっと、もっと欲しい
 live.ask.anal_sex.target.Arrogant,ケツ突くの大好きなくせに。認めなよ
@@ -3415,7 +3415,7 @@ live.reply.anal_sex.target.Peacemaker,ああ、今もっとくっつきたい
 live.remark.anal_sex.target.Peacemaker,中から押し広げられるみたい…
 live.ask.anal_sex.target.Dreamer,あ、そういうのが好き？
 live.reply.anal_sex.target.Dreamer,ん…やっぱり一緒が一番好き…
-live.remark.anal_sex.target.Dreamer,ああ、こんなに…君だからだよ
+live.remark.anal_sex.target.Dreamer,ああ、こんなに好きなのは…君だからだよ。
 live.ask.anal_sex.target.Romantic,ん、ちょっと夢中になってるかも
 live.reply.anal_sex.target.Romantic,ん、たまんないよ。ほんときれいだね
 live.remark.anal_sex.target.Romantic,広がるの、気持ちいい
@@ -3445,7 +3445,7 @@ live.reply.breast_job.actor.Independent,ほんと、その通りだね
 live.remark.breast_job.actor.Independent,このままイってほしいな
 live.ask.breast_job.actor.Observer,胸の間ってどんな感触？
 live.reply.breast_job.actor.Observer,すっと通る時くすぐったい
-live.remark.breast_job.actor.Observer,こうして勃たせるの好き
+live.remark.breast_job.actor.Observer,胸に触れてるその感じ、好き。
 live.ask.breast_job.actor.Intellect,コツつかんだかも。このまま挟むね
 live.reply.breast_job.actor.Intellect,あったかい。すごく
 live.remark.breast_job.actor.Intellect,何考えてたか忘れちゃった
@@ -3514,10 +3514,10 @@ live.reply.breast_job.target.Cooperator,そう、もっと欲しいよ！
 live.remark.breast_job.target.Cooperator,ほんとそれ上手だね
 live.ask.breast_job.target.Entertainer,おや、楽しそうだね？
 live.reply.breast_job.target.Entertainer,ご褒美には目がなくてね
-live.remark.breast_job.target.Entertainer,見た目よりもっと柔らかい
+live.remark.breast_job.target.Entertainer,胸が思ってたよりずっと柔らかい。
 live.ask.breast_job.target.Adventurer,胸の間にちんこあるの好きでしょ！
 live.reply.breast_job.target.Adventurer,やばい、いいどころじゃない！
-live.remark.breast_job.target.Adventurer,揺れるたびに伝わってくる！
+live.remark.breast_job.target.Adventurer,ちょっと動くだけでも伝わってくる！
 live.ask.breast_job.target.Arrogant,すげえ欲張りだな！
 live.reply.breast_job.target.Arrogant,ああ、もっと欲しいね！
 live.remark.breast_job.target.Arrogant,もう少しそのおっぱい楽しませて
@@ -3539,9 +3539,9 @@ live.remark.tribadism.actor.plain,押しつけてこするの、ほんと好き
 live.ask.tribadism.actor.Perfectionist,そう、まさにそれ。そのまま
 live.reply.tribadism.actor.Perfectionist,このままこすり合ってたい
 live.remark.tribadism.actor.Perfectionist,どっちが濡れてるかわかんない！
-live.ask.tribadism.actor.Activist,ねえ、こうするの好き？
+live.ask.tribadism.actor.Activist,ねえ、今みたいにこすり合うの、好き？
 live.reply.tribadism.actor.Activist,うん、こうやって擦り合うの好き。
-live.remark.tribadism.actor.Activist,ん、今ちょっとひねったのいいね
+live.remark.tribadism.actor.Activist,ん、その軽くこすれる感じ、好き。
 live.ask.tribadism.actor.Helper,私にこすりつけるの好き？
 live.reply.tribadism.actor.Helper,うん、特に二人でこすり合う感じが…
 live.remark.tribadism.actor.Helper,ああ、こうやってこすれ合うの好き…
@@ -3565,7 +3565,7 @@ live.reply.tribadism.actor.Intellect,おまんこが脈打ってる
 live.remark.tribadism.actor.Intellect,二人で溶け合うみたい
 live.ask.tribadism.actor.Risk-averse,おまんこ同士で…これ好き？
 live.reply.tribadism.actor.Risk-averse,うん、特に腰こすりつけるの…
-live.remark.tribadism.actor.Risk-averse,思ってたよりずっと…
+live.remark.tribadism.actor.Risk-averse,ん…こんなに気持ちいいとは思わなかった。
 live.ask.tribadism.actor.Cooperator,私にこすりつけるの大好きじゃん！
 live.reply.tribadism.actor.Cooperator,もう、大好きなの知ってるくせに！
 live.remark.tribadism.actor.Cooperator,腰押しつけてこする感覚、大好き！
@@ -3614,7 +3614,7 @@ live.remark.tribadism.target.Artist,夢中になっちゃいそう…
 live.ask.tribadism.target.Independent,腰こすりつけるの好きなのわかるよ
 live.reply.tribadism.target.Independent,あれ、バレちゃった？
 live.remark.tribadism.target.Independent,もっと欲しい
-live.ask.tribadism.target.Observer,ああ、こうしたらそっちはどんな感じ？
+live.ask.tribadism.target.Observer,ああ、今こすれたとこ、どんな感じだった？
 live.reply.tribadism.target.Observer,腰がピクッとしちゃう
 live.remark.tribadism.target.Observer,あっ、今ピクッてしたのわかった
 live.ask.tribadism.target.Intellect,何も変えないで。それがいい
@@ -3683,7 +3683,7 @@ live.remark.penis_to_penis_rubbing.actor.Risk-averse,そっちももっと硬く
 live.ask.penis_to_penis_rubbing.actor.Cooperator,俺のちんこくっつけるの、ちょっと好きすぎだろ！
 live.reply.penis_to_penis_rubbing.actor.Cooperator,隠す気ないからね！
 live.remark.penis_to_penis_rubbing.actor.Cooperator,これめちゃくちゃハマる！
-live.ask.penis_to_penis_rubbing.actor.Entertainer,ねえ、こうされるの好き？
+live.ask.penis_to_penis_rubbing.actor.Entertainer,なあ、こうやって擦れ合うの、好き？
 live.reply.penis_to_penis_rubbing.actor.Entertainer,ん、しかも大好き
 live.remark.penis_to_penis_rubbing.actor.Entertainer,こすれるとこ、すごく敏感になってる
 live.ask.penis_to_penis_rubbing.actor.Adventurer,もうもっと欲しくなったのか！
@@ -3691,7 +3691,7 @@ live.reply.penis_to_penis_rubbing.actor.Adventurer,ああ、めちゃくちゃ�
 live.remark.penis_to_penis_rubbing.actor.Adventurer,うん、もうハマった！
 live.ask.penis_to_penis_rubbing.actor.Arrogant,全部欲しいんだろ！
 live.reply.penis_to_penis_rubbing.actor.Arrogant,ああ、まだこっからだよ！
-live.remark.penis_to_penis_rubbing.actor.Arrogant,それ俺のだぞ
+live.remark.penis_to_penis_rubbing.actor.Arrogant,君を独り占めしたい。
 live.ask.penis_to_penis_rubbing.actor.Leader,あっ、これいい。そのまま
 live.reply.penis_to_penis_rubbing.actor.Leader,うん、このまま一緒にこすろう
 live.remark.penis_to_penis_rubbing.actor.Leader,触れてるとこ熱い
@@ -3703,7 +3703,7 @@ live.reply.penis_to_penis_rubbing.actor.Dreamer,僕も同じだよ…
 live.remark.penis_to_penis_rubbing.actor.Dreamer,ちんこに触れる肌があったかい…
 live.ask.penis_to_penis_rubbing.actor.Romantic,見てるとすぐ欲しくなるよ
 live.reply.penis_to_penis_rubbing.actor.Romantic,君とならもちろんだよ
-live.remark.penis_to_penis_rubbing.actor.Romantic,君とならすんなりいくね
+live.remark.penis_to_penis_rubbing.actor.Romantic,君のそばだと自然にいられるよ。
 live.ask.penis_to_penis_rubbing.target.plain,楽しんでる？
 live.reply.penis_to_penis_rubbing.target.plain,うん、最高に気持ちいい
 live.remark.penis_to_penis_rubbing.target.plain,それ気持ちいい
@@ -3740,7 +3740,7 @@ live.remark.penis_to_penis_rubbing.target.Risk-averse,肌に当たるちんこ�
 live.ask.penis_to_penis_rubbing.target.Cooperator,俺と同じくらいこれ好きだよね
 live.reply.penis_to_penis_rubbing.target.Cooperator,そのちんこの感触、好きだよ！
 live.remark.penis_to_penis_rubbing.target.Cooperator,触れ合うとすごく滑らかだね！
-live.ask.penis_to_penis_rubbing.target.Entertainer,ねえ、こうするの好き？
+live.ask.penis_to_penis_rubbing.target.Entertainer,ねえ、今みたいに擦れ合うの、好き？
 live.reply.penis_to_penis_rubbing.target.Entertainer,はい、認めます。おかわりある？
 live.remark.penis_to_penis_rubbing.target.Entertainer,玉にまで響くよ
 live.ask.penis_to_penis_rubbing.target.Adventurer,俺にこすりつけるの大好きでしょ！
@@ -3751,7 +3751,7 @@ live.reply.penis_to_penis_rubbing.target.Arrogant,まだ欲しいもん全部も
 live.remark.penis_to_penis_rubbing.target.Arrogant,ちんこ同士くっついて俺のが脈打ってる！
 live.ask.penis_to_penis_rubbing.target.Leader,ああ…これいいね。続けて
 live.reply.penis_to_penis_rubbing.target.Leader,ああ、わかった、こうだね
-live.remark.penis_to_penis_rubbing.target.Leader,ああ、全部いい感じだよ
+live.remark.penis_to_penis_rubbing.target.Leader,ああ、こうして触れ合う感じ、ぴったりだね。
 live.ask.penis_to_penis_rubbing.target.Peacemaker,一緒にいると他のこと全部忘れる…
 live.reply.penis_to_penis_rubbing.target.Peacemaker,いくら一緒にいても足りない…
 live.remark.penis_to_penis_rubbing.target.Peacemaker,うん、ちょうどいいね…
@@ -3760,7 +3760,7 @@ live.reply.penis_to_penis_rubbing.target.Dreamer,ああ、こうして一緒に�
 live.remark.penis_to_penis_rubbing.target.Dreamer,熱くて硬いのが当たってる…
 live.ask.penis_to_penis_rubbing.target.Romantic,一緒にいると自分が魅力的に思えるよ
 live.reply.penis_to_penis_rubbing.target.Romantic,ああ、大好きだよ。ほんときれいだね
-live.remark.penis_to_penis_rubbing.target.Romantic,ああ、思ってる以上にね
+live.remark.penis_to_penis_rubbing.target.Romantic,ああ、擦れ合うの、君が思ってる以上に好きだよ。
 live.ask.anal_fingering.actor.plain,この指の動かし方、好き？
 live.reply.anal_fingering.actor.plain,うん、すごく気持ちいい
 live.remark.anal_fingering.actor.plain,お尻に指入れるの、すごく好き
@@ -3784,7 +3784,7 @@ live.reply.anal_fingering.actor.Artist,うん、アナルに指入れるのに�
 live.remark.anal_fingering.actor.Artist,ああ、これ夢中になっちゃいそう…
 live.ask.anal_fingering.actor.Independent,大好きなの知ってるよ
 live.reply.anal_fingering.actor.Independent,お尻に指入れるのクセになりそう
-live.remark.anal_fingering.actor.Independent,指一本にぎゅっと締めついてくるの好き
+live.remark.anal_fingering.actor.Independent,指にぴったり当たる感触、好きだよ。
 live.ask.anal_fingering.actor.Observer,指の周り、どんな感じ？
 live.reply.anal_fingering.actor.Observer,思ってたよりきつい
 live.remark.anal_fingering.actor.Observer,ああ、特にこうするとね
@@ -3844,7 +3844,7 @@ live.reply.anal_fingering.target.Independent,好み、よくわかってるね
 live.remark.anal_fingering.target.Independent,その指の動き好きだよ
 live.ask.anal_fingering.target.Observer,指にどんな感触がする？
 live.reply.anal_fingering.target.Observer,ああ、肌が熱くなってくる
-live.remark.anal_fingering.target.Observer,今ピクッとしたの感じたよ
+live.remark.anal_fingering.target.Observer,ちょっとぞくっとしたよ、ねえ。
 live.ask.anal_fingering.target.Intellect,そう、指でそれ続けて
 live.reply.anal_fingering.target.Intellect,ん、一気に体中熱くなった
 live.remark.anal_fingering.target.Intellect,お尻に指入ってるの好き
@@ -3903,7 +3903,7 @@ live.ask.anilingus.actor.Observer,お尻舐められるのってどんな感じ�
 live.reply.anilingus.actor.Observer,あっ、なんか違う。あったかい
 live.remark.anilingus.actor.Observer,これ好き…お尻舐めるの
 live.ask.anilingus.actor.Intellect,コツつかんだ。このままアナル舐めるね
-live.reply.anilingus.actor.Intellect,舌にきゅっと締まるのが伝わる
+live.reply.anilingus.actor.Intellect,周りに舌を当てると、きゅっと力が入るのがわかる。
 live.remark.anilingus.actor.Intellect,ああ、何考えてたか忘れた
 live.ask.anilingus.actor.Risk-averse,お尻に舌当てるの好き？
 live.reply.anilingus.actor.Risk-averse,うん…お尻を舐めるのが特に好き
@@ -3922,13 +3922,13 @@ live.reply.anilingus.actor.Arrogant,二人でぶっ倒れるまでやれるよ�
 live.remark.anilingus.actor.Arrogant,思ったよりいい味だね！
 live.ask.anilingus.actor.Leader,一日中でもアナル舐めてられる
 live.reply.anilingus.actor.Leader,うん、このままアナル舐めるよ
-live.remark.anilingus.actor.Leader,締まるたびにわかるよ
+live.remark.anilingus.actor.Leader,舌が当たるたび、きゅっと力が入るのがわかるよ。
 live.ask.anilingus.actor.Peacemaker,ん…そばにいるだけで気持ちいいな…
 live.reply.anilingus.actor.Peacemaker,こっちも感じてるよ…
 live.remark.anilingus.actor.Peacemaker,これいいね
 live.ask.anilingus.actor.Dreamer,お尻舐めてるこっちと同じくらい気持ちいい？
 live.reply.anilingus.actor.Dreamer,口に出すよりずっと想ってるよ…
-live.remark.anilingus.actor.Dreamer,舌の下で震えてるね…
+live.remark.anilingus.actor.Dreamer,舌が触れると、かすかに震えるのがわかる…
 live.ask.anilingus.actor.Romantic,ああ、どんどん好きになってく
 live.reply.anilingus.actor.Romantic,うん、すごくいいよ。きれいだね
 live.remark.anilingus.actor.Romantic,ほんとにすごいよ
@@ -4623,7 +4623,7 @@ live.remark.vaginal_fingering.target.characteristic_Extrovert,あっ、そこが
 live.remark.vaginal_fingering.target.characteristic_Introvert,ああ…一緒だと力抜けていいね
 live.remark.vaginal_fingering.target.characteristic_Cheerful,一緒だとすごく楽しい！
 live.remark.vaginal_fingering.target.characteristic_Gloomy,指でそこ押される感じが…
-live.remark.vaginal_fingering.target.characteristic_Clumsy,何言ってたか忘れた…
+live.remark.vaginal_fingering.target.characteristic_Clumsy,今何を考えてたか忘れた…
 live.remark.vaginal_fingering.target.characteristic_Bookworm,指が気持ちよくて考えられない…
 live.remark.vaginal_fingering.target.characteristic_Needy,そっちも好きだって言って
 live.remark.vaginal_fingering.target.characteristic_Active,これほんと上手だね
@@ -4671,7 +4671,7 @@ live.reply.penile_licking.actor.characteristic_Lazy,じゃあそうやって舐�
 live.reply.penile_licking.actor.characteristic_Snob,ちんこ舐めるのクセになりそう
 live.reply.penile_licking.actor.characteristic_Mean,うん、好きだよ。調子乗るなよ！
 live.reply.penile_licking.actor.characteristic_Workaholic,任せて
-live.reply.penile_licking.actor.characteristic_Flirt,今さらとぼけても遅いよ
+live.reply.penile_licking.actor.characteristic_Flirt,ああ、今さらとぼけるのは無理だね。
 live.reply.penile_licking.actor.characteristic_Faithful,ただそばにいてほしいよ…
 live.remark.penile_licking.actor.characteristic_Extrovert,先っぽしょっぱい！
 live.remark.penile_licking.actor.characteristic_Introvert,ああ、これいいな
@@ -4781,7 +4781,7 @@ live.reply.vulval_licking.actor.characteristic_Mean,当たり前だろ。やっ�
 live.reply.vulval_licking.actor.characteristic_Workaholic,ん、それでいいよ
 live.reply.vulval_licking.actor.characteristic_Flirt,どれだけ楽しんでるか感じてみて…
 live.reply.vulval_licking.actor.characteristic_Faithful,ん、君のものでいられて幸せ…
-live.remark.vulval_licking.actor.characteristic_Extrovert,小さな震えも全部舌に伝わるよ！
+live.remark.vulval_licking.actor.characteristic_Extrovert,舌が触れると、全部伝わってくるよ！
 live.remark.vulval_licking.actor.characteristic_Introvert,ああ、一緒だと身を任せられていいな…
 live.remark.vulval_licking.actor.characteristic_Cheerful,あっ、これが一番好きかも！
 live.remark.vulval_licking.actor.characteristic_Gloomy,やばい、信じられない…
@@ -4792,7 +4792,7 @@ live.remark.vulval_licking.actor.characteristic_Active,あっ…一晩中でも�
 live.remark.vulval_licking.actor.characteristic_Energetic,肌が絹みたい！
 live.remark.vulval_licking.actor.characteristic_CleanFreak,ほんとにこんなことしてるなんて…
 live.remark.vulval_licking.actor.characteristic_Childish,あはっ、甘やかし放題だね！
-live.remark.vulval_licking.actor.characteristic_Genius,ああ、ゆっくりにすると身体がぴくっとするね…
+live.remark.vulval_licking.actor.characteristic_Genius,ああ…舌に触れる小さな変化までわかる。
 live.remark.vulval_licking.actor.characteristic_Lazy,ん、時間かけたいな
 live.remark.vulval_licking.actor.characteristic_Snob,この味が好みでよかったね
 live.remark.vulval_licking.actor.characteristic_Mean,そんなに頼りきってるのが快感なんだろ！
@@ -4860,15 +4860,15 @@ live.ask.anal_sex.actor.characteristic_Gloomy,お尻に俺のちんこ入って�
 live.ask.anal_sex.actor.characteristic_Clumsy,こうしてほしかったの？
 live.ask.anal_sex.actor.characteristic_Bookworm,どんな感じがする？
 live.ask.anal_sex.actor.characteristic_Needy,ん、こういう気持ちにしてくれるの好きだよ
-live.ask.anal_sex.actor.characteristic_Active,ペース落とさないで、そのまま
+live.ask.anal_sex.actor.characteristic_Active,このペースでいく。落とさないよ。
 live.ask.anal_sex.actor.characteristic_Energetic,ああっ、興奮してきた？
-live.ask.anal_sex.actor.characteristic_CleanFreak,あっ…そのペース保って
+live.ask.anal_sex.actor.characteristic_CleanFreak,あっ…そのペースで続けるね。
 live.ask.anal_sex.actor.characteristic_Childish,ケツにちんこ入れるとすぐその気になるね！
 live.ask.anal_sex.actor.characteristic_Genius,ちんこの周りどんな感じ？
 live.ask.anal_sex.actor.characteristic_Lazy,ああ、そのペースで、そのまま
 live.ask.anal_sex.actor.characteristic_Snob,ケツに入れられるの好きなんだ。いい趣味だね
 live.ask.anal_sex.actor.characteristic_Mean,ケツに俺のちんこ欲しくてがっついてるな
-live.ask.anal_sex.actor.characteristic_Workaholic,止めないで、お願い、止めないで
+live.ask.anal_sex.actor.characteristic_Workaholic,まだやめたくない。このまま続けるね。
 live.ask.anal_sex.actor.characteristic_Flirt,お尻に入れられるの好きすぎでしょ
 live.ask.anal_sex.actor.characteristic_Faithful,ここにいてくれて本当によかった…
 live.reply.anal_sex.actor.characteristic_Extrovert,うん、ケツ突くの大好き！
@@ -4915,7 +4915,7 @@ live.ask.anal_sex.target.characteristic_Clumsy,あっ、ちょうどいい？
 live.ask.anal_sex.target.characteristic_Bookworm,お尻突くのってどんな感じ？
 live.ask.anal_sex.target.characteristic_Needy,ああ、こんな気持ちになれるの好き
 live.ask.anal_sex.target.characteristic_Active,いけるよ。ケツ突き続けて！
-live.ask.anal_sex.target.characteristic_Energetic,あっ、こうされるの好き？
+live.ask.anal_sex.target.characteristic_Energetic,ああ、この感じ、好き？
 live.ask.anal_sex.target.characteristic_CleanFreak,そこ、そのままお尻突いて
 live.ask.anal_sex.target.characteristic_Childish,ケツ突くの楽しそうだね！
 live.ask.anal_sex.target.characteristic_Genius,締めるとどんな感じ？
@@ -5008,7 +5008,7 @@ live.remark.breast_job.actor.characteristic_Active,一晩中でもいけるよ�
 live.remark.breast_job.actor.characteristic_Energetic,すごい！
 live.remark.breast_job.actor.characteristic_CleanFreak,あっ…ちょっとベタベタしてきた
 live.remark.breast_job.actor.characteristic_Childish,ああ、またやりたい！
-live.remark.breast_job.actor.characteristic_Genius,ちんこがピクッてなるたびわかるよ
+live.remark.breast_job.actor.characteristic_Genius,胸に当たってると、ほんの少しの動きまでわかる。
 live.remark.breast_job.actor.characteristic_Lazy,あっ、長く楽しもう
 live.remark.breast_job.actor.characteristic_Snob,ほんと、完璧だよ
 live.remark.breast_job.actor.characteristic_Mean,ああ、私なしじゃダメなのが気持ちいいんでしょ！
@@ -5083,7 +5083,7 @@ live.ask.tribadism.actor.characteristic_Childish,ぴったり重なるの、好�
 live.ask.tribadism.actor.characteristic_Genius,おまんこ同士って、どんな感じ？
 live.ask.tribadism.actor.characteristic_Lazy,やめないで、一緒に感じてるから
 live.ask.tribadism.actor.characteristic_Snob,気持ちいいんだね
-live.ask.tribadism.actor.characteristic_Mean,腰もじっとしてられないの？
+live.ask.tribadism.actor.characteristic_Mean,ちょっとこすっただけで、もう私が足りないんだ？
 live.ask.tribadism.actor.characteristic_Workaholic,続けて。そこ
 live.ask.tribadism.actor.characteristic_Flirt,あれ、欲張りになってきたね
 live.ask.tribadism.actor.characteristic_Faithful,ああ…やっぱり好きだな…
@@ -5109,7 +5109,7 @@ live.remark.tribadism.actor.characteristic_Extrovert,脚の間に直接くる！
 live.remark.tribadism.actor.characteristic_Introvert,ああ…こんなとこ見られても平気だな
 live.remark.tribadism.actor.characteristic_Cheerful,あっ、これが一番好きかも！
 live.remark.tribadism.actor.characteristic_Gloomy,やばい、すごい気持ちいい
-live.remark.tribadism.actor.characteristic_Clumsy,あっ…何言ってたか忘れた
+live.remark.tribadism.actor.characteristic_Clumsy,あっ…気持ちよすぎて言葉が出ない。
 live.remark.tribadism.actor.characteristic_Bookworm,言葉で言えないよ…
 live.remark.tribadism.actor.characteristic_Needy,声聞かせてよ
 live.remark.tribadism.actor.characteristic_Active,あっ、まだまだいけるよ！
@@ -5143,7 +5143,7 @@ live.ask.tribadism.target.characteristic_Flirt,二人でこう動くの、大好
 live.ask.tribadism.target.characteristic_Faithful,ここに一緒にいてほしいの…
 live.reply.tribadism.target.characteristic_Extrovert,うん、大好き！
 live.reply.tribadism.target.characteristic_Introvert,あっ…私もだよ
-live.reply.tribadism.target.characteristic_Cheerful,今さらすましたって遅いよ！
+live.reply.tribadism.target.characteristic_Cheerful,ねえ、私が今さらとぼけても遅いよね！
 live.reply.tribadism.target.characteristic_Gloomy,うん、特にこうして擦れ合うのが…
 live.reply.tribadism.target.characteristic_Clumsy,うん、それ…ああ、最高
 live.reply.tribadism.target.characteristic_Bookworm,ちょっと擦れただけでぞくっとする…
@@ -5179,7 +5179,7 @@ live.remark.tribadism.target.characteristic_Flirt,ちょっと好きになりす
 live.remark.tribadism.target.characteristic_Faithful,動くたびにクリに当たる…
 live.ask.penis_to_penis_rubbing.actor.characteristic_Extrovert,ちんぽ同士、気持ちいい？
 live.ask.penis_to_penis_rubbing.actor.characteristic_Introvert,ああ…欲しいのはお前なんだ…
-live.ask.penis_to_penis_rubbing.actor.characteristic_Cheerful,おっ、いいとこ当たったな！
+live.ask.penis_to_penis_rubbing.actor.characteristic_Cheerful,おっ、今のでいいとこ当たったな！
 live.ask.penis_to_penis_rubbing.actor.characteristic_Gloomy,ここがいい？
 live.ask.penis_to_penis_rubbing.actor.characteristic_Clumsy,あの…ちんぽ同士くっつけるの、好き？
 live.ask.penis_to_penis_rubbing.actor.characteristic_Bookworm,俺のちんぽ、当たってどう？
@@ -5219,7 +5219,7 @@ live.remark.penis_to_penis_rubbing.actor.characteristic_Cheerful,ニヤニヤが
 live.remark.penis_to_penis_rubbing.actor.characteristic_Gloomy,ここにいてよかった…
 live.remark.penis_to_penis_rubbing.actor.characteristic_Clumsy,ああ…言葉が出ない
 live.remark.penis_to_penis_rubbing.actor.characteristic_Bookworm,何て言えばいいかわからない…
-live.remark.penis_to_penis_rubbing.actor.characteristic_Needy,こっちもついこすり返しちゃう…
+live.remark.penis_to_penis_rubbing.actor.characteristic_Needy,もっと擦れ合いたくなっちゃう…
 live.remark.penis_to_penis_rubbing.actor.characteristic_Active,ああ、震えてきたよ！
 live.remark.penis_to_penis_rubbing.actor.characteristic_Energetic,やばい、待ったかいがあった
 live.remark.penis_to_penis_rubbing.actor.characteristic_CleanFreak,ちんこ同士こすり合うの好き
@@ -5233,7 +5233,7 @@ live.remark.penis_to_penis_rubbing.actor.characteristic_Flirt,そんなに夢中
 live.remark.penis_to_penis_rubbing.actor.characteristic_Faithful,お前だけだよ、欲しいのは…
 live.ask.penis_to_penis_rubbing.target.characteristic_Extrovert,ちんぽ同士擦れるの、好き？
 live.ask.penis_to_penis_rubbing.target.characteristic_Introvert,ここだと素でいられる気がする…
-live.ask.penis_to_penis_rubbing.target.characteristic_Cheerful,ん、もう一回もアリだろ？
+live.ask.penis_to_penis_rubbing.target.characteristic_Cheerful,ん、もう一回付き合ってくれそうだな！
 live.ask.penis_to_penis_rubbing.target.characteristic_Gloomy,ああ…これ気持ちいい？
 live.ask.penis_to_penis_rubbing.target.characteristic_Clumsy,あの…俺のちんぽ、隣にくっつくの好き？
 live.ask.penis_to_penis_rubbing.target.characteristic_Bookworm,俺のちんぽに触れるとどう感じる？
@@ -5299,7 +5299,7 @@ live.ask.anal_fingering.actor.characteristic_Childish,お尻に指入れられ�
 live.ask.anal_fingering.actor.characteristic_Genius,あっ、今どんな感じ？
 live.ask.anal_fingering.actor.characteristic_Lazy,あ、このまま続けようかな
 live.ask.anal_fingering.actor.characteristic_Snob,お尻に指入れられるの好きなんだ。いい趣味してるね
-live.ask.anal_fingering.actor.characteristic_Mean,指一本にずいぶん欲張るね
+live.ask.anal_fingering.actor.characteristic_Mean,こっちの指、ずいぶん欲しがるね。
 live.ask.anal_fingering.actor.characteristic_Workaholic,そこから動かさないよ
 live.ask.anal_fingering.actor.characteristic_Flirt,どれだけ欲しいかよくわかるよ
 live.ask.anal_fingering.actor.characteristic_Faithful,こうして指、入れさせてくれるの嬉しいな…
@@ -5375,7 +5375,7 @@ live.reply.anal_fingering.target.characteristic_Mean,大好き。調子に乗ん
 live.reply.anal_fingering.target.characteristic_Workaholic,うん、それが欲しいの
 live.reply.anal_fingering.target.characteristic_Flirt,あーあ、すっかりバレちゃったね
 live.reply.anal_fingering.target.characteristic_Faithful,全部あげるよ…
-live.remark.anal_fingering.target.characteristic_Extrovert,指ってこんな奥まで入るんだ！
+live.remark.anal_fingering.target.characteristic_Extrovert,指が入るのって、こんなに気持ちいいんだ！
 live.remark.anal_fingering.target.characteristic_Introvert,ん、二人きり…いいね
 live.remark.anal_fingering.target.characteristic_Cheerful,ああ、これ楽しいね！
 live.remark.anal_fingering.target.characteristic_Gloomy,たまには力抜くのも気持ちいい…
@@ -5588,7 +5588,7 @@ live.reply.handjob.actor.Arrogant.yes,うん。そのちんぽ、好きにさせ
 live.ask.handjob.actor.Leader.reaction,これで気持ちいい？
 live.ask.handjob.actor.Leader.closeness,すぐ隣にいてほしい
 live.reply.handjob.actor.Leader.play,うん、自分の好みはわかってるよ
-live.reply.handjob.actor.Leader.sensation,握った手を押し返してくるのがわかる
+live.reply.handjob.actor.Leader.sensation,握ると硬さが伝わってくる。
 live.reply.handjob.actor.Leader.warm,ここにいて。ちゃんと支えてるよ
 live.reply.handjob.actor.Leader.yes,うん、気持ちいい。任せて
 live.ask.handjob.actor.Peacemaker.reaction,気持ちよくなってる？
@@ -6604,7 +6604,7 @@ live.ask.vaginal_fingering.actor.Popular.closeness,ああ、好きになっち�
 live.reply.vaginal_fingering.actor.Popular.sensation,あっ、中すごくぬるぬるだね
 live.reply.vaginal_fingering.actor.Popular.steady,もちろん。ここ気に入ってるよ
 live.reply.vaginal_fingering.actor.Popular.warm,もうとっくに落ちてるかも
-live.reply.vaginal_fingering.actor.Popular.yes,もう誰が見てもわかるね
+live.reply.vaginal_fingering.actor.Popular.yes,どれだけ楽しんでるか、顔に出てるでしょ。
 live.ask.vaginal_fingering.actor.Achiever.reaction,あっ、その感じ好き？
 live.ask.vaginal_fingering.actor.Achiever.tease,指でされるの好きなの知ってるよ！
 live.reply.vaginal_fingering.actor.Achiever.play,うん、すぐその気になっちゃう！
@@ -7289,7 +7289,7 @@ live.reply.anal_sex.actor.Risk-averse.play,ああ…俺のことわかりすぎ�
 live.reply.anal_sex.actor.Risk-averse.sensation,一瞬息ができなくなる…
 live.reply.anal_sex.actor.Risk-averse.steady,ああ…うん、このままね
 live.reply.anal_sex.actor.Risk-averse.warm,俺、君のこと好きなんだ…
-live.ask.anal_sex.actor.Cooperator.pace,ああ、今やめないで！
+live.ask.anal_sex.actor.Cooperator.pace,ああ、今はやめないよ！
 live.ask.anal_sex.actor.Cooperator.closeness,やばい、気が狂いそうなくらい欲しい！
 live.reply.anal_sex.actor.Cooperator.sensation,お腹の奥がぐるんってなる！
 live.reply.anal_sex.actor.Cooperator.steady,そう、それがいいんだよ！
@@ -7531,7 +7531,7 @@ live.reply.breast_job.actor.Arrogant.warm,もう今すぐ全部欲しい！
 live.reply.breast_job.actor.Arrogant.yes,うん、ぎゅって挟むの好き
 live.ask.breast_job.actor.Leader.reaction,ピクッとした。気持ちいいんでしょ？
 live.ask.breast_job.actor.Leader.closeness,大事に思ってるよ
-live.reply.breast_job.actor.Leader.play,ああ、どれだけかはわかるよね
+live.reply.breast_job.actor.Leader.play,ああ、どれだけ好きか、わかっちゃうよね。
 live.reply.breast_job.actor.Leader.sensation,ああ、心臓バクバクだよ
 live.reply.breast_job.actor.Leader.warm,私、大事に思ってるよ
 live.reply.breast_job.actor.Leader.yes,ああ、大好きだよ
@@ -7872,7 +7872,7 @@ live.reply.tribadism.target.Dreamer.sensation,今、肌がすごく敏感にな�
 live.reply.tribadism.target.Dreamer.steady,そこがたまらないよ…
 live.reply.tribadism.target.Dreamer.yes,ああ…うん、言葉にできないくらい
 live.ask.tribadism.target.Romantic.tease,こうして二人で肌を滑らせるの、大好きだよね
-live.ask.tribadism.target.Romantic.reaction,私がそうするの、好き？
+live.ask.tribadism.target.Romantic.reaction,今みたいにこすり合うの、好き？
 live.reply.tribadism.target.Romantic.play,ん、すっかり見抜かれちゃったね
 live.reply.tribadism.target.Romantic.sensation,ああっ、動くたびに全部クリに伝わるよ
 live.reply.tribadism.target.Romantic.steady,そこ、そのまま。一瞬も逃したくないよ
@@ -8021,7 +8021,7 @@ live.reply.penis_to_penis_rubbing.target.Artist.sensation,ああ、お腹の奥�
 live.reply.penis_to_penis_rubbing.target.Artist.steady,あっ…そう、続けて
 live.reply.penis_to_penis_rubbing.target.Artist.warm,ん、ここからどこにも行きたくない…
 live.reply.penis_to_penis_rubbing.target.Artist.yes,気持ちよくて何度も息するの忘れちゃうよ…
-live.ask.penis_to_penis_rubbing.target.Independent.feeling,あっ、俺がああするとそっちはどんな感じ？
+live.ask.penis_to_penis_rubbing.target.Independent.feeling,あっ、今擦れ合ったとき、どんな感じだった？
 live.ask.penis_to_penis_rubbing.target.Independent.pace,同じ速さで、そのまま
 live.reply.penis_to_penis_rubbing.target.Independent.sensation,全身が熱くなってきた
 live.reply.penis_to_penis_rubbing.target.Independent.steady,ああ、この調子でいこう
@@ -8036,7 +8036,7 @@ live.reply.penis_to_penis_rubbing.target.Observer.yes,ん、うん、そこの�
 live.ask.penis_to_penis_rubbing.target.Intellect.feeling,ちんこ同士がこすれると何を感じるか、教えて？
 live.ask.penis_to_penis_rubbing.target.Intellect.reaction,ちんこ同士が滑ると、気持ちいいよな？
 live.reply.penis_to_penis_rubbing.target.Intellect.play,ああ、反論の余地がないな
-live.reply.penis_to_penis_rubbing.target.Intellect.steady,完璧。その強さで押しつけてて
+live.reply.penis_to_penis_rubbing.target.Intellect.steady,ぴったりだ。そのままくっついていよう。
 live.reply.penis_to_penis_rubbing.target.Intellect.warm,ああ、今よりもっとくっついてほしい
 live.reply.penis_to_penis_rubbing.target.Intellect.yes,一言で言えば、うん
 live.ask.penis_to_penis_rubbing.target.Risk-averse.closeness,ああ…どれだけ大事に思ってるか、知ってほしい…
@@ -8061,7 +8061,7 @@ live.ask.penis_to_penis_rubbing.target.Adventurer.pace,止めないで、そこ�
 live.ask.penis_to_penis_rubbing.target.Adventurer.feeling,俺に腰こすりつけるの、どんな感じ？
 live.reply.penis_to_penis_rubbing.target.Adventurer.play,ああ、君が思ってるよりずっと欲しいよ！
 live.reply.penis_to_penis_rubbing.target.Adventurer.sensation,やばい、体じゅうでドクドクいってる！
-live.reply.penis_to_penis_rubbing.target.Adventurer.steady,ああ、今のすごく好き！そのまま続けて！
+live.reply.penis_to_penis_rubbing.target.Adventurer.steady,ああっ、こうやって擦れ合うの最高！もっと続けよう！
 live.reply.penis_to_penis_rubbing.target.Adventurer.warm,望むなら俺は丸ごと君のものだよ！
 live.ask.penis_to_penis_rubbing.target.Arrogant.pace,ああっ、それ、そのままやれよ！
 live.ask.penis_to_penis_rubbing.target.Arrogant.reaction,俺に腰こすりつけるの、楽しいか？
@@ -8096,7 +8096,7 @@ live.reply.penis_to_penis_rubbing.target.Romantic.warm,もう、そんなこと�
 live.ask.anal_fingering.actor.Perfectionist.feeling,お尻に入れた指、どんなふうに感じる？
 live.ask.anal_fingering.actor.Perfectionist.reaction,お尻、こうすると気持ちいいよね？
 live.reply.anal_fingering.actor.Perfectionist.play,ん、そこは認めるよ
-live.reply.anal_fingering.actor.Perfectionist.sensation,指を動かすたびにぎゅっと締めつけてくる
+live.reply.anal_fingering.actor.Perfectionist.sensation,指を動かすと、ぴったり包まれてるのがわかる。
 live.reply.anal_fingering.actor.Perfectionist.warm,このままそばにいてほしいな
 live.reply.anal_fingering.actor.Perfectionist.yes,ああ…まさに望んでたとおりだよ
 live.ask.anal_fingering.actor.Activist.tease,ん、いいとこ当たったね、わかるよ
@@ -8120,7 +8120,7 @@ live.reply.anal_fingering.actor.Popular.yes,ん、誰が見てもわかるくら
 live.ask.anal_fingering.actor.Achiever.reaction,気持ちいいよね？
 live.ask.anal_fingering.actor.Achiever.tease,指、根元まで全部入れてほしいんだろ！
 live.reply.anal_fingering.actor.Achiever.play,ああ、隠す必要なんかないよ！
-live.reply.anal_fingering.actor.Achiever.sensation,肌、すごく柔らかい
+live.reply.anal_fingering.actor.Achiever.sensation,やばい、指の周りがすごく柔らかい！
 live.reply.anal_fingering.actor.Achiever.steady,ああっ、こっちだってまだ続けたい！
 live.reply.anal_fingering.actor.Achiever.warm,もっと近くで、隅々まで感じたい
 live.ask.anal_fingering.actor.Artist.closeness,すぐそばにいるって感じるの、好き…
@@ -8168,7 +8168,7 @@ live.reply.anal_fingering.actor.Entertainer.yes,ああ、好き…どころか�
 live.ask.anal_fingering.actor.Adventurer.pace,ああっ、何があっても止めないよ！
 live.ask.anal_fingering.actor.Adventurer.feeling,そっちはどんな感じ？
 live.reply.anal_fingering.actor.Adventurer.play,うん、その反応を引き出すのが楽しいんだよ！
-live.reply.anal_fingering.actor.Adventurer.sensation,指をぎゅって締めつけてるの、わかるよ
+live.reply.anal_fingering.actor.Adventurer.sensation,指にぴったり当たってる感じ、すごい。
 live.reply.anal_fingering.actor.Adventurer.steady,ああっ、もっとしてあげるよ！
 live.reply.anal_fingering.actor.Adventurer.warm,ああ、もう、何もかも全部欲しい！
 live.ask.anal_fingering.actor.Arrogant.pace,ああっ、このまま続けてやるよ！
@@ -8176,7 +8176,7 @@ live.ask.anal_fingering.actor.Arrogant.reaction,ああっ、望みどおり気�
 live.reply.anal_fingering.actor.Arrogant.sensation,やべえ、肌がびりびりする！
 live.reply.anal_fingering.actor.Arrogant.steady,よし、任せとけ！
 live.reply.anal_fingering.actor.Arrogant.warm,ここにいるよ。今は独り占めしていい
-live.reply.anal_fingering.actor.Arrogant.yes,ああ、好きだよ。そうやって体に力が入るのがたまんない！
+live.reply.anal_fingering.actor.Arrogant.yes,ああ、好きだよ。君がその気になるのがたまんない！
 live.ask.anal_fingering.actor.Leader.reaction,あっ、ここまではいい感じ？
 live.ask.anal_fingering.actor.Leader.closeness,これだけくっついていられるの、大好きだよ
 live.reply.anal_fingering.actor.Leader.play,ああ、正直に言うと、大好きだよ
@@ -8249,8 +8249,8 @@ live.reply.anal_fingering.target.Observer.play,あっ、それは素直に認め
 live.reply.anal_fingering.target.Observer.steady,まさにそうしてほしかったんだ
 live.reply.anal_fingering.target.Observer.warm,ん、二人でこうしてたいな
 live.reply.anal_fingering.target.Observer.yes,これ、ほんとに好きになってきたよ
-live.ask.anal_fingering.target.Intellect.feeling,指をきゅっと締めつけると、どんな感じ？
-live.ask.anal_fingering.target.Intellect.reaction,じゃあ、ちょっと締めるのが好きなんだ？
+live.ask.anal_fingering.target.Intellect.feeling,指にきゅっと力を入れたら、どんな感じかな？
+live.ask.anal_fingering.target.Intellect.reaction,指がぴったり包まれてる感じ、好きなんだ？
 live.reply.anal_fingering.target.Intellect.play,どれくらいか、たぶんもうわかってるよね
 live.reply.anal_fingering.target.Intellect.steady,こっちもそうしてくれるのが好きだよ
 live.reply.anal_fingering.target.Intellect.warm,ああ、もっともっと近づきたくなる
@@ -8263,7 +8263,7 @@ live.reply.anal_fingering.target.Risk-averse.steady,うん、そこがすごく�
 live.reply.anal_fingering.target.Risk-averse.warm,求めてもらえてるって実感するよ…
 live.ask.anal_fingering.target.Cooperator.pace,今の、もっとちょうだい！
 live.ask.anal_fingering.target.Cooperator.closeness,欲しくてたまんない！
-live.reply.anal_fingering.target.Cooperator.sensation,そっちが震えてるの、伝わってくるよ！
+live.reply.anal_fingering.target.Cooperator.sensation,やばい、体がぞくぞくする！
 live.reply.anal_fingering.target.Cooperator.steady,ああっ、ここ、たまんない！そのまま続けて！
 live.reply.anal_fingering.target.Cooperator.warm,もう、お互いに独り占めだね！
 live.reply.anal_fingering.target.Cooperator.yes,ああっ、これたまんなく好き！
@@ -8292,7 +8292,7 @@ live.reply.anal_fingering.target.Leader.sensation,顔が熱くなるのがわか
 live.reply.anal_fingering.target.Leader.warm,ああ、もうここからどこにも行きたくない
 live.reply.anal_fingering.target.Leader.yes,ああ、うん。二人の相性、いいね
 live.ask.anal_fingering.target.Peacemaker.reaction,ん、こうすると気持ちいい？
-live.ask.anal_fingering.target.Peacemaker.feeling,あっ、肌にはどんなふうに感じる？
+live.ask.anal_fingering.target.Peacemaker.feeling,あっ、指にはどんなふうに感じる？
 live.reply.anal_fingering.target.Peacemaker.play,ああ…顔赤くなっちゃった
 live.reply.anal_fingering.target.Peacemaker.sensation,気持ちよすぎて、息するのもやっとだよ…
 live.reply.anal_fingering.target.Peacemaker.steady,うん、そうやって続けてね…
@@ -8406,7 +8406,7 @@ live.reply.anilingus.actor.Peacemaker.sensation,ピクッてするの、唇に�
 live.reply.anilingus.actor.Peacemaker.steady,ん、こうやって続けるね…
 live.reply.anilingus.actor.Peacemaker.yes,ああ、うん、すごく気持ちいいよ
 live.ask.anilingus.actor.Dreamer.closeness,ああ…あなたといるとしっくりくるな…
-live.ask.anilingus.actor.Dreamer.feeling,ああ…こんなに近いとどんな気持ち？
+live.ask.anilingus.actor.Dreamer.feeling,ああ…そこに唇が触れると、どんな感じ？
 live.reply.anilingus.actor.Dreamer.play,あっ、大好きだよ、ほんとに…
 live.reply.anilingus.actor.Dreamer.sensation,体じゅうじんじんしてるよ…
 live.reply.anilingus.actor.Dreamer.steady,うん、ゆっくり同じ速さでね…

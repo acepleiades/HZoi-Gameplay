@@ -373,7 +373,8 @@ for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kind
 end
 
 catalogs["ko-kr"] = catalogs["ko-kr"] or {[before] = "우리 또 만날까?"}
-for _, locale in ipairs({"ja-jp", "ko-kr"}) do
+catalogs["zh-cn"] = catalogs["zh-cn"] or {[before] = "晚点见个面？"}
+for _, locale in ipairs({"ja-jp", "ko-kr", "zh-cn"}) do
     Phone.setLanguage(locale)
     local localized, _, first = opener()
     assert(first.MessageText == catalogs[locale][before])
