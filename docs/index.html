@@ -4,90 +4,324 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Download HZoi Gameplay for inZOI. Invite a partner or let Zois initiate encounters on their own. Find setup instructions, content packs and release notes." data-i18n="pageDescription" data-i18n-attribute="content">
-  <meta name="theme-color" content="#1b191a">
+  <meta name="theme-color" content="#15121c">
   <meta property="og:title" content="HZoi Gameplay — Download for inZOI" data-i18n="pageTitle" data-i18n-attribute="content">
   <meta property="og:description" content="Invite a partner or let Zois take the initiative. Powered by SceneZOI and your content packs." data-i18n="socialDescription" data-i18n-attribute="content">
   <meta property="og:image" content="https://acepleiades.github.io/HZoi-Gameplay/site-assets/hzoi-gameplay-banner.webp">
   <title data-i18n="pageTitle">HZoi Gameplay — Download for inZOI</title>
   <link rel="canonical" href="https://acepleiades.github.io/HZoi-Gameplay/">
   <link rel="icon" href="site-assets/icon.png">
-  <link rel="stylesheet" href="site-assets/site.css?v=3">
-  <script src="site-assets/language.js?v=7" defer></script>
+  <link rel="preload" href="site-assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site-assets/site.css?v=4">
+  <script src="site-assets/language.js?v=8" defer></script>
   <script src="site-assets/releases.js?v=3" defer></script>
+  <script src="site-assets/examples.js" defer></script>
+  <script src="site-assets/preview.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#download" data-i18n="skip">Skip to download</a>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="./">HZoi <span>Gameplay</span></a>
-      <div class="language-picker" hidden>
-        <label for="site-language" data-i18n="language">Language</label>
-        <select id="site-language"></select>
-      </div>
-      <nav aria-label="Main navigation" data-i18n="mainNav" data-i18n-attribute="aria-label">
-        <a href="#download" data-i18n="navDownload">Download</a>
-        <a href="#installation" data-i18n="navInstall">Install</a>
-        <a href="#contributors" data-i18n="contributors">Contributors</a>
-        <a href="https://github.com/acepleiades/HZoi-Gameplay">GitHub ↗</a>
-      </nav>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.58.11.79-.25.79-.56v-2.15c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.14v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+    <symbol id="puzzle" viewBox="0 0 24 24"><path d="M3 6h5a3 3 0 1 1 5 0h5v5a3 3 0 1 1 0 5v5h-5a3 3 0 1 0-5 0H3v-5a3 3 0 1 0 0-5Z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.2C9.5 4 5.5 4 2 4.7v14c3.5-.7 7.5-.7 10 1.5 2.5-2.2 6.5-2.2 10-1.5v-14C18.5 4 14.5 4 12 6.2v14Z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h12a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-3 5.8 6.9-.8 12 6.1 17.1-.8 27 5.8 20.2 13Z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11.5a9.5 9 0 0 1-13.6 8.1L3 21l1.3-4.3A9.5 9 0 1 1 21.5 11.5Z"/><path d="M7.8 11.5h.1m4.1 0h.1m4.1 0h.1" stroke-width="2.8"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.8"/><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="cursor" viewBox="0 0 24 24"><path d="m8 8 5 14 2-6 6-2Z M8 2v2m-6 4h2m0-5 1 1m7 0 1-1M3 13l1-1"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 5q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="auto" viewBox="0 0 24 24"><path d="M3 10A9 9 0 0 1 19 6l2 3m0-5v5h-5M21 14A9 9 0 0 1 5 18l-2-3m0 5v-5h5"/><path d="M10 8.5v7l5-3.5Z" fill="currentColor"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6M10 7v6M7 10h6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  </svg>
+  <a class="skip" href="#download-link" data-i18n="skip">Skip to download</a>
+  <header class="wrap mast">
+    <a class="wordmark" href="https://acepleiades.github.io/SceneZOI/">Scene<span>ZOI</span></a>
+    <div class="language-picker" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <label for="site-language" data-i18n="language">Language</label>
+      <select id="site-language"></select>
+      <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
     </div>
+    <nav aria-label="Main navigation" data-i18n="mainNav" data-i18n-attribute="aria-label">
+      <a href="#preview" data-i18n="navPlay">Try it out</a>
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#installation" data-i18n="navInstall">Install</a>
+      <a class="github" href="https://github.com/acepleiades/HZoi-Gameplay"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true" class="ext"><use href="#external"/></svg></a>
+    </nav>
   </header>
-
   <main class="wrap">
     <section class="hero" id="download" aria-labelledby="download-title">
       <div class="hero-copy">
-        <h1 id="download-title" data-i18n="downloadTitle">Download <span>HZoi Gameplay</span></h1>
-        <p class="intro" data-i18n="intro">Add intimate encounters to inZOI. Invite a partner yourself or let Zois take the initiative. HZoi Gameplay uses SceneZOI to play scenes from your installed content packs.</p>
-        <div class="release">
-          <div class="release-meta">
-            <strong><span id="release-tag"></span>Windows · <span data-i18n="latest">Latest stable release</span></strong>
-            <span id="asset-info"></span>
-          </div>
-          <a id="download-link" class="button" href="https://github.com/acepleiades/HZoi-Gameplay/releases/latest"><span aria-hidden="true">↓</span> <span id="download-label" data-i18n="downloadZip">Download for Windows</span></a>
-          <a class="text-link" href="https://github.com/acepleiades/HZoi-Gameplay/releases" data-i18n="older">Older releases ↗</a>
-          <p class="release-status" id="release-status" role="status"></p>
+        <div class="byline">
+          <span class="addon"><svg aria-hidden="true"><use href="#puzzle"/></svg><span data-i18n="addon">SceneZOI add-on for inZOI</span></span>
+          <span class="rating">18+</span>
         </div>
+        <h1 id="download-title">HZoi <span>Gameplay</span></h1>
+        <p class="lead" data-i18n="lead">Bring sex and romance into your Zois’ daily lives. Send a flirty text, find a private spot and see what your partner has to say afterward.</p>
+        <div class="actions">
+          <a id="download-link" class="pill primary" href="https://github.com/acepleiades/HZoi-Gameplay/releases/latest" aria-describedby="version">
+            <svg aria-hidden="true"><use href="#save"/></svg><span id="download-label" data-i18n="downloadZip">Download for Windows</span>
+          </a>
+          <a class="pill ghost" href="#preview"><svg aria-hidden="true"><use href="#chat"/></svg><span data-i18n="navPlay">Try it out</span></a>
+        </div>
+        <div class="meta">
+          <span id="version"><span id="release-tag"></span>Windows<span id="asset-info"></span></span>
+          <a href="#changelog" data-i18n="whatsNew">What’s new</a>
+          <a href="#installation" data-i18n="installTitle">Install &amp; play</a>
+        </div>
+        <p id="release-status" role="status"></p>
       </div>
-      <img class="banner" src="site-assets/hzoi-gameplay-banner.webp" alt="HZoi Gameplay logo next to two Zois sitting together on a sofa" width="1280" height="720" fetchpriority="high" data-i18n="bannerAlt" data-i18n-attribute="alt">
+      <div class="art" aria-hidden="true">
+        <div class="orbit"></div>
+        <img src="site-assets/couple.webp" width="1254" height="1254" alt="" fetchpriority="high">
+        <svg class="twinkle t1"><use href="#star"/></svg>
+        <svg class="twinkle t2"><use href="#star"/></svg>
+        <svg class="twinkle t3"><use href="#star"/></svg>
+        <svg class="twinkle t4"><use href="#star"/></svg>
+        <svg class="sticker love" viewBox="0 0 112 104">
+          <defs>
+            <linearGradient id="rose" x1="0" y1="0" x2=".4" y2="1">
+              <stop stop-color="#ffb4c4"/><stop offset=".45" stop-color="#ff668c"/><stop offset="1" stop-color="#e62766"/>
+            </linearGradient>
+          </defs>
+          <path d="M34 5H78Q106 5 106 33V53Q106 81 78 81H57L36 97Q30 101 31 93L32 81Q6 80 6 55V32Q6 5 34 5Z" fill="url(#rose)" stroke="#ffd9df" stroke-width="2"/>
+          <path d="M15 33Q15 13 36 13H60" stroke="#fff" stroke-width="4" opacity=".53"/>
+          <use href="#heart" x="29" y="17" width="54" height="54" fill="white" stroke="none"/>
+        </svg>
+        <svg class="sticker typing" viewBox="0 0 105 80">
+          <path d="M35 4H70a30 30 0 0 1 17 55l4 13q1 5-4 3L65 64H35a30 30 0 1 1 0-60Z" fill="#fffaff" stroke="white" stroke-width="4"/>
+          <g stroke="none" fill="#a57ce2"><circle cx="31" cy="34" r="6"/><circle cx="52" cy="34" r="6"/><circle cx="73" cy="34" r="6"/></g>
+        </svg>
+      </div>
+      <svg class="wave" viewBox="0 0 1100 68" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#ffffff0d" d="M0 5Q200 78 542 25T1100 34v34H0Z"/>
+        <path fill="#1c1926" d="M0 23C368 104 750 -40 1100 45V68H0Z"/>
+      </svg>
     </section>
 
-    <section class="panel" id="installation">
-      <h2 data-i18n="installTitle">Install &amp; play</h2>
-      <div class="install-grid">
-        <div>
-          <h3 data-i18n="installGameplay">Install HZoi Gameplay</h3>
-          <p data-i18n="requirements">Install <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> 1.13.0 or later and a compatible content pack. Shower booths require SceneZOI 1.15.2 or later and a pack with shower scenes, such as <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi</a> 1.9.0 or later. We recommend SceneZOI 1.16.0 or later for background conversations.</p>
-          <ol class="steps">
-            <li data-i18n="downloadPackages"><strong>Download the packaged ZIPs.</strong> Get HZoi Gameplay above and download SceneZOI and your content pack separately.</li>
-            <li data-i18n="extract"><strong>Extract the ZIPs.</strong> Close inZOI and extract each mod to <code>Documents\inZOI\Mods</code>. Check that <code>mod_manifest.json</code> sits directly inside <code>HZoiGameplay_4BD2AC16</code>. If you’re updating from 1.0.0, remove <code>HZoiGameplayPrototype_4BD2AC16</code> before extracting the new ZIP.</li>
-            <li data-i18n="enable"><strong>Enable the mods.</strong> Turn on HZoi Gameplay, SceneZOI and your content pack in the game’s mod menu, then load your household.</li>
-            <li data-i18n="configure"><strong>Configure.</strong> To change how quickly sexual encounters progress, open <strong>Scene Settings</strong> in SceneZOI’s in-game panel and adjust the task progress rates.</li>
-          </ol>
+    <section id="preview" class="section playground" aria-labelledby="try-title">
+      <div class="try-copy">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg><span data-i18n="preview">Interactive preview</span></div>
+        <h2 id="try-title" data-i18n="tryTitle">What would you say?</h2>
+        <div class="stages" role="group" data-i18n="preview" data-i18n-attribute="aria-label" aria-label="Interactive preview" hidden>
+          <button data-stage="before" aria-pressed="true"><span data-i18n="before">Before</span></button>
+          <button data-stage="during" aria-pressed="false"><span data-i18n="during">During</span></button>
+          <button data-stage="after" aria-pressed="false"><span data-i18n="after">After</span></button>
         </div>
-        <div>
-          <h3 data-i18n="start">Start an encounter</h3>
-          <ol class="steps">
-            <li data-i18n="startHere">Click a supported bed, sofa, shower booth or clear spot on the ground and choose <strong>Have Sex Here</strong>.</li>
-            <li data-i18n="choosePartner">Select a partner and click <strong>Choose</strong>. If the partner accepts, both Zois walk to the spot and check for privacy before the encounter starts.</li>
-            <li data-i18n="startRomance">To let the pair find a place, click another Zoi and choose <strong>Have Sex</strong> under <strong>Romance</strong>.</li>
-          </ol>
-          <p data-i18n="wait">If one Zoi arrives first, they can wait for their partner. Cancel the wait or give that Zoi another command to end the attempt.</p>
-          <figure class="example">
-            <a href="site-assets/gameplay-option.webp"><img src="site-assets/gameplay-option.webp" alt="Have Sex Here highlighted in the Minimalist Queen Bed’s interaction menu" width="500" height="500" loading="lazy" data-i18n="exampleAlt" data-i18n-attribute="alt"></a>
-            <figcaption data-i18n="exampleCaption">Have Sex Here on the Minimalist Queen Bed.</figcaption>
-          </figure>
+        <div class="explain" data-step="before">
+          <h3><svg aria-hidden="true"><use href="#chat"/></svg><span data-i18n="flirty">Flirty texts</span></h3>
+          <p data-i18n="flirtyDesc">If you have each other’s numbers, choose <strong>Send a Flirty Text</strong> under Romance. A positive reply makes an invitation more likely for six in-game hours.</p>
+        </div>
+        <div class="explain" data-step="during">
+          <h3><svg aria-hidden="true"><use href="#book"/></svg><span data-i18n="memories">Conversations &amp; memories</span></h3>
+          <p data-i18n="memoriesDesc">Partners can talk during a scene. Afterward, check each Zoi’s Relationship Log to see how they remember the same moment.</p>
+        </div>
+        <div class="explain" data-step="after">
+          <h3><svg aria-hidden="true"><use href="#heart"/></svg><span data-i18n="followUp">After the encounter</span></h3>
+          <p data-i18n="followUpDesc">Zois can text each other about what happened. Praise, tease or challenge a partner and see how they feel about your reply.</p>
+          <p data-i18n="postEffect">Both finished this time. Your reply can change how Xinyu feels and how likely she is to text Jaewoo again. Her answer may hide what she really thinks.</p>
+        </div>
+        <aside class="translation" hidden>
+          <svg aria-hidden="true"><use href="#globe"/></svg>
+          <span id="web-notice"></span>
+        </aside>
+      </div>
+      <div class="phone" hidden>
+        <div class="contact">
+          <div class="avatar her" aria-hidden="true"></div>
+          <div><strong>Xinyu Yang</strong><span data-i18n="explicit">Explicit dialogue</span></div>
+          <svg aria-hidden="true"><use href="#heart"/></svg>
+        </div>
+        <div class="messages" aria-live="polite" aria-atomic="true">
+          <div id="exchange">
+            <div class="speaker"><span class="avatar her"></span>Xinyu Yang</div>
+            <p class="bubble" id="opener"></p>
+            <div class="speaker male">Jaewoo Kwon<span class="avatar him"></span></div>
+            <p class="bubble mine" id="answer" hidden></p>
+            <p class="bubble" id="closing" hidden></p>
+          </div>
+          <div id="outcome" hidden>
+            <svg aria-hidden="true"><use href="#spark"/></svg>
+            <div id="effects">
+              <span data-i18n="yesEffect">For the next six in-game hours, either Zoi is more likely to make a move.</span>
+              <span data-i18n="laterEffect">Autonomous invitations between these two pause for two in-game hours.</span>
+              <span data-i18n="noEffect">Autonomous invitations between these two pause for 24 in-game hours.</span>
+            </div>
+            <div id="reaction">
+              <span data-i18n="mood">Private reaction</span> · Xinyu
+              <strong data-i18n="praiseMood">Worth Saving</strong>
+              <strong data-i18n="teaseMood">Heart Racing</strong>
+              <strong data-i18n="challengeMood">Mind Made Up</strong>
+            </div>
+          </div>
+          <div id="diary" hidden>
+            <h3><svg aria-hidden="true"><use href="#book"/></svg><span data-i18n="log">Relationship Log</span></h3>
+            <div class="log-by"><div class="avatar her"></div><strong>Xinyu Yang</strong></div>
+            <p></p>
+          </div>
+        </div>
+        <div class="replies">
+          <div id="options">
+            <div class="choice-title"><span data-i18n="pickReply">Choose a reply</span><span>Jaewoo Kwon</span></div>
+            <button><span data-i18n="yes">Yes</span><span data-i18n="praise">Praise</span><span class="line"></span></button>
+            <button><span data-i18n="later">Later</span><span data-i18n="tease">Tease</span><span class="line"></span></button>
+            <button><span data-i18n="no">No</span><span data-i18n="challenge">Challenge</span><span class="line"></span></button>
+          </div>
+          <button id="reset" hidden><svg aria-hidden="true"><use href="#back"/></svg><span data-i18n="replay">Try another reply</span></button>
+          <button id="switch" hidden><svg aria-hidden="true"><use href="#auto"/></svg><span data-i18n="chooseZoi">Switch perspective</span></button>
+          <button id="memories" hidden><svg aria-hidden="true"><use href="#book"/></svg><span data-i18n="showLog">See their memories</span><span data-i18n="showTalk">Back to the conversation</span></button>
         </div>
       </div>
-      <div class="install-grid content-packs">
-        <div>
-          <h3 data-i18n="chooseContentPack">Sexual encounters require a compatible content pack</h3>
-          <p data-i18n="hzoi"><strong>HZoi</strong> is a free content pack from the creator of HZoi Gameplay. It adds sexually explicit animations, sound effects, voices, facial expressions and male genital meshes. <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">Download HZoi ↗</a></p>
-          <p data-i18n="otherPacks">Want to try another SceneZOI pack? Check its description for supported pairings and locations. The pack must offer a sequence of scenes that lets both Zois reach their Excitement goals. <a href="https://github.com/acepleiades/HZoi-Gameplay/blob/main/docs/autonomous-scene-start.md">Supported actions and playback rules ↗</a></p>
+      <aside class="languages">
+        <svg aria-hidden="true"><use href="#globe"/></svg>
+        <div><h3 data-i18n="writingTitle">Writing in 5 languages</h3><p><span data-i18n="gameLanguagesDesc">Menus and moodlets support 15 languages. Partner dialogue, texts and Relationship Log entries are available in English, Japanese, Korean, Simplified Chinese and Russian. Other languages use English for these lines. Choose the modded language entry in Game Options for translations.</span></p></div>
+      </aside>
+    </section>
+
+    <section class="section" id="features">
+      <h2 data-i18n="gameplayTitle">How it works</h2>
+      <div class="walkthrough">
+        <figure>
+          <a href="site-assets/gameplay-option.webp" class="zoom">
+            <img src="site-assets/gameplay-option.webp" width="500" height="500" loading="lazy" alt="Have Sex Here highlighted in the Minimalist Queen Bed’s interaction menu" data-i18n="exampleAlt" data-i18n-attribute="alt">
+            <span><svg aria-hidden="true"><use href="#zoom"/></svg><span data-i18n="zoom">Enlarge screenshot</span></span>
+          </a>
+          <figcaption data-i18n="exampleCaption">Have Sex Here on the Minimalist Queen Bed.</figcaption>
+        </figure>
+        <div class="rows">
+          <details open>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#cursor"/></svg></span><span data-i18n="start">Start an encounter</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <ol class="steps">
+                <li data-i18n="startHere">Click a supported bed, sofa, shower booth or clear spot on the ground and choose <strong>Have Sex Here</strong>.</li>
+                <li data-i18n="choosePartner">Select a partner and click <strong>Choose</strong>. If the partner accepts, both Zois walk to the spot and check for privacy before the encounter starts.</li>
+                <li data-i18n="startRomance">To let the pair find a place, click another Zoi and choose <strong>Have Sex</strong> under <strong>Romance</strong>.</li>
+              </ol>
+              <p data-i18n="wait">If one Zoi arrives first, they can wait for their partner. Cancel the wait or give that Zoi another command to end the attempt.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#heart"/></svg></span><span data-i18n="invitations">Invite to have sex</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="invitationsDesc">Both Zois need the Adult body type, and inZOI must allow romance between them. Mood and the Romance score affect the answer. Spouses use the Family score.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#auto"/></svg></span><span data-i18n="autonomy">Autonomous encounters</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="autonomyDesc">Zois with autonomy enabled can make an invitation on their own. The invited Zoi can respond with autonomy off.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#pin"/></svg></span><span data-i18n="venues">Venue selection &amp; privacy</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="venuesDesc">Zois look for an empty room first. Romance and autonomous invitations both consider the last type of venue the inviter used. After a bed, they try a sofa, a shower or, less often, a standing spot. Choosing a spot yourself leaves that history unchanged.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#eye"/></svg></span><span data-i18n="witnesses">Walk-ins &amp; cheating reactions</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="witnessesDesc">A nearby Zoi who sees either arrival spot can stop an encounter before it starts. During playback, witnesses must see both Zois. Ghosts don’t count. Familiarity and personality affect whether the pair stops. An official partner can trigger inZOI’s cheating reactions.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#spark"/></svg></span><span data-i18n="outcomes">Auto mode &amp; outcomes</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="outcomesDesc">Auto advances the encounter. Turn it off to choose scenes yourself, or use <strong>Exit</strong> to return to normal play. The outcome can affect needs, moodlets and relationship scores. Spouses use Family for relationship changes. Other pairs use Romance.</p>
+            </div>
+          </details>
         </div>
+      </div>
+      <div class="venue-demo" hidden>
         <div>
-          <h3 data-i18n="optionalAddons">Optional add-ons from the same creator</h3>
-          <p data-i18n="barrierProtection"><a href="https://acepleiades.github.io/SceneZOI-Barrier-Protection/">SceneZOI Barrier Protection</a> requires HZoi and adds condom meshes and controls.</p>
-          <p data-i18n="pregnancy"><a href="https://acepleiades.github.io/SceneZOI-Pregnancy/">SceneZOI Pregnancy</a> requires both HZoi and SceneZOI Barrier Protection. It lets Zois discuss protection and adds a chance of pregnancy.</p>
+          <h3 data-i18n="where">Where will they have sex?</h3>
+          <p data-i18n="rooms">Each spot is in a different room. Tap a spot to put a stranger in view, then let the couple choose again.</p>
+        </div>
+        <div class="spots">
+          <button aria-pressed="false" data-weight="0">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M5 24V10q0-3 3-3h24q3 0 3 3v14M5 32v3m30-3v3"/>
+              <rect x="9" y="12" width="9" height="8" rx="2"/><rect x="22" y="12" width="9" height="8" rx="2"/>
+              <rect x="3" y="20" width="34" height="11" rx="3" fill="currentColor" fill-opacity=".22"/>
+            </svg>
+            <strong data-i18n="bed">Bed</strong>
+            <span data-i18n="private">Private</span><span data-i18n="occupied">Occupied</span>
+          </button>
+          <button aria-pressed="false" data-weight="45">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 17v-4q0-5 5-5h18q5 0 5 5v4M20 9v14M7 31v3m26-3v3"/>
+              <path d="M3 21a4 4 0 0 1 8 0v2h18v-2a4 4 0 0 1 8 0v6q0 4-4 4H7q-4 0-4-4Z" fill="currentColor" fill-opacity=".22"/>
+            </svg>
+            <strong data-i18n="sofa">Sofa</strong>
+            <span data-i18n="private">Private</span><span data-i18n="occupied">Occupied</span>
+          </button>
+          <button aria-pressed="false" data-weight="45">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M5 35V11a9 8 0 0 1 18 0M12 21h22m-18 5-.5 1.5M23 26v1.5m7-1.5.5 1.5M14 32l-.5 1.5M23 32v1.5m9-1.5.5 1.5"/>
+              <path d="M14 21a9 9 0 0 1 18 0Z" fill="currentColor" fill-opacity=".22"/>
+            </svg>
+            <strong data-i18n="shower">Shower</strong>
+            <span data-i18n="private">Private</span><span data-i18n="occupied">Occupied</span>
+          </button>
+          <button aria-pressed="false" data-weight="10">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="11" cy="9" r="4"/><circle cx="29" cy="9" r="4"/>
+              <path d="M4 25v-5q0-4 4-4h6q4 0 4 4v5m4 0v-5q0-4 4-4h6q4 0 4 4v5M8 23v11h6V23m12 0v11h6V23"/>
+            </svg>
+            <strong data-i18n="standing">Standing</strong>
+            <span data-i18n="private">Private</span><span data-i18n="occupied">Occupied</span>
+          </button>
+        </div>
+        <div class="result" role="status">
+          <span id="previous" hidden><span data-i18n="previous">Last time</span> · <strong></strong></span>
+          <span id="next" hidden><span data-i18n="next">This time</span> · <strong></strong></span>
+          <span id="blocked" data-i18n="blocked" hidden>No privacy. Clear a room and try again.</span>
+        </div>
+        <button class="pill ghost" id="find"><svg aria-hidden="true"><use href="#auto"/></svg><span data-i18n="find">Let them choose</span></button>
+      </div>
+      <dialog aria-labelledby="screenshot-title">
+        <form method="dialog"><button><span data-i18n="close">Close</span> ×</button></form>
+        <img src="site-assets/gameplay-option.webp" width="500" height="500" loading="lazy" alt="" aria-labelledby="screenshot-title">
+        <p id="screenshot-title" data-i18n="exampleCaption">Have Sex Here on the Minimalist Queen Bed.</p>
+      </dialog>
+    </section>
+
+    <section class="section" id="installation">
+      <h2 data-i18n="installTitle">Install &amp; play</h2>
+      <div class="guide">
+        <div class="checklist">
+          <h3><span data-i18n="installGameplay">Install HZoi Gameplay</span><output aria-live="polite" hidden>0 / 4</output></h3>
+          <p data-i18n="requirements">Install <a href="https://acepleiades.github.io/SceneZOI/">SceneZOI</a> 1.13.0 or later and a compatible content pack. Shower booths require SceneZOI 1.15.2 or later and a pack with shower scenes, such as <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">HZoi</a> 1.9.0 or later. We recommend SceneZOI 1.16.0 or later for background conversations.</p>
+          <ol>
+            <li><label><input type="checkbox"><span data-i18n="downloadPackages"><strong>Download the packaged ZIPs.</strong> Get HZoi Gameplay above and download SceneZOI and your content pack separately.</span></label></li>
+            <li><label><input type="checkbox"><span data-i18n="extract"><strong>Extract the ZIPs.</strong> Close inZOI and extract each mod to <code>Documents\inZOI\Mods</code>. Check that <code>mod_manifest.json</code> sits directly inside <code>HZoiGameplay_4BD2AC16</code>. If you’re updating from 1.0.0, remove <code>HZoiGameplayPrototype_4BD2AC16</code> before extracting the new ZIP.</span></label></li>
+            <li><label><input type="checkbox"><span data-i18n="enable"><strong>Enable the mods.</strong> Turn on HZoi Gameplay, SceneZOI and your content pack in the game’s mod menu, then load your household.</span></label></li>
+            <li><label><input type="checkbox"><span data-i18n="configure"><strong>Configure.</strong> To change how quickly sexual encounters progress, open <strong>Scene Settings</strong> in SceneZOI’s in-game panel and adjust the task progress rates.</span></label></li>
+          </ol>
+        </div>
+        <div class="rows">
+          <details open>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#puzzle"/></svg></span><span data-i18n="chooseContentPack">Sexual encounters require a compatible content pack</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="hzoi"><strong>HZoi</strong> is a free content pack from the creator of HZoi Gameplay. It adds sexually explicit animations, sound effects, voices, facial expressions and male genital meshes. <a href="https://www.patreon.com/skyrimaceanimations/posts/hzoi-public-174452155">Download HZoi ↗</a></p>
+              <p data-i18n="otherPacks">Want to try another SceneZOI pack? Check its description for supported pairings and locations. The pack must offer a sequence of scenes that lets both Zois reach their Excitement goals. <a href="https://github.com/acepleiades/HZoi-Gameplay/blob/main/docs/autonomous-scene-start.md">Supported actions and playback rules ↗</a></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="glyph"><svg aria-hidden="true"><use href="#plus"/></svg></span><span data-i18n="optionalAddons">Optional add-ons from the same creator</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="explanation">
+              <p data-i18n="barrierProtection"><a href="https://acepleiades.github.io/SceneZOI-Barrier-Protection/">SceneZOI Barrier Protection</a> requires HZoi and adds condom meshes and controls.</p>
+              <p data-i18n="pregnancy"><a href="https://acepleiades.github.io/SceneZOI-Pregnancy/">SceneZOI Pregnancy</a> requires both HZoi and SceneZOI Barrier Protection. It lets Zois discuss protection and adds a chance of pregnancy.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -97,21 +331,6 @@
       <p id="release-language" hidden data-i18n="notesEnglish">Release notes are shown in English.</p>
       <div id="release-notes"><p data-i18n="notesFallback">Read the latest changelog on GitHub.</p></div>
       <a class="text-link" id="release-link" href="https://github.com/acepleiades/HZoi-Gameplay/releases/latest" data-i18n="fullNotes">Full release notes ↗</a>
-    </section>
-
-    <section class="section" id="features">
-      <h2 data-i18n="featuresTitle">What HZoi Gameplay does</h2>
-      <dl class="features">
-        <div><dt data-i18n="invitations">Invite to have sex</dt><dd data-i18n="invitationsDesc">Both Zois need the Adult body type, and inZOI must allow romance between them. Mood and the Romance score affect the answer. Spouses use the Family score.</dd></div>
-        <div><dt data-i18n="autonomy">Autonomous encounters</dt><dd data-i18n="autonomyDesc">Zois with autonomy enabled can make an invitation on their own. The invited Zoi can respond with autonomy off.</dd></div>
-        <div><dt data-i18n="venues">Venue selection &amp; privacy</dt><dd data-i18n="venuesDesc">Zois look for an empty room first. Romance and autonomous invitations both consider the last type of venue the inviter used. After a bed, they try a sofa, a shower or, less often, a standing spot. Choosing a spot yourself leaves that history unchanged.</dd></div>
-        <div><dt data-i18n="witnesses">Walk-ins &amp; cheating reactions</dt><dd data-i18n="witnessesDesc">A nearby Zoi who sees either arrival spot can stop an encounter before it starts. During playback, witnesses must see both Zois. Ghosts don’t count. Familiarity and personality affect whether the pair stops. An official partner can trigger inZOI’s cheating reactions.</dd></div>
-        <div><dt data-i18n="outcomes">Auto mode &amp; outcomes</dt><dd data-i18n="outcomesDesc">Auto advances the encounter. Turn it off to choose scenes yourself, or use <strong>Exit</strong> to return to normal play. The outcome can affect needs, moodlets and relationship scores. Spouses use Family for relationship changes. Other pairs use Romance.</dd></div>
-        <div><dt data-i18n="flirty">Flirty texts</dt><dd data-i18n="flirtyDesc">If you have each other’s numbers, choose <strong>Send a Flirty Text</strong> under Romance. A positive reply makes an invitation more likely for six in-game hours.</dd></div>
-        <div><dt data-i18n="memories">Conversations &amp; memories</dt><dd data-i18n="memoriesDesc">Partners can talk during a scene. Afterward, check each Zoi’s Relationship Log to see how they remember the same moment.</dd></div>
-        <div><dt data-i18n="followUp">After the encounter</dt><dd data-i18n="followUpDesc">Zois can text each other about what happened. Praise, tease or challenge a partner and see how they feel about your reply.</dd></div>
-        <div><dt data-i18n="gameLanguages">15 in-game languages</dt><dd data-i18n="gameLanguagesDesc">Menus and moodlets support 15 languages. Partner dialogue, texts and Relationship Log entries are available in English, Japanese, Korean, Simplified Chinese and Russian. Other languages use English for these lines. Choose the modded language entry in Game Options for translations.</dd></div>
-      </dl>
     </section>
 
     <div class="community section">
