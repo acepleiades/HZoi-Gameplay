@@ -394,7 +394,8 @@ end
 
 catalogs["ko-kr"] = catalogs["ko-kr"] or {[before] = "우리 또 만날까?"}
 catalogs["zh-cn"] = catalogs["zh-cn"] or {[before] = "晚点见个面？"}
-for _, locale in ipairs({"ja-jp", "ko-kr", "zh-cn"}) do
+catalogs["ru-ru"] = catalogs["ru-ru"] or {[before] = "Может, увидимся?"}
+for _, locale in ipairs({"ja-jp", "ko-kr", "zh-cn", "ru-ru"}) do
     Phone.setLanguage(locale)
     local localized, _, first = opener()
     assert(first.MessageText == catalogs[locale][before])

@@ -668,7 +668,7 @@ after.send.bed_rear.actor.Intellect,"Funny how you on all fours in bed, your wai
 after.send.bed_rear.actor.Risk-averse,With you on all fours I honestly wanted to push in slower and watch. Wouldn't say that out loud.
 after.send.bed_rear.actor.Cooperator,"You on all fours, me holding your waist... I loved how much of me you took. Fuck, I want to push deeper."
 after.send.bed_rear.actor.Entertainer,You were on all fours in bed. I had my hands on your waist and my cock in your pussy. How was I supposed to think straight?
-after.send.bed_rear.actor.Adventurer,God yes you on all fours in bed my hands on your waist and my cock in your pussy is unreal.
+after.send.bed_rear.actor.Adventurer,"God, yes. You on all fours in bed, my hands on your waist, my cock in your pussy. It felt unreal."
 after.send.bed_rear.actor.Arrogant,Stay on all fours in bed while I hold your waist and keep my cock in your pussy right there.
 after.send.bed_rear.actor.Leader,"I want to hold your waist and fuck you slow from behind, the way I did in bed. I liked steering that."
 after.send.bed_rear.actor.Peacemaker,I loved holding your waist and easing my cock into your pussy while you were on all fours.
@@ -771,7 +771,7 @@ after.send.bed_wrists.target.Popular,I leaned forward with my wrist in your hand
 after.send.bed_wrists.target.Achiever,I want your hand on my wrist again. You went in so fast I couldn't hold back.
 after.send.bed_wrists.target.Artist,"Held my wrist, entered me in bed, I leaned forward. Your cock in my pussy is still all I can think about."
 after.send.bed_wrists.target.Independent,I liked how you held my wrist while you slipped inside me. Next time grip harder though.
-after.send.bed_wrists.target.Observer,Didn't expect leaning forward with you holding my wrist to make you inside me feel like that.
+after.send.bed_wrists.target.Observer,"I didn't expect it to feel like that with you inside me, holding my wrist while I leaned forward."
 after.send.bed_wrists.target.Intellect,The way you held my wrist in bed made me want to let you decide exactly how you went in.
 after.send.bed_wrists.target.Risk-averse,When you held my wrist and entered me in bed I leaned forward. You inside me stayed with me.
 after.send.bed_wrists.target.Cooperator,You gripping my wrist while you pushed in got me. I liked being held like that.
@@ -1064,7 +1064,7 @@ after.ask.handjob.target.Observer,Did you notice how hard your hand on my cock m
 after.end.handjob.target.Observer,Didn't expect your hand on my cock to feel that good.
 after.send.handjob.target.Intellect,"The way you worked my cock with your hand, I kept thinking you'd make a good handyman."
 after.echo.handjob.target.Intellect,You really know how to handle a handful.
-after.ask.handjob.target.Intellect,You could tell your hand on my cock jerking me off was working right?
+after.ask.handjob.target.Intellect,"You could tell how much it got to me when you were jerking my cock, right?"
 after.end.handjob.target.Intellect,"Your hand on my cock, and I still can't stop grinning."
 after.send.handjob.target.Risk-averse,"I'd only say this in private. When you stroke me slow like that, I want to come."
 after.echo.handjob.target.Risk-averse,I noticed exactly how your hand felt jerking me off.
@@ -1226,7 +1226,7 @@ after.send.fellatio.actor.FoundABetterRhythm,"Your cock in my mouth, no complain
 after.send.fellatio.actor.NowhereToHide,Getting your cock in my mouth got me bold and excited. Somebody saw us and I'm quietly falling apart here.
 after.send.fellatio.actor.PlayedItCool,I liked teasing your cock with my mouth. Took some effort to look calm when we got spotted.
 after.send.fellatio.actor.UnfinishedBusiness,"I wanted your cock in my mouth, that's for sure. We stopped early, neither of us came, and I wanted to keep going."
-after.send.fellatio.actor.PerfectImprovisation,"The exact way your cock sat in my mouth is what I wanted. We both came, honestly surprised how good it felt."
+after.send.fellatio.actor.PerfectImprovisation,"That's exactly how I wanted your cock in my mouth. We both came, and honestly, I didn't expect it to feel that good."
 after.send.fellatio.actor.AtMyOwnPace,I'm glad I got to take my time with your cock in my mouth. I came at my own pace.
 after.send.fellatio.actor.SomethingToThinkAbout,"I got curious about your cock in my mouth and liked where it went. I came, and it turns out that suits me."
 after.send.fellatio.actor.ExactlyWhatIWorriedAbout,"My mouth on your cock, honestly, I looked good doing it. Someone saw us, which is just what I was afraid of."
@@ -1524,7 +1524,7 @@ after.ask.vulval_rubbing.target.Observer,Did you notice how surprised I got when
 after.end.vulval_rubbing.target.Observer,You've got good hands. My pussy agrees.
 after.send.vulval_rubbing.target.Intellect,The way you rubbed me was just right. I keep going back to that rhythm.
 after.echo.vulval_rubbing.target.Intellect,Your fingers rubbing my clit worked better than I expected.
-after.ask.vulval_rubbing.target.Intellect,You could tell your fingers rubbing my clit hit the spot right?
+after.ask.vulval_rubbing.target.Intellect,"You could tell your fingers rubbing my clit hit the spot, right?"
 after.end.vulval_rubbing.target.Intellect,My pussy's still tingling where your fingers were.
 after.send.vulval_rubbing.target.Risk-averse,"Your fingers sliding over my clit, I got wetter than I'd ever admit out loud."
 after.echo.vulval_rubbing.target.Risk-averse,I wanted your fingers inside me so bad it was embarrassing.
@@ -3131,7 +3131,7 @@ after.end.breast_job.target.Independent,I liked how my cock felt between your ti
 after.send.breast_job.target.Observer,I keep wondering how hard you'd squeeze my cock between your tits if I asked you to press tighter.
 after.echo.breast_job.target.Observer,My cock between your tits felt better than expected.
 after.ask.breast_job.target.Observer,Was I obvious about wanting my cock between your tits?
-after.end.breast_job.target.Observer,My cock between your tits surprised me how good it was.
+after.end.breast_job.target.Observer,I was surprised how good my cock felt between your tits.
 after.send.breast_job.target.Intellect,The way your tits squeezed my cock made me want to press even closer.
 after.echo.breast_job.target.Intellect,My cock between your tits was a nice surprise.
 after.ask.breast_job.target.Intellect,Did you notice I was itching to get my cock between your tits?
@@ -3225,11 +3225,11 @@ after.ask.tribadism.actor.Activist,Could you tell what I wanted while we were gr
 after.end.tribadism.actor.Activist,I'm still a bit shaky from your pussy against mine.
 after.send.tribadism.actor.Helper,Rubbing against you made me want you to tell me what to do. Take the lead next time?
 after.echo.tribadism.actor.Helper,I wanted to get loud when we were grinding our pussies together.
-after.ask.tribadism.actor.Helper,"I was hoping you'd press harder the whole time, did you notice?"
+after.ask.tribadism.actor.Helper,I was hoping you'd press harder the whole time. Did you notice?
 after.end.tribadism.actor.Helper,"I liked the wet sound of us rubbing together, it stuck with me."
 after.send.tribadism.actor.Popular,Hope you noticed how wet I got rubbing my pussy against yours. I want you to remember that.
 after.echo.tribadism.actor.Popular,Your pussy was the only one I wanted against mine.
-after.ask.tribadism.actor.Popular,"I was trying to play it cool but I was grinding hard, did you see through it?"
+after.ask.tribadism.actor.Popular,"I was trying to play it cool, but I was grinding hard. Did you see through it?"
 after.end.tribadism.actor.Popular,We fit together better than I thought we would.
 after.send.tribadism.actor.Achiever,"I want your cunt against mine again, grinding. I was sloppy at first and I hate that."
 after.echo.tribadism.actor.Achiever,I wanted us grinding our pussies together to last longer.
@@ -3249,7 +3249,7 @@ after.ask.tribadism.actor.Observer,Did you notice how surprised I was by us grin
 after.end.tribadism.actor.Observer,Didn't expect your pussy to feel that soft against mine.
 after.send.tribadism.actor.Intellect,"Good call, us grinding our pussies together. It was as good as I'd hoped."
 after.echo.tribadism.actor.Intellect,Grinding our pussies together was a hell of a workout.
-after.ask.tribadism.actor.Intellect,"I got wetter than I expected, could you tell while we rubbed?"
+after.ask.tribadism.actor.Intellect,I got wetter than I expected. Could you tell while we rubbed?
 after.end.tribadism.actor.Intellect,Still thinking about how hot you felt against my pussy.
 after.send.tribadism.actor.Risk-averse,"I keep replaying us grinding our pussies together in my head, just for me."
 after.echo.tribadism.actor.Risk-averse,I got so worked up when you rubbed me like that.
@@ -3265,7 +3265,7 @@ after.ask.tribadism.actor.Entertainer,Did you notice how hard I was trying to lo
 after.end.tribadism.actor.Entertainer,I keep replaying how your pussy felt sliding on mine.
 after.send.tribadism.actor.Adventurer,"God, us grinding our pussies together was incredible!"
 after.echo.tribadism.actor.Adventurer,I got so worked up the second our pussies rubbed together.
-after.ask.tribadism.actor.Adventurer,"I was trying to hide how bad I wanted to grind harder, did you catch it?"
+after.ask.tribadism.actor.Adventurer,I was trying to hide how badly I wanted to grind harder. Did you catch it?
 after.end.tribadism.actor.Adventurer,"Your pussy against mine felt better than I expected, honestly."
 after.send.tribadism.actor.Arrogant,"Next time we grind our pussies together, keep still and let me set the pace."
 after.echo.tribadism.actor.Arrogant,"Next time, keep your pussy pressed against mine and don't let up."
@@ -3467,7 +3467,7 @@ after.ask.penis_to_penis_rubbing.actor.Achiever,Could you tell I couldn't wait t
 after.end.penis_to_penis_rubbing.actor.Achiever,I wanted us rubbing our cocks together to last longer.
 after.send.penis_to_penis_rubbing.actor.Artist,Honestly us rubbing our cocks together is all I can think about.
 after.echo.penis_to_penis_rubbing.actor.Artist,Just thinking about the way our cocks slid together gets me going again.
-after.ask.penis_to_penis_rubbing.actor.Artist,"I got so into our dicks sliding that I barely noticed anything else, could you tell?"
+after.ask.penis_to_penis_rubbing.actor.Artist,I got so into our dicks sliding that I barely noticed anything else. Could you tell?
 after.end.penis_to_penis_rubbing.actor.Artist,Your cock against mine is still the only thing my head keeps going back to.
 after.send.penis_to_penis_rubbing.actor.Independent,I decided I really like us rubbing our cocks together.
 after.echo.penis_to_penis_rubbing.actor.Independent,"I wanted to come right there with my cock grinding against yours, still do."
@@ -3491,7 +3491,7 @@ after.ask.penis_to_penis_rubbing.actor.Cooperator,Did you notice how bad I wante
 after.end.penis_to_penis_rubbing.actor.Cooperator,Didn't think rubbing our cocks together would feel that dirty.
 after.send.penis_to_penis_rubbing.actor.Entertainer,You seemed to enjoy us rubbing our cocks together quite a lot.
 after.echo.penis_to_penis_rubbing.actor.Entertainer,I got a little too worked up when our cocks touched. In the best way.
-after.ask.penis_to_penis_rubbing.actor.Entertainer,"I almost said something mid-rub, did you notice I was holding back?"
+after.ask.penis_to_penis_rubbing.actor.Entertainer,I almost said something mid-rub. Did you notice I was holding back?
 after.end.penis_to_penis_rubbing.actor.Entertainer,Our cocks rubbing together felt better than I expected it to.
 after.send.penis_to_penis_rubbing.actor.Adventurer,"Honestly, I got so worked up rubbing my cock against yours."
 after.echo.penis_to_penis_rubbing.actor.Adventurer,The thought of your cock dragging against mine gets me horny all over again.
@@ -3515,7 +3515,7 @@ after.ask.penis_to_penis_rubbing.actor.Dreamer,Did you catch me losing it when o
 after.end.penis_to_penis_rubbing.actor.Dreamer,I loved how close us rubbing our cocks together was.
 after.send.penis_to_penis_rubbing.actor.Romantic,"Your cock felt so good against mine, and it's gorgeous. I want it again."
 after.echo.penis_to_penis_rubbing.actor.Romantic,"Your cock is a menace, and I mean that as the highest compliment."
-after.ask.penis_to_penis_rubbing.actor.Romantic,"I was kind of hoping the rub would go on longer, was I that obvious?"
+after.ask.penis_to_penis_rubbing.actor.Romantic,I was kind of hoping we'd keep rubbing a little longer. Was I that obvious?
 after.end.penis_to_penis_rubbing.actor.Romantic,"Grinding our dicks together was the best part of my day, honestly."
 after.send.penis_to_penis_rubbing.actor.InSync,"Your cock rubbing against mine was just what I wanted. We both came, and it just felt right between us."
 after.send.penis_to_penis_rubbing.actor.Satisfied,"Your cock sliding against mine was the naughty bit I liked. I came, you didn't, and I'd have liked it better if you had too."
@@ -3529,7 +3529,7 @@ after.send.penis_to_penis_rubbing.actor.UnfinishedBusiness,"I was really into ru
 after.send.penis_to_penis_rubbing.actor.PerfectImprovisation,"Our cocks rubbing together like that, I liked it a lot. We both came and wow, that was way better than I expected."
 after.send.penis_to_penis_rubbing.actor.AtMyOwnPace,"Taking my time rubbing against you was such a relief. I came, and honestly, rushing was never on the menu."
 after.send.penis_to_penis_rubbing.actor.SomethingToThinkAbout,"I liked our cocks rubbing together like that. I came and I want it again, right now."
-after.send.penis_to_penis_rubbing.actor.ExactlyWhatIWorriedAbout,"Rubbing our cocks together surprised me how much I liked it. Someone saw us, which is exactly what I was worried about."
+after.send.penis_to_penis_rubbing.actor.ExactlyWhatIWorriedAbout,"I was surprised how much I liked rubbing our cocks together. Then someone saw us, which is exactly what I was worried about."
 after.send.penis_to_penis_rubbing.actor.WhatAnEntrance,"Our cocks rubbing together was my favorite part, honestly. Someone saw us and the timing got a laugh out of me."
 after.send.penis_to_penis_rubbing.actor.WorthTheRush,"Our cocks rubbing together got me so worked up, seriously. We both came, and you made it feel so easy."
 after.send.penis_to_penis_rubbing.actor.WhoLetThemIn,"I was all for our cocks rubbing together. Someone saw us, which is annoying, to say the least."
@@ -3625,7 +3625,7 @@ after.echo.penis_to_penis_rubbing.target.Peacemaker,Our cocks rubbing together f
 after.ask.penis_to_penis_rubbing.target.Peacemaker,Was I obvious about wanting our cocks rubbed together?
 after.end.penis_to_penis_rubbing.target.Peacemaker,I liked feeling you get harder against me.
 after.send.penis_to_penis_rubbing.target.Dreamer,"Grinding our cocks together, the slippery feel of you against me. I want your cock pressed on mine again."
-after.echo.penis_to_penis_rubbing.target.Dreamer,I got shy when our cocks rubbing together started but I liked it.
+after.echo.penis_to_penis_rubbing.target.Dreamer,"I got shy when we started rubbing our cocks together, but I liked it."
 after.ask.penis_to_penis_rubbing.target.Dreamer,Did I give away how shy us rubbing our cocks together made me?
 after.end.penis_to_penis_rubbing.target.Dreamer,Your cock against mine was the good part. Just saying.
 after.send.penis_to_penis_rubbing.target.Romantic,You made rubbing our cocks together feel so easy and good.
@@ -4018,7 +4018,7 @@ after.send.anilingus.actor.linked_partner,You came while my tongue was on your a
 after.send.anilingus.actor.linked_both,We both came with my tongue on your ass. Still tasting you.
 after.send.anilingus.target.plain,I keep thinking about your tongue on my ass and how direct you were about it.
 after.echo.anilingus.target.plain,Your tongue on my ass got me so turned on I could hardly stay still.
-after.ask.anilingus.target.plain,"I was trying to act casual while you rimmed my ass, did it show?"
+after.ask.anilingus.target.plain,I tried to play it cool while you rimmed me. Did it show?
 after.end.anilingus.target.plain,Keep that tongue handy for my ass.
 after.send.anilingus.target.Perfectionist,"Your tongue on my ass was exactly where I needed it, precise and perfect."
 after.echo.anilingus.target.Perfectionist,"The exact spot your tongue hit on my ass, right there."

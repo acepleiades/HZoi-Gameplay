@@ -2,7 +2,7 @@ local Json = require("SceneZOIAddon.Json")
 local Translations = require("Translations")
 local M = {}
 local language, nextRead = "en-us", 0
-local aliases = {ja = "ja-jp", en = "en-us", ko = "ko-kr", zh = "zh-cn", ["zh-hans"] = "zh-cn", ["zh-hant"] = "zh-tw"}
+local aliases = {ja = "ja-jp", en = "en-us", ko = "ko-kr", ru = "ru-ru", zh = "zh-cn", ["zh-hans"] = "zh-cn", ["zh-hant"] = "zh-tw"}
 
 function M.culture()
     local now = os.time()

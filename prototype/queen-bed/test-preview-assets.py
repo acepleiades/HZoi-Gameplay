@@ -87,6 +87,21 @@ def writing_copy(*sheets):
             chinese[key] = text
     assert chinese.keys() == result["en"].keys()
     result["zh-CN"] = chinese
+    russian = {}
+    for sheet in sheets:
+        source = read_rows(CATALOG / "ru-RU" / sheet)
+        assert source, sheet
+        for row in source:
+            key, text = row["id"], row["text"]
+            assert key in result["en"] and key not in russian, key
+            assert re.search(r"[А-Яа-яЁё]", text) and text != result["en"][key], key
+            assert unicodedata.normalize("NFC", text) == text, key
+            if key.startswith("log."):
+                assert text.endswith(".") and not re.search(r"\b(?:ты|теб[ея]|тобой|вы|вас)\b", text, re.I), key
+            if key.startswith("after.ask."):
+                assert text.endswith("?"), key
+            russian[key] = text
+    result["ru-RU"] = result["en"] | russian
     for key, text in result["ja-JP"].items():
         assert re.search(r"[ぁ-んァ-ヶ一-龠]", text), key
         assert text != result["en"][key], key
@@ -474,4 +489,5 @@ def test():
 if __name__ == "__main__":
     test()
     print("English, Japanese, Korean and Simplified Chinese writing, ID-only writing, witness speech and public build isolation passed.")
+    print("Russian writing and English fallback passed for all four dialogue categories.")
     print("15 locales passed for the phone menu, queue label, alternate closings and six private reactions.")

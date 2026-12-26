@@ -60,10 +60,11 @@ unless the assignment establishes it.
 The game resolves speech, logs, reply options and closings in its native
 tables. The phone saves the opening message as plain text in the current
 language. Changing language leaves that message intact and the pending
-reply usable. [Japanese](ja-JP/), [Korean](ko-KR/) and
-[Simplified Chinese](zh-CN/) each cover all four channels in the writing
-preview. Other game languages use English for those 17,906 assignments.
-A follow-up in English can therefore end with a localized alternate closing.
+reply usable. [Japanese](ja-JP/), [Korean](ko-KR/),
+[Simplified Chinese](zh-CN/) and [Russian](ru-RU/) each cover all four
+channels in the writing preview.
+The preview uses English for untranslated assignments. A follow-up in
+English can therefore end with a localized alternate closing.
 Use casual speech in Korean texts. Put in honorifics or gendered forms of address only
 when the assignment supports them. Korean logs use past tense and use
 상대 for the other Zoi when the subject needs to be explicit.

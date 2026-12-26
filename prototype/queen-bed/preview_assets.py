@@ -65,8 +65,9 @@ def localized_text(sheet):
     japanese = writing_text(sheet, CATALOG / "ja-JP")
     korean = writing_text(sheet, CATALOG / "ko-KR", partial=True)
     chinese = writing_text(sheet, CATALOG / "zh-CN", partial=True)
+    russian = writing_text(sheet, CATALOG / "ru-RU", partial=True)
     return {key: {"en": text, "ja-JP": japanese[key], "ko": korean.get(key, text),
-                  "zh-CN": chinese.get(key, text)}
+                  "zh-CN": chinese.get(key, text), "ru-RU": russian.get(key, text)}
             for key, text in english.items()}
 
 

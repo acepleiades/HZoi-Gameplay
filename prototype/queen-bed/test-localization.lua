@@ -30,6 +30,10 @@ assert(Localization.culture() == "ja-jp")
 inzoi.cli.execute = execute
 time, setting = 19, "ja"
 assert(Localization.culture() == "ja-jp")
+time, setting = 22, "ru"
+assert(Localization.culture() == "ru-ru")
+time, setting = 25, "ru-RU_mod"
+assert(Localization.culture() == "ru-ru")
 local notices = {
     "Text sent.",
     "Delivery unconfirmed. Check Messages before sending again.",
