@@ -372,11 +372,14 @@ for choice, kind in pairs({yes = kinds.Positive, later = kinds.Normal, no = kind
     assert(Phone.response(sender, recipient, current) == "stale")
 end
 
-Phone.setLanguage("ja-jp")
-local localized, _, first = opener()
-assert(first.MessageText == catalogs["ja-jp"][before])
-Phone.setLanguage("en-us")
-assert(Phone.response(sender, recipient, localized) == "pending")
+catalogs["ko-kr"] = catalogs["ko-kr"] or {[before] = "우리 또 만날까?"}
+for _, locale in ipairs({"ja-jp", "ko-kr"}) do
+    Phone.setLanguage(locale)
+    local localized, _, first = opener()
+    assert(first.MessageText == catalogs[locale][before])
+    Phone.setLanguage("en-us")
+    assert(Phone.response(sender, recipient, localized) == "pending")
+end
 local ticket, thread = opener()
 inbox:SendMessageResponse(recipient.id, sender.id, "None", kinds.Negative)
 assert(Phone.response(sender, recipient, ticket) == "no", "Detect a reply made through the native UI")

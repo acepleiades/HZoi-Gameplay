@@ -645,7 +645,7 @@ live.ask.sofa_rear.target.Achiever,Like having me on your lap?
 live.reply.sofa_rear.target.Achiever,"Shit, I want that again!"
 live.remark.sofa_rear.target.Achiever,I really like the way you feel under me!
 live.ask.sofa_rear.target.Artist,"Ah, I'm glad we're here together..."
-live.reply.sofa_rear.target.Artist,"I didn't expect this either, baby..."
+live.reply.sofa_rear.target.Artist,"I didn't expect to feel this close, baby..."
 live.remark.sofa_rear.target.Artist,"Everything else just went quiet, babe..."
 live.ask.sofa_rear.target.Independent,How do I feel sitting on you?
 live.reply.sofa_rear.target.Independent,"God, I love feeling you inside me."
@@ -755,7 +755,7 @@ live.remark.shower_handjob.target.Helper,I just want to hold you to me...
 live.ask.shower_handjob.target.Popular,"Oh, you're loving it, huh?"
 live.reply.shower_handjob.target.Popular,"Yeah, I love being in your arms."
 live.remark.shower_handjob.target.Popular,"Baby, I love hearing you enjoy it."
-live.ask.shower_handjob.target.Achiever,Does this get you off?
+live.ask.shower_handjob.target.Achiever,Turning you on too?
 live.reply.shower_handjob.target.Achiever,"That's it, keep stroking me!"
 live.remark.shower_handjob.target.Achiever,"Oh fuck, it feels amazing, yes!"
 live.ask.shower_handjob.target.Artist,I feel so close when I hold you close...
@@ -1053,7 +1053,7 @@ live.ask.bed_handjob.actor.Observer,"Ah, I like it like this. I'll keep going."
 live.reply.bed_handjob.actor.Observer,Oh... I'm good with that.
 live.remark.bed_handjob.actor.Observer,I can feel your leg moving under mine.
 live.ask.bed_handjob.actor.Intellect,How do I feel wrapped around you?
-live.reply.bed_handjob.actor.Intellect,Your leg keeps tensing against mine.
+live.reply.bed_handjob.actor.Intellect,Firm. I can feel every twitch under my fingers.
 live.remark.bed_handjob.actor.Intellect,"I think I lost my train of thought, baby."
 live.ask.bed_handjob.actor.Risk-averse,I'm trying to get even closer to you...
 live.reply.bed_handjob.actor.Risk-averse,"Oh, yeah... I need you even closer."
@@ -1453,7 +1453,7 @@ live.reply.bed_kissing.target.Observer,You'd better keep touching me.
 live.remark.bed_kissing.target.Observer,I love how soft your lips feel from here.
 live.ask.bed_kissing.target.Intellect,How does that feel against your fingers?
 live.reply.bed_kissing.target.Intellect,I can feel my clit throbbing...
-live.remark.bed_kissing.target.Intellect,I can't think when you kiss me there.
+live.remark.bed_kissing.target.Intellect,I can't think when you kiss me like that.
 live.ask.bed_kissing.target.Risk-averse,"I can be shy with you, honey..."
 live.reply.bed_kissing.target.Risk-averse,I love feeling you kiss me like that.
 live.remark.bed_kissing.target.Risk-averse,I like it when you kiss me like this...
@@ -1605,7 +1605,7 @@ live.ask.bed_spooning.actor.Activist,I can feel you wanting this.
 live.reply.bed_spooning.actor.Activist,I love how warm your back feels against me.
 live.remark.bed_spooning.actor.Activist,I love this position.
 live.ask.bed_spooning.actor.Helper,"I'm so glad you're here with me, love..."
-live.reply.bed_spooning.actor.Helper,"Mmm, I won't move an inch..."
+live.reply.bed_spooning.actor.Helper,"Mmm, I'll stay close and keep that rhythm..."
 live.remark.bed_spooning.actor.Helper,"Oh, I think you can tell..."
 live.ask.bed_spooning.actor.Popular,"It's good when I hold your belly, isn't it?"
 live.reply.bed_spooning.actor.Popular,I really like feeling you breathe.
@@ -1824,7 +1824,7 @@ live.ask.bed_rear.target.Romantic,"I know you like that view, baby."
 live.reply.bed_rear.target.Romantic,"I do love having you back there, baby."
 live.remark.bed_rear.target.Romantic,"We fit so well this way, babe."
 live.ask.bed_lowered.actor.plain,You enjoy me holding your waist?
-live.reply.bed_lowered.actor.plain,"Yeah, staying."
+live.reply.bed_lowered.actor.plain,"Yeah, I like this angle."
 live.remark.bed_lowered.actor.plain,I'm holding on to your waist.
 live.ask.bed_lowered.actor.Perfectionist,I want to keep going at this angle.
 live.reply.bed_lowered.actor.Perfectionist,I'll keep going at this angle just like that.
@@ -2166,7 +2166,7 @@ live.ask.bed_frontal.target.Romantic,My belly under your hand really gets you go
 live.reply.bed_frontal.target.Romantic,"Baby, maybe, maybe not... okay, yes."
 live.remark.bed_frontal.target.Romantic,You feel perfect.
 live.ask.bed_prone.actor.plain,"Mmm, is that the spot?"
-live.reply.bed_prone.actor.plain,"Yeah, it does, baby."
+live.reply.bed_prone.actor.plain,"Yeah, I like that, baby."
 live.remark.bed_prone.actor.plain,"Fuck, that feels good... really good."
 live.ask.bed_prone.actor.Perfectionist,I'll keep going from behind.
 live.reply.bed_prone.actor.Perfectionist,I want to keep going from behind too.
@@ -2543,7 +2543,7 @@ live.remark.fellatio.actor.Risk-averse,I want a little more of you...
 live.ask.fellatio.actor.Cooperator,I know you're enjoying this.
 live.reply.fellatio.actor.Cooperator,"Yeah, I'm fucking greedy."
 live.remark.fellatio.actor.Cooperator,I could suck this cock all day.
-live.ask.fellatio.actor.Entertainer,Having fun up there?
+live.ask.fellatio.actor.Entertainer,Having fun with my mouth?
 live.reply.fellatio.actor.Entertainer,"Mmm, what gave me away..."
 live.remark.fellatio.actor.Entertainer,Don't get too attached to my mouth!
 live.ask.fellatio.actor.Adventurer,Bet you're dying for more.
@@ -2679,13 +2679,13 @@ live.ask.vulval_rubbing.actor.Romantic,"Baby, I love how much fun we have togeth
 live.reply.vulval_rubbing.actor.Romantic,"Feels amazing, darling."
 live.remark.vulval_rubbing.actor.Romantic,I love how you feel on my fingertips.
 live.ask.vulval_rubbing.target.plain,You like that?
-live.reply.vulval_rubbing.target.plain,"Yeah, it does."
+live.reply.vulval_rubbing.target.plain,"Yeah, feels good."
 live.remark.vulval_rubbing.target.plain,I like your fingers on my clit.
 live.ask.vulval_rubbing.target.Perfectionist,That rhythm. Don't change it.
 live.reply.vulval_rubbing.target.Perfectionist,"Just like that, exactly."
 live.remark.vulval_rubbing.target.Perfectionist,I really like the way you rub me.
 live.ask.vulval_rubbing.target.Activist,Does that feel nice?
-live.reply.vulval_rubbing.target.Activist,I do! Right there...
+live.reply.vulval_rubbing.target.Activist,Caught me! Right there...
 live.remark.vulval_rubbing.target.Activist,"That's good, really good."
 live.ask.vulval_rubbing.target.Helper,"Mmm, is that how you like it?"
 live.reply.vulval_rubbing.target.Helper,"I do, I just get quiet..."
@@ -2766,7 +2766,7 @@ live.ask.vaginal_sex.actor.Intellect,"Oh, that's... let's stay with that."
 live.reply.vaginal_sex.actor.Intellect,"So soft, but you squeeze me so hard..."
 live.remark.vaginal_sex.actor.Intellect,"Fuck, that's so good."
 live.ask.vaginal_sex.actor.Risk-averse,Is this good for you?
-live.reply.vaginal_sex.actor.Risk-averse,"Oh, I do. More than you know."
+live.reply.vaginal_sex.actor.Risk-averse,"Oh, yeah. More than you know."
 live.remark.vaginal_sex.actor.Risk-averse,I want to stay inside you...
 live.ask.vaginal_sex.actor.Cooperator,You love this as much as I do.
 live.reply.vaginal_sex.actor.Cooperator,You're right. I'm hooked on this.
@@ -2835,7 +2835,7 @@ live.ask.vaginal_sex.target.Adventurer,You'd fuck me all day if you could.
 live.reply.vaginal_sex.target.Adventurer,"Oh yes! Please, more!"
 live.remark.vaginal_sex.target.Adventurer,Give me all of it.
 live.ask.vaginal_sex.target.Arrogant,So desperate to be inside me.
-live.reply.vaginal_sex.target.Arrogant,Of course I do. Now give me more.
+live.reply.vaginal_sex.target.Arrogant,Of course I want it. Now give me more.
 live.remark.vaginal_sex.target.Arrogant,Keep it right there until I say.
 live.ask.vaginal_sex.target.Leader,"Keep going, that's perfect."
 live.reply.vaginal_sex.target.Leader,"Stay with me, baby. We've got it."
@@ -2961,7 +2961,7 @@ live.ask.cunnilingus.target.Dreamer,Does it feel nice like this?
 live.reply.cunnilingus.target.Dreamer,I'm glad I get to be yours...
 live.remark.cunnilingus.target.Dreamer,I love this feeling with you...
 live.ask.cunnilingus.target.Romantic,I like you more every minute.
-live.reply.cunnilingus.target.Romantic,"I wouldn't miss it, babe."
+live.reply.cunnilingus.target.Romantic,"I wouldn't trade this, babe."
 live.remark.cunnilingus.target.Romantic,Your tongue is so soft.
 live.ask.vaginal_fingering.actor.plain,You like this?
 live.reply.vaginal_fingering.actor.plain,"God, yes."
@@ -2999,7 +2999,7 @@ live.remark.vaginal_fingering.actor.Risk-averse,Hot all around my fingers...
 live.ask.vaginal_fingering.actor.Cooperator,"Fuck, don't pretend you don't love it!"
 live.reply.vaginal_fingering.actor.Cooperator,"Hell yes, I want all of it!"
 live.remark.vaginal_fingering.actor.Cooperator,Like you're pulling my hand in!
-live.ask.vaginal_fingering.actor.Entertainer,You having fun me fingering you?
+live.ask.vaginal_fingering.actor.Entertainer,Having fun with my fingers?
 live.reply.vaginal_fingering.actor.Entertainer,"Yeah, I like spoiling you."
 live.remark.vaginal_fingering.actor.Entertainer,"Mmm, I think I'm hooked."
 live.ask.vaginal_fingering.actor.Adventurer,Bet you love me fingering you!
@@ -3021,7 +3021,7 @@ live.ask.vaginal_fingering.actor.Romantic,"I could feel you tighten up all day, 
 live.reply.vaginal_fingering.actor.Romantic,"Yeah, you feel so good around my fingers."
 live.remark.vaginal_fingering.actor.Romantic,I can feel that little pulse inside.
 live.ask.vaginal_fingering.target.plain,Is that good for you?
-live.reply.vaginal_fingering.target.plain,I do.
+live.reply.vaginal_fingering.target.plain,"Yeah, I like it."
 live.remark.vaginal_fingering.target.plain,I like feeling you that deep.
 live.ask.vaginal_fingering.target.Perfectionist,"God, keep it right there like that."
 live.reply.vaginal_fingering.target.Perfectionist,"Stay there, I'm loving it."
@@ -3144,7 +3144,7 @@ live.ask.penile_licking.target.Activist,"Good on your end too, babe?"
 live.reply.penile_licking.target.Activist,"Oh, I'm only human, darling."
 live.remark.penile_licking.target.Activist,I just want to feel your tongue on my cock.
 live.ask.penile_licking.target.Helper,"Oh, did that feel nice?"
-live.reply.penile_licking.target.Helper,I do. I like your tongue on my cock...
+live.reply.penile_licking.target.Helper,"Yeah, I love your tongue on my cock..."
 live.remark.penile_licking.target.Helper,I like the way you lick me...
 live.ask.penile_licking.target.Popular,"You're loving licking me, I can tell."
 live.reply.penile_licking.target.Popular,"Hey, maybe, maybe not... okay, yes."
@@ -3363,7 +3363,7 @@ live.ask.anal_sex.actor.Romantic,"Baby, you're making me fall for you."
 live.reply.anal_sex.actor.Romantic,"I'm loving it, gorgeous."
 live.remark.anal_sex.actor.Romantic,"You're incredible, like this..."
 live.ask.anal_sex.target.plain,"Mmm, that working for you?"
-live.reply.anal_sex.target.plain,I do. I like the way you fuck my ass.
+live.reply.anal_sex.target.plain,"Yeah, I like the way you fuck my ass."
 live.remark.anal_sex.target.plain,I like the way you fuck my ass.
 live.ask.anal_sex.target.Perfectionist,That's the spot. Don't change it.
 live.reply.anal_sex.target.Perfectionist,"Yes, keep fucking my ass."
@@ -3540,7 +3540,7 @@ live.ask.tribadism.actor.Perfectionist,That's exactly it. Stay with it.
 live.reply.tribadism.actor.Perfectionist,I want us to keep grinding together.
 live.remark.tribadism.actor.Perfectionist,Can't tell which of us is wetter!
 live.ask.tribadism.actor.Activist,"Hey, you like when I do that?"
-live.reply.tribadism.actor.Activist,"Oh, you're right."
+live.reply.tribadism.actor.Activist,"Yeah, I like it when we rub together."
 live.remark.tribadism.actor.Activist,"Mmm, I like that little twist."
 live.ask.tribadism.actor.Helper,Do you like rubbing against me?
 live.reply.tribadism.actor.Helper,"Yes, especially feeling us rub together..."
@@ -3642,7 +3642,7 @@ live.ask.tribadism.target.Peacemaker,I feel beautiful when we slide against each
 live.reply.tribadism.target.Peacemaker,"Mmm, I want to be even closer..."
 live.remark.tribadism.target.Peacemaker,I'm getting goosebumps on my thighs...
 live.ask.tribadism.target.Dreamer,"My clit against yours... feels nice, yeah?"
-live.reply.tribadism.target.Dreamer,"I'm so glad you feel that way, baby..."
+live.reply.tribadism.target.Dreamer,"Mmm, I love when we touch like that, baby..."
 live.remark.tribadism.target.Dreamer,"I wish this could last, love..."
 live.ask.tribadism.target.Romantic,I love it when you're so close.
 live.reply.tribadism.target.Romantic,I really like rubbing against you.
@@ -3666,7 +3666,7 @@ live.ask.penis_to_penis_rubbing.actor.Achiever,"Just like that, keep it up, baby
 live.reply.penis_to_penis_rubbing.actor.Achiever,"Hell yeah, rub it right there!"
 live.remark.penis_to_penis_rubbing.actor.Achiever,I like how hard we both get!
 live.ask.penis_to_penis_rubbing.actor.Artist,Oh... what's it feel like when our cocks touch?
-live.reply.penis_to_penis_rubbing.actor.Artist,"Ah, you make a good point..."
+live.reply.penis_to_penis_rubbing.actor.Artist,I shiver every time you rub against me...
 live.remark.penis_to_penis_rubbing.actor.Artist,"God, I can feel your cock throb against mine..."
 live.ask.penis_to_penis_rubbing.actor.Independent,I can tell you like rubbing dicks with me.
 live.reply.penis_to_penis_rubbing.actor.Independent,"Yeah, I'm getting pretty obvious, baby."
@@ -3699,7 +3699,7 @@ live.ask.penis_to_penis_rubbing.actor.Peacemaker,I like how easy this is with yo
 live.reply.penis_to_penis_rubbing.actor.Peacemaker,"I'm so happy you said that, love..."
 live.remark.penis_to_penis_rubbing.actor.Peacemaker,Your dick's so smooth...
 live.ask.penis_to_penis_rubbing.actor.Dreamer,You enjoy rubbing dicks with me?
-live.reply.penis_to_penis_rubbing.actor.Dreamer,"I feel it too, sweetheart, love..."
+live.reply.penis_to_penis_rubbing.actor.Dreamer,"I feel that too, sweetheart..."
 live.remark.penis_to_penis_rubbing.actor.Dreamer,Your skin's warm against my cock...
 live.ask.penis_to_penis_rubbing.actor.Romantic,"You make it easy to want you, babe."
 live.reply.penis_to_penis_rubbing.actor.Romantic,"With you, absolutely, gorgeous."
@@ -3723,7 +3723,7 @@ live.ask.penis_to_penis_rubbing.target.Achiever,Keep moving like this... please!
 live.reply.penis_to_penis_rubbing.target.Achiever,I love having our cocks together!
 live.remark.penis_to_penis_rubbing.target.Achiever,I love feeling you hard against me!
 live.ask.penis_to_penis_rubbing.target.Artist,"Ah, how's the pressure right there?"
-live.reply.penis_to_penis_rubbing.target.Artist,"God, you have me figured out..."
+live.reply.penis_to_penis_rubbing.target.Artist,"God, I shiver every time we press together..."
 live.remark.penis_to_penis_rubbing.target.Artist,Yes... it feels unreal.
 live.ask.penis_to_penis_rubbing.target.Independent,I can tell you like grinding against me.
 live.reply.penis_to_penis_rubbing.target.Independent,"Yeah, I do."
@@ -3768,7 +3768,7 @@ live.ask.anal_fingering.actor.Perfectionist,"I'll stick with that, babe."
 live.reply.anal_fingering.actor.Perfectionist,"Don't worry, I'll keep moving my finger."
 live.remark.anal_fingering.actor.Perfectionist,I love fingering your ass.
 live.ask.anal_fingering.actor.Activist,You like my finger right there?
-live.reply.anal_fingering.actor.Activist,"Oh, well, look what I get to enjoy."
+live.reply.anal_fingering.actor.Activist,"Oh, I love feeling you squeeze my finger."
 live.remark.anal_fingering.actor.Activist,I can feel you clenching...
 live.ask.anal_fingering.actor.Helper,Like this?
 live.reply.anal_fingering.actor.Helper,I do. I like fingering your ass...
@@ -3788,7 +3788,7 @@ live.remark.anal_fingering.actor.Independent,I love how tight you are around one
 live.ask.anal_fingering.actor.Observer,What's it feel like around my finger?
 live.reply.anal_fingering.actor.Observer,Tighter than I expected.
 live.remark.anal_fingering.actor.Observer,"Oh yeah, especially like this, babe."
-live.ask.anal_fingering.actor.Intellect,I'll stick with that.
+live.ask.anal_fingering.actor.Intellect,I'll keep my finger right there.
 live.reply.anal_fingering.actor.Intellect,I can feel you clench around me.
 live.remark.anal_fingering.actor.Intellect,"I can't keep a thought in my head, baby."
 live.ask.anal_fingering.actor.Risk-averse,My finger in your ass... you like that?
@@ -3817,7 +3817,7 @@ live.reply.anal_fingering.actor.Dreamer,"I don't think I can let you go, baby...
 live.remark.anal_fingering.actor.Dreamer,I feel the tiniest squeeze...
 live.ask.anal_fingering.actor.Romantic,"I'm so into you it hurts, darling."
 live.reply.anal_fingering.actor.Romantic,"God, you make it so easy, darling."
-live.remark.anal_fingering.actor.Romantic,"Hey, more than you know, baby."
+live.remark.anal_fingering.actor.Romantic,"I'm falling for you more by the second, baby."
 live.ask.anal_fingering.target.plain,Feel good?
 live.reply.anal_fingering.target.plain,"Mmm, I like getting stretched like that."
 live.remark.anal_fingering.target.plain,That's the spot in my ass...
@@ -3852,7 +3852,7 @@ live.ask.anal_fingering.target.Risk-averse,Do you like how tight my ass is?
 live.reply.anal_fingering.target.Risk-averse,God... I do... I'm glad it's you.
 live.remark.anal_fingering.target.Risk-averse,It's making my ass twitch...
 live.ask.anal_fingering.target.Cooperator,You love taking your time with me!
-live.reply.anal_fingering.target.Cooperator,"Damn right, I want the whole thing, baby!"
+live.reply.anal_fingering.target.Cooperator,"Damn right, baby! Give me more of that!"
 live.remark.anal_fingering.target.Cooperator,It's that pressure just inside!
 live.ask.anal_fingering.target.Entertainer,Do you like fingering my ass?
 live.reply.anal_fingering.target.Entertainer,"Don't make me say how much, babe."
@@ -3906,7 +3906,7 @@ live.ask.anilingus.actor.Intellect,I think I've got it. I'll keep rimming you.
 live.reply.anilingus.actor.Intellect,I feel you tighten against my tongue.
 live.remark.anilingus.actor.Intellect,"God, I think I lost my train of thought."
 live.ask.anilingus.actor.Risk-averse,You like my tongue on your ass?
-live.reply.anilingus.actor.Risk-averse,"Yes, especially eating your ass..."
+live.reply.anilingus.actor.Risk-averse,Yeah… I especially like licking your ass.
 live.remark.anilingus.actor.Risk-averse,God... I like when it's just the two of us.
 live.ask.anilingus.actor.Cooperator,You fucking love me eating your ass!
 live.reply.anilingus.actor.Cooperator,I could get used to eating your ass!
@@ -3948,7 +3948,7 @@ live.ask.anilingus.target.Popular,You know you want more.
 live.reply.anilingus.target.Popular,"God, fine, I'll admit it."
 live.remark.anilingus.target.Popular,I really like getting my ass licked.
 live.ask.anilingus.target.Achiever,Don't you dare change it.
-live.reply.anilingus.target.Achiever,"Yes, especially feeling you rim me!"
+live.reply.anilingus.target.Achiever,Yes! I love the feel of your tongue back there!
 live.remark.anilingus.target.Achiever,"God, it feels amazing, yes!"
 live.ask.anilingus.target.Artist,Oh... what's it feel like when you rim me?
 live.reply.anilingus.target.Artist,Oh... it's true and we both know it.
@@ -3988,13 +3988,13 @@ live.reply.anilingus.target.Dreamer,God... I feel so much better with you.
 live.remark.anilingus.target.Dreamer,Tickles enough to make me squirm...
 live.ask.anilingus.target.Romantic,"I could feel your tongue back there all day, baby."
 live.reply.anilingus.target.Romantic,"Oh, even better with you."
-live.remark.anilingus.target.Romantic,"God, more than you know, baby."
+live.remark.anilingus.target.Romantic,"God, I love being this close to you."
 live.ask.handjob.actor.characteristic_Extrovert,"Oh fuck, does that feel good?"
 live.ask.handjob.actor.characteristic_Introvert,I like being here with you...
 live.ask.handjob.actor.characteristic_Cheerful,Bet you're glad I got my hands on you!
 live.ask.handjob.actor.characteristic_Gloomy,Is this nice for you too?
 live.ask.handjob.actor.characteristic_Clumsy,Am I getting the... the grip right?
-live.ask.handjob.actor.characteristic_Bookworm,Tell me what you're feeling?
+live.ask.handjob.actor.characteristic_Bookworm,Can you tell me what you're feeling?
 live.ask.handjob.actor.characteristic_Needy,I need you more than I thought.
 live.ask.handjob.actor.characteristic_Active,I've got plenty left in this arm.
 live.ask.handjob.actor.characteristic_Energetic,Oh! You like that?
@@ -4232,7 +4232,7 @@ live.reply.vulval_rubbing.actor.characteristic_Bookworm,My fingers glide so easi
 live.reply.vulval_rubbing.actor.characteristic_Needy,Yes... I need you.
 live.reply.vulval_rubbing.actor.characteristic_Active,I'm gonna keep rubbing you!
 live.reply.vulval_rubbing.actor.characteristic_Energetic,"Yeah, this is so good!"
-live.reply.vulval_rubbing.actor.characteristic_CleanFreak,I'm right here with you.
+live.reply.vulval_rubbing.actor.characteristic_CleanFreak,"Yeah, I'll keep my hand right there."
 live.reply.vulval_rubbing.actor.characteristic_Childish,"I know what I like, gorgeous!"
 live.reply.vulval_rubbing.actor.characteristic_Genius,I can feel a tiny pulse right there.
 live.reply.vulval_rubbing.actor.characteristic_Lazy,I like it this way too.
@@ -4299,9 +4299,9 @@ live.remark.vulval_rubbing.target.characteristic_Extrovert,I feel it all the way
 live.remark.vulval_rubbing.target.characteristic_Introvert,I don't mind you seeing this side of me...
 live.remark.vulval_rubbing.target.characteristic_Cheerful,This might be my new favorite!
 live.remark.vulval_rubbing.target.characteristic_Gloomy,It's like a tickle but much better...
-live.remark.vulval_rubbing.target.characteristic_Clumsy,"I do, I mean I love it..."
+live.remark.vulval_rubbing.target.characteristic_Clumsy,I really... I love this.
 live.remark.vulval_rubbing.target.characteristic_Bookworm,I can't put this into words...
-live.remark.vulval_rubbing.target.characteristic_Needy,So much it hurts a little.
+live.remark.vulval_rubbing.target.characteristic_Needy,I want you so much it almost hurts.
 live.remark.vulval_rubbing.target.characteristic_Active,I'm breaking a sweat here!
 live.remark.vulval_rubbing.target.characteristic_Energetic,"Wow, I'm tingling all over!"
 live.remark.vulval_rubbing.target.characteristic_CleanFreak,I'm getting a little messy.
@@ -4515,8 +4515,8 @@ live.remark.cunnilingus.target.characteristic_Extrovert,It's making my toes curl
 live.remark.cunnilingus.target.characteristic_Introvert,It's nice to let go with you...
 live.remark.cunnilingus.target.characteristic_Cheerful,"Oh god, yes, right there!"
 live.remark.cunnilingus.target.characteristic_Gloomy,I feel every little flick...
-live.remark.cunnilingus.target.characteristic_Clumsy,"Mmm, I... I do."
-live.remark.cunnilingus.target.characteristic_Bookworm,So that's what they meant...
+live.remark.cunnilingus.target.characteristic_Clumsy,"Mmm, I... oh, I love this."
+live.remark.cunnilingus.target.characteristic_Bookworm,I never thought a flick of the tongue could feel like that...
 live.remark.cunnilingus.target.characteristic_Needy,I want you to miss this.
 live.remark.cunnilingus.target.characteristic_Active,I can take a lot more of this!
 live.remark.cunnilingus.target.characteristic_Energetic,You're making me drip!
@@ -4569,7 +4569,7 @@ live.remark.vaginal_fingering.actor.characteristic_Extrovert,I'm getting soaked 
 live.remark.vaginal_fingering.actor.characteristic_Introvert,I'm glad it's just us...
 live.remark.vaginal_fingering.actor.characteristic_Cheerful,"Oh, I found your spot!"
 live.remark.vaginal_fingering.actor.characteristic_Gloomy,That's so fucking good.
-live.remark.vaginal_fingering.actor.characteristic_Clumsy,"Uh, yeah, very much..."
+live.remark.vaginal_fingering.actor.characteristic_Clumsy,"Uh, I like this... I really do."
 live.remark.vaginal_fingering.actor.characteristic_Bookworm,"Mmm, I can't put this into words..."
 live.remark.vaginal_fingering.actor.characteristic_Needy,I need to hear you.
 live.remark.vaginal_fingering.actor.characteristic_Active,I can go all night!
@@ -4613,7 +4613,7 @@ live.reply.vaginal_fingering.target.characteristic_Energetic,"Yes, yes, you're d
 live.reply.vaginal_fingering.target.characteristic_CleanFreak,Please keep fingering me.
 live.reply.vaginal_fingering.target.characteristic_Childish,I could get used to feeling you that deep!
 live.reply.vaginal_fingering.target.characteristic_Genius,A little tickle and then this rush.
-live.reply.vaginal_fingering.target.characteristic_Lazy,"This is... oh, keep it."
+live.reply.vaginal_fingering.target.characteristic_Lazy,"Oh, keep going just like that."
 live.reply.vaginal_fingering.target.characteristic_Snob,I might have to ask for more.
 live.reply.vaginal_fingering.target.characteristic_Mean,I like it. You're trainable after all!
 live.reply.vaginal_fingering.target.characteristic_Workaholic,"Right there, keep doing exactly that."
@@ -4678,8 +4678,8 @@ live.remark.penile_licking.actor.characteristic_Introvert,"Damn, this is nice."
 live.remark.penile_licking.actor.characteristic_Cheerful,"God, this might be my new favorite!"
 live.remark.penile_licking.actor.characteristic_Gloomy,"Feels really good, actually..."
 live.remark.penile_licking.actor.characteristic_Clumsy,I'm all over the place...
-live.remark.penile_licking.actor.characteristic_Bookworm,"Oh, so that's what they meant..."
-live.remark.penile_licking.actor.characteristic_Needy,"Oh, so much it hurts a little."
+live.remark.penile_licking.actor.characteristic_Bookworm,"A light touch, and you shiver..."
+live.remark.penile_licking.actor.characteristic_Needy,"Oh, I want you so much it almost hurts."
 live.remark.penile_licking.actor.characteristic_Active,"Oh, I'm starting to shake, babe!"
 live.remark.penile_licking.actor.characteristic_Energetic,This feels amazing right now.
 live.remark.penile_licking.actor.characteristic_CleanFreak,"Oh, I can't even think."
@@ -4731,7 +4731,7 @@ live.remark.penile_licking.target.characteristic_Extrovert,I can't keep quiet!
 live.remark.penile_licking.target.characteristic_Introvert,"Oh, just us... I like that."
 live.remark.penile_licking.target.characteristic_Cheerful,"I can't stop smiling, sweetheart!"
 live.remark.penile_licking.target.characteristic_Gloomy,Like a spark every time you lick it...
-live.remark.penile_licking.target.characteristic_Clumsy,"Oh... I do, I mean I love it."
+live.remark.penile_licking.target.characteristic_Clumsy,"Oh... I like it. I mean, I love it."
 live.remark.penile_licking.target.characteristic_Bookworm,"Ah, I have no words for this..."
 live.remark.penile_licking.target.characteristic_Needy,"Tell me you like this too, baby."
 live.remark.penile_licking.target.characteristic_Active,"I'm breaking a sweat here, baby!"
@@ -4785,14 +4785,14 @@ live.remark.vulval_licking.actor.characteristic_Extrovert,I feel every little tr
 live.remark.vulval_licking.actor.characteristic_Introvert,"Oh, it's nice to let go with you..."
 live.remark.vulval_licking.actor.characteristic_Cheerful,"Oh, this might be my new favorite!"
 live.remark.vulval_licking.actor.characteristic_Gloomy,"Fuck, that's unbelievable..."
-live.remark.vulval_licking.actor.characteristic_Clumsy,"Mmm, I do, I mean I love it..."
+live.remark.vulval_licking.actor.characteristic_Clumsy,Mmm... this is good. Really good.
 live.remark.vulval_licking.actor.characteristic_Bookworm,I'm getting a little carried away down here...
 live.remark.vulval_licking.actor.characteristic_Needy,"I want you to miss this, babe."
 live.remark.vulval_licking.actor.characteristic_Active,Oh... I can go all night!
 live.remark.vulval_licking.actor.characteristic_Energetic,Your skin feels like silk!
 live.remark.vulval_licking.actor.characteristic_CleanFreak,I can't believe this is happening...
 live.remark.vulval_licking.actor.characteristic_Childish,Ha! I'm spoiling you rotten!
-live.remark.vulval_licking.actor.characteristic_Genius,"Oh, now I get it, babe."
+live.remark.vulval_licking.actor.characteristic_Genius,"Ah, you twitch when I slow down..."
 live.remark.vulval_licking.actor.characteristic_Lazy,"Mmm, I want to take my time."
 live.remark.vulval_licking.actor.characteristic_Snob,You're lucky I like the taste of you.
 live.remark.vulval_licking.actor.characteristic_Mean,"Shit, you love how much you need me!"
@@ -4840,7 +4840,7 @@ live.remark.vulval_licking.target.characteristic_Introvert,"Mmm, I'm glad it's j
 live.remark.vulval_licking.target.characteristic_Cheerful,"Mmm, that's the spot."
 live.remark.vulval_licking.target.characteristic_Gloomy,"Fuck, that feels good."
 live.remark.vulval_licking.target.characteristic_Clumsy,I can't believe how good you are at this.
-live.remark.vulval_licking.target.characteristic_Bookworm,"So that's what they meant, babe..."
+live.remark.vulval_licking.target.characteristic_Bookworm,"The second your tongue touches me, I forget how to think..."
 live.remark.vulval_licking.target.characteristic_Needy,Oh... tell me you like this too.
 live.remark.vulval_licking.target.characteristic_Active,"Ah, I can take a lot more of this!"
 live.remark.vulval_licking.target.characteristic_Energetic,Feels so good it makes me squirm!
@@ -4894,7 +4894,7 @@ live.remark.anal_sex.actor.characteristic_Introvert,"Oh, I don't mind you seeing
 live.remark.anal_sex.actor.characteristic_Cheerful,"I can't stop smiling, gorgeous!"
 live.remark.anal_sex.actor.characteristic_Gloomy,I needed this more than I knew...
 live.remark.anal_sex.actor.characteristic_Clumsy,"Ah, I can't even get the words out..."
-live.remark.anal_sex.actor.characteristic_Bookworm,"God, so that's what they meant..."
+live.remark.anal_sex.actor.characteristic_Bookworm,Oh... every little movement feels so much bigger in there.
 live.remark.anal_sex.actor.characteristic_Needy,"Mmm, I need to hear you."
 live.remark.anal_sex.actor.characteristic_Active,"You're perfect, like this."
 live.remark.anal_sex.actor.characteristic_Energetic,I love it so much!
@@ -4947,7 +4947,7 @@ live.remark.anal_sex.target.characteristic_Extrovert,Yes! I love it!
 live.remark.anal_sex.target.characteristic_Introvert,"Oh, I feel it right there!"
 live.remark.anal_sex.target.characteristic_Cheerful,"Mmm, this might be my new favorite!"
 live.remark.anal_sex.target.characteristic_Gloomy,Deeper than I expected...
-live.remark.anal_sex.target.characteristic_Clumsy,"God, I do, I mean I love it..."
+live.remark.anal_sex.target.characteristic_Clumsy,"God, this is... I love this."
 live.remark.anal_sex.target.characteristic_Bookworm,"I can't put this into words, baby..."
 live.remark.anal_sex.target.characteristic_Needy,Oh... I want you to miss this.
 live.remark.anal_sex.target.characteristic_Active,"Ah, I can go all night!"
@@ -5054,7 +5054,7 @@ live.reply.breast_job.target.characteristic_Faithful,"I want you close, too, bab
 live.remark.breast_job.target.characteristic_Extrovert,I feel you right there.
 live.remark.breast_job.target.characteristic_Introvert,They're so soft I sink right in...
 live.remark.breast_job.target.characteristic_Cheerful,"God, that feels incredible."
-live.remark.breast_job.target.characteristic_Gloomy,I do. I feel good with you...
+live.remark.breast_job.target.characteristic_Gloomy,I feel so good with you...
 live.remark.breast_job.target.characteristic_Clumsy,"God, I can't even get the words out..."
 live.remark.breast_job.target.characteristic_Bookworm,God... I can't put that feeling into words.
 live.remark.breast_job.target.characteristic_Needy,"I need to hear you, babe."
@@ -5271,8 +5271,8 @@ live.remark.penis_to_penis_rubbing.target.characteristic_Extrovert,That's amazin
 live.remark.penis_to_penis_rubbing.target.characteristic_Introvert,"I'm glad it's just us, love..."
 live.remark.penis_to_penis_rubbing.target.characteristic_Cheerful,"Oh, that's the right spot!"
 live.remark.penis_to_penis_rubbing.target.characteristic_Gloomy,I feel every little rub...
-live.remark.penis_to_penis_rubbing.target.characteristic_Clumsy,"Oh... uh, yeah, very much."
-live.remark.penis_to_penis_rubbing.target.characteristic_Bookworm,"So that's what they meant, baby..."
+live.remark.penis_to_penis_rubbing.target.characteristic_Clumsy,"Oh... uh, I really like this."
+live.remark.penis_to_penis_rubbing.target.characteristic_Bookworm,Baby... I never thought a touch that light could feel this good.
 live.remark.penis_to_penis_rubbing.target.characteristic_Needy,"God, I want you to miss this."
 live.remark.penis_to_penis_rubbing.target.characteristic_Active,"I'm breaking a sweat here, babe!"
 live.remark.penis_to_penis_rubbing.target.characteristic_Energetic,"Wow, I'm tingling all over, darling!"
@@ -5363,7 +5363,7 @@ live.reply.anal_fingering.target.characteristic_Cheerful,"I could get addicted t
 live.reply.anal_fingering.target.characteristic_Gloomy,"Mmm, I do... it feels good."
 live.reply.anal_fingering.target.characteristic_Clumsy,"Mmm, I... yes, absolutely."
 live.reply.anal_fingering.target.characteristic_Bookworm,"Ah, it makes me catch my breath..."
-live.reply.anal_fingering.target.characteristic_Needy,"So much it hurts a little, baby."
+live.reply.anal_fingering.target.characteristic_Needy,"I want you so much it almost hurts, baby."
 live.reply.anal_fingering.target.characteristic_Active,Just keep moving that finger!
 live.reply.anal_fingering.target.characteristic_Energetic,"Yes! That's the spot, darling!"
 live.reply.anal_fingering.target.characteristic_CleanFreak,Good. Keep doing that with your finger.
@@ -5381,7 +5381,7 @@ live.remark.anal_fingering.target.characteristic_Cheerful,"God, this is fun, swe
 live.remark.anal_fingering.target.characteristic_Gloomy,It feels so good to let go for once...
 live.remark.anal_fingering.target.characteristic_Clumsy,"Mmm, I'm all over the place..."
 live.remark.anal_fingering.target.characteristic_Bookworm,"I have no words for this, baby..."
-live.remark.anal_fingering.target.characteristic_Needy,"God, I do, I want all of you."
+live.remark.anal_fingering.target.characteristic_Needy,"God, I want all of you."
 live.remark.anal_fingering.target.characteristic_Active,"Mmm, I can go all night!"
 live.remark.anal_fingering.target.characteristic_Energetic,"Oh, I like what you're doing back there!"
 live.remark.anal_fingering.target.characteristic_CleanFreak,"I like how smooth this feels, baby."
@@ -5433,8 +5433,8 @@ live.remark.anilingus.actor.characteristic_Extrovert,Your skin's so soft back he
 live.remark.anilingus.actor.characteristic_Introvert,"I don't mind you seeing this side of me, baby..."
 live.remark.anilingus.actor.characteristic_Cheerful,"This might be my new favorite, darling!"
 live.remark.anilingus.actor.characteristic_Gloomy,You taste a little salty...
-live.remark.anilingus.actor.characteristic_Clumsy,"Ah, I forgot what I was saying..."
-live.remark.anilingus.actor.characteristic_Bookworm,"Ah, so that's what they meant..."
+live.remark.anilingus.actor.characteristic_Clumsy,"Ah, I can't even get a word out..."
+live.remark.anilingus.actor.characteristic_Bookworm,"Ah, I didn't expect to feel that much with the tip of my tongue..."
 live.remark.anilingus.actor.characteristic_Needy,"I want you to miss this, baby."
 live.remark.anilingus.actor.characteristic_Active,"Ah, I'm breaking a sweat here!"
 live.remark.anilingus.actor.characteristic_Energetic,It tingles on my tongue!
@@ -5569,7 +5569,7 @@ live.reply.handjob.actor.Cooperator.warm,"Fuck, I want you so much it hurts."
 live.reply.handjob.actor.Cooperator.yes,"Fuck yes, I love a handful of cock."
 live.ask.handjob.actor.Entertainer.tease,"You're loving every second of this, admit it."
 live.ask.handjob.actor.Entertainer.pace,"Lucky you, I've got a free hand all day."
-live.reply.handjob.actor.Entertainer.sensation,Your heart's beating in my hand!
+live.reply.handjob.actor.Entertainer.sensation,I can feel your pulse in my hand!
 live.reply.handjob.actor.Entertainer.steady,My hand's not going anywhere!
 live.reply.handjob.actor.Entertainer.warm,"Great, now I'm getting all sweet on you."
 live.reply.handjob.actor.Entertainer.yes,Guilty as hell!
@@ -5785,7 +5785,7 @@ live.reply.fellatio.actor.Cooperator.warm,I've never wanted anyone like this.
 live.reply.fellatio.actor.Cooperator.yes,"Fuck, yes. I love giving head."
 live.ask.fellatio.actor.Entertainer.tease,Don't act like you're not loving this.
 live.ask.fellatio.actor.Entertainer.pace,"Lucky for you, I'm not done yet."
-live.reply.fellatio.actor.Entertainer.sensation,Like I could get used to this.
+live.reply.fellatio.actor.Entertainer.sensation,So warm. I could get used to this.
 live.reply.fellatio.actor.Entertainer.steady,Try getting me to stop!
 live.reply.fellatio.actor.Entertainer.warm,"Damn it, I'm getting sweet on you."
 live.reply.fellatio.actor.Entertainer.yes,"Mmm, guilty as hell."
@@ -5972,7 +5972,7 @@ live.reply.vulval_rubbing.actor.Artist.yes,I do. I forgot where I was...
 live.ask.vulval_rubbing.actor.Independent.feeling,What's my touch like on your clit?
 live.ask.vulval_rubbing.actor.Independent.pace,"God, I'm keeping it steady."
 live.reply.vulval_rubbing.actor.Independent.sensation,"I feel like I'm floating, baby."
-live.reply.vulval_rubbing.actor.Independent.steady,"Oh, I like that too."
+live.reply.vulval_rubbing.actor.Independent.steady,"Oh, I like that too. I'll keep going."
 live.reply.vulval_rubbing.actor.Independent.warm,I don't want to be anywhere but here.
 live.reply.vulval_rubbing.actor.Independent.yes,"Yeah, I'm into it."
 live.ask.vulval_rubbing.actor.Observer.reaction,You like the way I rub you?
@@ -5980,7 +5980,7 @@ live.ask.vulval_rubbing.actor.Observer.closeness,I like getting to know you like
 live.reply.vulval_rubbing.actor.Observer.play,I see no reason to deny it.
 live.reply.vulval_rubbing.actor.Observer.steady,I can go all night like this.
 live.reply.vulval_rubbing.actor.Observer.warm,Being here with you feels so right.
-live.reply.vulval_rubbing.actor.Observer.yes,"Oh, yes. That's new."
+live.reply.vulval_rubbing.actor.Observer.yes,"Oh, yes. I wasn't expecting it to feel like that."
 live.ask.vulval_rubbing.actor.Intellect.feeling,"Tell me, what's it like under my fingertips?"
 live.ask.vulval_rubbing.actor.Intellect.reaction,I take it you like me touching you there?
 live.reply.vulval_rubbing.actor.Intellect.play,I'm not even going to argue.
@@ -6075,7 +6075,7 @@ live.ask.vulval_rubbing.target.Artist.closeness,"Oh, this feels right with you..
 live.ask.vulval_rubbing.target.Artist.tease,"Ah, I know you're enjoying yourself..."
 live.reply.vulval_rubbing.target.Artist.sensation,Oh... it's making my head swim.
 live.reply.vulval_rubbing.target.Artist.steady,"Oh... that's... keep going, please!"
-live.reply.vulval_rubbing.target.Artist.warm,I want you just the same...
+live.reply.vulval_rubbing.target.Artist.warm,"I want you close, too..."
 live.reply.vulval_rubbing.target.Artist.yes,I think I'm seeing stars...
 live.ask.vulval_rubbing.target.Independent.feeling,How do I feel against your fingertips?
 live.ask.vulval_rubbing.target.Independent.pace,I want you to keep rubbing me.
@@ -6093,7 +6093,7 @@ live.ask.vulval_rubbing.target.Intellect.feeling,What do you feel under your fin
 live.ask.vulval_rubbing.target.Intellect.reaction,You like this feeling?
 live.reply.vulval_rubbing.target.Intellect.play,You could say that again.
 live.reply.vulval_rubbing.target.Intellect.steady,Keep it steady like this.
-live.reply.vulval_rubbing.target.Intellect.warm,I didn't expect this either.
+live.reply.vulval_rubbing.target.Intellect.warm,I didn't think I'd feel this close to you.
 live.reply.vulval_rubbing.target.Intellect.yes,"I do. Very much, actually."
 live.ask.vulval_rubbing.target.Risk-averse.closeness,I love it when it's you...
 live.ask.vulval_rubbing.target.Risk-averse.pace,God... don't stop doing that...
@@ -6255,7 +6255,7 @@ live.ask.vaginal_sex.actor.Romantic.tease,"You love having me this close, beauti
 live.ask.vaginal_sex.actor.Romantic.reaction,You like how we fit together?
 live.reply.vaginal_sex.actor.Romantic.play,"I'm weak for you, sweetheart."
 live.reply.vaginal_sex.actor.Romantic.sensation,"Like you don't want to let me go, gorgeous."
-live.reply.vaginal_sex.actor.Romantic.steady,"Anything for you, gorgeous."
+live.reply.vaginal_sex.actor.Romantic.steady,"Anything for you, gorgeous. I'll keep going."
 live.reply.vaginal_sex.actor.Romantic.warm,"I'm all yours, sweetheart."
 live.ask.vaginal_sex.target.Perfectionist.feeling,How does this feel on your end?
 live.ask.vaginal_sex.target.Perfectionist.reaction,Is it just right like this?
@@ -6465,7 +6465,7 @@ live.ask.cunnilingus.actor.Dreamer.closeness,I could fall for you like this...
 live.ask.cunnilingus.actor.Dreamer.feeling,What's it like to feel my mouth on you?
 live.reply.cunnilingus.actor.Dreamer.play,I like it when you notice...
 live.reply.cunnilingus.actor.Dreamer.sensation,God... my whole body just went warm.
-live.reply.cunnilingus.actor.Dreamer.steady,I won't move an inch...
+live.reply.cunnilingus.actor.Dreamer.steady,I'll keep my mouth right here...
 live.reply.cunnilingus.actor.Dreamer.yes,Oh... it's even better with you.
 live.ask.cunnilingus.actor.Romantic.tease,Bet you like my mouth on you.
 live.ask.cunnilingus.actor.Romantic.reaction,You enjoy me eating you out?
@@ -6497,7 +6497,7 @@ live.reply.cunnilingus.target.Popular.sensation,"It's making me shake, sweethear
 live.reply.cunnilingus.target.Popular.steady,"I love this, keep going just like this."
 live.reply.cunnilingus.target.Popular.warm,You know just what to say to me.
 live.reply.cunnilingus.target.Popular.yes,"You know it, babe."
-live.ask.cunnilingus.target.Achiever.reaction,"Oh fuck, does this get you off?"
+live.ask.cunnilingus.target.Achiever.reaction,"Oh fuck, does licking me turn you on too?"
 live.ask.cunnilingus.target.Achiever.tease,I know you're into going down on me!
 live.reply.cunnilingus.target.Achiever.play,"Yeah, I'm greedy for you!"
 live.reply.cunnilingus.target.Achiever.sensation,It's going straight to my legs!
@@ -6796,7 +6796,7 @@ live.ask.vaginal_fingering.target.Romantic.reaction,"Enjoying this, love?"
 live.reply.vaginal_fingering.target.Romantic.play,Caught me red-handed.
 live.reply.vaginal_fingering.target.Romantic.sensation,"I feel like I'm floating, babe."
 live.reply.vaginal_fingering.target.Romantic.steady,"Don't stop, you're making me feel so good."
-live.reply.vaginal_fingering.target.Romantic.warm,You're getting under my skin.
+live.reply.vaginal_fingering.target.Romantic.warm,You're getting to me in the best way.
 live.ask.penile_licking.actor.Perfectionist.feeling,How does that lick feel right there?
 live.ask.penile_licking.actor.Perfectionist.reaction,Is this exactly how you like it?
 live.reply.penile_licking.actor.Perfectionist.play,"Yeah, I'm a sucker for licking your dick."
@@ -6825,7 +6825,7 @@ live.ask.penile_licking.actor.Achiever.reaction,Like me licking your dick?
 live.ask.penile_licking.actor.Achiever.tease,I know you like the way I lick you!
 live.reply.penile_licking.actor.Achiever.play,"Damn right, I want more!"
 live.reply.penile_licking.actor.Achiever.sensation,"Oh, it's making me shake!"
-live.reply.penile_licking.actor.Achiever.steady,Anything for you!
+live.reply.penile_licking.actor.Achiever.steady,Anything for you! I won't stop.
 live.reply.penile_licking.actor.Achiever.warm,"Shit, come here, I need you!"
 live.ask.penile_licking.actor.Artist.closeness,I like feeling you close...
 live.ask.penile_licking.actor.Artist.tease,"Oh, you're really enjoying that."
@@ -6842,7 +6842,7 @@ live.reply.penile_licking.actor.Independent.yes,"Yeah, I do. Very much."
 live.ask.penile_licking.actor.Observer.reaction,You like the way I lick you?
 live.ask.penile_licking.actor.Observer.closeness,"God, this feels so right between us."
 live.reply.penile_licking.actor.Observer.play,"Yeah, I'm getting pretty obvious."
-live.reply.penile_licking.actor.Observer.steady,"I love making you feel like this, baby."
+live.reply.penile_licking.actor.Observer.steady,"I love making you feel like this, baby. I'll keep licking."
 live.reply.penile_licking.actor.Observer.warm,"I feel pretty lucky right now, baby."
 live.reply.penile_licking.actor.Observer.yes,"Yeah, I love that feeling."
 live.ask.penile_licking.actor.Intellect.feeling,What's that like on the tip of your cock?
@@ -6909,13 +6909,13 @@ live.ask.penile_licking.target.Perfectionist.feeling,What does my cock feel like
 live.ask.penile_licking.target.Perfectionist.reaction,You enjoy licking me?
 live.reply.penile_licking.target.Perfectionist.play,"Yeah, you read me pretty well, baby."
 live.reply.penile_licking.target.Perfectionist.sensation,"Mmm, I'm getting all tingly."
-live.reply.penile_licking.target.Perfectionist.warm,Oh... I want you just the same.
+live.reply.penile_licking.target.Perfectionist.warm,Oh... I'm glad it's you here with me.
 live.reply.penile_licking.target.Perfectionist.yes,"Oh, that's just right, yes."
 live.ask.penile_licking.target.Activist.tease,"Oh, look who's getting greedy."
 live.ask.penile_licking.target.Activist.feeling,How's that feel when you lick my dick?
 live.reply.penile_licking.target.Activist.sensation,"Oh my God, it tickles in the best way."
 live.reply.penile_licking.target.Activist.steady,Please keep licking me.
-live.reply.penile_licking.target.Activist.warm,"God, you're getting under my skin."
+live.reply.penile_licking.target.Activist.warm,"God, you're getting to me in the best way."
 live.reply.penile_licking.target.Activist.yes,"Oh God, that's good, really good."
 live.ask.penile_licking.target.Helper.closeness,"Yes, I'm yours, take what you want..."
 live.ask.penile_licking.target.Helper.feeling,What's it like for you... licking me?
@@ -6986,7 +6986,7 @@ live.reply.penile_licking.target.Adventurer.warm,"Shit, I want you even closer t
 live.ask.penile_licking.target.Arrogant.pace,"Damn, don't you slow down!"
 live.ask.penile_licking.target.Arrogant.reaction,"Fuck, love that feeling?"
 live.reply.penile_licking.target.Arrogant.sensation,"It's going straight to my legs, baby!"
-live.reply.penile_licking.target.Arrogant.steady,I love what you're doing!
+live.reply.penile_licking.target.Arrogant.steady,I love what you're doing! Keep going!
 live.reply.penile_licking.target.Arrogant.warm,"God, I could fall hard for you!"
 live.reply.penile_licking.target.Arrogant.yes,"Oh, that's what I wanted!"
 live.ask.penile_licking.target.Leader.reaction,Like the way I feel on your tongue?
@@ -7005,7 +7005,7 @@ live.ask.penile_licking.target.Dreamer.closeness,"You're the one I want, love...
 live.ask.penile_licking.target.Dreamer.feeling,"Mmm, how do I feel to you right now?"
 live.reply.penile_licking.target.Dreamer.play,"Maybe a lot, actually..."
 live.reply.penile_licking.target.Dreamer.sensation,"Mmm, I'm trembling... in a good way."
-live.reply.penile_licking.target.Dreamer.steady,"Fine by me, baby..."
+live.reply.penile_licking.target.Dreamer.steady,"Fine by me, baby. Let's keep going..."
 live.reply.penile_licking.target.Dreamer.yes,"Oh, yes... we fit so well together."
 live.ask.penile_licking.target.Romantic.tease,"Hey, seems like somebody wants seconds."
 live.ask.penile_licking.target.Romantic.reaction,Do you like it like that?
@@ -7041,7 +7041,7 @@ live.ask.vulval_licking.actor.Achiever.reaction,Are you loving this right now?
 live.ask.vulval_licking.actor.Achiever.tease,You love it when you get this wet!
 live.reply.vulval_licking.actor.Achiever.play,I might be a little too fond of how you taste!
 live.reply.vulval_licking.actor.Achiever.sensation,"Damn, you taste a little salty!"
-live.reply.vulval_licking.actor.Achiever.steady,"God, I'm with you, baby!"
+live.reply.vulval_licking.actor.Achiever.steady,"God, I'm with you, baby! I'll keep licking right there!"
 live.reply.vulval_licking.actor.Achiever.warm,I want you even closer.
 live.ask.vulval_licking.actor.Artist.closeness,I could get used to us...
 live.ask.vulval_licking.actor.Artist.tease,"You're liking this more and more, babe..."
@@ -7094,7 +7094,7 @@ live.reply.vulval_licking.actor.Adventurer.warm,"Oh, I want every damn bit of yo
 live.ask.vulval_licking.actor.Arrogant.pace,I'm not letting up!
 live.ask.vulval_licking.actor.Arrogant.reaction,"Enjoying it, aren't you?"
 live.reply.vulval_licking.actor.Arrogant.sensation,"Oh, feels so good my head's spinning!"
-live.reply.vulval_licking.actor.Arrogant.steady,"God, I love making you feel like this!"
+live.reply.vulval_licking.actor.Arrogant.steady,"God, I love making you feel like this! I'll keep going!"
 live.reply.vulval_licking.actor.Arrogant.warm,"Fuck, I could spend all night with you!"
 live.reply.vulval_licking.actor.Arrogant.yes,"Damn, that's how I like it!"
 live.ask.vulval_licking.actor.Leader.reaction,"Ah, good like this?"
@@ -7107,7 +7107,7 @@ live.ask.vulval_licking.actor.Peacemaker.reaction,God... you like it here?
 live.ask.vulval_licking.actor.Peacemaker.feeling,"Oh, how do you feel when we're this close?"
 live.reply.vulval_licking.actor.Peacemaker.play,"Oh, I don't want to hide it..."
 live.reply.vulval_licking.actor.Peacemaker.sensation,It's making me shake...
-live.reply.vulval_licking.actor.Peacemaker.steady,Oh... it's perfect like this.
+live.reply.vulval_licking.actor.Peacemaker.steady,Oh... it's perfect like this. Keep going.
 live.reply.vulval_licking.actor.Peacemaker.yes,"I do, honey..."
 live.ask.vulval_licking.actor.Dreamer.closeness,I really do like you...
 live.ask.vulval_licking.actor.Dreamer.feeling,"Oh, what does it feel like for you?"
@@ -7120,7 +7120,7 @@ live.ask.vulval_licking.actor.Romantic.reaction,"Baby, is that the bit you like?
 live.reply.vulval_licking.actor.Romantic.play,"Baby, so much for my poker face."
 live.reply.vulval_licking.actor.Romantic.sensation,"Oh my God, your skin feels like silk."
 live.reply.vulval_licking.actor.Romantic.steady,"Mmm, I'll keep licking you like this."
-live.reply.vulval_licking.actor.Romantic.warm,"You're getting under my skin, babe."
+live.reply.vulval_licking.actor.Romantic.warm,"You've got me thinking about you, babe."
 live.ask.vulval_licking.target.Perfectionist.feeling,What's that like on your tongue?
 live.ask.vulval_licking.target.Perfectionist.reaction,Oh... that feel good on your tongue?
 live.reply.vulval_licking.target.Perfectionist.play,"God, I won't pretend I don't."
@@ -7137,7 +7137,7 @@ live.ask.vulval_licking.target.Helper.closeness,"Mmm, I love when it's just us..
 live.ask.vulval_licking.target.Helper.feeling,How do you feel when we're this close?
 live.reply.vulval_licking.target.Helper.play,"Was trying to keep that to myself, love..."
 live.reply.vulval_licking.target.Helper.sensation,Oh... it's hard to breathe for a second.
-live.reply.vulval_licking.target.Helper.steady,"Oh, good. This feels amazing..."
+live.reply.vulval_licking.target.Helper.steady,"Oh, good. This feels amazing... keep going."
 live.reply.vulval_licking.target.Helper.warm,God... I'm so happy you said that.
 live.ask.vulval_licking.target.Popular.reaction,Like how wet I get?
 live.ask.vulval_licking.target.Popular.closeness,I love how much fun we have together.
@@ -7274,7 +7274,7 @@ live.reply.anal_sex.actor.Independent.yes,"That's exactly how I like it, babe."
 live.ask.anal_sex.actor.Observer.reaction,Oh... good like this?
 live.ask.anal_sex.actor.Observer.closeness,"I'm glad we're here together, babe."
 live.reply.anal_sex.actor.Observer.play,"God, I think you're onto something."
-live.reply.anal_sex.actor.Observer.steady,"Anything for you, baby."
+live.reply.anal_sex.actor.Observer.steady,"Anything for you, baby. I'll keep it just like this."
 live.reply.anal_sex.actor.Observer.warm,Oh... that's how I feel too.
 live.reply.anal_sex.actor.Observer.yes,"Yeah, I love how that feels."
 live.ask.anal_sex.actor.Intellect.feeling,Oh... where do you feel it most?
@@ -7329,7 +7329,7 @@ live.ask.anal_sex.actor.Dreamer.closeness,"Mmm, I like being inside you like thi
 live.ask.anal_sex.actor.Dreamer.feeling,God... how do I feel to you right now?
 live.reply.anal_sex.actor.Dreamer.play,"You make it so hard to hide, sweetheart..."
 live.reply.anal_sex.actor.Dreamer.sensation,"It's making me shiver, honey..."
-live.reply.anal_sex.actor.Dreamer.steady,God... I won't move an inch.
+live.reply.anal_sex.actor.Dreamer.steady,God... I'll keep it just like this.
 live.reply.anal_sex.actor.Dreamer.yes,"Oh, yeah... so good."
 live.ask.anal_sex.actor.Romantic.tease,"Seems like somebody wants seconds, sweetheart."
 live.ask.anal_sex.actor.Romantic.reaction,"Enjoying taking it in the ass, gorgeous?"
@@ -7359,7 +7359,7 @@ live.ask.anal_sex.target.Popular.reaction,"Mmm, you're having fun, right?"
 live.ask.anal_sex.target.Popular.closeness,I'd like to have you to myself awhile.
 live.reply.anal_sex.target.Popular.sensation,"Oh my God, such a good stretch."
 live.reply.anal_sex.target.Popular.steady,"Oh, keep it up. You're so good."
-live.reply.anal_sex.target.Popular.warm,"Mmm, you're getting under my skin."
+live.reply.anal_sex.target.Popular.warm,"Mmm, I'm really falling for you."
 live.reply.anal_sex.target.Popular.yes,"Oh yeah, you know I do, gorgeous."
 live.ask.anal_sex.target.Achiever.reaction,"Oh, you like how I take it?"
 live.ask.anal_sex.target.Achiever.tease,You love the way I take you!
@@ -7563,7 +7563,7 @@ live.ask.breast_job.target.Activist.tease,I know you like the way I fit.
 live.ask.breast_job.target.Activist.feeling,How's that feel when you squeeze my dick?
 live.reply.breast_job.target.Activist.sensation,I can feel you squeeze them together.
 live.reply.breast_job.target.Activist.steady,"Oh, fine by me, baby."
-live.reply.breast_job.target.Activist.warm,"Oh God, you're getting under my skin."
+live.reply.breast_job.target.Activist.warm,"Oh God, I'm getting so attached to you."
 live.reply.breast_job.target.Activist.yes,"It feels even better than I imagined, sweetheart."
 live.ask.breast_job.target.Helper.closeness,"Nobody else makes me feel so wanted, love..."
 live.ask.breast_job.target.Helper.feeling,How does that feel... on your skin?
@@ -7682,7 +7682,7 @@ live.reply.tribadism.actor.Helper.warm,"Mmm, you can have all of me..."
 live.ask.tribadism.actor.Popular.reaction,"It's good when we rub together, isn't it?"
 live.ask.tribadism.actor.Popular.closeness,"God, I'm so into you it hurts."
 live.reply.tribadism.actor.Popular.sensation,"Oh my God, I feel your clit against mine."
-live.reply.tribadism.actor.Popular.steady,"Baby, good. This feels amazing."
+live.reply.tribadism.actor.Popular.steady,"Baby, good. This feels amazing. Keep going."
 live.reply.tribadism.actor.Popular.warm,"Mmm, I like you even more now."
 live.reply.tribadism.actor.Popular.yes,"Yeah, you're amazing, darling."
 live.ask.tribadism.actor.Achiever.reaction,"God, is this turning you on?"
@@ -7700,26 +7700,26 @@ live.reply.tribadism.actor.Artist.yes,"Oh, I think I'm seeing stars..."
 live.ask.tribadism.actor.Independent.feeling,How's it feel where our pussies touch?
 live.ask.tribadism.actor.Independent.pace,I want to keep rubbing against you.
 live.reply.tribadism.actor.Independent.sensation,"I can barely breathe it feels so good, babe."
-live.reply.tribadism.actor.Independent.steady,"God, I'm right here with you."
+live.reply.tribadism.actor.Independent.steady,"God, I'm right here with you. I'll keep rubbing like this."
 live.reply.tribadism.actor.Independent.warm,"I want you with me, baby."
 live.reply.tribadism.actor.Independent.yes,Oh... I love it just like this.
 live.ask.tribadism.actor.Observer.reaction,"Mmm, does this feel right to you?"
 live.ask.tribadism.actor.Observer.closeness,"I love feeling you here with me, babe."
-live.reply.tribadism.actor.Observer.play,"God, you make a good point."
+live.reply.tribadism.actor.Observer.play,"God, you're right. I love rubbing against you."
 live.reply.tribadism.actor.Observer.steady,"Stay there, I'm loving it, babe."
 live.reply.tribadism.actor.Observer.warm,"I'd like us to stay this way, babe."
 live.reply.tribadism.actor.Observer.yes,"Ah, I'm really starting to like this."
 live.ask.tribadism.actor.Intellect.feeling,"God, how does that feel against you?"
 live.ask.tribadism.actor.Intellect.reaction,"I think this angle works for you, yeah?"
 live.reply.tribadism.actor.Intellect.play,"Ah, hard to argue with that."
-live.reply.tribadism.actor.Intellect.steady,"Ah, I like it this way too."
+live.reply.tribadism.actor.Intellect.steady,"Ah, I like it this way too. Let's keep going."
 live.reply.tribadism.actor.Intellect.warm,"Oh, I want that with you, too."
 live.reply.tribadism.actor.Intellect.yes,Oh... I think that's a definite yes.
 live.ask.tribadism.actor.Risk-averse.closeness,It's you I want...
 live.ask.tribadism.actor.Risk-averse.pace,Please don't stop moving with me...
 live.reply.tribadism.actor.Risk-averse.play,"Mmm, you caught me, sweetheart..."
 live.reply.tribadism.actor.Risk-averse.sensation,"My heart's racing, honey..."
-live.reply.tribadism.actor.Risk-averse.steady,"God... good, that's perfect."
+live.reply.tribadism.actor.Risk-averse.steady,"God... good, keep it just like that."
 live.reply.tribadism.actor.Risk-averse.warm,"God... I want you close, too."
 live.ask.tribadism.actor.Cooperator.pace,"Oh fuck, that's it, don't let up!"
 live.ask.tribadism.actor.Cooperator.closeness,"I fucking adore you, babe!"
@@ -7731,7 +7731,7 @@ live.ask.tribadism.actor.Entertainer.tease,Look who's getting greedy.
 live.ask.tribadism.actor.Entertainer.pace,"Don't stop now, I'm getting spoiled."
 live.reply.tribadism.actor.Entertainer.sensation,"Oh my God, like we're melting into each other."
 live.reply.tribadism.actor.Entertainer.steady,"Baby, okay, I like it like this."
-live.reply.tribadism.actor.Entertainer.warm,"Hey, you're getting under my skin."
+live.reply.tribadism.actor.Entertainer.warm,"Hey, I'm starting to fall for you."
 live.reply.tribadism.actor.Entertainer.yes,"Baby, like it... I love it."
 live.ask.tribadism.actor.Adventurer.pace,"I want more of that, baby!"
 live.ask.tribadism.actor.Adventurer.feeling,"God, how's it feel right now?"
@@ -7808,7 +7808,7 @@ live.reply.tribadism.target.Artist.yes,"Mmm, yes... I got a little lost there."
 live.ask.tribadism.target.Independent.feeling,"Mmm, what do you notice most?"
 live.ask.tribadism.target.Independent.pace,Oh... right there. That's just right.
 live.reply.tribadism.target.Independent.sensation,"Ah, I can feel every little move you make."
-live.reply.tribadism.target.Independent.steady,"Yeah, I want that too, baby."
+live.reply.tribadism.target.Independent.steady,"Yeah, I want that too, baby. Keep doing it."
 live.reply.tribadism.target.Independent.warm,"Mmm, I'm right here. I've got you."
 live.reply.tribadism.target.Independent.yes,"I love this, right here, right now."
 live.ask.tribadism.target.Observer.reaction,You like the way we move?
@@ -7832,13 +7832,13 @@ live.reply.tribadism.target.Risk-averse.warm,Oh... I'm so happy you said that.
 live.ask.tribadism.target.Cooperator.pace,"Shit, just like that, keep it up!"
 live.ask.tribadism.target.Cooperator.closeness,"I can't get close enough to you, babe!"
 live.reply.tribadism.target.Cooperator.sensation,"It's making my skin feel hot, babe!"
-live.reply.tribadism.target.Cooperator.steady,"God, I love what you're doing!"
+live.reply.tribadism.target.Cooperator.steady,"God, I love what you're doing! Keep it up!"
 live.reply.tribadism.target.Cooperator.warm,"Shit, I fucking love hearing you say that!"
 live.reply.tribadism.target.Cooperator.yes,"Yeah, I want it bad, babe!"
 live.ask.tribadism.target.Entertainer.tease,"Baby, I knew that'd be your favorite part."
 live.ask.tribadism.target.Entertainer.pace,"I like this part, keep going."
 live.reply.tribadism.target.Entertainer.sensation,"Oh my God, we fit so close I can feel your pulse."
-live.reply.tribadism.target.Entertainer.steady,"Yeah, we've got it now, darling."
+live.reply.tribadism.target.Entertainer.steady,"Yeah, we've got it now, darling. Keep it right there."
 live.reply.tribadism.target.Entertainer.warm,"Hey, you're going to make me fall for you."
 live.reply.tribadism.target.Entertainer.yes,"Hey, just a bit. A very big bit."
 live.ask.tribadism.target.Adventurer.pace,Don't you dare stop!
@@ -7850,7 +7850,7 @@ live.reply.tribadism.target.Adventurer.warm,"You better believe I want you, baby
 live.ask.tribadism.target.Arrogant.pace,"Keep it up, that's an order."
 live.ask.tribadism.target.Arrogant.reaction,My clit against yours feel good?
 live.reply.tribadism.target.Arrogant.sensation,"Shit, it's hard to breathe for a second!"
-live.reply.tribadism.target.Arrogant.steady,"Fuck, it's perfect like this!"
+live.reply.tribadism.target.Arrogant.steady,"Fuck, it's perfect like this! Keep going!"
 live.reply.tribadism.target.Arrogant.warm,"I could spend all night with you, baby!"
 live.reply.tribadism.target.Arrogant.yes,"That's how I like it, babe!"
 live.ask.tribadism.target.Leader.reaction,"God, is that the spot?"
@@ -7881,7 +7881,7 @@ live.ask.penis_to_penis_rubbing.actor.Perfectionist.feeling,"Mmm, what's the fee
 live.ask.penis_to_penis_rubbing.actor.Perfectionist.reaction,"Oh, is this okay for you?"
 live.reply.penis_to_penis_rubbing.actor.Perfectionist.play,Oh... I guess my secret's out.
 live.reply.penis_to_penis_rubbing.actor.Perfectionist.sensation,I feel it right where our cocks touch.
-live.reply.penis_to_penis_rubbing.actor.Perfectionist.warm,"I want you just the same, babe."
+live.reply.penis_to_penis_rubbing.actor.Perfectionist.warm,"I want you even closer, babe."
 live.reply.penis_to_penis_rubbing.actor.Perfectionist.yes,"Ah, I love how well we fit."
 live.ask.penis_to_penis_rubbing.actor.Activist.tease,"Look who's getting greedy, darling."
 live.ask.penis_to_penis_rubbing.actor.Activist.feeling,"Oh, what does that do for you?"
@@ -7911,7 +7911,7 @@ live.ask.penis_to_penis_rubbing.actor.Artist.closeness,"Oh, I love how we fit...
 live.ask.penis_to_penis_rubbing.actor.Artist.tease,"Oh, you like it when our cocks touch..."
 live.reply.penis_to_penis_rubbing.actor.Artist.sensation,"My skin's so sensitive right now, baby..."
 live.reply.penis_to_penis_rubbing.actor.Artist.steady,"Oh, keep it right there like that..."
-live.reply.penis_to_penis_rubbing.actor.Artist.warm,"Mmm, I didn't expect this either..."
+live.reply.penis_to_penis_rubbing.actor.Artist.warm,"Mmm, I didn't think I'd feel this close to you..."
 live.reply.penis_to_penis_rubbing.actor.Artist.yes,"God, I do. I forgot where I was..."
 live.ask.penis_to_penis_rubbing.actor.Independent.feeling,"God, what can you feel right now?"
 live.ask.penis_to_penis_rubbing.actor.Independent.pace,That angle's perfect. Stay there.
@@ -7928,7 +7928,7 @@ live.reply.penis_to_penis_rubbing.actor.Observer.yes,Oh... I like what I'm feeli
 live.ask.penis_to_penis_rubbing.actor.Intellect.feeling,What's it like feeling my pulse against yours?
 live.ask.penis_to_penis_rubbing.actor.Intellect.reaction,"Turns you on, feeling me get hard?"
 live.reply.penis_to_penis_rubbing.actor.Intellect.play,"Mmm, well, it does feel pretty amazing."
-live.reply.penis_to_penis_rubbing.actor.Intellect.steady,"Yes, that's how I want it, baby."
+live.reply.penis_to_penis_rubbing.actor.Intellect.steady,"Yes, that's how I want it, baby. Keep going."
 live.reply.penis_to_penis_rubbing.actor.Intellect.warm,"I like us this close, baby."
 live.reply.penis_to_penis_rubbing.actor.Intellect.yes,"Yeah... God, I can hardly talk."
 live.ask.penis_to_penis_rubbing.actor.Risk-averse.closeness,I wish I could hold you tighter...
@@ -7983,7 +7983,7 @@ live.ask.penis_to_penis_rubbing.actor.Romantic.tease,"Hey, you're not fooling me
 live.ask.penis_to_penis_rubbing.actor.Romantic.reaction,"Hey, that doing anything for you?"
 live.reply.penis_to_penis_rubbing.actor.Romantic.play,"Oh, don't make me say how much."
 live.reply.penis_to_penis_rubbing.actor.Romantic.sensation,"Oh my God, I'm so sensitive where we rub."
-live.reply.penis_to_penis_rubbing.actor.Romantic.steady,"Mmm, I like this too."
+live.reply.penis_to_penis_rubbing.actor.Romantic.steady,"Mmm, I like this too. Let's keep going."
 live.reply.penis_to_penis_rubbing.actor.Romantic.warm,"Baby, keep talking like that and I'm yours."
 live.ask.penis_to_penis_rubbing.target.Perfectionist.feeling,How's the pressure against your cock?
 live.ask.penis_to_penis_rubbing.target.Perfectionist.reaction,"Mmm, you liking this so far?"
@@ -8061,7 +8061,7 @@ live.ask.penis_to_penis_rubbing.target.Adventurer.pace,"Don't stop, keep rubbing
 live.ask.penis_to_penis_rubbing.target.Adventurer.feeling,"What's that like, grinding against me?"
 live.reply.penis_to_penis_rubbing.target.Adventurer.play,"Damn, I want it worse than you think!"
 live.reply.penis_to_penis_rubbing.target.Adventurer.sensation,"Damn, I can feel my heartbeat everywhere!"
-live.reply.penis_to_penis_rubbing.target.Adventurer.steady,"Oh fuck, I love what you're doing!"
+live.reply.penis_to_penis_rubbing.target.Adventurer.steady,"Oh fuck, I love what you're doing! Keep going!"
 live.reply.penis_to_penis_rubbing.target.Adventurer.warm,"I'm all yours if you want me, babe!"
 live.ask.penis_to_penis_rubbing.target.Arrogant.pace,"Shit, keep doing exactly that!"
 live.ask.penis_to_penis_rubbing.target.Arrogant.reaction,You enjoy grinding against me?
@@ -8132,7 +8132,7 @@ live.reply.anal_fingering.actor.Artist.yes,"Oh! Yes, that's... good."
 live.ask.anal_fingering.actor.Independent.feeling,What do you feel with my finger inside?
 live.ask.anal_fingering.actor.Independent.pace,I'm going to keep doing this.
 live.reply.anal_fingering.actor.Independent.sensation,"Ah, I'm getting all tingly."
-live.reply.anal_fingering.actor.Independent.steady,"God, I'm good with that."
+live.reply.anal_fingering.actor.Independent.steady,"God, I'm good with that. I'll keep doing it."
 live.reply.anal_fingering.actor.Independent.warm,"Oh, I want you in my arms."
 live.reply.anal_fingering.actor.Independent.yes,"Yeah, I'm into it, babe."
 live.ask.anal_fingering.actor.Observer.reaction,Is that hitting a good spot inside?
@@ -8240,7 +8240,7 @@ live.reply.anal_fingering.target.Artist.yes,"God, yes... I got a little lost the
 live.ask.anal_fingering.target.Independent.feeling,"What's that like, fingering my ass?"
 live.ask.anal_fingering.target.Independent.pace,I want you to keep doing that with your finger.
 live.reply.anal_fingering.target.Independent.sensation,"It's making me shiver, baby."
-live.reply.anal_fingering.target.Independent.steady,Oh... I'm right here with you.
+live.reply.anal_fingering.target.Independent.steady,Oh... I want to keep doing this with you.
 live.reply.anal_fingering.target.Independent.warm,I need to be closer to you.
 live.reply.anal_fingering.target.Independent.yes,"Mmm, yes, I like it this way."
 live.ask.anal_fingering.target.Observer.reaction,"God, you like this feeling?"
@@ -8264,7 +8264,7 @@ live.reply.anal_fingering.target.Risk-averse.warm,"You make me feel wanted, swee
 live.ask.anal_fingering.target.Cooperator.pace,"I want more of that, babe!"
 live.ask.anal_fingering.target.Cooperator.closeness,I want you so bad!
 live.reply.anal_fingering.target.Cooperator.sensation,"I can feel you tremble, babe!"
-live.reply.anal_fingering.target.Cooperator.steady,"Fuck, I love this part!"
+live.reply.anal_fingering.target.Cooperator.steady,"Fuck, I love this part! Keep going!"
 live.reply.anal_fingering.target.Cooperator.warm,"Damn, you're mine and I'm yours!"
 live.reply.anal_fingering.target.Cooperator.yes,"Oh fuck, I fucking love this!"
 live.ask.anal_fingering.target.Entertainer.tease,"God, you're easy to read, gorgeous."
@@ -8325,7 +8325,7 @@ live.ask.anilingus.actor.Helper.closeness,"I trust you when we're like this, bab
 live.ask.anilingus.actor.Helper.feeling,How does it feel against my tongue?
 live.reply.anilingus.actor.Helper.play,You're right... I want another taste.
 live.reply.anilingus.actor.Helper.sensation,"It's making every hair stand up, honey..."
-live.reply.anilingus.actor.Helper.steady,Oh... I like this too.
+live.reply.anilingus.actor.Helper.steady,Oh... I like this too. I'll keep licking.
 live.reply.anilingus.actor.Helper.warm,"Mmm, I can be myself with you..."
 live.ask.anilingus.actor.Popular.reaction,Look at you... you like my tongue on your ass?
 live.ask.anilingus.actor.Popular.closeness,"I'm a little crazy about you, gorgeous."
@@ -8343,7 +8343,7 @@ live.ask.anilingus.actor.Artist.closeness,"I'm glad we're here together, baby...
 live.ask.anilingus.actor.Artist.tease,"I like how obvious you are, babe..."
 live.reply.anilingus.actor.Artist.sensation,"Oh, that's... that's warm."
 live.reply.anilingus.actor.Artist.steady,"Ah, yes, I'll keep my tongue right here..."
-live.reply.anilingus.actor.Artist.warm,"Ah, I didn't expect this either..."
+live.reply.anilingus.actor.Artist.warm,"Ah, I didn't expect to feel this close to you..."
 live.reply.anilingus.actor.Artist.yes,"Ah, I think I'm seeing stars..."
 live.ask.anilingus.actor.Independent.feeling,How does my tongue feel back there?
 live.ask.anilingus.actor.Independent.pace,"Mmm, I think I'll keep going."

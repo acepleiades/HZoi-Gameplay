@@ -30,7 +30,7 @@ mutual.praise.handjob.actor.Intellect,"God, you fit my hand perfectly."
 mutual.tease.handjob.actor.Intellect,Funny how much I got out of giving you a handjob.
 mutual.challenge.handjob.actor.Intellect,"If it took one hand to get you this interested, how hard do I make you work for the other?"
 mutual.praise.handjob.actor.Risk-averse,"Nobody'd guess what I want to do with my hand right now. Well, you would."
-mutual.tease.handjob.actor.Risk-averse,Can you keep a secret? I want my hand back in your pants.
+mutual.tease.handjob.actor.Risk-averse,Can you keep a secret? I want my hand around you again.
 mutual.challenge.handjob.actor.Risk-averse,I won't tell anyone how bad you want my hand back. Tell me though.
 mutual.praise.handjob.actor.Cooperator,"Fuck it, I'll say it. I want your cock back in my hand."
 mutual.tease.handjob.actor.Cooperator,Pretty sure I shouldn't admit how much I wanted to keep stroking you. Oops.
@@ -144,10 +144,10 @@ mutual.praise.fellatio.actor.Intellect,I didn't expect to enjoy giving head quit
 mutual.tease.fellatio.actor.Intellect,Probably a bad idea to think about giving you head when I'm trying to concentrate.
 mutual.challenge.fellatio.actor.Intellect,I'm curious whether you're this into me when my mouth isn't occupied.
 mutual.praise.fellatio.actor.Risk-averse,Between us? I loved how you tasted.
-mutual.tease.fellatio.actor.Risk-averse,Nobody else knows what I just did. I love that it's our secret... want to add to it?
+mutual.tease.fellatio.actor.Risk-averse,I want that to be our secret... want to give us another one?
 mutual.challenge.fellatio.actor.Risk-averse,I know you want me to say I loved sucking you. How badly do you want to hear it?
 mutual.praise.fellatio.actor.Cooperator,Fuck I loved how filthy it felt to have you in my mouth!
-mutual.tease.fellatio.actor.Cooperator,"I've been told I have an innocent face. Funny, considering where my mouth just was."
+mutual.tease.fellatio.actor.Cooperator,"My face looks innocent enough. Funny, considering where my mouth was."
 mutual.challenge.fellatio.actor.Cooperator,You're cute if you think one blowjob means you've got me.
 mutual.praise.fellatio.actor.Entertainer,Turns out I can keep my mouth shut if I really like what's in it.
 mutual.tease.fellatio.actor.Entertainer,My jaw's gonna need a day off and I'm tempted to call it right back in.
@@ -200,7 +200,7 @@ mutual.challenge.fellatio.target.Observer,Think you could make me beg for that m
 mutual.praise.fellatio.target.Intellect,I'm trying to think of a better blowjob. Can't.
 mutual.tease.fellatio.target.Intellect,I had something to say. Then I thought of your mouth again.
 mutual.challenge.fellatio.target.Intellect,"You seem pleased with yourself. Interesting. I felt more than I showed, if you must know."
-mutual.praise.fellatio.target.Risk-averse,"Nobody knows what you just did to me. I love that. Your mouth, my god."
+mutual.praise.fellatio.target.Risk-averse,"I want what you did to stay between us. Your mouth, my god."
 mutual.tease.fellatio.target.Risk-averse,I'll try to keep a straight face next time I look at those lips...
 mutual.challenge.fellatio.target.Risk-averse,You want to know what that mouth did to me? Ask me when we're alone. If you dare.
 mutual.praise.fellatio.target.Cooperator,I want my cock back in your mouth so fucking bad.
@@ -286,7 +286,7 @@ mutual.tease.vulval_rubbing.actor.Romantic,"You do know I like my hand there as 
 mutual.challenge.vulval_rubbing.actor.Romantic,"I like you wanting my hand there, honey. Now make me miss you."
 mutual.praise.vulval_rubbing.target.plain,"Felt so good, I'm still thinking about your fingers on me."
 mutual.tease.vulval_rubbing.target.plain,If I say I'm still wet is that too big a hint?
-mutual.challenge.vulval_rubbing.target.plain,Your fingers were nice. I've had nicer. Want to try and beat that?
+mutual.challenge.vulval_rubbing.target.plain,Your fingers were nice. I bet you can do better. Want to prove it?
 mutual.praise.vulval_rubbing.target.Perfectionist,You hit exactly the right spot on my clit. Don't change a thing.
 mutual.tease.vulval_rubbing.target.Perfectionist,Whatever you did with your fingertips right there... better not forget how.
 mutual.challenge.vulval_rubbing.target.Perfectionist,Close. I like being rubbed just a little differently. Think you can figure it out?
@@ -324,7 +324,7 @@ mutual.praise.vulval_rubbing.target.Entertainer,I'd like to thank you and every 
 mutual.tease.vulval_rubbing.target.Entertainer,Got plans for those fingers? Because I do.
 mutual.challenge.vulval_rubbing.target.Entertainer,Pretty good with your fingers. Do you have to think about it or was that luck?
 mutual.praise.vulval_rubbing.target.Adventurer,"Your hand between my legs, best part of my week. More. Soon."
-mutual.tease.vulval_rubbing.target.Adventurer,"Fingers on my clit and I was gone. Do it again, I'll dare you to make me shake."
+mutual.tease.vulval_rubbing.target.Adventurer,Fingers on my clit and I was gone. Do it again. I dare you to make me shake.
 mutual.challenge.vulval_rubbing.target.Adventurer,I'd let you rub me again. Think you can make me the one asking next time?
 mutual.praise.vulval_rubbing.target.Arrogant,You touched me exactly right. Remember that spot.
 mutual.tease.vulval_rubbing.target.Arrogant,"Hands where I can see them. Actually, a little lower..."
@@ -398,7 +398,7 @@ mutual.challenge.vaginal_sex.actor.Dreamer,I almost said something when I was in
 mutual.praise.vaginal_sex.actor.Romantic,"I can still feel your pussy around me, baby. I could get lost in you."
 mutual.tease.vaginal_sex.actor.Romantic,Know what looks good on you? Me. Preferably a few inches deeper...
 mutual.challenge.vaginal_sex.actor.Romantic,"I wish you could feel how hard I am. Then again, you'd think it was all for you."
-mutual.praise.vaginal_sex.target.plain,Still feeling you inside me. That was exactly what I wanted today.
+mutual.praise.vaginal_sex.target.plain,Still feeling you inside me. That was exactly what I wanted.
 mutual.tease.vaginal_sex.target.plain,"Still thinking about you inside me. That's my excuse for texting, by the way."
 mutual.challenge.vaginal_sex.target.plain,"You inside me felt good. Not telling you how good, though."
 mutual.praise.vaginal_sex.target.Perfectionist,You hit exactly the right spot. Every fucking time.
@@ -412,7 +412,7 @@ mutual.tease.vaginal_sex.target.Helper,"I'm blushing at my own phone. You, all t
 mutual.challenge.vaginal_sex.target.Helper,I want you deep enough that I can't keep quiet. Think you can do that?
 mutual.praise.vaginal_sex.target.Popular,"You wanted me so badly and I loved it. I'm still a little shaky, you did that."
 mutual.tease.vaginal_sex.target.Popular,Of course you liked being inside me. I'd miss me too.
-mutual.challenge.vaginal_sex.target.Popular,Half the fun of you inside me was knowing you'd text first.
+mutual.challenge.vaginal_sex.target.Popular,Half the fun of you inside me was wondering if you'd text first.
 mutual.praise.vaginal_sex.target.Achiever,I want you inside me again. How soon can you make that happen?
 mutual.tease.vaginal_sex.target.Achiever,"Race you to see who asks for another fuck first. Damn it, I lost."
 mutual.challenge.vaginal_sex.target.Achiever,"I'll give you this, I want you in me again. Don't get too confident yet."
@@ -431,7 +431,7 @@ mutual.challenge.vaginal_sex.target.Intellect,You were in me. Still deciding how
 mutual.praise.vaginal_sex.target.Risk-averse,I felt you in me for ages after. I love that only you know why I'm smiling.
 mutual.tease.vaginal_sex.target.Risk-averse,"If I put what I want you to do to me in writing, will you delete it after?"
 mutual.challenge.vaginal_sex.target.Risk-averse,Only I know exactly how you felt sliding in. Only I know if it got to me. Keep guessing.
-mutual.praise.vaginal_sex.target.Cooperator,Sitting here still feeling you. I should be embarrassed. I'm really not.
+mutual.praise.vaginal_sex.target.Cooperator,I can still feel you. I should be embarrassed. I'm really not.
 mutual.tease.vaginal_sex.target.Cooperator,I can still feel exactly where you were in me. I typed that. I regret nothing.
 mutual.challenge.vaginal_sex.target.Cooperator,Want to know what I thought of your cock? Fuck me again and maybe I'll tell you.
 mutual.praise.vaginal_sex.target.Entertainer,I was gonna get things done and now all I want is for you to fuck me again.
@@ -470,7 +470,7 @@ mutual.challenge.cunnilingus.actor.Helper,You'll never know what having my mouth
 mutual.praise.cunnilingus.actor.Popular,You have no idea how much I love knowing you want me between your legs.
 mutual.tease.cunnilingus.actor.Popular,"Admit it, you want my mouth again. I'll be smug about it all day."
 mutual.challenge.cunnilingus.actor.Popular,I know you missed my mouth the second I stopped. Wonder if you can tell what I missed.
-mutual.praise.cunnilingus.actor.Achiever,Going down on you was the smartest thing I did all day. I want seconds!
+mutual.praise.cunnilingus.actor.Achiever,Going down on you was the smartest thing I've done in a while. I want seconds!
 mutual.tease.cunnilingus.actor.Achiever,So when do I get seconds?
 mutual.challenge.cunnilingus.actor.Achiever,You want to know if I liked eating you out as much as you did? Sell me on another go.
 mutual.praise.cunnilingus.actor.Artist,"I can taste you again just reading that. Fuck, I love it."
@@ -486,7 +486,7 @@ mutual.praise.cunnilingus.actor.Intellect,The second I went down on you I stoppe
 mutual.tease.cunnilingus.actor.Intellect,"I can think of a couple things I'd rather be doing with my tongue. Well, one."
 mutual.challenge.cunnilingus.actor.Intellect,Funny how going down on you made you so easy to read. How am I doing?
 mutual.praise.cunnilingus.actor.Risk-averse,I love knowing how you taste. That's between us.
-mutual.tease.cunnilingus.actor.Risk-averse,Only we know where my mouth was. That's my favorite secret now.
+mutual.tease.cunnilingus.actor.Risk-averse,I want to keep where my mouth was between us. That's my favorite secret now.
 mutual.challenge.cunnilingus.actor.Risk-averse,What my tongue did to you stays between us. What it did to me stays with me.
 mutual.praise.cunnilingus.actor.Cooperator,"I could eat your pussy for hours. There, now you know."
 mutual.tease.cunnilingus.actor.Cooperator,Still tasting you. Not even sorry.
@@ -495,16 +495,16 @@ mutual.praise.cunnilingus.actor.Entertainer,You've ruined me. What am I supposed
 mutual.tease.cunnilingus.actor.Entertainer,My chin still smells like you. I'm grinning like an idiot about it. Your fault.
 mutual.challenge.cunnilingus.actor.Entertainer,You think my mouth between your legs means you won? Adorable.
 mutual.praise.cunnilingus.actor.Adventurer,I want to go down on you again so bad it hurts!
-mutual.tease.cunnilingus.actor.Adventurer,I dare you to let me go down on you again before you've caught your breath.
+mutual.tease.cunnilingus.actor.Adventurer,I dare you to let me go down on you again. See if you can keep your breath steady.
 mutual.challenge.cunnilingus.actor.Adventurer,Let's see how far you'll go to get my tongue back between your legs.
 mutual.praise.cunnilingus.actor.Arrogant,You taste incredible. Next time you're going to tell me every single thing you feel.
-mutual.tease.cunnilingus.actor.Arrogant,Tell me again how my mouth felt. Slowly. I'm reading every word.
+mutual.tease.cunnilingus.actor.Arrogant,Tell me how my mouth felt. Take your time. I'm reading every word.
 mutual.challenge.cunnilingus.actor.Arrogant,You want that tongue again? Tell me how badly. Don't leave anything out.
 mutual.praise.cunnilingus.actor.Leader,I loved eating you out. Let's do that again soon.
 mutual.tease.cunnilingus.actor.Leader,Next time try holding still for me when I go down on you. Good luck.
 mutual.challenge.cunnilingus.actor.Leader,I could get you hooked on my mouth. What are you going to get me hooked on?
 mutual.praise.cunnilingus.actor.Peacemaker,I loved how warm and soft you were under my mouth... god. Can't believe I typed that.
-mutual.tease.cunnilingus.actor.Peacemaker,I'd offer to make it up to you but I think you'd just want my mouth again...
+mutual.tease.cunnilingus.actor.Peacemaker,"I'd suggest something different next time, but I think you'd just want my mouth again..."
 mutual.challenge.cunnilingus.actor.Peacemaker,You tasted so sweet... I wonder if you miss me or just what I can do with my mouth.
 mutual.praise.cunnilingus.actor.Dreamer,"I keep thinking about my mouth on you, how badly I wanted it... that's more than I meant to say."
 mutual.tease.cunnilingus.actor.Dreamer,I didn't want to stop tasting you. That's more honest than I planned. Oops.
@@ -526,7 +526,7 @@ mutual.tease.cunnilingus.target.Helper,I'd tell you where I want your tongue but
 mutual.challenge.cunnilingus.target.Helper,I'm still wet. Make me admit it was your tongue.
 mutual.praise.cunnilingus.target.Popular,You made me feel so fucking gorgeous with your head between my legs!
 mutual.tease.cunnilingus.target.Popular,"Want me that much, huh? Good thing I look great with you between my legs."
-mutual.challenge.cunnilingus.target.Popular,You liked being between my legs. You think I haven't had better offers?
+mutual.challenge.cunnilingus.target.Popular,You liked being between my legs. Think you're the only one who'd want that?
 mutual.praise.cunnilingus.target.Achiever,I want you to eat me out again. As soon as possible.
 mutual.tease.cunnilingus.target.Achiever,Still feeling your mouth on me. How soon can you drop everything?
 mutual.challenge.cunnilingus.target.Achiever,Let's see if you can make me ask for that mouth twice.
@@ -536,7 +536,7 @@ mutual.challenge.cunnilingus.target.Artist,I just caught myself pressing my thig
 mutual.praise.cunnilingus.target.Independent,"I have standards, and your mouth met every single one. Consider yourself my favorite now."
 mutual.tease.cunnilingus.target.Independent,Your mouth on me was exactly right. I have good taste. You're proof.
 mutual.challenge.cunnilingus.target.Independent,I'll tell you when I want your mouth again. Could be a while. Could be now.
-mutual.praise.cunnilingus.target.Observer,Next time can you go slower when your tongue circles me? Want to feel every second of it.
+mutual.praise.cunnilingus.target.Observer,"Next time, try slow circles with your tongue? I want to feel every second of it."
 mutual.tease.cunnilingus.target.Observer,Your tongue felt amazing... but slower next time? I want to figure out what that does to me.
 mutual.challenge.cunnilingus.target.Observer,How slow can you go with that tongue before I beg? Feeling confident?
 mutual.praise.cunnilingus.target.Intellect,I'm usually pretty articulate. Then you put your mouth on me.
@@ -606,7 +606,7 @@ mutual.praise.vaginal_fingering.actor.Cooperator,Can I be filthy for a second? I
 mutual.tease.vaginal_fingering.actor.Cooperator,Hope no one's reading over your shoulder. I want my fingers back in your pussy.
 mutual.challenge.vaginal_fingering.actor.Cooperator,You got my fingers so fucking wet. Now which one of us do you think is more hooked?
 mutual.praise.vaginal_fingering.actor.Entertainer,I'm completely useless since I got my fingers in you. Worth it.
-mutual.tease.vaginal_fingering.actor.Entertainer,So my fingering skills got me a text back! Wait till I tell my ego.
+mutual.tease.vaginal_fingering.actor.Entertainer,So my fingering skills got you texting me! Wait till I tell my ego.
 mutual.challenge.vaginal_fingering.actor.Entertainer,Got you wrapped around my little finger. Or was it the other way around?
 mutual.praise.vaginal_fingering.actor.Adventurer,I want my fingers back in you right now. Tell me where.
 mutual.tease.vaginal_fingering.actor.Adventurer,Bet I could get you that wet again before I even put a finger in.
@@ -619,7 +619,7 @@ mutual.tease.vaginal_fingering.actor.Leader,Want me to finger you again? I could
 mutual.challenge.vaginal_fingering.actor.Leader,I know what gets you wet. Your turn to figure out what gets me going.
 mutual.praise.vaginal_fingering.actor.Peacemaker,You felt so soft and warm on my fingers. I just want you close again.
 mutual.tease.vaginal_fingering.actor.Peacemaker,I was trying to think of a sweet way to say I want my fingers back in you...
-mutual.challenge.vaginal_fingering.actor.Peacemaker,I wonder if you'd be this sweet to me if I hadn't just had my fingers inside you.
+mutual.challenge.vaginal_fingering.actor.Peacemaker,I wonder if you'd be this sweet to me if I hadn't had my fingers inside you.
 mutual.praise.vaginal_fingering.actor.Dreamer,"When you tightened around my fingers I thought, god, I'm yours. Still think it."
 mutual.tease.vaginal_fingering.actor.Dreamer,I miss you. Is it awful that the first thing I thought of was how you felt around my fingers?
 mutual.challenge.vaginal_fingering.actor.Dreamer,I wanted to keep my fingers inside you. I'm less sure I should let you get that close to me.
@@ -631,7 +631,7 @@ mutual.tease.vaginal_fingering.target.plain,Are you trying to make me miss havin
 mutual.challenge.vaginal_fingering.target.plain,You had your fingers in me and now you're fishing for compliments? Cute.
 mutual.praise.vaginal_fingering.target.Perfectionist,You found the exact right spot with your fingers. That was perfect.
 mutual.tease.vaginal_fingering.target.Perfectionist,I'm fussy about how I'm fingered. You might just make the cut...
-mutual.challenge.vaginal_fingering.target.Perfectionist,I said you were good with your fingers. I didn't say the best.
+mutual.challenge.vaginal_fingering.target.Perfectionist,You're good with your fingers. Would I call you the best? That's a different question.
 mutual.praise.vaginal_fingering.target.Activist,How do you even do that? You got your fingers in me and my mind went blank.
 mutual.tease.vaginal_fingering.target.Activist,How about you keep your fingers in me and let me do all the moving?
 mutual.challenge.vaginal_fingering.target.Activist,I've thought of a way you could beat that. Let's see if you can figure it out.
@@ -656,7 +656,7 @@ mutual.challenge.vaginal_fingering.target.Observer,Your fingers found a spot ins
 mutual.praise.vaginal_fingering.target.Intellect,Your fingers. Inside me. Perfect.
 mutual.tease.vaginal_fingering.target.Intellect,Haven't figured out how to concentrate with the memory of you fingering me. Any tips?
 mutual.challenge.vaginal_fingering.target.Intellect,Getting your fingers inside me was the easy part. Making me miss them might be harder.
-mutual.praise.vaginal_fingering.target.Risk-averse,Nobody knows how wet your fingers got me. Just us. I like that.
+mutual.praise.vaginal_fingering.target.Risk-averse,I want to keep how wet your fingers got me between us. I like it that way.
 mutual.tease.vaginal_fingering.target.Risk-averse,"If I told you how wet I still am from your fingers, would you keep it to yourself?"
 mutual.challenge.vaginal_fingering.target.Risk-averse,How good was it? I'm tempted to let you put your fingers back in and find out for yourself.
 mutual.praise.vaginal_fingering.target.Cooperator,Already want those fingers back in my pussy. No shame whatsoever.
@@ -695,7 +695,7 @@ mutual.challenge.penile_licking.actor.Activist,I've thought of three new places 
 mutual.praise.penile_licking.actor.Helper,I'm blushing just typing this but I'd love to lick you again. Please?
 mutual.tease.penile_licking.actor.Helper,Is it too forward to tell you I'm licking my lips reading that?
 mutual.challenge.penile_licking.actor.Helper,I liked licking you more than I'll admit out loud. Make me.
-mutual.praise.penile_licking.actor.Popular,Knowing you want another lick from me is doing wonders for my ego. You taste so good.
+mutual.praise.penile_licking.actor.Popular,The thought of you wanting another lick does wonders for my ego. You taste so good.
 mutual.tease.penile_licking.actor.Popular,Just thinking about licking you and now I can't wipe the smirk off my face.
 mutual.challenge.penile_licking.actor.Popular,That tongue's in high demand. What are you going to do to keep my attention?
 mutual.praise.penile_licking.actor.Achiever,Done being patient. I want my tongue back on your cock. Now.
@@ -798,7 +798,7 @@ mutual.praise.penile_licking.target.Romantic,"The way you licked me felt so inti
 mutual.tease.penile_licking.target.Romantic,"I'm starting to think you're just using me for the taste, gorgeous."
 mutual.challenge.penile_licking.target.Romantic,You could get me used to a tongue like that. You sure you want me that attached?
 mutual.praise.vulval_licking.actor.plain,Honestly I loved the way you tasted. I could keep licking you for hours.
-mutual.tease.vulval_licking.actor.plain,So I wasn't the only one who wanted another lick...
+mutual.tease.vulval_licking.actor.plain,Bet I wasn’t the only one who wanted another lick…
 mutual.challenge.vulval_licking.actor.plain,Not saying I didn't enjoy having my mouth on you. Wonder which of us liked it more.
 mutual.praise.vulval_licking.actor.Perfectionist,I want to take my time licking you again. You taste perfect.
 mutual.tease.vulval_licking.actor.Perfectionist,I think I missed a spot. Mind if I check with my tongue?
@@ -867,7 +867,7 @@ mutual.praise.vulval_licking.target.Helper,"I keep thinking about how you licked
 mutual.tease.vulval_licking.target.Helper,If you told me you wanted another taste I wouldn't make you wait...
 mutual.challenge.vulval_licking.target.Helper,Your mouth on me... I'm not saying what it did. Make me.
 mutual.praise.vulval_licking.target.Popular,"You looked so good between my thighs. All that attention, just for me."
-mutual.tease.vulval_licking.target.Popular,Am I really that tasty? I'll take your word for it.
+mutual.tease.vulval_licking.target.Popular,Am I really that tasty? I might let you check again.
 mutual.challenge.vulval_licking.target.Popular,I'm still feeling your tongue. If you want details you're gonna have to try harder.
 mutual.praise.vulval_licking.target.Achiever,I want another taste of what you can do with that tongue. Now!
 mutual.tease.vulval_licking.target.Achiever,Any chance of skipping ahead to the part where you lick me again?
@@ -951,7 +951,7 @@ mutual.praise.anal_sex.actor.Entertainer,You have an amazing ass. I'd happily sp
 mutual.tease.anal_sex.actor.Entertainer,Did you miss me or just my dick? We can handle an honest answer. Probably.
 mutual.challenge.anal_sex.actor.Entertainer,"Careful, keep texting like that and I'll think you want me back in there. Oh wait."
 mutual.praise.anal_sex.actor.Adventurer,Fuck I wanted to stay inside you so much longer. Let's do it again!
-mutual.tease.anal_sex.actor.Adventurer,I'm thinking of taking another run at that ass. Head start?
+mutual.tease.anal_sex.actor.Adventurer,I'm thinking of taking another run at that ass. Want a head start?
 mutual.challenge.anal_sex.actor.Adventurer,I'd bet anything you'll miss my dick before I miss your ass.
 mutual.praise.anal_sex.actor.Arrogant,I loved fucking your ass. Now I want to hear every detail of how that felt.
 mutual.tease.anal_sex.actor.Arrogant,Good. Next time you'll tell me how it feels while I'm inside you. Understood?
@@ -1167,7 +1167,7 @@ mutual.praise.tribadism.actor.Observer,"I want to try you on top next, clit to c
 mutual.tease.tribadism.actor.Observer,What if we both tried to go as slow as we could? Bet you'd cave first.
 mutual.challenge.tribadism.actor.Observer,I wonder which one of us would crack first if we pressed together and didn't move.
 mutual.praise.tribadism.actor.Intellect,I'm surprised either of us had the presence of mind to stop grinding. That felt incredible.
-mutual.tease.tribadism.actor.Intellect,Strange how I can't remember whose idea it was to stop. Clearly a mistake.
+mutual.tease.tribadism.actor.Intellect,I wanted to keep grinding even after it ended. I think we stopped too soon.
 mutual.challenge.tribadism.actor.Intellect,I could tell how wet you got. Think you could tell which of us was wetter?
 mutual.praise.tribadism.actor.Risk-averse,I love that I get to keep this memory of us pressed together all to myself...
 mutual.tease.tribadism.actor.Risk-averse,"Quick, what's a good excuse for why I can't stop smiling when I think of our hips touching?"
@@ -1176,7 +1176,7 @@ mutual.praise.tribadism.actor.Cooperator,I've been wet since. Thinking about gri
 mutual.tease.tribadism.actor.Cooperator,I'm supposed to be behaving today and instead I'm thinking about grinding on you again. Your fault.
 mutual.challenge.tribadism.actor.Cooperator,You liked that too much. I could feel it every time you rocked against me.
 mutual.praise.tribadism.actor.Entertainer,My thighs are still tingling. That's your fault. Come fix it.
-mutual.tease.tribadism.actor.Entertainer,So you liked me grinding on you? And here I was trying to tell whose wet spot was whose.
+mutual.tease.tribadism.actor.Entertainer,So you liked me grinding on you? And here I was trying to tell which of us was wetter.
 mutual.challenge.tribadism.actor.Entertainer,Hard to tell who got who wetter. I'm giving myself the win unless you'd like to contest it.
 mutual.praise.tribadism.actor.Adventurer,"I wanted to grind together again right after. Still do. Now, actually."
 mutual.tease.tribadism.actor.Adventurer,Bet I can get you just as wet again before we even touch.

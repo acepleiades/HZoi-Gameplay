@@ -34,8 +34,8 @@ def entries(sheet, prefix):
         raise ValueError(f"Empty preview inventory: {sheet}")
 
 
-def writing_text(sheet, folder):
-    """Require one line per assignment in each locale. Keep the inventory blank."""
+def writing_text(sheet, folder, *, partial=False):
+    """Read localized copy and reject missing IDs for complete locales."""
     path = folder / sheet
     with (CATALOG / sheet).open(encoding="utf-8-sig", newline="") as stream:
         expected = {row["id"] for row in csv.DictReader(stream)}
@@ -55,7 +55,7 @@ def writing_text(sheet, folder):
                 raise ValueError(f"{path} row {number}: invalid plain text for {key}")
             lines[key] = text
     missing = expected - lines.keys()
-    if missing:
+    if missing and not partial:
         raise ValueError(f"{path} missing {len(missing)} IDs, including {min(missing)}")
     return lines
 
@@ -63,7 +63,9 @@ def writing_text(sheet, folder):
 def localized_text(sheet):
     english = writing_text(sheet, CATALOG / "en")
     japanese = writing_text(sheet, CATALOG / "ja-JP")
-    return {key: {"en": text, "ja-JP": japanese[key]} for key, text in english.items()}
+    korean = writing_text(sheet, CATALOG / "ko-KR", partial=True)
+    return {key: {"en": text, "ja-JP": japanese[key], "ko": korean.get(key, text)}
+            for key, text in english.items()}
 
 
 def save(path, payload):

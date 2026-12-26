@@ -373,9 +373,10 @@ Review the 24-line pilot before commissioning the full batch.
 ## Play the writing preview
 
 For a local review, stage with `prepare-release.py stage --writing-preview`.
-Select Japanese in the game for [Japanese text](encounter-writing/ja-JP/).
-Participant speech, Relationship Log entries, phone messages, reply
-buttons and acknowledgments fall back to English in other languages.
+Select Japanese or Korean in the game to use the corresponding
+[Japanese](encounter-writing/ja-JP/) or [Korean](encounter-writing/ko-KR/)
+catalog. Participant speech, Relationship Log entries, phone messages,
+reply buttons and acknowledgments use English in other game languages.
 The same menu command
 sends either kind of text, with a pending follow-up taking priority.
 

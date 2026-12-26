@@ -61,8 +61,8 @@ HZoi Gameplay GPLv3 license as `LICENSE.txt` and the SceneZOI SDK's separate lic
 
 Use the default stage command for a public release. It keeps witness
 speech and reactions and excludes the writing preview. For a local
-test, `--writing-preview` shows English participant speech, phone messages
-and Relationship Log entries. Both follow-up reply sets
+test, `--writing-preview` localizes participant speech, phone messages and
+Relationship Log entries in English, Japanese and Korean. Both follow-up reply sets
 use the same openers. Use `--id-preview` for IDs throughout. Run
 `python -B test-preview-assets.py` to check the public build and both
 preview modes.

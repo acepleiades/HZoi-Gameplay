@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Check public, ID-only and bilingual writing builds without cooking."""
+"""Check public, ID-only and localized writing builds without cooking."""
 
 import csv
 import json
@@ -30,6 +30,17 @@ def writing_copy(*sheets):
         result[locale] = {r["id"]: r["text"] for sheet in sheets
                           for r in read_rows(CATALOG / locale / sheet)}
     assert result["en"].keys() == result["ja-JP"].keys()
+    korean = {}
+    for sheet in sheets:
+        source = read_rows(CATALOG / "ko-KR" / sheet)
+        for row in source:
+            key, text = row["id"], row["text"]
+            assert key in result["en"] and key not in korean, key
+            assert re.search(r"[가-힣]", text) and unicodedata.normalize("NFC", text) == text, key
+            if key.startswith("live."):
+                assert text.endswith((".", "?", "!", "…")), key
+            korean[key] = text
+    result["ko"] = result["en"] | korean
     for key, text in result["ja-JP"].items():
         assert re.search(r"[ぁ-んァ-ヶ一-龠]", text), key
         assert text != result["en"][key], key
@@ -104,7 +115,7 @@ def check_table(files, table, sheet, data, field, original=(), copy=None):
         assert strings["Entries"][text_id] == expected
         texts = {"en": key} if copy is None else dict.fromkeys(LOCALES, expected)
         if copy is not None:
-            texts["ja-JP"] = copy["ja-JP"][key]
+            texts.update({locale: lines[key] for locale, lines in copy.items()})
         assert strings["Texts"][text_id] == texts
     for step in original:
         token = step["Value"][data][0][field]
@@ -196,19 +207,34 @@ def check_bad_copy(folder, sheet):
     load = runpy.run_path(str(HERE / "preview_assets.py"))["writing_text"]
     path = folder / sheet
     first, *rest = read_rows(CATALOG / "en" / sheet)
-    invalid = [[], [first, first], [dict(first, id="after.send.unknown")],
+    invalid = [[first, first], [dict(first, id="after.send.unknown")],
                [dict(first, text="")], [dict(first, text=first["id"])],
                [dict(first, text="Two\nlines")]]
-    for rows in invalid:
-        with path.open("w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, ["id", "text"])
+    def write_test_rows(rows):
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, ["id", "text"])
             writer.writeheader()
-            writer.writerows(rows + rest)
+            writer.writerows(rows)
+
+    write_test_rows([first])
+    assert load(sheet, folder, partial=True) == {first["id"]: first["text"]}
+    for rows in [[], *invalid]:
+        write_test_rows(rows + rest)
         try:
             load(sheet, folder)
         except ValueError:
-            continue
-        raise AssertionError("Malformed writing copy was accepted")
+            pass
+        else:
+            raise AssertionError("Malformed or incomplete writing copy was accepted")
+
+    for rows in invalid:
+        write_test_rows(rows)
+        try:
+            load(sheet, folder, partial=True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Malformed partial writing copy was accepted")
 
 
 def check_phone(files, copy=None):
@@ -217,7 +243,7 @@ def check_phone(files, copy=None):
         assert strings["Entries"][token] == expected
         texts = dict.fromkeys(LOCALES, expected)
         if copy is not None:
-            texts["ja-JP"] = copy["ja-JP"][key]
+            texts.update({locale: lines[key] for locale, lines in copy.items()})
         assert strings["Texts"][token] == texts
 
     # Both types of openers use plain text. The phone resolves replies by key.
@@ -233,8 +259,9 @@ def check_phone(files, copy=None):
         expected = {}
         for locale, lines in copy.items():
             assert len(lines) == 722 + 4189 + 1653 and all(key != text for key, text in lines.items())
-            expected[locale.lower()] = {key: lines[key] for key in copy["en"] if key in openers}
-            assert expected[locale.lower()].keys() == openers
+            culture = "ko-kr" if locale == "ko" else locale.lower()
+            expected[culture] = {key: lines[key] for key in copy["en"] if key in openers}
+            assert expected[culture].keys() == openers
         assert module.split("\nreturn ", 1)[1] == lua(expected) + "\n"
     else:
         assert module.endswith("return {}\n")
@@ -356,4 +383,4 @@ def test():
 
 if __name__ == "__main__":
     test()
-    print("English and Japanese speech, phone texts and Relationship Log, ID-only writing, witness speech and public build isolation passed.")
+    print("English, Japanese and partial Korean writing, ID-only writing, witness speech and public build isolation passed.")

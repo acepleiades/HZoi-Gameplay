@@ -4,7 +4,7 @@ The [design proposal](../encounter-memories.md) explains when each line
 can appear. The five assignment sheets list **17,906 IDs**. Keep their
 text fields blank so regenerating the catalog cannot overwrite translations or English copy.
 
-### English and Japanese writing preview
+### Writing preview
 
 The [Relationship Log](en/relationship-log.csv) has **2,816** English
 entries. Of these, 1,330 reflect the owner's personality, 1,290 describe
@@ -52,7 +52,13 @@ unless the assignment establishes it.
 The game resolves speech, logs, reply options and closings in its native
 tables. The phone saves the opening message as plain text in the current
 language. Changing language leaves that message intact and the pending
-reply usable. Other languages use English for these four channels.
+reply usable. The [Korean catalog](ko-KR/) covers all four channels.
+The writing preview uses localized text in Japanese and Korean, with
+English for other game languages. Use casual speech
+in Korean texts. Put in honorifics or gendered forms of address only
+when the assignment supports them. Korean logs use past tense and use
+상대 for the other Zoi when the subject needs to be explicit.
+
 Witness and arrival bubbles retain their translations. Saved records
 and diagnostics keep their IDs. Use `--id-preview` to check routing with
 IDs throughout.
