@@ -87,7 +87,7 @@ local function exchange(record)
             row=row,text_table="/HZoiGameplay_4BD2AC16/String/mod_ST_SpeechBubble_4bd2ac16.mod_ST_SpeechBubble_4bd2ac16",
             text_key="mod_SpeechBubble_SpeechBubbleData_1_"..row.."_MessageTextId"}
     end,function()
-        if #lines>0 and record.snapshot.focused then record.queueSpeech(lines) end
+        if #lines>0 then record.queueSpeech(lines) end
     end
 end
 

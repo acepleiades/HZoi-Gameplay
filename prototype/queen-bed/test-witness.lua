@@ -225,14 +225,16 @@ replyAt(12, witness("4", 1, {["1"] = true}))
 assert(#bubbles == 2, "another sighting must not repeat the participants’ lines")
 
 -- A managed host receives one ordered exchange, including the external witness target.
-local queued={}
-record={session_id="one",request_id="shared.start",participants={"1","2"},snapshot=first,
-    queueSpeech=function(lines) queued[#queued+1]=lines end}
-first.focused=true
-Bridge.tick(record,defs,carrier,10)
-replyAt(10,witness("3",1))
-assert(#queued==1 and #queued[1]==2 and #bubbles==2)
-assert(queued[1][1].speaker_id=="1" and queued[1][2].speaker_id=="2" and queued[1][2].target_id=="3")
+for _, focused in ipairs({true,false}) do
+    local queued={}
+    record={session_id="one",request_id="shared.start",participants={"1","2"},snapshot=first,
+        queueSpeech=function(lines) queued[#queued+1]=lines end}
+    first.focused=focused
+    Bridge.tick(record,defs,carrier,10)
+    replyAt(10,witness("3",1))
+    assert(#queued==1 and #queued[1]==2 and #bubbles==2)
+    assert(queued[1][1].speaker_id=="1" and queued[1][2].speaker_id=="2" and queued[1][2].target_id=="3")
+end
 first.focused=nil
 
 participants["1"].GetFirstName = function() return " " end

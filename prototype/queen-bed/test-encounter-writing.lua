@@ -2,7 +2,7 @@
 -- Exercise the preview through real ledger snapshots and the memory selector.
 -- Only the native boundary, policy queries, diagnostics and transport are stubbed.
 local Ledger = require("EncounterLedger")
-local minute, now, running = 600000000, 0, true
+local minute, now, running, polls = 600000000, 0, true, 0
 local sent, writes, bubbles, diagnostics = {}, {}, {}, {}
 local eligible, autonomous, phoneBlock, throwSend = true, true
 local actors, occupied = {}, {}
@@ -37,7 +37,7 @@ package.loaded.WitnessNative = {
 }
 package.loaded.NpcInitiative = {
     canAct = function() return autonomous end,
-    isSimulationRunning = function() return running end,
+    isSimulationRunning = function() polls = polls + 1; return running end,
 }
 package.loaded.GameplayDiagnostics = {
     record = function(event, detail) diagnostics[event] = detail end,
@@ -69,12 +69,14 @@ local function manual(sender, recipient)
 end
 local function request(_, _, operation, args)
     assert(operation == "queue_speech" and args.priority == 10 and args.expires_in == 4)
+    assert(not args.background and not args.hold_tasks and not args.handoff_seconds)
     bubbles[#bubbles + 1] = args
 end
 
 local hand = {type = "handjob", actor = "a", target = "b", performer = "a"}
 local hold = {type = "holding_waist", actor = "b", target = "a", performer = "b"}
-local function session(counts)
+local function session(counts, simple)
+    local actions = simple and {hand} or {hand, hold}
     local attempt = {initiator = "1", partner = "2", kind = "sofa.pair", sessionSpeech = true,
         actionDefinitions = {handjob = {sexual_activity = "non_penetrative"}}}
     local record = Ledger.new("req", "client", attempt, {"1", "2"})
@@ -87,12 +89,12 @@ local function session(counts)
         if mode == "visit" then
             facts.playing_seconds = facts.playing_seconds + 8
             facts.visited_scenes[#facts.visited_scenes + 1] = {node_id = scene, revision = seq, playing_seconds = 8}
-            facts.played_scenes[1] = {node_id = scene, actions = {hand, hold}}
+            facts.played_scenes[1] = {node_id = scene, actions = actions}
         end
         local s = {id = "sid", request_id = "req", addon_client_id = "client", addon_id = "hzoi.gameplay",
             event_index = seq, revision = seq, node_id = scene, phase = mode == "end" and "ended" or "playing",
             participants = {{role = "a", id = "1"}, {role = "b", id = "2"}},
-            actions = {hand, hold}, result_facts = facts, tags = {"eye_contact"}, focused = focus ~= false,
+            actions = actions, result_facts = facts, tags = simple and {} or {"eye_contact"}, focused = focus ~= false,
             task_state = {{participant_id = "1", task_id = "excitement", completions = counts and counts[1] or 1},
                 {participant_id = "2", task_id = "excitement", completions = counts and counts[2] or 1}}, game_scale = scale or 1}
         local accepted, complete = Ledger.observe(record, s, function() end)
@@ -100,8 +102,8 @@ local function session(counts)
         Writing.observe(attempt, s, actor)
         return s
     end
-    local function speak(seconds, control)
-        for _ = 1, seconds do Writing.speak(attempt, 1, control or "1", request) end
+    local function speak(seconds)
+        for _ = 1, seconds do Writing.speak(attempt, 1, request) end
     end
     local function finish(cleanup)
         facts.cleanup_complete = cleanup ~= false
@@ -116,6 +118,18 @@ local function session(counts)
     end
     observe("visit")
     return attempt, observe, speak, finish
+end
+
+local function nextTurn(speak)
+    local n = #bubbles
+    for delay = 1, 24 do
+        speak(1)
+        if #bubbles > n then
+            assert(#bubbles == n + 1 and delay >= 16)
+            return bubbles[#bubbles], delay
+        end
+    end
+    error("No speech after 24 seconds of playback")
 end
 
 reset()
@@ -139,14 +153,14 @@ do
     Writing.speechEvent({attempt}, {key = first.key, session_id = "sid", line_index = 2})
     assert(diagnostics.ambient_status.delivered == 2)
     observe("visit")
-    speak(19)
-    assert(#bubbles == 1)
-    speak(1)
-    assert(#bubbles == 2 and #bubbles[2].lines == 1 and bubbles[2].lines[1].speaker_id == "2")
+    nextTurn(speak)
+    assert(#bubbles == 2 and bubbles[2].revision == 4)
     observe("visit")
-    speak(30)
-    assert(#bubbles == 2)
+    nextTurn(speak)
+    assert(#bubbles == 3 and bubbles[3].revision == 5)
     finish()
+    speak(30)
+    assert(#bubbles == 3)
     assert(#writes == 2 and writes[1].owner == "1" and writes[1].partner == "2")
     assert(writes[1].row == "HZoiGameplay_log_sofa_handjob_actor_PerfectImprovisation")
     assert(writes[2].owner == "2" and writes[2].partner == "1")
@@ -211,29 +225,56 @@ end
 
 reset()
 do
-    local _, observe, speak = session()
+    local attempt, observe, speak = session()
     observe("refresh", false)
-    speak(5)
+    speak(2)
     observe("refresh", true)
-    speak(5)
-    assert(#bubbles == 0, "Do not replay an offscreen exchange")
-    observe("visit")
-    speak(3)
-    assert(#bubbles == 1)
+    speak(1)
+    assert(#bubbles == 1 and bubbles[1].revision == 3)
+    observe("refresh", false)
+    nextTurn(speak)
+    assert(#bubbles == 2 and bubbles[2].revision == 4)
+    -- A dropped status cannot keep an old key alive forever.
+    Writing.speechEvent({attempt}, {key=bubbles[1].key, id="sid", ticket="old", line_index=1})
+    assert(not diagnostics.ambient_status)
+    for _, state in ipairs({"expired", "cancelled", "failed", "finished"}) do
+        local turn = bubbles[#bubbles]
+        Writing.speechEvent({attempt}, {key=turn.key, id="sid", ticket=turn.key,
+            state=state, line_index=state == "finished" and #turn.lines or 0})
+        assert(diagnostics.ambient_status.status == state and not attempt.encounter.preview.pending)
+        nextTurn(speak)
+    end
 end
 
-for _, reason in ipairs({"unrelated_control", "speech_off", "witness_stop", "ghost"}) do
+for _, reason in ipairs({"speech_off", "witness_stop", "missing"}) do
     reset()
-    if reason == "ghost" then actors["2"].ghost = true end
+    if reason == "missing" then actors["2"] = nil end
     local attempt, _, speak, finish = session()
     if reason == "speech_off" then attempt.sessionSpeech = false end
     if reason == "witness_stop" then attempt.encounter.witnessPolicy = {stopRequested = true} end
-    speak(4, reason == "unrelated_control" and "3" or "1")
+    speak(30)
     assert(#bubbles == 0, "Unexpected speech for " .. reason)
-    if reason == "ghost" or reason == "speech_off" then
+    if reason == "missing" or reason == "speech_off" then
         finish()
-        assert(#writes == (reason == "ghost" and 0 or 2))
+        assert(#writes == (reason == "missing" and 0 or 2))
     end
+end
+
+-- A lost send has no status callback. Wait a normal interval before the
+-- next request and keep the unheard turn available under a fresh key.
+reset()
+do
+    local attempt, _, speak = session()
+    speak(2)
+    local lost
+    local ok = pcall(Writing.speak, attempt, 1, function(_, _, _, args)
+        lost = args
+        error("Carrier unloaded")
+    end)
+    assert(not ok and lost.key == "ambient.1")
+    local turn = nextTurn(speak)
+    assert(turn.key == "ambient.2" and #turn.lines == #lost.lines)
+    for i, line in ipairs(lost.lines) do assert(turn.lines[i].row == line.row) end
 end
 
 reset()
@@ -366,7 +407,7 @@ do
     status(a, first.key, "one", 1)
     status(a, first.key, "wrong", 2)
     observe("visit")
-    speak(20)
+    speak(24)
     assert(actors["1"].traitCalls == calls, "Never rescan traits during playback")
     assert(not bubbles[2].lines[1].row:find("characteristic_"), "An undelivered reply cannot advance the recipient")
     status(a, bubbles[2].key, "two", 1)
@@ -383,8 +424,8 @@ do
     status(second, bubbles[3].key, "three", #nextLines)
     status(second, bubbles[3].key, "three", 1)
     again("visit")
-    talk(20)
-    assert(#bubbles[4].lines == 1 and bubbles[4].lines[1].speaker_id ~= nextLines[1].speaker_id)
+    talk(24)
+    assert(bubbles[4].lines[1].row ~= nextLines[1].row)
     done()
     -- Recency still varies the memory while preserving its outcome and perspective.
     assert(writes[1].row == "HZoiGameplay_log_sofa_handjob_actor_PerfectImprovisation")
@@ -399,7 +440,8 @@ local function repeated(seed)
     Writing.reset(seed)
     actors["1"].extra, actors["2"].extra = "Cheerful", "Introvert"
     local seq, seen, individual, turns = {}, {}, {}, {}
-    for i=1,30 do
+    local history = {["1"]={}, ["2"]={}}
+    for i=1,40 do
         local a, _, speak, finish = session()
         speak(3)
         local request = assert(bubbles[i])
@@ -414,6 +456,10 @@ local function repeated(seed)
         end
         local ids = {}
         for _, line in ipairs(request.lines) do
+            local heard = history[line.speaker_id]
+            for _, row in ipairs(heard) do assert(row ~= line.row, "Repeated across sessions: " .. row) end
+            heard[#heard+1] = line.row
+            if #heard > 3 then table.remove(heard, 1) end
             ids[#ids+1], individual[line.row] = line.row, true
         end
         seq[i] = table.concat(ids, "/")
@@ -427,7 +473,8 @@ local function repeated(seed)
         return n
     end
     -- Six remarks, two detailed exchanges and nine action exchanges
-    -- (five led by Artist, four by Dreamer) in thirty delivered turns.
+    -- (five led by Artist, four by Dreamer). Allow a fourth shuffle
+    -- because a new pairing must wait until both lines clear the window.
     assert(count(seen)==17 and count(individual)==25)
     return table.concat(seq, "|")
 end
@@ -436,6 +483,58 @@ math.random = function() error("Ambient dialogue must never draw gameplay random
 local sequence = repeated(1)
 assert(repeated(1) == sequence and repeated(2) ~= sequence)
 for seed=3,12 do repeated(seed) end
+
+-- Two hours on a single action with neither Zoi controlled. A neutral
+-- pair has just four possible turns. Never repeat any of the last three.
+for _, plain in ipairs({false, true}) do
+    reset()
+    if plain then actors["1"].nature, actors["2"].nature = nil, nil end
+    local attempt, observe, speak, finish = session(nil, true)
+    observe("refresh", false)
+    local checks, last, delays, leads = actors["1"].traitCalls, {}, {}, {}
+    local elapsed = 3
+    speak(elapsed)
+    for i = 1, 400 do
+        if i > 1 then
+            local _, delay = nextTurn(speak)
+            delays[delay], elapsed = true, elapsed + delay
+        end
+        local turn = bubbles[i]
+        assert(turn.key == "ambient." .. i and turn.revision == 2)
+        local a, b = turn.lines[1], turn.lines[2]
+        assert(a.seconds == 4.5 and a.speaker_id ~= a.target_id)
+        if b then
+            assert(#turn.lines == 2 and a.row:find("_live_ask_") and b.row:find("_live_reply_"))
+            assert(a.speaker_id == b.target_id and a.target_id == b.speaker_id and b.seconds == 4.5)
+            leads[a.speaker_id] = true
+        else
+            assert(a.row:find("_live_remark_"))
+        end
+        local pair = a.row .. "/" .. (b and b.row or "")
+        assert(not last[pair] or i - last[pair] > 3, "Reused a recent turn at " .. i)
+        last[pair] = i
+        Writing.speechEvent({attempt}, {key=turn.key, id="sid", ticket="t"..i,
+            state="finished", line_index=#turn.lines})
+        assert(not attempt.encounter.preview.pending)
+    end
+    assert(elapsed > 7200 and delays[16] and delays[24] and leads["1"] and leads["2"])
+    assert(actors["1"].traitCalls == checks)
+    finish()
+end
+
+reset()
+do
+    local attempt, observe, speak = session()
+    speak(2)
+    observe("visit", false)
+    -- A large frame after a pause counts for at most one second.
+    Writing.speak(attempt, 180, request)
+    polls = 0
+    for i=1,127 do Writing.speak(attempt, 1/64, request) end
+    assert(#bubbles == 0)
+    Writing.speak(attempt, 1/64, request)
+    assert(#bubbles == 1 and bubbles[1].revision == 2 and polls <= 8)
+end
 math.random = original
 
 -- An unconfirmed delivery consumes the pending thread but cannot count as

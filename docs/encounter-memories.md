@@ -223,15 +223,16 @@ for each. Choosing live dialogue never consumes an invitation or witness roll.
 1. Read each Zoi’s nature and existing characteristics once when the
    encounter starts. Keep the profile on the encounter record. A missing
    nature uses the neutral `plain` voice.
-2. Consider only the current visit’s verified primary actions. Prefer a
-   pair that has yet to speak, then a less recently discussed action.
+2. Consider only the current visit’s verified primary actions. Give the next
+   turn to the pair that has waited longest, starting with pairs that have
+   had no opportunity yet. Prefer a less recently discussed action.
    Pick both speakers and all their evidence from that one directed act.
    Keep the two directions of a reciprocal act distinct.
-3. Shuffle **ten first opportunities** for this pair across encounters.
-   Each Zoi gets three remarks and two chances to start an exchange.
-   Avoid repeating the planned lead and format back to back across
-   shuffles. If the pair speaks again in the same encounter, the other
-   partner gives a standalone remark outside the shuffle.
+3. Shuffle **ten opportunities** at a time for this pair. Keep using the
+   shuffle within a visit, after a scene change and across encounters.
+   Plan three remarks and two chances to start an exchange for each Zoi.
+   Avoid repeating the same planned lead and format back to back, even at
+   a shuffle boundary.
 4. Prefer each speaker’s own nature on their first line with this
    partner. Later turns can also use compatible characteristics.
    Apply the [voice exclusions](encounter-writing/catalog.py) to each
@@ -260,9 +261,13 @@ for each. Choosing live dialogue never consumes an invitation or witness roll.
    with a different approved reply. Reversing who speaks first draws on
    the Pacifist’s own three openings.
 
-   Prefer exchanges the pair hasn’t heard in the last 32 selections.
-   Among those, favor lines outside each speaker’s last three. Break
-   ties with a weighted draw using the product of the two weights.
+   Exclude the last three delivered line IDs for **each Zoi**, including
+   remarks and both parts of an exchange. This history follows the speaker
+   across partners and encounters until the simulation resets. The cache
+   holds up to 128 speakers. A recent reply rules out the whole exchange,
+   even with a new opening. Among eligible combinations, prefer those
+   outside the pair's last 32 selections. Break ties with a weighted draw
+   using the product of the two weights.
 
    | Assignment | Relative weight |
    | --- | ---: |
@@ -275,9 +280,17 @@ for each. Choosing live dialogue never consumes an invitation or witness roll.
    For the Visionary and Pacifist, the three fresh action choices have
    weights 4, 4 and 1. The Pacifist’s preference for warmth doubles the
    weight of the second opening. Once every available exchange is in
-   recent history, exclude the most recent eligible combination if
-   another fits, then draw again by weight. Standalone remarks retain
-   their least-recent-first order. Track twelve recent directed actions.
+   recent history, favor combinations outside the last three complete
+   turns and give older lines priority. Standalone remarks retain their
+   least-recent-first order. Track twelve recent directed actions.
+
+   On a long loop, a speaker might have just one suitable remark. If
+   the planned turn would repeat one of the last three, try changing
+   format, then changing who leads. Check other verified activities for
+   this pair before allowing a recent line. When no compatible turn
+   remains, shorten the exclusion window one step at a time, oldest
+   first. Two available remarks alternate and a single choice can repeat.
+   A canceled reply never enters the history.
 
    If editorial decisions exhaust the available matches, try one neutral
    voice under the same rules, then a standalone remark by the original
@@ -287,7 +300,7 @@ for each. Choosing live dialogue never consumes an invitation or witness roll.
    the shuffle only when the lead line reaches dispatch. Count a complete
    exchange only when the reply reaches dispatch. A canceled reply stays
    unheard for that speaker. Duplicate, stale and unrelated tickets cannot
-   advance the history. Speech timing and priority stay the same.
+   advance the history.
 
 ### Full writing sets and future packs
 
@@ -340,11 +353,10 @@ The same rule applies if neither speaker sent the original invitation.
 - For mutual actions bind the two existing viewpoints in stable ID order
   so a mirrored duplicate cannot count twice. Neither viewpoint implies
   physical leadership.
-- Give each pair one speech opportunity per visit, with a common
-  20-second gap between requests. A long visit can therefore give both
-  pairs a turn without changing positions. The two-Zoi cap remains two.
-  Larger sessions allow at most one request per possible unordered pair
-  in the overall budget. Only a verified pair can spend that budget.
+- Share one timer across all verified pairs in the session. If both
+  actions continue, A–B and A–C take turns every 16–24 seconds. If only
+  A–B remains active, that pair gets each opportunity until the actions
+  change again.
 - Rank log evidence independently per pair. An Excitement completion
   can be linked only if that Zoi had one unambiguous primary act at the
   time. In this example A’s completion is ambiguous. B’s can still be
@@ -392,12 +404,12 @@ even after you change builds.
    **Messages** to try a reply. Each answer to an opener gets one
    acknowledgment in the original sender’s voice. Leave the recipient uncontrolled with autonomy on
    to try a delayed reply. Texting never books a venue or accepts an invitation.
-2. Start a regular HZoi Gameplay encounter. Stay with either participant
-   for a few seconds. A focused activity can get a remark or a short
-   exchange. There are at most two opportunities, in separate visits and
-   at least 20 seconds apart. A transition, pause, witness or higher-priority
-   conversation can leave an opportunity unused. Debug starts are outside
-   HZoi Gameplay.
+2. Start a regular HZoi Gameplay encounter. Stay on a supported activity
+   for three seconds, then leave it running in manual mode for a couple
+   of minutes. Watch for remarks and exchanges about 16–24 seconds apart.
+   Switch to a Zoi outside the encounter. The pair can keep talking.
+   Pausing freezes the timer, and a witness or a higher-priority decision
+   can interrupt a turn. SceneZOI debug starts bypass HZoi Gameplay.
 3. After a normal ending, compare the pair's **Relationship Log** from both
    sides. The two IDs refer to one verified action. The action supplies
    the `actor` and `target` roles independently of who invited whom or
@@ -739,8 +751,8 @@ Test one unavailable owner, a duplicate terminal event, recovery through
 
 ## 2. Let the participants speak
 
-The live IDs keep their names. The [pair’s shuffle](#characteristic-selection-for-live-speech)
-allows at most one exchange per pair in a session.
+The [pair’s shuffle](#characteristic-selection-for-live-speech) can select
+a remark or an exchange each time the timer runs out.
 
 - `live.remark` stands alone. A fragment, a sudden compliment or a
   rhetorical question can work if it needs no answer.
@@ -761,12 +773,13 @@ into HZoi Sofa Rear Sex. The handjob can still appear in the Relationship Log.
   Separate request IDs, keys and diagnostics let either path run
   independently, even when no witness is nearby.
 - [x] Require `result.features.session_speech == 1` from `get_version`,
-  a focused playing session, a running game clock and a
-  matching live action. Use the existing observation stream. For a first
-  trial, wait for three seconds of observed playback in the same visit,
-  allow one opportunity per pair per visit and leave at least 20 unpaused seconds
-  between exchanges. Cap two-person sessions at two requests.
-  Never replay missed lines on focus return.
+  a playing session, a running game clock and a matching live action.
+  Use the existing observation stream regardless of focus. Wait three
+  seconds after entering a visit. After every request, draw a new delay
+  of 16–24 unpaused seconds from the pair’s private random sequence.
+  Changing visits preserves any longer delay. Keep scheduling throughout
+  playback, including a single manual loop. A missing delivery report
+  leaves the history unchanged and the next opportunity on schedule.
 - [x] Submit one `queue_speech` request with `session_id`, current
   `revision`, a stable occurrence `key`, `priority = 10`, `expires_in = 4`
   and one or two `lines`. Each line carries `speaker_id`, `target_id`,
@@ -786,11 +799,14 @@ into HZoi Sofa Rear Sex. The handjob can still appear in the Relationship Log.
   `get_speech` or `cancel_speech`. Only `line_index` advancing establishes
   native dispatch. An accepted ticket alone does not.
 
-**Acceptance test.** Trigger a speech bubble during HZoi Sofa Handjob
-with no witnesses present. Then queue that line alongside both a witness and a Pregnancy decision. Check
-priority, uninterrupted replies, pause and fast-forward. Switch focus, change
-stage, take over manually and exit while a line is pending. No orphaned reply,
-task hold or speech from a previous session should survive.
+**Acceptance test.** Leave HZoi Sofa Handjob running in manual mode.
+Check the first line and several later turns. Switch to an unrelated Zoi
+mid-exchange and verify that the reply still appears. Queue a witness and
+a Pregnancy decision alongside an ambient turn. Check priority, pause and
+fast-forward. Change stage and exit while a line is pending. No orphaned
+reply, task hold or speech from a previous session should survive.
+The [offline timing tests](../prototype/queen-bed/test-encounter-writing.lua)
+cover long loops, skipped delivery reports and interrupted turns.
 
 ## 3. Send messages through the phone
 
@@ -1000,8 +1016,8 @@ Only the running game can confirm delivery, speech timing and persistence.
 [aftermath]: https://github.com/acepleiades/SceneZOI-Pregnancy/blob/main/workspace/lua/B2/SceneZOIPregnancy/Aftermath.lua
 [preg-test]: https://github.com/acepleiades/SceneZOI-Pregnancy/blob/main/docs/development.md#native-protection-dialogue-and-memories
 [witness]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterWitness.lua
-[speech]: https://github.com/acepleiades/SceneZOI/blob/v1.15.0/docs/session-speech.md
-[speech-code]: https://github.com/acepleiades/SceneZOI/blob/v1.15.0/modkit/SceneZOI_93C44199/workspace/lua/B1/SceneZOI/Speech.lua
+[speech]: https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md
+[speech-code]: https://github.com/acepleiades/SceneZOI/blob/main/modkit/SceneZOI_93C44199/workspace/lua/B1/SceneZOI/Speech.lua
 [initiative]: ../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NpcInitiative.lua
 [localize]: ../prototype/queen-bed/prepare-localization.py
 [csv]: ../prototype/queen-bed/speech-text.csv

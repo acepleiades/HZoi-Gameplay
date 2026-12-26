@@ -72,7 +72,7 @@ do
     visit("pack.one", {hand, hold}, 0, {refresh = true, scale = 0})
     assert(Memory.visit(e) == key and not Memory.live(e, "1", false))
     visit("pack.one", {hand, hold}, 0, {refresh = true, focused = false})
-    assert(Memory.visit(e) == key and not Memory.live(e, "1", true))
+    assert(Memory.visit(e) == key and Memory.live(e, "1", true)[1].id == lines[1].id)
     visit("pack.two", {intercourse, otherPerformer}, .5)
     assert(Memory.visit(e) ~= key)
     Memory.observe(e, first, defs)
@@ -321,11 +321,17 @@ do
     e.voices = {["1"]="Leader", ["2"]="Helper"}
     e.characteristics = {["1"]={"Cheerful"}, ["2"]={"Active"}}
     visit("one", {hand}, 8)
-    local heard, active, cheerful = {}, false, false
-    for i = 1, 5 do
+    -- Four openings cycle twice. One has two legal replies, so the fifth
+    -- combination must wait until that particular opening is eligible again.
+    local heard, active, cheerful, recent, distinct = {}, false, false, {}, 0
+    for i = 1, 8 do
         local lines = Memory.live(e, "1", true)
         checkExchange(lines)
-        assert(not heard[lines[2].combination])
+        for _, line in ipairs(lines) do
+            assert(i - (recent[line.id] or -3) > 3, "Reused a protected line " .. line.id)
+            recent[line.id] = i
+        end
+        if not heard[lines[2].combination] then distinct = distinct + 1 end
         heard[lines[2].combination] = true
         assert(not lines[1].id:match("%.plain$") and not lines[2].id:match("%.plain$"))
         if i == 1 then
@@ -338,7 +344,7 @@ do
         if lines[1].characteristic == "Cheerful" then cheerful = true end
         for _, line in ipairs(lines) do Memory.delivered(line) end
     end
-    assert(active and cheerful)
+    assert(active and cheerful and distinct == 5)
 end
 
 -- Exercise all 1,512 characteristic turns with complementary replies

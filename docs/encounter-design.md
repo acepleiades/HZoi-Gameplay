@@ -353,18 +353,25 @@ optional add-ons handle their own decisions and outcomes.
 These features follow HZoi Gameplay encounters, including those started
 autonomously. A SceneZOI debug start bypasses this system.
 
-**During playback**, control either participant and stay on an activity
-for at least three seconds. A Zoi can make a standalone remark or open
-a brief exchange with a check, a statement, a dare or a tease. Each
-two-Zoi encounter allows up to two speech requests, in separate visits
-at least 20 seconds apart. A pause, change of focus, walk-in or
-higher-priority conversation can leave a request unused. This is
-separate from witness reactions.
+**During playback**, either partner can make a remark or start a brief
+exchange, even when you control someone else. The first opportunity comes
+after about three seconds on a supported activity. Further opportunities
+come every 16–24 seconds of unpaused playback. In manual mode the pair can
+keep talking while you stay on the same activity. Changing positions gives
+the next activity at least three seconds to settle. A walk-in or protection
+conversation takes priority and can interrupt a turn.
 
-Across encounters, each pair shuffles ten first opportunities. Each
-partner gets three remarks and two chances to lead an exchange. Only a
-delivered first line advances the shuffle. If the pair speaks again in
-the same encounter, the other partner gives a standalone remark.
+Each pair shuffles ten opportunities at a time, carrying the order across
+encounters. The shuffle plans three remarks and two chances to lead an
+exchange for each partner. Only a delivered first line advances it.
+
+Each Zoi remembers their last three delivered lines, even when speaking to
+another partner. A different reply cannot make a recent opening eligible
+again. The same rule applies to replies and standalone remarks. If necessary,
+the pair can change who speaks first, switch between a remark and an
+exchange, or talk about another activity currently taking place. When
+every compatible choice is recent, the oldest lines become available
+first. A reply interrupted before delivery stays available.
 
 The [selector](encounter-memories.md#characteristic-selection-for-live-speech)
 prefers each Zoi’s own voice. Both lines must describe opposite sides of
@@ -518,11 +525,12 @@ bed again. The reaction doesn’t make the room off limits.
   witness who can’t play the flinch can still try the step.
 
 The witness needs the `Adult` body age to speak. A silent witness can
-still react and prompt a vote. With SceneZOI 1.9.0 or newer, HZoi Gameplay
-1.2.0 and later queue dialogue for the focused session. A higher-priority
-conversation can delay a line. A change of scene or stage can make it
-expire. Background encounters still register sightings and consequences.
-Older compatible hosts use five-second native bubbles.
+still react and prompt a vote. SceneZOI queues each reaction in the
+encounter where it happened. Switching control leaves the conversation
+running. A higher-priority decision can delay a line, and a change of
+scene or stage can cancel it. Older hosts that restrict speech to the
+focused encounter can skip background lines. Hosts without the speech
+queue use five-second native bubbles.
 [Witness speech details](gameplay-authoring.md#witness-conversations)
 
 ### How the participants react

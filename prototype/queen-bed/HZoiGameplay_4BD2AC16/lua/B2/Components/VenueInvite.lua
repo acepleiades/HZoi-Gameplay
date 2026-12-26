@@ -2397,7 +2397,7 @@ function M.tick(dt)
         end
         if owner then guarded(active, tickAttempt) end
         if Writing and owner and active.phase == "playing" and attempts[active.nonce] == active then
-            preview("speak", active, dt, who, request)
+            preview("speak", active, dt, request)
         end
     end
     -- The final attempt can disappear in an event callback before this tick.

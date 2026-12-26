@@ -89,13 +89,12 @@ function M.observe(attempt, snapshot, actor)
         record.preview = false
         local n = #record.participants
         if n < 2 then return end
-        local state = {time = 0, count = 0, keys = {}, started = {}, session = {}, visit = {},
-            limit = math.max(2, n * (n-1) / 2)}
+        local state = {count = 0, started = {}, session = {}, wait = 0, poll = 0}
         if n == 2 then started(state, record.initiator, record.partner) end
         record.voices, record.characteristics = {}, {}
         for _, id in ipairs(record.participants) do
             local person = actor(id)
-            if not adult(person) then return end
+            if not person then return end
             record.voices[id], record.characteristics[id] = voice(person), characteristics(person)
         end
         record.memoryOutcomes, record.preview = {}, state
@@ -103,39 +102,48 @@ function M.observe(attempt, snapshot, actor)
     Memory.observe(record, snapshot, attempt.actionDefinitions)
     local state = record.preview
     local visit = Memory.visit(record)
-    if visit and visit ~= state.visitKey then
-        state.visitKey, state.elapsed, state.used, state.visit = visit, 0, false, {}
-        for _, act in ipairs(record.memory.live.acts) do started(state, act.actor, act.target) end
+    if visit ~= state.visitKey then
+        state.visitKey, state.poll = visit, 0
+        if visit then
+            -- Let the action settle without bypassing a previous cooldown.
+            state.wait = math.max(3, state.wait)
+            for _, act in ipairs(record.memory.live.acts) do started(state, act.actor, act.target) end
+        end
     end
 end
 
-function M.speak(attempt, dt, controlled, request)
+function M.speak(attempt, dt, request)
     local record = attempt.encounter
     local state = record and record.preview
-    if not state or not attempt.sessionSpeech or state.count >= state.limit or dt <= 0 then return end
+    if not state or state.done or record.ended or not attempt.sessionSpeech or dt <= 0 then return end
     local snap = record.snapshot
-    if not snap or snap.phase ~= "playing" or snap.game_scale == 0 or not Initiative.isSimulationRunning() then return end
-    state.time = state.time + math.min(dt, 1)
-    if not state.visitKey or state.used then return end
-    if not snap.focused or not record.voices[controlled] or (record.witnessPolicy and record.witnessPolicy.stopRequested) then
-        state.used = true
-        return
-    end
-    state.elapsed = state.elapsed + math.min(dt, 1)
-    if state.elapsed < 3 or state.time < (state.ready or 0) then return end
+    if not snap or snap.phase ~= "playing" or snap.game_scale == 0
+        or (record.witnessPolicy and record.witnessPolicy.stopRequested) then return end
+    -- Check the native clock at most four times a second. Never catch up
+    -- a backlog of turns after a pause or losing a carrier.
+    if not state.visitKey and state.wait <= 0 then return end
+    state.poll = state.poll + math.min(dt, 1)
+    if state.poll < 0.25 then return end
+    local elapsed = state.poll
+    state.poll = 0
+    if not Initiative.isSimulationRunning() then return end
+    state.wait = state.wait - elapsed
+    if state.wait > 0 or not state.visitKey then return end
+    state.wait = 3
     local selected = Memory.live(record, nil, nil, state)
-    if not selected or not selected[1] then state.used = true; return end
+    if not selected or not selected[1] then return end
     local speaker, edge = selected[1].speaker_id, selected[1].pair
-    state.visit[edge], state.session[edge] = true, speaker
-    state.used = #record.participants == 2
     local lines = {}
     for i, item in ipairs(selected) do
         lines[i] = {speaker_id = item.speaker_id, target_id = item.target_id,
             row = nativeRow(item.id), seconds = 4.5}
     end
-    state.count, state.ready = state.count + 1, state.time + 20
+    state.count, state.wait = state.count + 1, 15 + Selection.draw(edge, 9)
+    state.session[edge] = state.count
     local key = "ambient." .. state.count
-    state.keys[key] = {lines = selected, delivered = 0}
+    -- Even two lines and the full queue expiry fit inside the minimum
+    -- interval. A missing terminal event must not retain old manual turns.
+    state.pending = {key = key, lines = selected, delivered = 0}
     History.record("ambient_requested", {session=record.session_id, key=key, speaker=speaker,
         target=selected[1].target_id, template=selected[1].id, answer=selected[2] and selected[2].id}, attempt)
     request(attempt, "ambient-" .. state.count, "queue_speech", {
@@ -143,13 +151,14 @@ function M.speak(attempt, dt, controlled, request)
         priority=10, expires_in=4, lines=lines})
 end
 
+local terminal = {finished=true, failed=true, cancelled=true, expired=true}
 function M.speechEvent(attempts, event)
     if not event.key or not event.key:match("^ambient%.") then return end
     for _, attempt in pairs(attempts) do
         local record = attempt.encounter
         local state = record and record.preview
-        local pending = state and state.keys[event.key]
-        if pending and record.session_id == (event.session_id or event.id) then
+        local pending = state and state.pending
+        if pending and pending.key == event.key and record.session_id == (event.session_id or event.id) then
             if pending.ticket and pending.ticket ~= event.ticket then return end
             pending.ticket = event.ticket
             local count = tonumber(event.line_index) or 0
@@ -157,6 +166,7 @@ function M.speechEvent(attempts, event)
                 for i = pending.delivered + 1, count do Memory.delivered(pending.lines[i]) end
                 pending.delivered = count
             end
+            if terminal[event.state] then state.pending = nil end
             History.record("ambient_status", {session=record.session_id, key=event.key,
                 ticket=event.ticket, status=event.state, delivered=event.line_index, reason=event.reason}, attempt)
             return

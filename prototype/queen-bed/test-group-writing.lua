@@ -100,7 +100,7 @@ local function session(count, actions, completed, poses)
         Writing.speechEvent({attempt}, {id="session", key=args.key, ticket="t"..#bubbles, line_index=#args.lines})
     end
     local function speak(seconds)
-        for _ = 1, seconds do Writing.speak(attempt, 1, "1", request) end
+        for _ = 1, seconds do Writing.speak(attempt, 1, request) end
     end
     local function finish(reason)
         if reason == "interrupted" then
@@ -170,9 +170,9 @@ do
     assert(#bubbles == 0)
     speak(1)
     assert(#bubbles == 1)
-    speak(19)
+    speak(15)
     assert(#bubbles == 1)
-    speak(1)
+    speak(9)
     assert(#bubbles == 2 and bubbles[1].key ~= bubbles[2].key)
     -- Both retain their natures on their own side of this action.
     local turns = bubbles[1].lines
@@ -201,6 +201,15 @@ do
         end
     end
     assert(heard["2"] and heard["3"])
+    speak(300)
+    assert(#bubbles >= 14)
+    local last
+    for _, turn in ipairs(bubbles) do
+        local line = turn.lines[1]
+        local partner = line.speaker_id == "1" and line.target_id or line.speaker_id
+        assert(heard[partner] and partner ~= last, "Rotate only pairs sharing an action")
+        last = partner
+    end
     finish()
     checkLogs(expected)
     followup("1", "2", "vaginal_sex", "actor")

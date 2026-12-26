@@ -158,7 +158,7 @@ function M.observe(record, snapshot, definitions)
         if #state.order > 128 then state.visits[table.remove(state.order, 1)] = nil end
     end
     if v.node ~= snapshot.node_id or #v.acts == 0 then return end
-    state.live, state.speak = v, snapshot.focused ~= false and snapshot.game_scale ~= 0
+    state.live, state.speak = v, snapshot.game_scale ~= 0
     if snapshot.name == "task_completed" and snapshot.task
         and snapshot.task.id == "excitement" and record.completions[snapshot.participant_id] then
         v.completed[snapshot.participant_id] = true

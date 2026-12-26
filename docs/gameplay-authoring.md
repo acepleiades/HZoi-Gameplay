@@ -207,13 +207,14 @@ the relevant case in game when it depends on native queues, routing or UI.
 
 ## Witness conversations
 
-When SceneZOI advertises `session_speech`, HZoi Gameplay queues lines for
-the focused session only. Each sighting submits its witness and participant
-lines together at priority 50. A higher-priority conversation can finish
-first. The reaction uses SceneZOI's standard 30-second waiting limit.
-A scene change, a stage change or loss of focus discards the old reaction.
-Reactions do not hold tasks or delay a witness-triggered stop. Older hosts
-use native bubble calls and a removal timer.
+When SceneZOI advertises `session_speech`, HZoi Gameplay queues the witness
+and participant lines together in the session where the sighting occurred.
+The same request works when neither participant is controlled. The reaction
+has priority 50 and can wait up to 30 seconds behind a higher-priority
+conversation. Changing scene or stage discards the old reaction. Switching
+control keeps the queue running. Reactions leave tasks running and never
+delay a witness-triggered stop. Hosts without a speech queue use native
+bubble calls and a removal timer.
 [SceneZOI conversation guide](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
 
 ## Coordinate with other add-ons
@@ -230,7 +231,8 @@ and HZoi enabled and start a compatible scene from SceneZOI's picker.
 
 Use the shared queue when both mods might speak during the same scene.
 Pregnancy uses priority 100 for its protection conversation and can hold the
-two participants' relevant tasks. HZoi Gameplay uses priority 50 and leaves
-task progress running. Test the two exchanges together, including a scene
-change while one reaction is waiting.
+two participants' relevant tasks. HZoi Gameplay uses priority 50 for
+witness reactions and 10 for [ambient speech](encounter-memories.md#2-let-the-participants-speak).
+Neither holds tasks. Test all three together, including a control switch
+during a line and a scene change while a reaction is waiting.
 [SceneZOI speech and priority rules](https://github.com/acepleiades/SceneZOI/blob/main/docs/session-speech.md)
