@@ -3,15 +3,16 @@
 Invite another Zoi to have sex through inZOI's Romance menu, choose a bed,
 sofa, shower booth or spot on the ground, or let your Zois find a place.
 HZoi Gameplay uses SceneZOI to play the encounter and inZOI's systems for
-invitations, moodlets and relationship changes.
+invitations, messages, moodlets and relationship changes.
 
 ## For players
 
 ### Install
 
 **[Download HZoi Gameplay and follow the install guide](https://acepleiades.github.io/HZoi-Gameplay/).**
-Install the Windows ZIP alongside SceneZOI **1.13.0 or later** and a compatible
-content pack. For **Have Sex Here** on shower booths, use SceneZOI **1.15.2 or later** with
+Install the Windows ZIP with a compatible content pack and SceneZOI.
+**SceneZOI 1.16.0 or later is recommended** so partners can keep talking
+when you switch control. The minimum version is 1.13.0. For **Have Sex Here** on shower booths, use SceneZOI **1.15.2 or later** with
 HZoi **1.9.0 or later** or another pack with compatible shower scenes.
 Close inZOI, extract each ZIP to `Documents/inZOI/Mods`, and enable the mods
 in the game.
@@ -64,6 +65,29 @@ as a refusal.
 at a pool party might invite someone. The DJ stays on duty.
 [When Zois can invite each other during events](docs/social-events.md)
 
+### Texts, conversations and memories
+
+- **Before an encounter**, click a partner and choose **More → Romance →
+  Send a Flirty Text**. Both Zois need each other’s number. Switch to the
+  recipient and open **Messages** to answer, or let them reply with autonomy
+  on. A positive reply makes a spontaneous invitation more likely for six
+  in-game hours. A text alone never starts an encounter.
+- **During an encounter**, Zois can comment on what they’re doing and
+  answer each other. Personality shapes how they talk. They can keep
+  talking in manual mode, even while you control someone else.
+- **Afterward**, open **Relationships**, select the partner and check
+  **Relationship Log**. Switch Zois to see how the other partner remembers
+  the same moment. You can also use **Send a Flirty Text** again to send
+  a pending follow-up. When both partners finish, you may get to praise,
+  tease or challenge the sender. A confident reply can hide hurt feelings.
+
+Zois can also send messages on their own. Texts and memories can include
+explicit sexual language. These features follow HZoi Gameplay encounters.
+SceneZOI debug starts skip them.
+[Texting rules](docs/encounter-design.md#texting-before-an-encounter) ·
+[When Zois speak and what they remember](docs/encounter-design.md#speech-and-memories) ·
+[How replies affect mood and future texts](docs/encounter-design.md#how-a-follow-up-lands)
+
 ### Optional add-ons
 
 - **SceneZOI Barrier Protection** adds visible condoms and per-pair protection
@@ -82,10 +106,12 @@ If you enjoy my mods, you can [support my work on Patreon](https://www.patreon.c
 
 ### Play in another language
 
-HZoi Gameplay supports all 15 inZOI languages. Menus, toasts and session-ending
-reasons follow the game language. For translated native speech, moodlets and
-the invitation title in the action queue, select the corresponding modded
-language entry in Game Options. English uses the standard English entry.
+Menus, notices and moodlets support all 15 inZOI languages.
+**English, Japanese, Korean, Simplified Chinese and Russian** include
+all 17,906 lines of partner dialogue, texts and Relationship Log entries.
+Other languages use English for those lines. For translations in native
+bubbles, the phone and the Relationship Log, select the corresponding
+modded language entry in Game Options. For English, choose standard English.
 
 ## For mod authors
 
@@ -110,9 +136,8 @@ language entry in Game Options. English uses the standard English entry.
 
 ## For contributors
 
-[**Design proposal and to-do list**](docs/encounter-memories.md) · Explore
-how Zois could remember a specific encounter in their Relationship Log,
-speak to each other during a scene and exchange private messages afterward.
+[**Writing and localization guide**](docs/encounter-writing/README.md) ·
+[Dialogue design and test cases](docs/encounter-memories.md)
 
 Want to improve this mod or its docs? Start with
 [Contributing](CONTRIBUTING.md) and the [build and test guide](docs/release-build.md).

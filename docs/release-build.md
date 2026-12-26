@@ -59,23 +59,24 @@ SceneZOI as the package dependency. It includes the
 HZoi Gameplay GPLv3 license as `LICENSE.txt` and the SceneZOI SDK's separate license as
 `LICENSE-SceneZOI-SDK.txt`, then prints the finished ZIP's SHA-256.
 
-Use the default stage command for a public release. It keeps witness
-speech and reactions and excludes the writing preview. For a local
-test, `--writing-preview` localizes participant speech, phone messages and
-Relationship Log entries in English, Japanese, Korean, Simplified Chinese and Russian.
-The preview uses English for untranslated dialogue in other locales. The phone
-command, notices, alternate closings and private moodlets cover all 15 game
-locales. Both follow-up reply sets use the same openers. Use `--id-preview`
-for dialogue IDs. Run
-`python -B test-preview-assets.py` to check the public build and both
-preview modes.
+Use the default stage command for public releases. It includes participant
+speech, phone messages and Relationship Log entries in English, Japanese,
+Korean, Simplified Chinese and Russian. The other locales use English
+for these lines. The phone command, notices, alternate closings and
+private moodlets cover all 15 game locales.
+
+The existing flag `--writing-preview` is an alias for the default.
+Use `--id-preview` to inspect routing by ID on a test save, or
+`--without-writing` to compare with the earlier build without partner
+dialogue. Keep those two diagnostic packages out of releases.
+Run `python -B test-preview-assets.py` to verify the staging modes.
 
 If you are changing text, update and reimport the source StringTables first. [Localization and source checks](../prototype/queen-bed/README.md#update-player-text)
 
 ## Verify the release ZIP
 
 Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For the 1.7.0 release, the local test builds are SceneZOI 1.15.2
+player pack. For 1.8.0, test with SceneZOI 1.16.0
 and HZoi 1.9.0. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
@@ -144,7 +145,11 @@ ordinary interactions for these checks.
    end on unload.
 4. Switch to a non-English modded language and repeat after a fresh launch.
    Check the menu and picker, one moodlet, an overhead line and the
-   session-ending reason.
+   session-ending reason. Follow the [dialogue walkthrough](encounter-memories.md#try-texts-conversations-and-memories)
+   to check both phones, participant speech after switching control,
+   both partners’ Relationship Logs and a follow-up with its closing.
+   Repeat in a locale with English dialogue fallback. Check for actual
+   wording in each channel and verify all three reply choices are visible.
 5. Check one ordinary witness exit and an interruption. The normal gameplay
    ending should count down to auto-dismiss. A technical ending should remain
    available to read.

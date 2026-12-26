@@ -1,21 +1,22 @@
 # Encounter memories, dialogue and messages
 
-**Design proposal and to-do list** · Based on HZoi Gameplay 1.7.0,
-SceneZOI 1.15.2, HZoi 1.9.0 and inZOI ModKit build 17819.
+**Design and test plan** · HZoi Gameplay 1.8.0, SceneZOI 1.16.0 and HZoi 1.9.0.
 
 **One shared moment, two different accounts.** Choose an action both partners
 actually shared. Let each Zoi notice a different detail and interpret it
 through their own personality. A remark during the encounter, a private
 memory and a message to a partner should each serve a different purpose.
 
-This is a writing and implementation plan. The [encounter guide](encounter-design.md)
-describes current gameplay. The catalog below contains writing assignments.
+For player instructions, see the [encounter guide](encounter-design.md).
+The catalog keeps assignments separate from the dialogue included in the release.
 The [2,816 English Relationship Log entries](encounter-writing/en/relationship-log.csv),
 [722 pre-encounter texts](encounter-writing/en/before.csv),
 [4,189 follow-up texts](encounter-writing/en/after.csv),
 [1,653 additional replies and closings](encounter-writing/en/mutual.csv)
 and [8,526 in-session speech lines](encounter-writing/en/speech.csv)
-are ready for local review in English and [Japanese](encounter-writing/ja-JP/).
+are available in [English](encounter-writing/en/), [Japanese](encounter-writing/ja-JP/),
+[Korean](encounter-writing/ko-KR/), [Simplified Chinese](encounter-writing/zh-CN/)
+and [Russian](encounter-writing/ru-RU/).
 
 ## Writing and personality decisions
 
@@ -214,7 +215,7 @@ IDs, evidence and gameplay rules stay fixed.
 
 ### Characteristic selection for live speech
 
-The [preview selector](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/DialogueSelection.lua)
+The [dialogue selector](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/DialogueSelection.lua)
 tracks each pair separately. Two Zois who meet again can remember earlier
 choices even after other sessions have played. World reload clears the
 history. Speech keeps up to 64 pairs and uses a private random sequence
@@ -334,12 +335,12 @@ contact signal stays specific to vaginal intercourse.
 ### Pair evidence in a larger roster
 
 Current invitations, walking and native relationship rewards remain
-two-person features. The writing preview can process a verified,
+two-person features. The writing system can process a verified,
 HZoi Gameplay-owned roster with more participants. A debug start or
 another add-on’s session cannot create these memories.
 
 Suppose A and B have vaginal sex while A performs vaginal fingering
-on C. Each activity establishes its own pair. The preview can write
+on C. Each activity establishes its own pair. The mod can write
 A’s account with B, B’s with A, A’s with C and C’s with A. B and C
 have no shared memory, pending message or conversation from this evidence.
 The same rule applies if neither speaker sent the original invitation.
@@ -382,19 +383,15 @@ every candidate reply. Check that each log describes only what its
 owner could know.
 Review the 24-line pilot before commissioning the full batch.
 
-## Play the writing preview
+## Try texts, conversations and memories
 
-For a local review, stage with `prepare-release.py stage --writing-preview`.
-Select Japanese, Korean or Simplified Chinese in the game to use the
-corresponding [Japanese](encounter-writing/ja-JP/),
-[Korean](encounter-writing/ko-KR/) or [Simplified Chinese](encounter-writing/zh-CN/)
-catalog. Each catalog covers participant speech, Relationship Log entries,
-phone messages, reply buttons and acknowledgments. Other game languages
-use English. The same menu command sends either kind of text, with a
-pending follow-up taking priority.
+The [standard release](../README.md#install) includes all four channels.
+Follow the [language setup](../README.md#play-in-another-language) before
+testing. The same command sends either kind of text, with a pending
+follow-up taking priority.
 
-For a routing check, use `--id-preview` to display IDs throughout.
-Standard builds leave both previews disabled. Use a test save.
+For a routing check, add `--id-preview` to the [staging command](release-build.md#stage-and-cook).
+This displays IDs in place of dialogue. Use a test save for this mode.
 The game can retain the original messages and Relationship Log records
 even after you change builds.
 
@@ -411,15 +408,15 @@ even after you change builds.
    Pausing freezes the timer, and a witness or a higher-priority decision
    can interrupt a turn. SceneZOI debug starts bypass HZoi Gameplay.
 3. After a normal ending, compare the pair's **Relationship Log** from both
-   sides. The two IDs refer to one verified action. The action supplies
+   sides. The two accounts refer to one verified action. The action supplies
    the `actor` and `target` roles independently of who invited whom or
    who performs the motion. Mutual roles have equal standing.
-   The last part can identify a personality, a moodlet or an event.
+   In the ID preview, the last part of the ID can identify a personality, a moodlet or an event.
 4. Use **Send a Flirty Text** again to try the pending follow-up right
    away. Otherwise the invited partner can send it after 30–90 game minutes
    if autonomy and phone availability allow, once the pair is at least
    three metres apart. When both partners belong to the active household,
-   inZOI can decline NPC sends even when their phones work. The preview
+   inZOI can decline NPC sends even when their phones work. The mod
    then checks that both phones can receive messages. It still requires
    sender autonomy, both numbers, no blocks and no pending replies.
    A temporarily unavailable phone gets another check every 15 game
@@ -439,13 +436,13 @@ memory. Both the callback and its acknowledgment use the sender’s
 current voice, including the fallback if a personality is unavailable.
 A personality change leaves existing log entries alone.
 
-The preview keeps draft and callback data in memory for this loaded game.
+The mod keeps draft and callback data in memory for this loaded game.
 Reloading clears them. For troubleshooting, check `gameplay_runtime/history.cfg`
 for `ambient_requested`, `ambient_status`, `memory_log`, `text_scheduled`,
-`text_dispatch` and `text_preview`. The remaining checklist describes the
-full design, including work for the eventual written version.
+`text_dispatch` and `text_preview`. The checklist below tracks
+implementation and further testing.
 
-### Autonomous texts in the preview
+### Autonomous texts
 
 Try two eligible partners with each other's numbers. Enable autonomy for
 the sender and keep them apart. Both must be loaded and awake. Try
@@ -466,12 +463,12 @@ prevent it. A pending follow-up takes priority.
   already used one.
 - The player chooses for the controlled recipient. After 5–30 game minutes,
   an uncontrolled recipient with autonomy can answer according to their
-  personality, current mood and how the sender opened. The preview checks
+  personality, current mood and how the sender opened. The mod checks
   again when either partner is busy. Automatic replies expire after six
   hours. It watches for player replies for up to 24 hours, until a newer
   exchange, shared playback or a reload. This applies to pre-encounter
   texts only.
-- See [the reply rules](encounter-design.md#texting-before-an-encounter-local-preview)
+- See [the reply rules](encounter-design.md#texting-before-an-encounter)
   for the one-use cooldown bypass and the two deferrals. Check
   `text_opener`, `text_auto_reply`, `text_reply`, `initiative_interest`
   and `text_interest_used` in the diagnostic history. Only a confirmed
@@ -495,8 +492,8 @@ uses IDs from this list and doesn't add another 24.
 
 Each verified pair can produce two accounts, a short exchange during
 play and, occasionally, **one** follow-up thread. The catalog keeps
-the assignments separate from reviewed wording. Public releases omit
-the writing preview.
+the assignments separate from reviewed wording. Public releases use
+the localized wording and retain the IDs for diagnostics.
 
 ## What should the Zois remember?
 
@@ -771,7 +768,7 @@ Let a quiet visit stay quiet. Drop pending lines if the scene changes
 before dispatch. An eye-contact line from HZoi Sofa Handjob cannot carry
 into HZoi Sofa Rear Sex. The handjob can still appear in the Relationship Log.
 
-- [x] Submit participant speech from the preview tick in
+- [x] Submit participant speech from the encounter tick in
   [VenueInvite][invite]. Keep the witness path at priority 50.
   Separate request IDs, keys and diagnostics let either path run
   independently, even when no witness is nearby.
@@ -813,7 +810,7 @@ cover long loops, skipped delivery reports and interrupted turns.
 
 ## 3. Send messages through the phone
 
-### How the preview sends and confirms a message
+### How the mod sends and confirms a message
 
 [EncounterPhone.lua](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterPhone.lua)
 calls `SendCustomMessagePlainText` on the sender’s B2 mobile message
@@ -852,7 +849,7 @@ separate, including their replies.
 | --- | --- | --- |
 | Before, without a memory | Player or autonomous `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | The sender closes Yes with `before.ack`, Later with `before.ack_later` and No with `before.ack_no`. Silence adds nothing. |
 | Before, referring back | `before.callback` requires a retained, verified moment with this same partner and direction. | Use the same three choices. No assumption that the sender wants to repeat the same role. |
-| After a normal ending | Once apart, let one sender revisit a verified act using `after.send`. Try 30–90 in-game minutes after the encounter, expiring after six hours. | The default choices are `after.echo`, `after.ask` and `after.end`. Each gets its matching `after.ack_echo`, `after.ack_ask` or `after.ack_end`. |
+| After a normal ending | Either Zoi can send the follow-up manually. The invited partner can send it autonomously after 30–90 game minutes once the pair is at least three metres apart. The draft expires after six hours. | The default choices are `after.echo`, `after.ask` and `after.end`. Each gets its matching `after.ack_echo`, `after.ack_ask` or `after.ack_end`. |
 | Both partners finished | Use the same `after.send` opener. Messages about a witness or low hygiene keep the default choices. | Other eligible messages offer `mutual.praise`, `mutual.tease` and `mutual.challenge`. The sender closes with `mutual.ack_praise`, `mutual.ack_tease` or `mutual.ack_challenge`. |
 | Caught or stopped by a witness | Keep the two private log entries when verified. | Do not schedule a follow-up or use that encounter for a flirtatious callback. |
 
@@ -905,10 +902,9 @@ pay a reward. Test both autonomous and controlled replies.
 - [x] Replace stale drafts after a newer encounter. Drop unsent items on
   host change, clock rewind, world teardown or expiry. Keep the last
   verified moment per pair in a bounded cache for callbacks. Clear it
-  on reload and omit “again” if that evidence is gone. For the first build
-  only native records and delivered messages persist. Reloading must never
-  reconstruct a draft from diagnostic logs. If neither route produces a
-  safe native conversation, defer texting and ship the other features.
+  on reload and omit “again” if that evidence is gone. Only native
+  records and delivered messages persist. Never reconstruct a draft
+  from diagnostic logs.
 
 ## Writing and release checklist
 
@@ -972,10 +968,11 @@ pay a reward. Test both autonomous and controlled replies.
   An unsupported action with the same menu title should produce no such
   memory. The selector must work independently of HZoi’s filenames.
 - [x] Keep story IDs separate from the English keys in [prepare-localization.py][localize].
-  Stage matching English and Japanese catalogs for all four channels.
+  Stage matching English, Japanese, Korean, Simplified Chinese and Russian
+  catalogs for all four channels.
   Resolve native tables by culture and keep phone opener language on
   the pending reply so an earlier message still matches after a switch.
-- [ ] Localize the remaining languages and verify each one in a packaged
+- [ ] Localize the remaining ten languages and verify each one in a packaged
   build, including long lines, missing translations and English fallback.
 - [ ] Isolate each optional handler with its own error boundary. The current
   invitation guard can turn an exception into a failed encounter. A failed

@@ -153,16 +153,15 @@ def stage(args):
     require(args.project.is_file() and args.project.suffix == ".uproject", "Supply an isolated ModKit .uproject.")
     require(not mod.exists(), f"Use a fresh project staging directory. {mod} already exists.")
     require((args.scenezoi / "LICENSE").is_file() and (sdk / "Json.lua").is_file(), "Select the matching SceneZOI checkout.")
-    preview = args.id_preview or args.writing_preview
-    if preview:
+    include_writing = not args.without_writing
+    if include_writing:
         subprocess.run([sys.executable, "-B", str(SOURCE / "prepare-memory.py"), "--check"], check=True)
-    # Keep the disabled switch used by VenueInvite, but ship neither the
-    # unfinished catalog nor the optional writing and phone implementations.
-    preview_only = shutil.ignore_patterns(
+    # Only the explicit baseline fixture omits encounter writing.
+    writing_modules = shutil.ignore_patterns(
         "EncounterWriting.lua", "EncounterMemory.lua", "EncounterPhone.lua", "DialogueSelection.lua",
         "MemoryCatalog.lua", "PhoneOpeners.lua", "TextAutonomy.lua", "TextPersonality.lua", "PostText.lua",
     )
-    shutil.copytree(source, mod, ignore=None if preview else preview_only)
+    shutil.copytree(source, mod, ignore=None if include_writing else writing_modules)
     # Record the exact packaged version even when players send only history.cfg.
     version = load(mod / DESCRIPTOR)["VersionName"]
     require(re.fullmatch(r"[A-Za-z0-9_.+-]+", version), "Invalid Gameplay version in the plugin descriptor.")
@@ -176,9 +175,9 @@ def stage(args):
     b1_sdk.mkdir()
     shutil.copyfile(sdk / "Json.lua", b1_sdk / "Json.lua")
     subprocess.run([sys.executable, str(SOURCE / "prepare-localization.py"), str(mod)], check=True)
-    if preview:
+    if include_writing:
         command = [sys.executable, "-B", str(SOURCE / "preview_assets.py"), str(mod)]
-        if args.writing_preview:
+        if not args.id_preview:
             command.append("--writing-preview")
         subprocess.run(command, check=True)
     print(f"Staged {mod}")
@@ -277,7 +276,9 @@ def main():
     preview.add_argument("--id-preview", action="store_true",
                          help="Show only encounter writing IDs for local routing tests")
     preview.add_argument("--writing-preview", action="store_true",
-                         help="Playtest English and Japanese speech bubbles, phone messages and Relationship Log entries")
+                         help="Compatibility alias for the default localized release build")
+    preview.add_argument("--without-writing", action="store_true",
+                         help="Stage the old baseline without participant writing for comparison tests only")
     staging.set_defaults(action=stage)
     filtering = commands.add_parser("filter")
     filtering.add_argument("--modkit-root", type=Path, required=True, help="ModKit root used for the cook")

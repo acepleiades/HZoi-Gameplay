@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build native tables for the opt-in encounter writing preview, in staging only."""
+"""Build the localized encounter tables or an ID-only test set in staging."""
 
 import argparse
 import csv
@@ -63,11 +63,11 @@ def writing_text(sheet, folder, *, partial=False):
 def localized_text(sheet):
     english = writing_text(sheet, CATALOG / "en")
     japanese = writing_text(sheet, CATALOG / "ja-JP")
-    korean = writing_text(sheet, CATALOG / "ko-KR", partial=True)
-    chinese = writing_text(sheet, CATALOG / "zh-CN", partial=True)
-    russian = writing_text(sheet, CATALOG / "ru-RU", partial=True)
-    return {key: {"en": text, "ja-JP": japanese[key], "ko": korean.get(key, text),
-                  "zh-CN": chinese.get(key, text), "ru-RU": russian.get(key, text)}
+    korean = writing_text(sheet, CATALOG / "ko-KR")
+    chinese = writing_text(sheet, CATALOG / "zh-CN")
+    russian = writing_text(sheet, CATALOG / "ru-RU")
+    return {key: {"en": text, "ja-JP": japanese[key], "ko": korean[key],
+                  "zh-CN": chinese[key], "ru-RU": russian[key]}
             for key, text in english.items()}
 
 

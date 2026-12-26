@@ -22,8 +22,8 @@ local Eligibility = require("InvitationEligibility")
 local Events = require("SocialEvents")
 
 local M = {}
--- inZOI validates even unreachable imports. Only the preview build's
--- binding can require the optional writing modules.
+-- inZOI validates even unreachable imports. Staging sets this binding
+-- so a build without the writing tables never imports their modules.
 local Writing = require("WritingPreviewEnabled").writing
 
 -- Presentation failures must never fail a pending invitation or scene.

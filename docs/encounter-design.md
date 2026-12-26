@@ -14,7 +14,7 @@ Animation packs supply the scenes for each pair and venue.
 | --- | --- |
 | How do I invite someone? | [Player actions](#player-interaction) · [Eligibility and scores](#who-can-invite-whom) · [Invitation and answer](#content-check-and-invitation) |
 | When do Zois take the initiative? | [Social events](#social-events-during-invitations) · [Autonomy and cooldowns](#npc-initiative) |
-| What can I try in the local preview? | [Texts and invitation odds](#texting-before-an-encounter-local-preview) · [Speech, memories and follow-ups](#speech-and-memories-local-preview) |
+| How do I text a Zoi and see their memories? | [Texts and invitation odds](#texting-before-an-encounter) · [Speech, memories and follow-ups](#speech-and-memories) |
 | Where will the pair go? | [Venue selection](#automatic-venue-selection) · [Walking and waiting](#venue-arrival-and-pathfinding) · [Privacy](#arrival-privacy-check) |
 | What happens if someone walks in? | [Witness behavior](#what-the-witness-does) · [Stop votes](#how-the-participants-react) · [Cheating](#native-cheating-reaction) |
 | What carries over afterward? | [Playback and consequences](#playback-and-consequences) · [Moodlets](#outcome-moodlets-and-personality) |
@@ -178,19 +178,12 @@ the controlled Zoi or on opposite sides of a property boundary.
 Player invitations never consume an autonomous roll and can still be made
 during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NpcInitiative.lua).
 
-### Texting before an encounter (local preview)
+### Texting before an encounter
 
-**Local preview only.** Stage with `--writing-preview` to read the
-[722 pre-encounter messages](encounter-writing/en/before.csv),
-[4,189 follow-up texts](encounter-writing/en/after.csv),
-[1,653 additional replies and closings](encounter-writing/en/mutual.csv),
-[8,526 participant speech lines](encounter-writing/en/speech.csv) and
-[2,816 Relationship Log entries](encounter-writing/en/relationship-log.csv)
-in English. Each line keeps its ID for diagnostics.
-Use `--id-preview` for an entirely ID-based run. Use a test save because
-inZOI can retain the messages and relationship records.
-The [preview walkthrough](encounter-memories.md#play-the-id-preview) covers
-the controls and the [writing catalog](encounter-writing/README.md).
+HZoi Gameplay 1.8.0 includes **17,906 lines** in each of five languages.
+[Language setup](../README.md#play-in-another-language) ·
+[Try all four features](encounter-memories.md#try-texts-conversations-and-memories) ·
+[Writing catalog](encounter-writing/README.md)
 
 Choose **More → Romance → Send a Flirty Text** on a partner. The manual
 command uses the game's `IsLovable` condition and the sender's directional
@@ -351,10 +344,12 @@ optional add-ons handle their own decisions and outcomes.
 [Install the companion add-ons](../README.md#optional-add-ons) ·
 [Invitation origin and stage data](autonomous-scene-start.md#read-the-invitations-origin)
 
-### Speech and memories (local preview)
+### Speech and memories
 
 These features follow HZoi Gameplay encounters, including those started
-autonomously. A SceneZOI debug start bypasses this system.
+autonomously. A SceneZOI debug start bypasses this system. With SceneZOI
+1.16.0 or later, each session has its own speech queue. Older versions
+can skip speech when neither partner is under your control.
 
 **During playback**, either partner can make a remark or start a brief
 exchange, even when you control someone else. The first opportunity comes
@@ -413,7 +408,7 @@ earlier entry can remain as the only copy even when the other partner gets
 a new one. Each direction is recorded separately in diagnostics. A declined
 entry leaves the encounter outcome and follow-up text intact.
 
-The [larger-roster preview](encounter-memories.md#pair-evidence-in-a-larger-roster)
+The [larger-roster logic](encounter-memories.md#pair-evidence-in-a-larger-roster)
 groups observed actions by pair. Each verified pair gets separate logs,
 speech and phone history. Invitations still start with two Zois.
 
@@ -768,9 +763,9 @@ condition at a time so you can tell what caused the result.
    not repeat autonomously that date. Compare a manual venue choice
    with an automatic search after the same inviter last used a bed.
 
-### ID preview regression cases
+### Texting regression cases
 
-Use [the preview setup](encounter-memories.md#autonomous-texts-in-the-preview)
+Use [the test setup](encounter-memories.md#autonomous-texts)
 and compare the phones with `gameplay_runtime/history.cfg`.
 
 | Try | Expected result |

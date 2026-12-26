@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Check public, ID-only and localized writing builds without cooking."""
+"""Check the localized release, ID-only test build and baseline without cooking."""
 
 import csv
 import json
@@ -125,16 +125,16 @@ def stage(folder, sdk, switch=None):
     project.write_text("{}", encoding="utf-8")
     command = [sys.executable, "-B", str(HERE / "prepare-release.py"), "stage",
                "--project", str(project), "--scenezoi", str(sdk)]
-    preview = switch is not None
-    if preview:
+    enabled = switch != "--without-writing"
+    if switch is not None:
         command.append(switch)
     subprocess.run(command, check=True)
     files = RELEASE["non_assets"](folder / "Mods" / MOD)
     flag = files["lua/B2/WritingPreviewEnabled.lua"].read_text(encoding="utf-8")
-    assert ("enabled = true" in flag) == preview
-    assert ('require("EncounterWriting")' in flag) == preview
+    assert ("enabled = true" in flag) == enabled
+    assert ('require("EncounterWriting")' in flag) == enabled
     locale_flag = files["lua/B1/WritingLocaleEnabled.lua"].read_text(encoding="utf-8")
-    assert locale_flag.strip().endswith("return true" if switch == "--writing-preview" else "return false")
+    assert locale_flag.strip().endswith("return true" if switch in (None, "--writing-preview") else "return false")
     # The game's Lua check scans imports before it evaluates conditions.
     imports = set()
     for key, path in files.items():
@@ -143,10 +143,10 @@ def stage(folder, sdk, switch=None):
                                       path.read_text(encoding="utf-8")))
     for name in ("EncounterWriting", "EncounterMemory", "EncounterPhone",
                  "MemoryCatalog", "DialogueSelection", "PhoneOpeners", "PostText", "TextAutonomy", "TextPersonality"):
-        assert (f"lua/B2/{name}.lua" in files) == preview, name
-        assert (name in imports) == preview, name
+        assert (f"lua/B2/{name}.lua" in files) == enabled, name
+        assert (name in imports) == enabled, name
     menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
-    assert ("HZoiGameplay_TextPreview" in menu) == preview
+    assert ("HZoiGameplay_TextPreview" in menu) == enabled
     return files
 
 
@@ -452,9 +452,12 @@ def test():
         module.mkdir(parents=True)
         (module / "Json.lua").touch()
         (sdk / "LICENSE").touch()
-        normal = stage(base / "normal", sdk)
+        normal = stage(base / "baseline", sdk, "--without-writing")
         preview = stage(base / "preview", sdk, "--id-preview")
-        written = stage(base / "written", sdk, "--writing-preview")
+        written = stage(base / "release", sdk)
+        alias = stage(base / "alias", sdk, "--writing-preview")
+        assert written.keys() == alias.keys()
+        assert all(written[key].read_bytes() == alias[key].read_bytes() for key in written)
         runpy.run_path(str(HERE / "test-preview-reactions.py"))["check_reactions"](normal, preview, written)
         assert not any(key.startswith("non_ufs/StringTableExport/") for key in normal)
         for name in ("RelationshipRecord", "CustomMobileMessage"):
@@ -488,6 +491,6 @@ def test():
 
 if __name__ == "__main__":
     test()
-    print("English, Japanese, Korean and Simplified Chinese writing, ID-only writing, witness speech and public build isolation passed.")
+    print("Default localized release, compatibility alias, ID-only routing and baseline isolation passed.")
     print("Russian writing and English fallback passed for all four dialogue categories.")
     print("15 locales passed for the phone menu, queue label, alternate closings and six private reactions.")

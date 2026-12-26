@@ -25,7 +25,12 @@ such as `{partner}`, `{first}` and `{second}`. Translators can put names in
 the order that fits their language. The catalogs generate the shared menus,
 toasts, ending reasons and native translation files.
 
-In the writing preview, edit `textReactions` in each language catalog for
+For partner speech, Relationship Log entries and texts, edit the
+[language sheets](../../docs/encounter-writing/README.md). Staging includes
+the reviewed writing automatically. Use `--id-preview` only for a local
+routing test.
+
+Edit `textReactions` in each language catalog for
 the six follow-up moodlets and their shared cause. Keep the title first
 and the description second. Edit [phone-closings.csv](phone-closings.csv)
 for the original sender's alternate replies. Keep both the bold and soft

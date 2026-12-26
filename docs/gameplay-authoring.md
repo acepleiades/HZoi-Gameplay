@@ -183,6 +183,22 @@ localized reason to SceneZOI.
 · [`NativeAffair.lua`](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/NativeAffair.lua)
 · [SceneZOI stop and witness examples](https://github.com/acepleiades/SceneZOI/blob/main/docs/addon-authoring.md#a-romantic-partner-catches-the-encounter)
 
+## Connect dialogue to playback
+
+Use [EncounterMemory.lua](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterMemory.lua)
+to see how the mod identifies a shared action from the content pack’s
+declared roles. Follow the action into [EncounterWriting.lua](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterWriting.lua)
+for live speech and the partners’ separate records. For the phone,
+[EncounterPhone.lua](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/EncounterPhone.lua)
+handles delivery and [PostText.lua](../prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/PostText.lua)
+handles how each answer lands. A reply can change the original sender’s mood
+even if their closing message sounds confident.
+
+To add a translation, start with the [writing catalog](encounter-writing/README.md).
+Test the act from each side and change who sends the invitation.
+[Speech and memories](encounter-design.md#speech-and-memories) ·
+[Pairing tests](../prototype/queen-bed/test-dialogue-matrix.lua)
+
 ## Give an AI agent the part you want to work on
 
 Point it to the relevant code and its test. Ask it to check the current

@@ -1,10 +1,10 @@
 # Writing for HZoi Gameplay
 
-The [design proposal](../encounter-memories.md) explains when each line
+The [design guide](../encounter-memories.md) explains when each line
 can appear. The five assignment sheets list **17,906 IDs**. Keep their
 text fields blank so regenerating the catalog cannot overwrite translations or English copy.
 
-### Writing preview
+### What ships in the mod
 
 The [Relationship Log](en/relationship-log.csv) has **2,816** English
 entries. Of these, 1,330 reflect the owner's personality, 1,290 describe
@@ -40,7 +40,7 @@ praise, tease or challenge the sender. An opener about a witness or low
 hygiene keeps the original three choices even if both finished. Each
 thread uses one set of three choices and its matching sender closings.
 
-Use `prepare-release.py stage --writing-preview` for this local test.
+The [standard build](../release-build.md#stage-and-cook) includes the localized catalog.
 Staging turns 3,144 openers into a Lua lookup and puts 3,249 choices
 and 171 primary closings in the native phone table. An additional
 [12 alternate closings](../../prototype/queen-bed/phone-closings.csv) cover
@@ -62,8 +62,8 @@ tables. The phone saves the opening message as plain text in the current
 language. Changing language leaves that message intact and the pending
 reply usable. [Japanese](ja-JP/), [Korean](ko-KR/),
 [Simplified Chinese](zh-CN/) and [Russian](ru-RU/) each cover all four
-channels in the writing preview.
-The preview uses English for untranslated assignments. A follow-up in
+channels in the release.
+The game uses English for untranslated assignments. A follow-up in
 English can therefore end with a localized alternate closing.
 Use casual speech in Korean texts. Put in honorifics or gendered forms of address only
 when the assignment supports them. Korean logs use past tense and use
@@ -76,8 +76,7 @@ together, and keep each phone reply set and its closing lines intact.
 
 Witness and arrival bubbles retain their translations. Saved records
 and diagnostics keep their IDs. Use `--id-preview` to check routing with
-IDs throughout.
-Standard builds leave these features off.
+IDs throughout on a test save.
 
 When editing copy, keep the ID and the role it describes. Use UTF-8 CSV
 with the header `id,text` and a single line per message. Run
@@ -276,7 +275,7 @@ combination the table allows. Check whether the answer makes sense
 immediately after that opening, with the right Zoi doing the movement.
 A rejected pairing can leave both lines available in other exchanges.
 
-Both previews use the table for moments without a review. To restrict
+The release and ID preview use the table for moments without a review. To restrict
 the combinations for a moment, use [speech_pairs.py](speech_pairs.py) to
 create a review sheet for the moment. Mark each ordered pair `yes`
 or `no` and save the complete sheet as `pair-reviews/<moment>.csv`.

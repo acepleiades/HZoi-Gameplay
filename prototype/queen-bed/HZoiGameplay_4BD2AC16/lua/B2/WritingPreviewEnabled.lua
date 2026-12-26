@@ -1,2 +1,2 @@
--- Only staged writing previews enable the catalog. Public packages leave it dormant.
+-- Staging enables the writing modules only after their native tables are prepared.
 return {enabled = false}
