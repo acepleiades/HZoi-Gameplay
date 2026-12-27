@@ -15,18 +15,6 @@
     });
   }
 
-  const checks = all(".checklist input");
-  const count = document.querySelector(".checklist output");
-  function countSteps() {
-    const done = checks.filter(input => input.checked).length;
-    count.value = done + " / " + checks.length;
-    count.classList.toggle("complete", done === checks.length);
-  }
-  checks.forEach(input => input.addEventListener("change", countSteps));
-  window.addEventListener("pageshow", countSteps);
-  countSteps();
-  count.hidden = false;
-
   // Four reachable rooms. Each occupied room has a stranger looking at the couple.
   const spots = all(".spots button");
   let last = null;

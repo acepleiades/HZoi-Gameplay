@@ -71,11 +71,11 @@ svg { width: 1.25em; height: 1.25em; stroke: currentColor; fill: none; stroke-li
 .ext { width: .94em; height: .94em; stroke-width: 2.5; }
 .wrap { width: min(1140px, 92%); margin-inline: auto; }
 .mast, nav, .github, .byline, .addon, .actions, .pill, .meta, .footer-inner, .eyebrow,
-.contact, .choice-title, .log-by, .replies > button, .explain h3, #diary h3, .checklist h3 {
+.contact, .choice-title, .log-by, .replies > button, .explain h3, #diary h3 {
   display: flex;
   align-items: center;
 }
-.mast, .footer-inner, .checklist h3, .choice-title { justify-content: space-between; }
+.mast, .footer-inner, .choice-title { justify-content: space-between; }
 .mast { min-height: 84px; padding-inline: 6px; }
 .mast option { background: #211b2d; color: var(--ink); }
 .mast a, .pill { text-decoration: none; }
@@ -313,19 +313,16 @@ details[open] summary > svg { transform: rotate(180deg); }
 details:nth-child(even) .glyph { background: #372b50; color: #bd9df8; }
 .glyph svg { width: 21px; }
 .explanation { padding: 0 8px 20px 52px; }
-.explanation, .checklist, .changes, .community, #authoring { font-size: .93rem; }
+.explanation, .install-steps, .changes, .community, #authoring { font-size: .93rem; }
 .explanation p + p, .steps + p { margin-top: 13px; }
 ol, ul { padding-left: 1.25rem; }
 li + li { margin-top: 8px; }
 li::marker { color: var(--rose); font-weight: 700; }
 .guide { grid-template-columns: 1.16fr 1fr; }
-.checklist h3 { margin-bottom: 10px; gap: 12px; }
-.checklist output { white-space: nowrap; border-radius: 20px; padding: 5px 13px; font: 700 .86rem/1.5 Inter, sans-serif; color: var(--link); background: #492b40; }
-.checklist .complete { background: #1e5043; color: #9bffe0; }
-.checklist ol, .community ul, .resource-links { list-style: none; padding: 0; margin-top: 18px; }
-.checklist label { display: flex; gap: 12px; align-items: flex-start; padding-block: 3px; }
-.checklist input { flex: none; width: 19px; height: 19px; margin: 2px 0; accent-color: var(--rose); cursor: pointer; }
-.checklist strong { color: var(--ink); }
+.install-steps ol { margin-top: 14px; }
+.install-steps li + li { margin-top: 14px; }
+.install-steps strong { color: var(--ink); }
+.community ul, .resource-links { list-style: none; padding: 0; margin-top: 18px; }
 code { background: #322c43; border-radius: 4px; padding: .06em .28em; font-size: .94em; }
 .changes { background: #241e32; }
 #release-language, .changes h3, #release-notes, #release-notes > * + *, .text-link { margin-top: 14px; }
