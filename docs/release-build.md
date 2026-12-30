@@ -61,9 +61,16 @@ HZoi Gameplay GPLv3 license as `LICENSE.txt` and the SceneZOI SDK's separate lic
 
 Use the default stage command for public releases. It includes participant
 speech, phone messages and Relationship Log entries in English, Japanese,
-Korean, Simplified Chinese and Russian. The other locales use English
-for these lines. The phone command, notices, alternate closings and
-private moodlets cover all 15 game locales.
+Korean, Simplified Chinese, Traditional Chinese (Taiwan) and Russian. The
+build requires all 17,906 writing IDs in each of these six languages. Partial
+catalogs use translated lines wherever available and English for the remaining
+IDs. To stage a new supported language, put its reviewed UTF-8
+`id,text` rows in `docs/encounter-writing/<locale>/` using the same sheet names
+as English. Omit pending rows and sheets. Both native strings and plain-text
+phone openers use these files. When every sheet is complete, add its native
+locale key to `COMPLETE_LOCALES` in `preview_assets.py` to enforce full coverage.
+The phone command, notices, alternate closings and private moodlets cover all
+15 game locales.
 
 The existing flag `--writing-preview` is an alias for the default.
 Use `--id-preview` to inspect routing by ID on a test save, or
@@ -75,9 +82,8 @@ If you are changing text, update and reimport the source StringTables first. [Lo
 
 ## Verify the release ZIP
 
-Install the exact ZIP with the matching SceneZOI build and the current HZoi
-player pack. For 1.8.0, test with SceneZOI 1.16.0
-and HZoi 1.9.0. Also check a compatible third-party pack with HZoi and its
+Install the exact ZIP with the matching SceneZOI build and the latest HZoi
+player pack. Also check a compatible third-party pack with HZoi and its
 dependent add-ons disabled, then a roster with no matching content.
 Start a fresh inZOI process, load a disposable save at Normal speed, and use
 ordinary interactions for these checks.

@@ -180,7 +180,7 @@ during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGam
 
 ### Texting before an encounter
 
-HZoi Gameplay 1.8.0 includes **17,906 lines** in each of five languages.
+HZoi Gameplay 1.9.0 includes **17,906 lines** in each of six languages.
 [Language setup](../README.md#play-in-another-language) ·
 [Try all four features](encounter-memories.md#try-texts-conversations-and-memories) ·
 [Writing catalog](encounter-writing/README.md)

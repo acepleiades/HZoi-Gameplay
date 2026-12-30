@@ -1728,7 +1728,7 @@ after.send.vaginal_sex.target.Activist,네가 내 안에 들어오니까 다음�
 after.echo.vaginal_sex.target.Activist,"아, 네가 더 세게 박는 거 생각하니까 벌써 젖었어."
 after.ask.vaginal_sex.target.Activist,네 자지가 내 보지에 들어왔을 때 내가 얼마나 흥분했는지 알았어?
 after.end.vaginal_sex.target.Activist,네가 내 안에 있을 때 그 느낌은 못 잊을 것 같아.
-after.send.vaginal_sex.target.Helper,한마디도 안 하고 네 자지를 내 보지로 받아들이는 게 좋았어.
+after.send.vaginal_sex.target.Helper,말로 다 안 해도 되는 게 좋았어. 내 보지 안에 네 자지가 있는 것만으로 충분했거든.
 after.echo.vaginal_sex.target.Helper,제발 내 보지에 네 자지 좀 넣어 달라고 빌고 싶었어.
 after.ask.vaginal_sex.target.Helper,내 보지에 네 자지가 그렇게 간절했던 거 티 났어?
 after.end.vaginal_sex.target.Helper,네가 내 안으로 밀고 들어오는 느낌이 자꾸 떠올라.
@@ -1910,7 +1910,7 @@ after.end.cunnilingus.actor.Romantic,네 보지에 입 대는 것 말고는 아�
 after.send.cunnilingus.actor.InSync,"네 보지 핥아 주는 거 좋았어. 둘 다 갔고, 우리 진짜 잘 맞는 것 같았어."
 after.send.cunnilingus.actor.Satisfied,"네 보지 핥아 준 거, 난 좋았어. 난 갔는데 넌 못 갔잖아. 너도 갔으면 나도 마음이 더 좋았을 텐데."
 after.send.cunnilingus.actor.OutOfSync,"내가 진짜 네 보지를 핥았다니, 그것도 좋았다니. 넌 갔고 난 못 갔어. 난 좀 더 시간이 필요했을 뿐인데 뭐 어때."
-after.send.cunnilingus.actor.UnfinishedMoment,네 보지 핥아 줬잖아. 또 하게 해 줄 거지? 일찍 멈춰서 둘 다 못 갔던 게 자꾸 생각나.
+after.send.cunnilingus.actor.UnfinishedMoment,네 보지 또 핥아 주고 싶어. 일찍 멈춰서 우리 둘 다 못 간 게 자꾸 생각나.
 after.send.cunnilingus.actor.OutOfOrder,아까 네 보지 핥아 주다가 진짜 확 달아올랐어. 한 명만 갔잖아. 다음엔 꼭 둘 다 가고 싶어.
 after.send.cunnilingus.actor.FoundABetterRhythm,"네 보지 핥아 주는 거 진짜 하고 싶었어. 둘 다 갔고, 이제 내가 믿고 갈 만한 리듬을 찾았어."
 after.send.cunnilingus.actor.NowhereToHide,네 보지를 핥아 주는데 더 오래 하고 싶더라. 누가 우릴 봤잖아. 솔직히 아직도 얼떨떨해.
@@ -2042,7 +2042,7 @@ after.send.cunnilingus.target.TheWorldWentQuiet,"네 입으로 내 보지를 핥
 after.send.cunnilingus.target.LetsLaughAboutIt,내 보지 핥아 줄 때 나 꽤 예뻤을걸. 누가 우릴 봤는데 난 그냥 어깨 으쓱하고 웃었어.
 after.send.cunnilingus.target.TooManyEyes,내 보지를 더 일찍 핥아 줬으면 했어. 네 입이 닿는 걸 기다리기 힘들었거든. 누가 우릴 봤으니 다음엔 사람 눈에 띄지 않는지 좀 더 신경 쓸게.
 after.send.cunnilingus.target.ALittleLight,"내 보지를 별일 아니라는 듯 핥다니, 짓궂네. 둘 다 갔어. 지금은 뭐든 다 괜찮게 느껴져."
-after.send.cunnilingus.target.AChapterWorthKeeping,네가 내 보지를 그렇게 핥아 주는 건 나한테도 새로운 경험이었어. 둘 다 갔잖아. 그 기억은 나 혼자 간직할래.
+after.send.cunnilingus.target.AChapterWorthKeeping,네가 내 보지를 그렇게 핥아 줬을 때 느낌이 좀 의외였어. 우리 둘 다 갔잖아. 그 기억은 나 혼자 간직할래.
 after.send.cunnilingus.target.FoundOurPace,네가 내 보지 핥아 주는 거 기분 좋게 놀랐어. 둘 다 갔는데 아직도 그때처럼 들떠 있어.
 after.send.cunnilingus.target.CouldUseAShower,네가 내 보지를 핥아 준 게 좋았어. 난 갔는데 지금은 내 냄새가 신경 쓰여.
 after.send.cunnilingus.target.CouldntKeepAStraightFace,내가 원하는 대로 핥아 줬어. 근데 들킨 뒤로 긴장해서 그런가 자꾸 웃음이 나.
@@ -2684,7 +2684,7 @@ after.send.vulval_licking.target.Cooperator,내 보지가 무슨 간식이라도
 after.echo.vulval_licking.target.Cooperator,네 혀가 내 보지에 닿던 거... 지금 그 생각에 바보처럼 실실 웃고 있어.
 after.ask.vulval_licking.target.Cooperator,네가 핥아 줄 때 내가 정신 놓기 직전이던 거 느껴졌어?
 after.end.vulval_licking.target.Cooperator,네 혀가 닿았을 때 느낌이 아직도 생각나.
-after.send.vulval_licking.target.Entertainer,네가 보지를 너무 잘 핥아서 내 이름도 깜빡했잖아. 나 그런 거 처음이야.
+after.send.vulval_licking.target.Entertainer,네가 내 보지를 너무 잘 핥아서 내 이름도 까먹었잖아. 이제야 좀 생각나네.
 after.echo.vulval_licking.target.Entertainer,"네가 내 보지 핥는 거, 내가 표현한 것보다 훨씬 좋았어."
 after.ask.vulval_licking.target.Entertainer,네가 핥는 동안 내가 얼마나 달아올랐는지 알았어?
 after.end.vulval_licking.target.Entertainer,장난스럽게 내 보지 핥는데 참 좋더라.
@@ -2993,7 +2993,7 @@ after.send.breast_job.actor.Activist,내 가슴으로 네 자지 비벼 주다�
 after.echo.breast_job.actor.Activist,네 자지가 내 가슴 사이에서 더 미끄러우면 어떨지 계속 생각했어.
 after.ask.breast_job.actor.Activist,가슴으로 네 자지를 얼마나 더 비벼 주고 싶었는지 눈치챘어?
 after.end.breast_job.actor.Activist,네 자지가 내 가슴에 닿을 때 좋더라. 겉살이 생각보다 부드러웠어.
-after.send.breast_job.actor.Helper,네 자지를 내 가슴으로 감싸는데 말이 안 나오더라.
+after.send.breast_job.actor.Helper,가슴 사이에 네 자지 끼우는 거… 그렇게 좋았다는 말은 문자로 하는 게 편해.
 after.echo.breast_job.actor.Helper,가슴에 네 자지를 끼우니까 부끄러워서 말도 못 하겠더라.
 after.ask.breast_job.actor.Helper,내 가슴 사이에 네 자지를 얼마나 두고 싶었는지 눈치챘어?
 after.end.breast_job.actor.Helper,네 자지를 내 가슴 사이에 끼우는 게 좋았어. 말로 다 못 할 만큼.
@@ -3965,7 +3965,7 @@ after.send.anilingus.actor.Leader,네 뒤를 또 핥고 싶어. 다음엔 천천
 after.echo.anilingus.actor.Leader,네 엉덩이를 핥는 게 나한테 딱 맞았어. 내가 잘하는 것도 알겠더라.
 after.ask.anilingus.actor.Leader,내가 어떤 데 혀를 대고 싶어 했는지 네 엉덩이를 핥을 때 느껴졌어?
 after.end.anilingus.actor.Leader,네 엉덩이에 입술을 댔을 때 생각보다 편하고 좋았어.
-after.send.anilingus.actor.Peacemaker,둘만 조용히 있으면서 네 엉덩이에 혀를 댔던 게 좋았어.
+after.send.anilingus.actor.Peacemaker,네 엉덩이를 혀로 핥는 게 좋았어. 그 순간엔 네 생각밖에 안 났어.
 after.echo.anilingus.actor.Peacemaker,아직도 혀에 네 엉덩이의 감촉이 남아 있어... 너랑 정말 가까이 있는 기분이었어.
 after.ask.anilingus.actor.Peacemaker,내가 네 엉덩이에 혀를 살며시 댄 거 눈치챘어?
 after.end.anilingus.actor.Peacemaker,네 엉덩이 핥는 게 복잡할 것도 없이 그냥 자연스럽고 좋았어.

@@ -129,7 +129,7 @@ live.ask.standing_kneeling.actor.Popular,Me down here feel good?
 live.reply.standing_kneeling.actor.Popular,"Yes, especially being on my knees for you."
 live.remark.standing_kneeling.actor.Popular,I really like looking up at you.
 live.ask.standing_kneeling.actor.Achiever,You like me looking up from here?
-live.reply.standing_kneeling.actor.Achiever,"Oh, I know where you like it now!"
+live.reply.standing_kneeling.actor.Achiever,Found your spot! I'll keep sucking right there!
 live.remark.standing_kneeling.actor.Achiever,"God, I like the view from here!"
 live.ask.standing_kneeling.actor.Artist,I'm so happy when I look up at you...
 live.reply.standing_kneeling.actor.Artist,"God, I want you more than I expected..."
@@ -3081,7 +3081,7 @@ live.ask.penile_licking.actor.plain,My tongue on your cock feel good?
 live.reply.penile_licking.actor.plain,Yes. Love this.
 live.remark.penile_licking.actor.plain,I really like licking your dick.
 live.ask.penile_licking.actor.Perfectionist,"Mmm, I'll keep this rhythm."
-live.reply.penile_licking.actor.Perfectionist,I know where you like it now.
+live.reply.penile_licking.actor.Perfectionist,I know where you like it. I'll keep licking right there.
 live.remark.penile_licking.actor.Perfectionist,I like the taste of your cock.
 live.ask.penile_licking.actor.Activist,"So, you like the way I lick you?"
 live.reply.penile_licking.actor.Activist,You know I love licking your dick.
@@ -3741,7 +3741,7 @@ live.ask.penis_to_penis_rubbing.target.Cooperator,I know you love this as much a
 live.reply.penis_to_penis_rubbing.target.Cooperator,I do like the way your cock feels!
 live.remark.penis_to_penis_rubbing.target.Cooperator,You feel so smooth next to me!
 live.ask.penis_to_penis_rubbing.target.Entertainer,"Hey, you like us rubbing together like that?"
-live.reply.penis_to_penis_rubbing.target.Entertainer,"Guilty, baby. Got any more?"
+live.reply.penis_to_penis_rubbing.target.Entertainer,"Guilty, babe. And I'm still greedy."
 live.remark.penis_to_penis_rubbing.target.Entertainer,I feel it down to my balls.
 live.ask.penis_to_penis_rubbing.target.Adventurer,Bet you love grinding against me!
 live.reply.penis_to_penis_rubbing.target.Adventurer,"Yes! I want more of this, baby!"
@@ -4878,7 +4878,7 @@ live.reply.anal_sex.actor.characteristic_Gloomy,I... I really like fucking your 
 live.reply.anal_sex.actor.characteristic_Clumsy,"Yes, like that... yes."
 live.reply.anal_sex.actor.characteristic_Bookworm,I can feel my pulse in there...
 live.reply.anal_sex.actor.characteristic_Needy,"Ah, I love it when it's you."
-live.reply.anal_sex.actor.characteristic_Active,"Yeah, that's the spot!"
+live.reply.anal_sex.actor.characteristic_Active,"Yeah, that's the spot! I'll keep thrusting right there!"
 live.reply.anal_sex.actor.characteristic_Energetic,"Oh! That's so good, sweetheart!"
 live.reply.anal_sex.actor.characteristic_CleanFreak,"God, yes, I like it like that."
 live.reply.anal_sex.actor.characteristic_Childish,"Yeah, I'm a sucker for fucking your ass!"
@@ -5157,7 +5157,7 @@ live.reply.tribadism.target.characteristic_Lazy,"Mmm, let's keep moving together
 live.reply.tribadism.target.characteristic_Snob,"I'll take seconds, too, darling."
 live.reply.tribadism.target.characteristic_Mean,Yeah. Don't ruin it by talking!
 live.reply.tribadism.target.characteristic_Workaholic,"God, yes, keep going."
-live.reply.tribadism.target.characteristic_Flirt,"Mmm, guilty. Got any more?"
+live.reply.tribadism.target.characteristic_Flirt,"Mmm, guilty. I can't get enough of you."
 live.reply.tribadism.target.characteristic_Faithful,God... I just want you here.
 live.remark.tribadism.target.characteristic_Extrovert,This is so good.
 live.remark.tribadism.target.characteristic_Introvert,"Oh, that's good..."
@@ -5475,7 +5475,7 @@ live.reply.anilingus.target.characteristic_Needy,"Mmm, I do, I want you so much.
 live.reply.anilingus.target.characteristic_Active,Yes! Keep licking my ass!
 live.reply.anilingus.target.characteristic_Energetic,Absolutely love it!
 live.reply.anilingus.target.characteristic_CleanFreak,Oh... I like it this way too.
-live.reply.anilingus.target.characteristic_Childish,"Hey, guilty. Got any more?"
+live.reply.anilingus.target.characteristic_Childish,"Okay, you got me. I still want more!"
 live.reply.anilingus.target.characteristic_Genius,It tickles... then I feel it everywhere.
 live.reply.anilingus.target.characteristic_Lazy,"God, so good... keep it going."
 live.reply.anilingus.target.characteristic_Snob,"God, I might have to ask for more."
@@ -7277,11 +7277,11 @@ live.reply.anal_sex.actor.Observer.play,"God, I think you're onto something."
 live.reply.anal_sex.actor.Observer.steady,"Anything for you, baby. I'll keep it just like this."
 live.reply.anal_sex.actor.Observer.warm,Oh... that's how I feel too.
 live.reply.anal_sex.actor.Observer.yes,"Yeah, I love how that feels."
-live.ask.anal_sex.actor.Intellect.feeling,Oh... where do you feel it most?
+live.ask.anal_sex.actor.Intellect.feeling,Oh... what does it feel like when I thrust?
 live.ask.anal_sex.actor.Intellect.reaction,So you like how far in I can go?
 live.reply.anal_sex.actor.Intellect.play,"It's true and we both know it, babe."
 live.reply.anal_sex.actor.Intellect.steady,"Ah, I'm keeping it just like this."
-live.reply.anal_sex.actor.Intellect.warm,"I want you more than I expected, baby."
+live.reply.anal_sex.actor.Intellect.warm,"Baby, I'm done trying to hide how much I want you."
 live.reply.anal_sex.actor.Intellect.yes,"In a word, yes, babe."
 live.ask.anal_sex.actor.Risk-averse.closeness,"Oh, you're the one I want..."
 live.ask.anal_sex.actor.Risk-averse.pace,Don't change anything...
@@ -7601,7 +7601,7 @@ live.reply.breast_job.target.Observer.play,"That obvious, huh, babe..."
 live.reply.breast_job.target.Observer.steady,"God, I like this rhythm."
 live.reply.breast_job.target.Observer.warm,"God, I like us this close."
 live.reply.breast_job.target.Observer.yes,"Oh, I'm really starting to like this."
-live.ask.breast_job.target.Intellect.feeling,"God, where do you feel it most?"
+live.ask.breast_job.target.Intellect.feeling,"God, what's it feel like when you squeeze me?"
 live.ask.breast_job.target.Intellect.reaction,"You like this, right?"
 live.reply.breast_job.target.Intellect.play,"I think you're onto something, babe."
 live.reply.breast_job.target.Intellect.steady,"Yeah, I love it right there, babe."
@@ -7845,7 +7845,7 @@ live.ask.tribadism.target.Adventurer.pace,Don't you dare stop!
 live.ask.tribadism.target.Adventurer.feeling,"Oh fuck, what does it feel like right there?"
 live.reply.tribadism.target.Adventurer.play,"Hell yes, I want all of it, baby!"
 live.reply.tribadism.target.Adventurer.sensation,"It's making my head swim, babe!"
-live.reply.tribadism.target.Adventurer.steady,"Mmm, give me more of that, baby!"
+live.reply.tribadism.target.Adventurer.steady,Hell yeah. I'll keep grinding right back!
 live.reply.tribadism.target.Adventurer.warm,"You better believe I want you, baby!"
 live.ask.tribadism.target.Arrogant.pace,"Keep it up, that's an order."
 live.ask.tribadism.target.Arrogant.reaction,My clit against yours feel good?
@@ -8249,7 +8249,7 @@ live.reply.anal_fingering.target.Observer.play,"Ah, I'll own up to that."
 live.reply.anal_fingering.target.Observer.steady,"That's just how I want it, baby."
 live.reply.anal_fingering.target.Observer.warm,"Mmm, I'd like us to stay this way."
 live.reply.anal_fingering.target.Observer.yes,"I'm really starting to like this, babe."
-live.ask.anal_fingering.target.Intellect.feeling,How would it feel if I tightened around your fingers?
+live.ask.anal_fingering.target.Intellect.feeling,What do you feel when I squeeze your fingers like this?
 live.ask.anal_fingering.target.Intellect.reaction,So you like how snug I feel around your fingers?
 live.reply.anal_fingering.target.Intellect.play,"You can probably tell how much, baby."
 live.reply.anal_fingering.target.Intellect.steady,"That's how I like it too, baby."

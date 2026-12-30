@@ -107,7 +107,8 @@ If you enjoy my mods, you can [support my work on Patreon](https://www.patreon.c
 ### Play in another language
 
 Menus, notices and moodlets support all 15 inZOI languages.
-**English, Japanese, Korean, Simplified Chinese and Russian** include
+**English, Japanese, Korean, Simplified Chinese, Traditional Chinese (Taiwan)
+and Russian** include
 all 17,906 lines of partner dialogue, texts and Relationship Log entries.
 Other languages use English for those lines. For translations in native
 bubbles, the phone and the Relationship Log, select the corresponding

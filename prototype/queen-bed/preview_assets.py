@@ -11,6 +11,7 @@ import runpy
 SOURCE = Path(__file__).resolve().parent
 CATALOG = SOURCE.parents[1] / "docs/encounter-writing"
 MOD = "HZoiGameplay_4BD2AC16"
+COMPLETE_LOCALES = {"en", "ja-JP", "ko", "zh-CN", "zh-TW", "ru-RU"}
 
 
 def row_id(key):
@@ -37,6 +38,8 @@ def entries(sheet, prefix):
 def writing_text(sheet, folder, *, partial=False):
     """Read localized copy and reject missing IDs for complete locales."""
     path = folder / sheet
+    if partial and not path.exists():
+        return {}
     with (CATALOG / sheet).open(encoding="utf-8-sig", newline="") as stream:
         expected = {row["id"] for row in csv.DictReader(stream)}
     lines = {}
@@ -61,14 +64,15 @@ def writing_text(sheet, folder, *, partial=False):
 
 
 def localized_text(sheet):
-    english = writing_text(sheet, CATALOG / "en")
-    japanese = writing_text(sheet, CATALOG / "ja-JP")
-    korean = writing_text(sheet, CATALOG / "ko-KR")
-    chinese = writing_text(sheet, CATALOG / "zh-CN")
-    russian = writing_text(sheet, CATALOG / "ru-RU")
-    return {key: {"en": text, "ja-JP": japanese[key], "ko": korean[key],
-                  "zh-CN": chinese[key], "ru-RU": russian[key]}
-            for key, text in english.items()}
+    from preview_phone_assets import LOCALES
+
+    translations = {}
+    for locale in LOCALES:
+        folder = CATALOG / ("ko-KR" if locale == "ko" else locale)
+        lines = writing_text(sheet, folder, partial=locale not in COMPLETE_LOCALES)
+        for key, text in lines.items():
+            translations.setdefault(key, {})[locale] = text
+    return translations
 
 
 def save(path, payload):

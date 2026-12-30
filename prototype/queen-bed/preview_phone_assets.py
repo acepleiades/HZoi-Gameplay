@@ -126,9 +126,12 @@ def stage(mod, lines=None):
         # The remaining lines are approaches, callbacks and follow-up messages.
         # The Lua path uses catalog IDs internally.
         lua = runpy.run_path(str(Path(__file__).with_name("prepare-localization.py")))["lua"]
-        locale_keys = {"en": "en", "ja-JP": "ja-jp", "ko": "ko-kr", "zh-CN": "zh-cn", "ru-RU": "ru-ru"}
-        by_locale = {culture: {key: texts[locale] for key, texts in openers.items()}
-                     for locale, culture in locale_keys.items()}
+        by_locale = {}
+        for locale in LOCALES:
+            localized = {key: texts[locale] for key, texts in openers.items() if locale in texts}
+            if localized:
+                culture = "ko-kr" if locale == "ko" else locale.lower()
+                by_locale[culture] = localized
         (Path(mod) / "lua/B2/PhoneOpeners.lua").write_text(
             "-- Generated from the encounter-writing opener catalogs.\nreturn "
             + lua(by_locale) + "\n",

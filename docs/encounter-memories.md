@@ -1,6 +1,6 @@
 # Encounter memories, dialogue and messages
 
-**Design and test plan** · HZoi Gameplay 1.8.0, SceneZOI 1.16.0 and HZoi 1.9.0.
+**Design and test plan** · HZoi Gameplay 1.9.0, SceneZOI 1.16.0 and HZoi 1.9.0.
 
 **One shared moment, two different accounts.** Choose an action both partners
 actually shared. Let each Zoi notice a different detail and interpret it
@@ -15,8 +15,8 @@ The [2,816 English Relationship Log entries](encounter-writing/en/relationship-l
 [1,653 additional replies and closings](encounter-writing/en/mutual.csv)
 and [8,526 in-session speech lines](encounter-writing/en/speech.csv)
 are available in [English](encounter-writing/en/), [Japanese](encounter-writing/ja-JP/),
-[Korean](encounter-writing/ko-KR/), [Simplified Chinese](encounter-writing/zh-CN/)
-and [Russian](encounter-writing/ru-RU/).
+[Korean](encounter-writing/ko-KR/), [Simplified Chinese](encounter-writing/zh-CN/),
+[Traditional Chinese (Taiwan)](encounter-writing/zh-TW/) and [Russian](encounter-writing/ru-RU/).
 
 ## Writing and personality decisions
 
@@ -968,11 +968,11 @@ pay a reward. Test both autonomous and controlled replies.
   An unsupported action with the same menu title should produce no such
   memory. The selector must work independently of HZoi’s filenames.
 - [x] Keep story IDs separate from the English keys in [prepare-localization.py][localize].
-  Stage matching English, Japanese, Korean, Simplified Chinese and Russian
-  catalogs for all four channels.
+  Stage matching English, Japanese, Korean, Simplified Chinese, Traditional Chinese
+  (Taiwan) and Russian catalogs for all four channels.
   Resolve native tables by culture and keep phone opener language on
   the pending reply so an earlier message still matches after a switch.
-- [ ] Localize the remaining ten languages and verify each one in a packaged
+- [ ] Localize the remaining nine languages and verify each one in a packaged
   build, including long lines, missing translations and English fallback.
 - [ ] Isolate each optional handler with its own error boundary. The current
   invitation guard can turn an exception into a failed encounter. A failed

@@ -185,7 +185,7 @@ assert(result.ticket.id == before and Phone.response(a, b, result.ticket) == "pe
 catalogs["ja-jp"] = catalogs["ja-jp"] or {[before] = "また会いたいな。"}
 Phone.setLanguage("ja-jp")
 assert(Phone.response(a, b, result.ticket) == "pending")
-Phone.setLanguage("fr-fr")
+Phone.setLanguage("en-us")
 incoming.bNeedResponse = false
 assert(Phone.check(a,b) == nil)
 
@@ -395,13 +395,24 @@ end
 catalogs["ko-kr"] = catalogs["ko-kr"] or {[before] = "우리 또 만날까?"}
 catalogs["zh-cn"] = catalogs["zh-cn"] or {[before] = "晚点见个面？"}
 catalogs["ru-ru"] = catalogs["ru-ru"] or {[before] = "Может, увидимся?"}
-for _, locale in ipairs({"ja-jp", "ko-kr", "zh-cn", "ru-ru"}) do
+catalogs["zh-tw"] = catalogs["zh-tw"] or {[before] = "還想再見你。"}
+for locale, lines in pairs(catalogs) do
     Phone.setLanguage(locale)
     local localized, _, first = opener()
-    assert(first.MessageText == catalogs[locale][before])
+    assert(first.MessageText == (lines[before] or text), locale)
     Phone.setLanguage("en-us")
     assert(Phone.response(sender, recipient, localized) == "pending")
 end
+-- A language with some translated openers still falls back per missing ID.
+local traditional = catalogs["zh-tw"]
+catalogs["zh-tw"] = {[after] = "還記得那天嗎？"}
+Phone.setLanguage("zh-tw")
+local fallback, _, first = opener()
+assert(first.MessageText == text)
+Phone.setLanguage("ja-jp")
+assert(Phone.response(sender, recipient, fallback) == "pending")
+Phone.setLanguage("en-us")
+catalogs["zh-tw"] = traditional
 local ticket, thread = opener()
 inbox:SendMessageResponse(recipient.id, sender.id, "None", kinds.Negative)
 assert(Phone.response(sender, recipient, ticket) == "no", "Detect a reply made through the native UI")

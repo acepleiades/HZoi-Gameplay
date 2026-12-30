@@ -10,13 +10,17 @@ import runpy
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import preview_assets
+import preview_phone_assets
 
 HERE = Path(__file__).resolve().parent
 RELEASE = runpy.run_path(str(HERE / "prepare-release.py"))
 MOD = RELEASE["MOD"]
 CATALOG = HERE.parents[1] / "docs/encounter-writing"
 FOLLOWUPS = {"after": ("echo", "ask", "end"), "mutual": ("praise", "tease", "challenge")}
-LOCALES = runpy.run_path(str(HERE / "preview_phone_assets.py"))["LOCALES"]
+LOCALES = preview_phone_assets.LOCALES
 
 
 def read_rows(path):
@@ -73,20 +77,26 @@ def writing_copy(*sheets):
     assert korean.keys() == result["en"].keys()
     check_korean_copy(korean)
     result["ko"] = korean
-    chinese = {}
-    for sheet in sheets:
-        for row in read_rows(CATALOG / "zh-CN" / sheet):
-            key, text = row["id"], row["text"]
-            assert key in result["en"] and key not in chinese, key
-            assert re.search(r"[\u4e00-\u9fff]", text) and text != result["en"][key], key
-            assert unicodedata.normalize("NFC", text) == text, key
-            if key.startswith("log."):
-                assert text.endswith("。") and not re.search(r"你|[?？!！]", text), key
-            if key.startswith("after.ask."):
-                assert text.endswith("？"), key
-            chinese[key] = text
-    assert chinese.keys() == result["en"].keys()
-    result["zh-CN"] = chinese
+    for locale in ("zh-CN", "zh-TW"):
+        chinese = {}
+        for sheet in sheets:
+            path = CATALOG / locale / sheet
+            if locale not in preview_assets.COMPLETE_LOCALES and not path.exists():
+                continue
+            for row in read_rows(path):
+                key, text = row["id"], row["text"]
+                assert key in result["en"] and key not in chinese, key
+                assert re.search(r"[\u4e00-\u9fff]", text) and text != result["en"][key], key
+                assert unicodedata.normalize("NFC", text) == text, key
+                if key.startswith("log."):
+                    assert text.endswith("。") and not re.search(r"[你妳?？!！]", text), key
+                if key.startswith("after.ask."):
+                    assert text.endswith("？"), key
+                chinese[key] = text
+        if locale in preview_assets.COMPLETE_LOCALES:
+            assert chinese.keys() == result["en"].keys()
+        if chinese:
+            result[locale] = chinese
     russian = {}
     for sheet in sheets:
         source = read_rows(CATALOG / "ru-RU" / sheet)
@@ -101,7 +111,8 @@ def writing_copy(*sheets):
             if key.startswith("after.ask."):
                 assert text.endswith("?"), key
             russian[key] = text
-    result["ru-RU"] = result["en"] | russian
+    assert russian.keys() == result["en"].keys()
+    result["ru-RU"] = russian
     for key, text in result["ja-JP"].items():
         assert re.search(r"[ぁ-んァ-ヶ一-龠]", text), key
         assert text != result["en"][key], key
@@ -116,6 +127,21 @@ def writing_copy(*sheets):
                    "caught_other": "相手のパートナー", "seen_stop": "途中でやめた"}.get(event)
             if cue:
                 assert cue in text, key
+    for locale in LOCALES:
+        if locale in result:
+            continue
+        lines = {}
+        for sheet in sheets:
+            path = CATALOG / locale / sheet
+            if path.exists():
+                for row in read_rows(path):
+                    key, text = row["id"], row["text"]
+                    assert key in result["en"] and key not in lines, key
+                    lines[key] = text
+        if locale in preview_assets.COMPLETE_LOCALES:
+            assert lines.keys() == result["en"].keys(), locale
+        if lines:
+            result[locale] = lines
     return result
 
 
@@ -176,7 +202,7 @@ def check_table(files, table, sheet, data, field, original=(), copy=None):
         assert strings["Entries"][text_id] == expected
         texts = {"en": key} if copy is None else dict.fromkeys(LOCALES, expected)
         if copy is not None:
-            texts.update({locale: lines[key] for locale, lines in copy.items()})
+            texts.update({locale: lines[key] for locale, lines in copy.items() if key in lines})
         assert strings["Texts"][text_id] == texts
     for step in original:
         token = step["Value"][data][0][field]
@@ -298,13 +324,75 @@ def check_bad_copy(folder, sheet):
             raise AssertionError("Malformed partial writing copy was accepted")
 
 
+def check_locale_staging(folder):
+    # Stage one real reply set and its openers with independently identifiable text.
+    # Exercise both a patchwork of available translations and 15 complete overlays.
+    catalog = folder / "catalog"
+    catalog.mkdir()
+    rows = [r for r in read_rows(CATALOG / "before.csv")
+            if r["voice"] == "plain" and r["moment"] == "free"]
+    for phase in ("before", "after", "mutual"):
+        with (catalog / f"{phase}.csv").open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, rows[0].keys())
+            writer.writeheader()
+            if phase == "before":
+                writer.writerows(rows)
+    (catalog / "voices.csv").write_text("voice\n", encoding="utf-8")
+    mod = folder / "staged"
+    patches = mod / "Content/JsonPatch"
+    patches.mkdir(parents=True)
+    (patches / "InteractionBag_patch.json").write_text(
+        '{"BaseVersion":"test","SaveVersion":"test"}', encoding="utf-8")
+    (mod / "lua/B2").mkdir(parents=True)
+    required = {"en", "ja-JP", "ko", "zh-CN", "zh-TW", "ru-RU"}
+    assert required <= preview_assets.COMPLETE_LOCALES
+    with patch.object(preview_assets, "CATALOG", catalog), patch.object(preview_phone_assets, "CATALOG", catalog), \
+            patch.object(preview_assets, "COMPLETE_LOCALES", required):
+        for full in (False, True):
+            by_key = {r["id"]: {} for r in rows}
+            openers = {}
+            for locale in LOCALES:
+                translated = rows
+                if not full and locale not in required:
+                    turns = {"fr-FR": {"before.hint", "before.yes", "before.ack"},
+                             "de-DE": {"before.close", "before.later"}}.get(locale, set())
+                    translated = [r for r in rows if r["turn"] in turns]
+                if not translated:
+                    continue
+                directory = catalog / ("ko-KR" if locale == "ko" else locale)
+                directory.mkdir(exist_ok=True)
+                culture = "ko-kr" if locale == "ko" else locale.lower()
+                with (directory / "before.csv").open("w", encoding="utf-8", newline="") as f:
+                    writer = csv.writer(f)
+                    writer.writerow(("id", "text"))
+                    for row in translated:
+                        key = row["id"]
+                        text = f"{locale} {key}"
+                        writer.writerow((key, text))
+                        by_key[key][locale] = text
+                        if row["view"] == "sender" and not row["turn"].startswith("before.ack"):
+                            openers.setdefault(culture, {})[key] = text
+            lines = preview_assets.localized_text("before.csv")
+            assert lines == by_key
+            preview_phone_assets.stage(mod, lines)
+            module = (mod / "lua/B2/PhoneOpeners.lua").read_text(encoding="utf-8")
+            lua = runpy.run_path(str(HERE / "prepare-localization.py"))["lua"]
+            assert module.split("\nreturn ", 1)[1] == lua(openers) + "\n"
+            output = RELEASE["load"](mod / "Content/StringTableExport/RuntimeText_CustomMobileMessage.json")
+            for token, english in output["Entries"].items():
+                if "_alternate_" in token:
+                    continue
+                key = english.removeprefix("en ")
+                assert output["Texts"][token] == dict.fromkeys(LOCALES, english) | by_key[key]
+
+
 def check_phone(files, copy=None):
     def check_string(token, key):
         expected = key if copy is None else copy["en"][key]
         assert strings["Entries"][token] == expected
         texts = dict.fromkeys(LOCALES, expected)
         if copy is not None:
-            texts.update({locale: lines[key] for locale, lines in copy.items()})
+            texts.update({locale: lines[key] for locale, lines in copy.items() if key in lines})
         assert strings["Texts"][token] == texts
 
     # Both types of openers use plain text. The phone resolves replies by key.
@@ -318,11 +406,15 @@ def check_phone(files, copy=None):
     if copy is not None:
         lua = runpy.run_path(str(HERE / "prepare-localization.py"))["lua"]
         expected = {}
-        for locale, lines in copy.items():
-            assert len(lines) == 722 + 4189 + 1653 and all(key != text for key, text in lines.items())
+        for locale in LOCALES:
+            lines = copy.get(locale, {})
+            assert all(key != text for key, text in lines.items())
+            if locale in preview_assets.COMPLETE_LOCALES:
+                assert len(lines) == 722 + 4189 + 1653
             culture = "ko-kr" if locale == "ko" else locale.lower()
-            expected[culture] = {key: lines[key] for key in copy["en"] if key in openers}
-            assert expected[culture].keys() == openers
+            translated = {key: lines[key] for key in copy["en"] if key in openers and key in lines}
+            if translated:
+                expected[culture] = translated
         assert module.split("\nreturn ", 1)[1] == lua(expected) + "\n"
     else:
         assert module.endswith("return {}\n")
@@ -446,6 +538,7 @@ def test():
         check_bad_copy(base, "mutual.csv")
         check_bad_copy(base, "relationship-log.csv")
         check_bad_copy(base, "speech.csv")
+        check_locale_staging(base)
         # The stage step copies the SDK. This fixture never runs any Lua.
         sdk = base / "sdk-fixture"
         module = sdk / "sdk/lua/SceneZOIAddon"
@@ -473,8 +566,10 @@ def test():
         check_menu(written)
         check_phone(written, writing_copy("before.csv", "after.csv", "mutual.csv"))
         live = writing_copy("speech.csv")
-        for lines in live.values():
-            assert len(lines) == 8526 and all(text and text not in lines for text in lines.values())
+        for locale, lines in live.items():
+            assert all(text and text not in lines for text in lines.values())
+            if locale in preview_assets.COMPLETE_LOCALES:
+                assert len(lines) == 8526
         check_table(written, "SpeechBubble", "speech.csv", "SpeechBubbleData", "MessageTextId",
                     original, copy=live)
         logs = writing_copy("relationship-log.csv")
@@ -492,5 +587,5 @@ def test():
 if __name__ == "__main__":
     test()
     print("Default localized release, compatibility alias, ID-only routing and baseline isolation passed.")
-    print("Russian writing and English fallback passed for all four dialogue categories.")
+    print("Complete and partial catalogs passed with per-ID English fallback across all writing channels.")
     print("15 locales passed for the phone menu, queue label, alternate closings and six private reactions.")

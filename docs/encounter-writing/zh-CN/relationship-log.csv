@@ -332,7 +332,7 @@ log.shower_kneeling.actor.AChapterWorthKeeping,我在淋浴间跪着给对方口
 log.shower_kneeling.target.plain,我站在淋浴间里，对方给我口交时，我们对上了眼。
 log.shower_kneeling.target.Perfectionist,我站在淋浴间里让对方给我口交，眼神对上时，真想再多看一会儿。
 log.shower_kneeling.target.Activist,我站在淋浴间里，对方给我口交时，我们对上了眼，我在想下回能不能慢一点。
-log.shower_kneeling.target.Helper,我站在淋浴间里，对方给我口交时，我们对上了眼，我差点就承认想让对方来主导。
+log.shower_kneeling.target.Helper,我站在淋浴间里，对方给我口交时，我们对上了眼。我想让对方来主导，却很难说出口。
 log.shower_kneeling.target.Popular,我站在淋浴间里，对方给我口交。我们对视时，我希望自己看起来很自信。
 log.shower_kneeling.target.Achiever,我站在淋浴间里，对方给我口交时，我们对上了眼，我也很得意自己能稳稳站着。
 log.shower_kneeling.target.Artist,我站在淋浴间里让对方给我口交，眼神对上那一刻，比我预想的更亲密。
@@ -546,7 +546,7 @@ log.bed_kissing.actor.AChapterWorthKeeping,我在床上亲吻对方，揉对方�
 log.bed_kissing.actor.TheWorldWentQuiet,我在床上亲吻对方，揉对方的外阴，两人的目光交会了。我们都到了高潮，我脑子里几乎只剩下那个吻。
 log.bed_kissing.actor.ALittleLight,我在床上亲吻对方，揉对方的外阴，和对方目光交会。我们都到了高潮，之后我心里轻松了一阵。
 log.bed_kissing.target.plain,我侧躺在床上，对方亲吻我，揉我的外阴。
-log.bed_kissing.target.Perfectionist,我侧躺在床上，对方亲吻我，揉我的外阴，我只想把某一处的力道用得恰到好处。
+log.bed_kissing.target.Perfectionist,我侧躺在床上，对方一边吻我，一边揉我的外阴。我希望对方揉到那一处时，手上的力道能恰到好处。
 log.bed_kissing.target.Activist,我侧躺在床上，对方亲吻我，揉我的外阴，心想要是我也伸手碰对方，会是什么感觉。
 log.bed_kissing.target.Helper,我侧躺在床上让对方亲吻我，揉我的外阴，想由对方主导，却有点害羞。
 log.bed_kissing.target.Popular,我侧躺在床上，对方亲吻我，揉我的外阴，希望从那个角度看自己还挺好看。
@@ -590,12 +590,12 @@ log.bed_lying.actor.SweetFinish,我在床上扶着对方的肩膀，揉了对方
 log.bed_lying.actor.AMemoryToKeep,我在床上扶着对方的肩膀，揉对方的外阴。我们都到了高潮，之后我一直记得掌心下对方肩膀的触感。
 log.bed_lying.actor.AGoodImpression,我在床上扶着对方的肩膀，揉对方的外阴。我们都到了高潮，我希望对方记得我的手一直很稳。
 log.bed_lying.target.plain,我仰躺在床上，对方抱着我，揉我的外阴。
-log.bed_lying.target.Perfectionist,我仰躺在床上，对方抱着我，揉我的外阴，我想让手上的力道刚刚好。
+log.bed_lying.target.Perfectionist,我仰躺在床上，对方抱着我，揉我的外阴。我希望对方的手不轻不重，力道刚刚好。
 log.bed_lying.target.Activist,我仰躺在床上，对方抱着我，揉我的外阴，我想下次换个角度也许会更舒服。
 log.bed_lying.target.Helper,我仰躺在床上，对方抱着我，揉我的外阴，想请对方来主导，却因为害羞没开口。
 log.bed_lying.target.Popular,我仰躺在床上，对方抱着我，揉我的外阴，我希望自己看起来还挺好看。
 log.bed_lying.target.Achiever,我仰躺在床上，让对方抱着我，揉我的外阴，能耐着性子享受这个节奏，我还挺得意。
-log.bed_lying.target.Artist,我仰躺在床上，对方抱着我，揉我的外阴，那个拥抱让手上的触感比我预想的还要柔和。
+log.bed_lying.target.Artist,我仰躺在床上，对方抱着我，揉我的外阴。在对方怀里，连对方的抚摸也比我想象中更轻柔。
 log.bed_lying.target.Independent,我喜欢仰躺在床上，让对方抱着我，揉我的外阴。
 log.bed_lying.target.Observer,我仰躺在床上，对方一边抱着我，一边揉我的外阴。我才发现，原来我喜欢这样被抱着。
 log.bed_lying.target.Intellect,我仰躺在床上，对方抱着我，揉我的外阴，没想到自己会那么想要那个拥抱。
@@ -1803,7 +1803,7 @@ log.penile_licking.target.Popular,对方舔了我的阴茎，我希望自己看�
 log.penile_licking.target.Achiever,对方舔了我的阴茎，我还挺满意自己能那么沉得住气。
 log.penile_licking.target.Artist,对方舔我的阴茎时，没想到舌头碰上来会那么轻。
 log.penile_licking.target.Independent,对方舔了我的阴茎。我喜欢那种能彻底放松下来的感觉。
-log.penile_licking.target.Observer,对方舔了我的阴茎，我发现自己最喜欢慢慢地舔完整一趟。
+log.penile_licking.target.Observer,对方舔了我的阴茎。我发现自己最喜欢对方用舌头慢慢地从一端舔到另一端。
 log.penile_licking.target.Intellect,对方才舔上我的阴茎，我就兴奋起来了，连自己都没想到。
 log.penile_licking.target.Risk-averse,对方舔了我的阴茎，我想把这件事留在我们两个人之间。
 log.penile_licking.target.Cooperator,我让对方舔了我的阴茎，觉得自己也挺大胆。
@@ -2795,7 +2795,7 @@ log.anilingus.target.FoundOurPace,对方舔了我的肛门。我们都到了高�
 log.anilingus.target.CouldUseAShower,对方舔了我的肛门。我到了高潮，就是一直想把身上洗干净，没能那么满足。
 log.anilingus.target.CouldntKeepAStraightFace,对方舔了我的肛门。有人看见我们，我一慌反倒差点笑出来。
 log.anilingus.target.ALittleLuxury,对方舔了我的肛门。我们都到了高潮，很庆幸能和对方那么放松地待在一起。
-log.anilingus.target.ABreakWellSpent,对方舔了我的肛门。我们都到了高潮，我挺庆幸自己能有这一会儿放纵一下。
+log.anilingus.target.ABreakWellSpent,对方舔了我的肛门。我们都到了高潮，我很庆幸自己肯偶尔放纵这么一回。
 log.anilingus.target.CoolUnderPressure,对方舔了我的肛门。有人看见我们，我倒没让这件事影响自己。
 log.anilingus.target.WhatHaveIDone,对方舔了我的肛门。我的伴侣看见了我们，想到这件事，我心里总有些沉重。
 log.anilingus.target.QuietAgain,对方舔了我的肛门。有人看见我们，我们就停了，我也庆幸没有继续。
