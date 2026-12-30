@@ -61,9 +61,10 @@ The game resolves speech, logs, reply options and closings in its native
 tables. The phone saves the opening message as plain text in the current
 language. Changing language leaves that message intact and the pending
 reply usable. [English](en/), [Japanese](ja-JP/), [Korean](ko-KR/),
-[Simplified Chinese](zh-CN/), [Traditional Chinese (Taiwan)](zh-TW/) and
-[Russian](ru-RU/) each cover all 17,906 assignments across the four channels.
-The [Traditional Chinese batch inventory](zh-TW/README.md) records which
+[Simplified Chinese](zh-CN/), [Traditional Chinese (Taiwan)](zh-TW/),
+[Russian](ru-RU/) and [Brazilian Portuguese](pt-BR/) each cover all 17,906
+assignments across the four channels. The [Traditional Chinese](zh-TW/README.md)
+and [Brazilian Portuguese](pt-BR/README.md) batch inventories record which
 action and dialogue families were reviewed together.
 The game uses English for untranslated assignments. A follow-up in
 English can therefore end with a localized alternate closing.

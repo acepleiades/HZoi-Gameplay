@@ -348,7 +348,7 @@ def check_locale_staging(folder):
     (patches / "InteractionBag_patch.json").write_text(
         '{"BaseVersion":"test","SaveVersion":"test"}', encoding="utf-8")
     (mod / "lua/B2").mkdir(parents=True)
-    required = {"en", "ja-JP", "ko", "zh-CN", "zh-TW", "ru-RU"}
+    required = {"en", "ja-JP", "ko", "zh-CN", "zh-TW", "ru-RU", "pt-BR"}
     assert required <= preview_assets.COMPLETE_LOCALES
     with patch.object(preview_assets, "CATALOG", catalog), patch.object(preview_phone_assets, "CATALOG", catalog), \
             patch.object(preview_assets, "COMPLETE_LOCALES", required):

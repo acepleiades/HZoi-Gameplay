@@ -11,7 +11,7 @@ import runpy
 SOURCE = Path(__file__).resolve().parent
 CATALOG = SOURCE.parents[1] / "docs/encounter-writing"
 MOD = "HZoiGameplay_4BD2AC16"
-COMPLETE_LOCALES = {"en", "ja-JP", "ko", "zh-CN", "zh-TW", "ru-RU"}
+COMPLETE_LOCALES = {"en", "ja-JP", "ko", "zh-CN", "zh-TW", "ru-RU", "pt-BR"}
 
 
 def row_id(key):

@@ -310,6 +310,50 @@ const inGameExamples = {
       "在床上，我跨坐在對方身上，抱著對方，對方插入我的陰道，在上面讓我一陣興奮。",
       "在床上，對方在上面俯身吻我，我插入對方的陰道，自己居然緊張到那樣，想想差點笑出來。"
     ]
+  },
+  "pt-BR": {
+    "before": {
+      "open": "Bora foder mais tarde? Tô a fim de tentar uma coisa nova!",
+      "choices": [
+        {
+          "reply": "Topo! Lá se foi minha pose.",
+          "close": "Porra, sim, preciso disso!"
+        },
+        {
+          "reply": "Fica pra outra. Se comporta até lá.",
+          "close": "Ah, beleza! Me chama quando tiver a fim."
+        },
+        {
+          "reply": "Nananão. Boa tentativa.",
+          "close": "Ah, tudo bem, eu tinha que tentar!"
+        }
+      ]
+    },
+    "during": [
+      "Você me fodia o dia todo se pudesse.",
+      "É, meu pau não sabe mentir."
+    ],
+    "after": {
+      "open": "Te abraçar enquanto eu cavalgava seu pau me deu um puta tesão. Quero sentir aquilo de novo.",
+      "choices": [
+        {
+          "reply": "Estar dentro de você acabou com a minha concentração de hoje. Me deve um repeteco. Ou dois.",
+          "close": "Pronto. Já quero outra!"
+        },
+        {
+          "reply": "Tenho chance de entrar em você de novo ou vou ter que usar a imaginação?",
+          "close": "Continua que eu vou pagar pra ver."
+        },
+        {
+          "reply": "Uma foda boa e já tá pensando em mim? Se complicou, hein.",
+          "close": "Ah, agora é pessoal. Tomara que goste de perder."
+        }
+      ]
+    },
+    "memories": [
+      "Na cama, fiquei por cima e abracei quem me penetrava. Estar por cima me deu uma onda de prazer.",
+      "Na cama, recebi um beijo de quem estava por cima durante a penetração. Quase sorri do meu próprio nervosismo."
+    ]
   }
 };
 
@@ -584,51 +628,6 @@ const siteExamples = {
       "A letto era sopra di me e mi ha baciato mentre la penetravo. Mi è quasi venuto da sorridere al pensiero di quanto fossi nervoso."
     ],
     "notice": "Questi esempi sono stati tradotti per il sito. Nel gioco li vedrai in inglese."
-  },
-  "pt-BR": {
-    "before": {
-      "open": "Bora foder mais tarde? Tô a fim de tentar uma coisa nova!",
-      "choices": [
-        {
-          "reply": "Bora! E eu aqui tentando me fazer de difícil.",
-          "close": "Porra, sim! Tô precisando disso!"
-        },
-        {
-          "reply": "Fica pra outra hora. Se comporta até lá, hein.",
-          "close": "Ha, tá bom! Me chama quando der vontade."
-        },
-        {
-          "reply": "Não vai rolar. Mas valeu a tentativa.",
-          "close": "Ah, tinha que tentar, né!"
-        }
-      ]
-    },
-    "during": [
-      "Se pudesse, você me fodia o dia inteiro.",
-      "É, meu pau não sabe mentir."
-    ],
-    "after": {
-      "open": "Que tesão te abraçar enquanto eu cavalgava no teu pau. Quero sentir aquilo de novo.",
-      "choices": [
-        {
-          "reply": "Depois de sentir meu pau dentro de você, não consegui me concentrar o dia todo. Tá me devendo uma revanche. Ou duas.",
-          "close": "Então vem! Já tô pronta pra outra!"
-        },
-        {
-          "reply": "Vai dar pra eu meter em você de novo ou vou ter que ficar só na imaginação?",
-          "close": "Continua assim que eu vou pagar pra ver."
-        },
-        {
-          "reply": "Uma foda boa e já tá aí pensando em mim? Agora você tá ferrada.",
-          "close": "Ah, agora é pessoal. Espero que goste de perder."
-        }
-      ]
-    },
-    "memories": [
-      "Que frio na barriga deu ficar por cima. Na cama, montei nele e o abracei enquanto ele me penetrava.",
-      "Na cama, ela estava por cima e me beijou enquanto eu a penetrava. Quase ri de tão nervoso que eu estava."
-    ],
-    "notice": "Estes exemplos foram traduzidos para o site. No jogo, você vai ver a versão em inglês."
   },
   "pt-PT": {
     "before": {
