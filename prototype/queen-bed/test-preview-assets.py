@@ -171,8 +171,12 @@ def stage(folder, sdk, switch=None):
                  "MemoryCatalog", "DialogueSelection", "PhoneOpeners", "PostText", "TextAutonomy", "TextPersonality"):
         assert (f"lua/B2/{name}.lua" in files) == enabled, name
         assert (name in imports) == enabled, name
-    menu = files["non_ufs/JsonPatch/Text_UI_patch.json"].read_text(encoding="utf-8")
-    assert ("HZoiGameplay_TextPreview" in menu) == enabled
+    # Keep the native composer and its send path untouched for every build mode.
+    assert "lua/B2/Components/B2MobileMessageComponent.lua" not in files
+    assert "non_ufs/JsonPatch/MobileMessageSend_patch.json" not in files
+    for name in ("TalkSelection", "Text_UI", "InteractionBag", "Interaction", "Action_Interaction"):
+        content = files[f"non_ufs/JsonPatch/{name}_patch.json"].read_text(encoding="utf-8-sig")
+        assert "HZoiGameplay_TextPreview" not in content, name
     return files
 
 
@@ -479,50 +483,29 @@ def check_phone(files, copy=None):
 
 
 def check_menu(files):
-    bag = "HZoiGameplay_TextPreview"
-
     def patch(name):
         return RELEASE["load"](files[f"non_ufs/JsonPatch/{name}_patch.json"])["PatchList"]
 
-    def lookup(name, column, identifier=bag):
+    def lookup(name, column, identifier):
         row, = [step["Value"] for step in patch(name) if step["Value"].get(column) == identifier]
         return row
 
     romance = [step for step in patch("TalkSelection")
                if step["Query"] == "TalkSelection[Id=Romance].InteractionBagList"]
     assert all(step["Method"] == "Append" and step["Enabled"] for step in romance)
-    assert [step["Value"] for step in romance] == [["HZoiGameplay_FindVenue"], [bag]]
-    command = lookup("InteractionBag", "Id")
+    assert [step["Value"] for step in romance] == [["HZoiGameplay_FindVenue"]]
     invitation = lookup("InteractionBag", "Id", "HZoiGameplay_FindVenue")
     assert invitation["InteractionBagTags"] and "Not_FromRemoteCity_SelfTarget" in invitation["InteractionEnableConditionIds"]
-    assert command["InteractionVisibleConditionIds"] == command["InteractionEnableConditionIds"] == [
-        "HZoiGameplay_CanFindVenue"]
-    assert not command.get("EnqueueConditionIds") and not command.get("InteractionBagTags")
-    assert command["PostureGroupId"] == "AllGroup" and command["bGhostAvailable"]
-    assert command["AgingConditionFlags"] == 511 and not command["bAddSameInteractionToGroupMember"]
-    sequence, = command["InteractionSequence"]
-    action, = sequence["InteractionInfos"]
-    assert action["InteractionId"] == bag and not command["DisplayInfo"]["bHideUI"]
-    assert lookup("Interaction", "ID")["ActionIdList"] == [bag]
-    delay, = lookup("Action_Interaction", "id")["actions"]
-    assert delay["command"] == "Delay" and delay["baseObject"] == "Self"
-    assert delay["f1"] == 0.1 and delay["bEnableInsertAutoMove"] is False
     assert lookup("Action_Interaction", "id", "HZoiGameplay_WaitForClock")["actions"][0]["f1"] == 1440
     ui = lookup("Text_UI", "Id", "SceneZOI_Declaration_hzoi-gameplay__interaction_menu__invitations")
-    entry, = [v for v in json.loads(ui["Text"])["data"]["entries"] if v["id"] == bag]
-    assert entry["menu"] == "talk" and entry["label"] == "Send a Flirty Text" and not entry.get("mood_locks")
+    entries = json.loads(ui["Text"])["data"]["entries"]
+    assert any(entry["id"] == "HZoiGameplay_FindVenue" and entry["menu"] == "talk" for entry in entries)
     strings = RELEASE["load"](files["non_ufs/StringTableExport/RuntimeText_InteractionBag.json"])
     assert strings["TableId"] == "ST_InteractionBag_4BD2AC16"
-    token = command["DisplayInfo"]["DisplayTextId"]
-    assert token == command["DisplayInfo"]["OverrideQueueTextId"]
-    assert strings["Entries"][token] == entry["label"]
+    assert "Send a Flirty Text" not in strings["Entries"].values()
     assert strings["Entries"][invitation["DisplayInfo"]["DisplayTextId"]] == "Invite to Have Sex"
     catalogs = runpy.run_path(str(HERE / "prepare-localization.py"))["load_catalogs"]()
-    assert entry["translations"].keys() == {lang.lower() for lang in catalogs}
     for lang, catalog in catalogs.items():
-        translation = entry["translations"][lang.lower()]
-        assert translation == catalog["messages"][entry["label"]]
-        assert (translation == entry["label"]) == (lang == "en-US")
         native = {"en-US": "en", "ko-KR": "ko"}.get(lang, lang)
         for key, title in strings["Entries"].items():
             assert strings["Texts"][key][native] == catalog["messages"][title]
@@ -588,4 +571,4 @@ if __name__ == "__main__":
     test()
     print("Default localized release, compatibility alias, ID-only routing and baseline isolation passed.")
     print("Complete and partial catalogs passed with per-ID English fallback across all writing channels.")
-    print("15 locales passed for the phone menu, queue label, alternate closings and six private reactions.")
+    print("15 locales passed for the invitation queue label, alternate closings and six private reactions.")

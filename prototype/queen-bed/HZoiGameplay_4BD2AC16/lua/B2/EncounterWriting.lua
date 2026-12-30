@@ -8,7 +8,7 @@ local Style = require("TextPersonality")
 local Native = require("WitnessNative")
 local Initiative = require("NpcInitiative")
 local History = require("GameplayDiagnostics")
-local M = {bag = "HZoiGameplay_TextPreview", setLanguage = Phone.setLanguage}
+local M = {setLanguage = Phone.setLanguage}
 local MINUTE, MAX_PAIRS = 600000000, 64
 local pairsById, order, lastTime, poll, pending = {}, {}, nil, 0, 0
 local Selection = require("DialogueSelection")
@@ -308,6 +308,7 @@ function M.opportunity(now,current,members)
     return Texts.scan(now,current,members,canOpen,canText,sendOpener)
 end
 
+-- Deterministic dispatch for offline writing tests. No in-game action calls this.
 function M.manual(who, other, actor)
     if not who or not other or who==other then return "unavailable" end
     local a,b = actor(who),actor(other)

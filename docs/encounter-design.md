@@ -14,7 +14,7 @@ Animation packs supply the scenes for each pair and venue.
 | --- | --- |
 | How do I invite someone? | [Player actions](#player-interaction) · [Eligibility and scores](#who-can-invite-whom) · [Invitation and answer](#content-check-and-invitation) |
 | When do Zois take the initiative? | [Social events](#social-events-during-invitations) · [Autonomy and cooldowns](#npc-initiative) |
-| How do I text a Zoi and see their memories? | [Texts and invitation odds](#texting-before-an-encounter) · [Speech, memories and follow-ups](#speech-and-memories) |
+| When do Zois text and where can I read their memories? | [Texts and invitation odds](#texting-before-an-encounter) · [Speech, memories and follow-ups](#speech-and-memories) |
 | Where will the pair go? | [Venue selection](#automatic-venue-selection) · [Walking and waiting](#venue-arrival-and-pathfinding) · [Privacy](#arrival-privacy-check) |
 | What happens if someone walks in? | [Witness behavior](#what-the-witness-does) · [Stop votes](#how-the-participants-react) · [Cheating](#native-cheating-reaction) |
 | What carries over afterward? | [Playback and consequences](#playback-and-consequences) · [Moodlets](#outcome-moodlets-and-personality) |
@@ -180,18 +180,16 @@ during either cooldown. See [`NpcInitiative.lua`](../prototype/queen-bed/HZoiGam
 
 ### Texting before an encounter
 
-HZoi Gameplay 1.9.0 includes **17,906 lines** in each of six languages.
+HZoi Gameplay 1.9.1 includes **17,906 lines** in each of six languages.
 [Language setup](../README.md#play-in-another-language) ·
 [Try all four features](encounter-memories.md#try-texts-conversations-and-memories) ·
 [Writing catalog](encounter-writing/README.md)
 
-Choose **More → Romance → Send a Flirty Text** on a partner. The manual
-command uses the game's `IsLovable` condition and the sender's directional
-relationship threshold. It has no independent growth stage, body, ghost,
-mood, social event, venue, or city filter. The game handles phone availability.
-Both Zois need each other's number. A block or a thread waiting
-for a reply prevents another message. A pending follow-up takes priority
-over a new opening message.
+Zois start these conversations on their own. You can answer in
+**Messages** when you control the recipient. Both Zois need each other's
+number. The game’s `IsLovable` check and the sender's directional relationship
+threshold apply. A block, an unanswered thread or a pending follow-up
+prevents a new opener.
 
 An autonomous sender can text an eligible partner while both are loaded
 and awake, even during ordinary activities. The pair must be on different
@@ -412,8 +410,7 @@ The [larger-roster logic](encounter-memories.md#pair-evidence-in-a-larger-roster
 groups observed actions by pair. Each verified pair gets separate logs,
 speech and phone history. Invitations still start with two Zois.
 
-**Afterward**, either partner can send the pending follow-up through the
-same Romance menu. Otherwise the invited partner can send it after 30–90
+**Afterward**, the invited partner can send a follow-up after 30–90
 in-game minutes with autonomy enabled and at least three metres between
 them. Temporary phone failures get another check after 15 minutes. The
 draft expires after six hours. Dispatch starts a 24-hour wait for another
@@ -770,6 +767,7 @@ and compare the phones with `gameplay_runtime/history.cfg`.
 
 | Try | Expected result |
 | --- | --- |
+| Check the partner’s **Romance** menu, then let the pair spend time apart with autonomy enabled. | **Have Sex** remains available for eligible partners. The flirty text arrives through the phone without a manual send command. |
 | Switch control to the recipient before a reply is due, then repeat with an uncontrolled recipient and autonomy on. | The player keeps the three choices while in control. An automatic reply records `text_auto_reply`. Only a confirmed `text_reply` changes the pair's odds. |
 | After **Yes**, fail an approach, then start the same pair through **Have Sex**. Repeat with **Have Sex Here** and reverse the inviter. | Only playback records `text_interest_used`. Neither manual route records a new `initiative_cooldown`. Existing cooldowns keep their deadlines. |
 | Let a sender on cooldown try the same pair autonomously after **Yes**. Check another partner too. | Only the original pair can record `initiative_interest` with `cooldown_bypassed=true`. Successful autonomous playback records the sender's new deadline. |

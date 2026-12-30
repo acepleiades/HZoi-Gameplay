@@ -35,14 +35,6 @@ assert(Localization.culture() == "ru-ru")
 time, setting = 25, "ru-RU_mod"
 assert(Localization.culture() == "ru-ru")
 local notices = {
-    "Text sent.",
-    "Delivery unconfirmed. Check Messages before sending again.",
-    "These Zois can’t flirt by text right now.",
-    "These Zois need each other’s phone numbers.",
-    "One of these Zois has blocked the other.",
-    "This conversation is waiting for a reply.",
-    "This Zoi can’t receive texts right now.",
-    "Couldn’t send the text.",
     "The selected shower booth is occupied or unavailable.",
     "Both Zois need a clear path to the selected shower booth.",
     "SceneZOI could not find a supported venue here.",

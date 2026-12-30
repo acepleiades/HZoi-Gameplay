@@ -1,14 +1,5 @@
 {
   "messages": {
-    "Send a Flirty Text": "설레는 문자 보내기",
-    "Text sent.": "문자를 보냈습니다.",
-    "Delivery unconfirmed. Check Messages before sending again.": "전송 여부를 확인할 수 없습니다. 다시 보내기 전에 메시지 앱을 확인하세요.",
-    "These Zois can’t flirt by text right now.": "두 Zoi는 지금 문자로 호감을 표현할 수 없습니다.",
-    "These Zois need each other’s phone numbers.": "두 Zoi가 서로의 전화번호를 알고 있어야 합니다.",
-    "One of these Zois has blocked the other.": "두 Zoi 중 한 명이 상대방을 차단했습니다.",
-    "This conversation is waiting for a reply.": "이 대화에는 아직 답장이 오지 않았습니다.",
-    "This Zoi can’t receive texts right now.": "이 Zoi는 지금 문자를 받을 수 없습니다.",
-    "Couldn’t send the text.": "문자를 보내지 못했습니다.",
     "Invite to Have Sex": "성관계 제안하기",
     "Have Sex": "성관계하기",
     "Have Sex Here": "여기서 성관계하기",

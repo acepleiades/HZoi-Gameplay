@@ -67,23 +67,24 @@ at a pool party might invite someone. The DJ stays on duty.
 
 ### Texts, conversations and memories
 
-- **Before an encounter**, click a partner and choose **More → Romance →
-  Send a Flirty Text**. Both Zois need each other’s number. Switch to the
-  recipient and open **Messages** to answer, or let them reply with autonomy
-  on. A positive reply makes a spontaneous invitation more likely for six
-  in-game hours. A text alone never starts an encounter.
+- **Before an encounter**, Zois with autonomy enabled can send flirty
+  texts to eligible partners once they’ve exchanged numbers. Keep them
+  awake on different properties or in separate rooms at least eight metres
+  apart. Open **Messages** as the recipient to reply. A positive reply
+  makes a spontaneous invitation more likely for six in-game hours.
+  A text alone never starts an encounter.
 - **During an encounter**, Zois can comment on what they’re doing and
   answer each other. Personality shapes how they talk. They can keep
   talking in manual mode, even while you control someone else.
 - **Afterward**, open **Relationships**, select the partner and check
   **Relationship Log**. Switch Zois to see how the other partner remembers
-  the same moment. You can also use **Send a Flirty Text** again to send
-  a pending follow-up. When both partners finish, you may get to praise,
-  tease or challenge the sender. A confident reply can hide hurt feelings.
+  the same moment. The invited partner may text you afterward. When
+  both partners finish, you may get to praise, tease or challenge the
+  sender. A confident reply can hide hurt feelings.
 
-Zois can also send messages on their own. Texts and memories can include
-explicit sexual language. These features follow HZoi Gameplay encounters.
-SceneZOI debug starts skip them.
+Zois start these conversations on their own. You can choose how to reply
+in **Messages**. Texts and memories can include explicit sexual language.
+SceneZOI debug starts skip HZoi Gameplay's encounter writing.
 [Texting rules](docs/encounter-design.md#texting-before-an-encounter) ·
 [When Zois speak and what they remember](docs/encounter-design.md#speech-and-memories) ·
 [How replies affect mood and future texts](docs/encounter-design.md#how-a-follow-up-lands)

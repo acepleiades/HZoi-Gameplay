@@ -279,7 +279,7 @@ local function dispatch(sender, recipient, id, choices, ctx, outcome)
     return "submitted"
 end
 
--- Only the direct Romance action sets manual=true.
+-- Only the direct dispatch fixture uses manual=true.
 function M.send(sender, recipient, id, choices, origin)
     local ctx, result = {manual = origin == true, autonomous = origin == "autonomous"}, {attempted = false}
     local ok, code = pcall(dispatch, sender, recipient, id, choices, ctx, result)

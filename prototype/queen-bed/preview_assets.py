@@ -95,10 +95,11 @@ def stage_records(mod, logs=None, live=None):
     locales = localization["load_catalogs"]()
     bubbles = localization["read_csv"]("speech-text.csv")
     native_names = {"en-US": "en", "ko-KR": "ko"}
+    invitations = localization["read_csv"]("interaction-text.csv")
     translated = {
         key: {native_names.get(culture, culture): texts["messages"][english]
               for culture, texts in locales.items()}
-        for key, english in bubbles.items()
+        for key, english in (bubbles | invitations).items()
     }
     cultures = [native_names.get(culture, culture) for culture in locales]
     existing = len(bubbles)
@@ -133,7 +134,7 @@ def stage_records(mod, logs=None, live=None):
         })
     save(speech_path, speech)
     save(patches / "RelationshipRecord_patch.json", records)
-    for name, values in (("SpeechBubble", bubbles), ("RelationshipRecord", memories)):
+    for name, values in (("SpeechBubble", bubbles), ("RelationshipRecord", memories), ("InteractionBag", invitations)):
         # Entries supplies the native fallback for untranslated IDs.
         save(strings / f"RuntimeText_{name}.json", {
             "TableId": f"ST_{name}_4BD2AC16", "Entries": values,
@@ -147,7 +148,6 @@ def stage_records(mod, logs=None, live=None):
 def stage(mod, writing_preview=False):
     import preview_phone_assets
     import preview_reactions
-    import preview_text_menu
 
     mod = mod.resolve()
     if mod.name != MOD or mod.is_relative_to(SOURCE) or mod.parent.name != "Mods":
@@ -162,7 +162,6 @@ def stage(mod, writing_preview=False):
     stage_records(mod, logs, live)
     preview_phone_assets.stage(mod, phone)
     preview_reactions.stage(mod)
-    preview_text_menu.stage_menu(mod)
     if writing_preview:
         (mod / "lua/B1/WritingLocaleEnabled.lua").write_text(
             "return true\n", encoding="utf-8", newline="\n")

@@ -1,0 +1,5 @@
+# prepare-localization.py --check compares these outputs byte for byte.
+prototype/queen-bed/HZoiGameplay_4BD2AC16/Content/JsonPatch/Text_UI_patch.json text eol=lf
+prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B1/Translations.lua text eol=lf
+prototype/queen-bed/HZoiGameplay_4BD2AC16/lua/B2/StopReasons.lua text eol=lf
+prototype/queen-bed/HZoiGameplay_4BD2AC16/l10n/*/Blue_Data.po text eol=crlf

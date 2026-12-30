@@ -1,6 +1,6 @@
 # Encounter memories, dialogue and messages
 
-**Design and test plan** · HZoi Gameplay 1.9.0, SceneZOI 1.16.0 and HZoi 1.9.0.
+**Design and test plan** · HZoi Gameplay 1.9.1, SceneZOI 1.16.0 and HZoi 1.9.0.
 
 **One shared moment, two different accounts.** Choose an action both partners
 actually shared. Let each Zoi notice a different detail and interpret it
@@ -387,20 +387,21 @@ Review the 24-line pilot before commissioning the full batch.
 
 The [standard release](../README.md#install) includes all four channels.
 Follow the [language setup](../README.md#play-in-another-language) before
-testing. The same command sends either kind of text, with a pending
-follow-up taking priority.
+testing. Zois start conversations automatically. You can choose the
+recipient's reply in **Messages**.
 
 For a routing check, add `--id-preview` to the [staging command](release-build.md#stage-and-cook).
 This displays IDs in place of dialogue. Use a test save for this mode.
 The game can retain the original messages and Relationship Log records
 even after you change builds.
 
-1. Click an eligible partner and scroll to the bottom of **More → Romance**.
-   Choose **Send a Flirty Text**.
-   Each Zoi needs the other's number. Switch to the recipient and open
-   **Messages** to try a reply. Each answer to an opener gets one
-   acknowledgment in the original sender’s voice. Leave the recipient uncontrolled with autonomy on
-   to try a delayed reply. Texting never books a venue or accepts an invitation.
+1. Enable autonomy for a sender who has exchanged phone numbers with
+   an eligible partner. Keep them awake on different properties or in
+   separate rooms at least eight metres apart. Allow time for an
+   [automatic opener](#autonomous-texts). Control the recipient to try a
+   reply in **Messages**, or leave them uncontrolled with autonomy on to
+   try a delayed reply. The sender closes each answered thread once.
+   Texting never books a venue or accepts an invitation.
 2. Start a regular HZoi Gameplay encounter. Stay on a supported activity
    for three seconds, then leave it running in manual mode for a couple
    of minutes. Watch for remarks and exchanges about 16–24 seconds apart.
@@ -412,8 +413,7 @@ even after you change builds.
    the `actor` and `target` roles independently of who invited whom or
    who performs the motion. Mutual roles have equal standing.
    In the ID preview, the last part of the ID can identify a personality, a moodlet or an event.
-4. Use **Send a Flirty Text** again to try the pending follow-up right
-   away. Otherwise the invited partner can send it after 30–90 game minutes
+4. The invited partner can send a follow-up after 30–90 game minutes
    if autonomy and phone availability allow, once the pair is at least
    three metres apart. When both partners belong to the active household,
    inZOI can decline NPC sends even when their phones work. The mod
@@ -439,7 +439,7 @@ A personality change leaves existing log entries alone.
 The mod keeps draft and callback data in memory for this loaded game.
 Reloading clears them. For troubleshooting, check `gameplay_runtime/history.cfg`
 for `ambient_requested`, `ambient_status`, `memory_log`, `text_scheduled`,
-`text_dispatch` and `text_preview`. The checklist below tracks
+`text_dispatch`, `text_opener` and `text_followup`. The checklist below tracks
 implementation and further testing.
 
 ### Autonomous texts
@@ -452,7 +452,7 @@ pending invitation, session, blocked number or unanswered thread can
 prevent it. A pending follow-up takes priority.
 
 - The first opportunity comes after 5–60 game minutes. Later checks are
-  spaced 45–120 minutes apart. These are opportunities, not appointments.
+  spaced 45–120 minutes apart. A check can pass without a message.
   The scheduler uses the existing roster and checks at most four senders
   per pass, at least five game minutes apart. Candidates on another property
   get triple the weight of a candidate in another room.
@@ -506,7 +506,7 @@ The [HZoi sofa handjob scene][sofa] gives us a much better one. The
 female Zoi gives the male Zoi a handjob (`handjob`), he holds her waist
 (`holding_waist`), and they look each other in the eye (`eye_contact`).
 In this example, she is the action’s **actor** and he’s its **target**.
-Either one can invite the other, speak first or send the follow-up.
+Either one can invite the other or speak first. The invited partner can send the follow-up.
 
 ### Same scene, different perspectives
 
@@ -603,9 +603,8 @@ private log.
    among fresh, equally valid variants. If the selected activity would
    repeat a recent opening for either speaker, try the other verified
    activities for this pair before repeating. Keep both perspectives and
-   all three answers on the chosen activity. An automatic pre-encounter text
-   still uses mood and nature weights. Manual openers draw from all four
-   styles before repeating. Keep all writing decisions separate from
+   all three answers on the chosen activity. A pre-encounter text
+   uses mood and nature weights. Keep all writing decisions separate from
    the encounter outcome and store one decision per draft.
 
 **Test the distinction.** Add Materialistic (`Snob`) to the Visionary
@@ -847,9 +846,9 @@ separate, including their replies.
 
 | Opportunity | First message | Response branches |
 | --- | --- | --- |
-| Before, without a memory | Player or autonomous `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | The sender closes Yes with `before.ack`, Later with `before.ack_later` and No with `before.ack_no`. Silence adds nothing. |
+| Before, without a memory | An autonomous sender chooses `before.hint`, `before.suggest`, `before.play` or `before.close`. Autonomous openers require separation. | The sender closes Yes with `before.ack`, Later with `before.ack_later` and No with `before.ack_no`. Silence adds nothing. |
 | Before, referring back | `before.callback` requires a retained, verified moment with this same partner and direction. | Use the same three choices. No assumption that the sender wants to repeat the same role. |
-| After a normal ending | Either Zoi can send the follow-up manually. The invited partner can send it autonomously after 30–90 game minutes once the pair is at least three metres apart. The draft expires after six hours. | The default choices are `after.echo`, `after.ask` and `after.end`. Each gets its matching `after.ack_echo`, `after.ack_ask` or `after.ack_end`. |
+| After a normal ending | The invited partner can send a follow-up after 30–90 game minutes once the pair is at least three metres apart. The draft expires after six hours. | The default choices are `after.echo`, `after.ask` and `after.end`. Each gets its matching `after.ack_echo`, `after.ack_ask` or `after.ack_end`. |
 | Both partners finished | Use the same `after.send` opener. Messages about a witness or low hygiene keep the default choices. | Other eligible messages offer `mutual.praise`, `mutual.tease` and `mutual.challenge`. The sender closes with `mutual.ack_praise`, `mutual.ack_tease` or `mutual.ack_challenge`. |
 | Caught or stopped by a witness | Keep the two private log entries when verified. | Do not schedule a follow-up or use that encounter for a flirtatious callback. |
 
@@ -882,7 +881,7 @@ pay a reward. Test both autonomous and controlled replies.
   The native phone shows an empty bubble when the closing key is missing.
   Silence ends the exchange. Never accept an invitation,
   move either Zoi or spend an encounter cooldown on the player's behalf.
-- [x] Use `IsLovable` and the directional relationship threshold for manual
+- [x] Use `IsLovable` and the directional relationship threshold for all
   texts. Leave message delivery to the native phone. Keep automatic sender,
   distance, social event and cooldown rules separate. Check autonomy before
   automatic dispatch. Check `HasContact`, `IsBlockingContact` and
@@ -915,7 +914,7 @@ pay a reward. Test both autonomous and controlled replies.
 - [x] Stage all five additional full sets in the private ID preview.
 - [x] Exercise [repeated encounters and interrupted exchanges](../prototype/queen-bed/test-encounter-writing.lua).
   Check [simultaneous actions](../prototype/queen-bed/test-group-writing.lua)
-  with three participants, automatic and manual follow-ups, a fourth
+  with three participants, follow-ups in both directions, a fourth
   spectator and an ambiguous completion. Reverse the order of actions
   within one visit to verify that [return memories](../prototype/queen-bed/test-memory.lua)
   require intervening playback.

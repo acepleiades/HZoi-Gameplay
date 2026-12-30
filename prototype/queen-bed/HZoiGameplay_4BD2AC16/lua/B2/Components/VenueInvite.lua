@@ -1036,25 +1036,9 @@ local function witnessBusy(who)
     return participants[who] ~= nil or invitationEntries[who] ~= nil
 end
 
-local function sendPreviewText(who, bag, target, queueId)
-    if not who or who ~= controlledId() then return end
-    local entry = nativeEntry(who, bag, target, queueId)
-    if not entry or (entry.reason ~= nil and not playerInitiated(entry)) then return end
-    local status = preview("manual", who, entry.target, actor) or "error"
-    History.record("text_preview", {sender=who, recipient=entry.target, status=status, queue_id=queueId})
-    inzoi.message.send_to_client(entity(who), "HZoiGameplay.TextStatus", "preview.text." .. status)
-end
-
 local function onNativeEvent(kind, event)
     local who, target = id(event.entity_id), id(event.target_entity_id)
     local bag = tostring(event.interaction_bag_id)
-    if Writing and bag == Writing.bag then
-        if kind == "started" then
-            local ok, problem = pcall(sendPreviewText, who, bag, target, event.interaction_queue_id)
-            if not ok then History.record("writing_error", {step="manual_event", code=History.errorCode(problem)}) end
-        end
-        return
-    end
     if bag == Reaction.bag or bag == Reaction.walk then return Reaction.event(kind, who, target, event) end
     if bag == SELECT_VENUE or bag == FIND_VENUE or bag == QUEUED_FURNITURE then
         if not who then return end

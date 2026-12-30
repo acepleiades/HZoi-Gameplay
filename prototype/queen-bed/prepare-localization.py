@@ -28,7 +28,6 @@ INTERACTION_NAMESPACE = "ST_InteractionBag_4bd2ac16"
 FURNITURE_TRIGGER = "_UIMod_" + MOD.name + "/venue-invitation~scenezoi_furniture"
 HEART_ICON = "/Game/UI/Icon/Conversation/Conversation_Icon_Mood.Conversation_Icon_Mood"
 MOOD_LOCKS = ("Sad", "Uneasy", "Cringing", "Irritated", "Worried")
-PHONE_LABEL = "Send a Flirty Text"
 # These moodlets are staged in the preview's runtime table only.
 TEXT_REACTIONS = {
     "Cherished": ("Touched", 2), "Thrilled": ("Excited", 2),
@@ -224,7 +223,7 @@ def generate():
         folded = culture.lower()
         runtime[folded] = {
             key: value for key, value in messages.items()
-            if key not in stop_keys and key not in native_messages and key not in {"Have Sex Here", "Have Sex", PHONE_LABEL}
+            if key not in stop_keys and key not in native_messages and key not in {"Have Sex Here", "Have Sex"}
         }
         stop_reasons[folded] = {
             reason: {variant: messages[source] for variant, source in variants.items()}

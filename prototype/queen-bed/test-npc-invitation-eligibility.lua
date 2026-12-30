@@ -80,7 +80,7 @@ assert(visible(), "At Romance 30 the partner appears")
 assert(canText(), "The sender's Romance 30 suffices without reading the recipient's score")
 assert(canInvite(first, second), "An ordinary pair at Romance 30 can initiate")
 model.moodBlocked = true
-assert(canText(), "An invitation mood lock must not block a manual text")
+assert(canText(), "Invitation mood locks are separate from the underlying text relationship check")
 assert(eligibility.canSelect(first, second) and not canInvite(first, second),
     "Only the initiator's native mood blocks a compatible invitation")
 model.moodBlocked = false
