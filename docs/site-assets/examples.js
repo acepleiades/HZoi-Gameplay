@@ -354,6 +354,50 @@ const inGameExamples = {
       "Na cama, fiquei por cima e abracei quem me penetrava. Estar por cima me deu uma onda de prazer.",
       "Na cama, recebi um beijo de quem estava por cima durante a penetração. Quase sorri do meu próprio nervosismo."
     ]
+  },
+  "pt-PT": {
+    "before": {
+      "open": "Fodemos logo? Apetece-me experimentar uma coisa nova!",
+      "choices": [
+        {
+          "reply": "Alinho! Lá se foi o meu ar de indiferença.",
+          "close": "Foda-se, sim, preciso mesmo disto!"
+        },
+        {
+          "reply": "Fica para a próxima. Porta-te bem até lá.",
+          "close": "Ah, boa! Diz-me quando te apetecer."
+        },
+        {
+          "reply": "Não. Mas foi bem tentado.",
+          "close": "Olha, tinha de tentar!"
+        }
+      ]
+    },
+    "during": [
+      "Se pudesses fodias-me o dia inteiro.",
+      "Sim, a minha pila não sabe mentir."
+    ],
+    "after": {
+      "open": "Deu-me tanto tesão abraçar-te enquanto montava o teu caralho. Quero outra descarga daquelas.",
+      "choices": [
+        {
+          "reply": "Estar dentro de ti deu cabo da minha concentração para o dia inteiro. Deves-me uma desforra. Ou duas.",
+          "close": "É isso. Por mim repetia já!"
+        },
+        {
+          "reply": "Há hipótese de voltar a entrar em ti ou vou ter de usar a imaginação?",
+          "close": "Continua e eu ainda te ponho à prova."
+        },
+        {
+          "reply": "Uma boa foda e já estás a pensar em mim? Estás tramada.",
+          "close": "Ah, agora é pessoal. Espero que gostes de perder."
+        }
+      ]
+    },
+    "memories": [
+      "Na cama, a cavalo sobre quem me penetrava e de braços à sua volta, ficar por cima deu-me um arrepio de prazer.",
+      "Na cama, beijou-me enquanto estava por cima de mim e eu a penetrava. Quase sorri dos meus próprios nervos."
+    ]
   }
 };
 
@@ -628,51 +672,6 @@ const siteExamples = {
       "A letto era sopra di me e mi ha baciato mentre la penetravo. Mi è quasi venuto da sorridere al pensiero di quanto fossi nervoso."
     ],
     "notice": "Questi esempi sono stati tradotti per il sito. Nel gioco li vedrai in inglese."
-  },
-  "pt-PT": {
-    "before": {
-      "open": "Vamos foder mais logo? Apetece-me experimentar uma coisa nova!",
-      "choices": [
-        {
-          "reply": "Vamos! E eu a tentar armar-me em difícil.",
-          "close": "Foda-se, sim! Estou mesmo a precisar!"
-        },
-        {
-          "reply": "Fica para outra altura. Porta-te bem até lá.",
-          "close": "Ahah, está bem! Diz qualquer coisa quando te apetecer."
-        },
-        {
-          "reply": "Não. Mas foi uma boa tentativa.",
-          "close": "Olha, tinha de tentar!"
-        }
-      ]
-    },
-    "during": [
-      "Se pudesses, fodias-me o dia todo.",
-      "Pois, o meu caralho não sabe mentir."
-    ],
-    "after": {
-      "open": "Fiquei cheia de tesão a cavalgar o teu caralho agarrada a ti. Quero voltar a sentir aquilo.",
-      "choices": [
-        {
-          "reply": "Depois de estar dentro de ti, passei o dia sem me conseguir concentrar. Deves-me uma segunda volta. Ou duas.",
-          "close": "É já! Estou pronta para outra!"
-        },
-        {
-          "reply": "Posso voltar a metê-lo em ti ou vou ter de usar a imaginação?",
-          "close": "Continua a falar assim e vou ver se tens coragem."
-        },
-        {
-          "reply": "Uma boa queca e já estás a pensar em mim? Estás tramada.",
-          "close": "Ai é? Agora levo isto a peito. Espero que gostes de perder."
-        }
-      ]
-    },
-    "memories": [
-      "Foi uma adrenalina ficar por cima. Na cama, pus-me a cavalo nele e abracei-o enquanto me penetrava.",
-      "Na cama, ela estava por cima de mim e beijou-me enquanto eu a penetrava. Quase me ri de tão nervoso que estava."
-    ],
-    "notice": "Estes exemplos foram traduzidos para o site. No jogo, vais ver a versão em inglês."
   },
   "tr-TR": {
     "before": {

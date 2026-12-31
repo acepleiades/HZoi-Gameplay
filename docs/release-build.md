@@ -61,8 +61,8 @@ HZoi Gameplay GPLv3 license as `LICENSE.txt` and the SceneZOI SDK's separate lic
 
 Use the default stage command for public releases. It includes participant
 speech, phone messages and Relationship Log entries in English, Japanese,
-Korean, Simplified Chinese, Traditional Chinese (Taiwan), Russian and Brazilian
-Portuguese. The build requires all 17,906 writing IDs in each of these seven
+Korean, Simplified Chinese, Traditional Chinese (Taiwan), Russian, Brazilian Portuguese and
+European Portuguese. The build requires all 17,906 writing IDs in each of these eight
 languages. Partial catalogs use translated lines wherever available and English
 for the remaining IDs. To stage a new supported language, put its reviewed UTF-8
 `id,text` rows in `docs/encounter-writing/<locale>/` using the same sheet names

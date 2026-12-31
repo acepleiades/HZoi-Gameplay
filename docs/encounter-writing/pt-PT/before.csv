@@ -1,0 +1,723 @@
+id,text
+before.callback.handjob.actor.plain,Queres outra vez a minha mão na tua pila?
+before.callback.handjob.actor.Perfectionist,Quero outra vez o teu caralho na minha mão. Tal e qual como da última vez.
+before.callback.handjob.actor.Activist,E se te batesse outra punheta?
+before.callback.handjob.actor.Helper,Gostava de te bater outra punheta... se te apetecer.
+before.callback.handjob.actor.Popular,Já tens saudades daquela punheta que te bati? Talvez me convenças a bater-te outra…
+before.callback.handjob.actor.Achiever,Deixa-me voltar a bater-te uma punheta.
+before.callback.handjob.actor.Artist,Nem acredito que estou a escrever isto... quero voltar a sentir o teu caralho na mão.
+before.callback.handjob.actor.Independent,Apetece-me voltar a pôr a mão na tua pila. Alinhas?
+before.callback.handjob.actor.Observer,Achas que te consigo bater uma punheta ainda melhor que a última?
+before.callback.handjob.actor.Intellect,Até te batia outra punheta. Fica a ideia.
+before.callback.handjob.actor.Risk-averse,Tenho saudades de sentir o teu caralho na mão...
+before.callback.handjob.actor.Cooperator,A minha mão já tem saudades da tua pila… desafias-me a tratar disso?
+before.callback.handjob.actor.Entertainer,Ponho outra vez esta mão a trabalhar nesse teu caralho?
+before.callback.handjob.actor.Adventurer,"Foda-se, apetecia-me tanto bater-te outra punheta!"
+before.callback.handjob.actor.Arrogant,Põe-me outra vez esse caralho na mão. Quero repetir.
+before.callback.handjob.actor.Leader,Volto a usar a mão. Queres que te bata uma punheta?
+before.callback.handjob.actor.Peacemaker,Gostei de te tocar assim. Posso voltar a bater-te uma punheta?
+before.callback.handjob.actor.Dreamer,Tenho umas saudades de te sentir na mão… deixas-me bater-te outra punheta?
+before.callback.handjob.actor.Romantic,"Meu Deus, soube tão bem sentir-te na mão. Queres que te bata outra punheta?"
+before.callback.handjob.target.plain,Bates-me outra punheta?
+before.callback.handjob.target.Perfectionist,"Quero a tua mão na minha pila. Outra vez, mesmo assim."
+before.callback.handjob.target.Activist,"Olha, e se voltasses a bater-me uma punheta?"
+before.callback.handjob.target.Helper,Podias... bater-me uma como da última vez?
+before.callback.handjob.target.Popular,Tens saudades do meu caralho na tua mão? Isso tem remédio.
+before.callback.handjob.target.Achiever,Apetece-te voltar a bater-me uma punheta?
+before.callback.handjob.target.Artist,"Já apaguei isto mil vezes. Foda-se, adorava que me batesses outra punheta."
+before.callback.handjob.target.Independent,Tenho saudades da tua mão no meu caralho. Quero-a cá outra vez.
+before.callback.handjob.target.Observer,Que achas de me bateres outra punheta?
+before.callback.handjob.target.Intellect,Podia bater uma punheta sozinho. Preferia que voltasses a ser tu.
+before.callback.handjob.target.Risk-averse,Outra vez a tua mão na minha pila?
+before.callback.handjob.target.Cooperator,Aposto que não me bates outra punheta sem ficares com tesão.
+before.callback.handjob.target.Entertainer,Sai mais uma punheta ou vou ter de usar a minha mão?
+before.callback.handjob.target.Adventurer,Põe outra vez essas mãos a trabalhar no meu caralho!
+before.callback.handjob.target.Arrogant,Quero outra vez essa mão à volta do meu caralho.
+before.callback.handjob.target.Leader,Quero outra punheta. Demora-te à vontade.
+before.callback.handjob.target.Peacemaker,Batias-me outra punheta?
+before.callback.handjob.target.Dreamer,Tenho saudades da tua mão na minha pila… gostava de repetir.
+before.callback.handjob.target.Romantic,Tens umas mãos lindas. Posso voltar a sentir uma delas na minha pila?
+before.callback.fellatio.actor.plain,Apetece-te que te faça outro broche?
+before.callback.fellatio.actor.Perfectionist,"A minha boca no teu caralho, tal e qual como da última vez. Apetece-te?"
+before.callback.fellatio.actor.Activist,E se voltasse a fazer-te um broche?
+before.callback.fellatio.actor.Helper,Gostava de voltar a ter o teu caralho na boca... é só pedires.
+before.callback.fellatio.actor.Popular,Tens saudades do broche que te fiz? Eu podia repetir…
+before.callback.fellatio.actor.Achiever,Deixa-me fazer-te outro broche.
+before.callback.fellatio.actor.Artist,Quero voltar a chupar-te o caralho.
+before.callback.fellatio.actor.Independent,Apetece-me voltar a chupar-te a pila. E a ti?
+before.callback.fellatio.actor.Observer,Posso fazer-te mais um broche?
+before.callback.fellatio.actor.Intellect,Outro broche? Eu ofereço-me.
+before.callback.fellatio.actor.Risk-averse,"Meu Deus, só me apetece voltar a chupar-te…"
+before.callback.fellatio.actor.Cooperator,Achas que ficavas caladinho se te voltasse a chupar a pila?
+before.callback.fellatio.actor.Entertainer,Sei de uma maneira melhor de ocupar a boca. Queres que te volte a chupar o caralho?
+before.callback.fellatio.actor.Adventurer,"Ai, adorava fazer-te outro broche!"
+before.callback.fellatio.actor.Arrogant,Dá-me cá outra vez esse caralho. Quero-o na boca.
+before.callback.fellatio.actor.Leader,Deixa-me tratar de ti. Apetece-me voltar a chupar-te.
+before.callback.fellatio.actor.Peacemaker,Deixas-me voltar a chupar-te?
+before.callback.fellatio.actor.Dreamer,Ando a pensar no teu caralho na minha boca… posso voltar a tê-lo lá?
+before.callback.fellatio.actor.Romantic,"Porra, sabes mesmo bem. Posso voltar a chupar-te?"
+before.callback.fellatio.target.plain,Fazes-me outro broche?
+before.callback.fellatio.target.Perfectionist,Fazes-me outro broche mesmo como o último?
+before.callback.fellatio.target.Activist,Que tal outro broche? Tenho saudades dessa tua boca.
+before.callback.fellatio.target.Helper,Chupas-me outra vez o caralho... por favor?
+before.callback.fellatio.target.Popular,Apetece-te voltar a fazer-me um broche? Diz a verdade.
+before.callback.fellatio.target.Achiever,Voltas a fazer-me um broche?
+before.callback.fellatio.target.Artist,Tenho saudades da tua boca. Mais precisamente da parte em que me chupas a pila...
+before.callback.fellatio.target.Independent,Quero que me faças outro broche.
+before.callback.fellatio.target.Observer,Apetece-te voltar a chupar-me a pila?
+before.callback.fellatio.target.Intellect,Quanto àquele broche… aceitava outro.
+before.callback.fellatio.target.Risk-averse,Não me sai da cabeça a vontade de te pedir outro broche.
+before.callback.fellatio.target.Cooperator,Achas que me consegues fazer um broche ainda melhor?
+before.callback.fellatio.target.Entertainer,"Se pedir com jeitinho, fazes-me outro broche? Por favooor?"
+before.callback.fellatio.target.Adventurer,Fazias-me outro broche daqueles? Estou a morrer de vontade!
+before.callback.fellatio.target.Arrogant,Volta a pôr essa boca linda no meu caralho.
+before.callback.fellatio.target.Leader,Quero outra vez a tua boca na minha pila.
+before.callback.fellatio.target.Peacemaker,Adorei que me chupasses. Voltavas a fazer-me isso?
+before.callback.fellatio.target.Dreamer,"Pronto, admito… ando cheio de saudades da tua boca no meu caralho."
+before.callback.fellatio.target.Romantic,Esses teus lábios... posso voltar a senti-los à volta do meu caralho?
+before.callback.vulval_rubbing.actor.plain,Deixas-me esfregar-te outra vez o clítoris?
+before.callback.vulval_rubbing.actor.Perfectionist,Posso voltar a esfregar-te o clítoris assim? Não mudava nada.
+before.callback.vulval_rubbing.actor.Activist,Que tal voltar a pôr os dedos no teu clítoris?
+before.callback.vulval_rubbing.actor.Helper,Posso voltar a esfregar-te o clítoris? Mostra-me como gostas...
+before.callback.vulval_rubbing.actor.Popular,Tens saudades do que faço com os dedos? Deixa-me voltar a esfregar-te o clítoris.
+before.callback.vulval_rubbing.actor.Achiever,Deixa-me voltar a esfregar-te o clítoris!
+before.callback.vulval_rubbing.actor.Artist,Só penso no teu clítoris debaixo dos meus dedos. Deixas-me repetir?
+before.callback.vulval_rubbing.actor.Independent,Os meus dedos outra vez no teu clítoris. É isso que quero.
+before.callback.vulval_rubbing.actor.Observer,Importas-te que te volte a esfregar o clítoris assim?
+before.callback.vulval_rubbing.actor.Intellect,"Devia dizer-te que quero voltar a esfregar-te o clítoris. Pronto, já disse."
+before.callback.vulval_rubbing.actor.Risk-averse,Os meus dedos outra vez no teu clítoris?
+before.callback.vulval_rubbing.actor.Cooperator,Queres os meus dedos outra vez no teu clítoris? Atreve-te a pedir.
+before.callback.vulval_rubbing.actor.Entertainer,"Estive quase a mandar-te uma mensagem normal. Olha, posso voltar a esfregar-te o clítoris?"
+before.callback.vulval_rubbing.actor.Adventurer,"Meu Deus, quero voltar a esfregar-te o clítoris!"
+before.callback.vulval_rubbing.actor.Arrogant,Quero voltar a esfregar esse clítoris. Diz-me que também queres.
+before.callback.vulval_rubbing.actor.Leader,Começamos por eu te esfregar outra vez o clítoris.
+before.callback.vulval_rubbing.actor.Peacemaker,Gostava de voltar a tocar-te no clítoris.
+before.callback.vulval_rubbing.actor.Dreamer,Tenho saudades de te esfregar o clítoris… apetecia-te?
+before.callback.vulval_rubbing.actor.Romantic,Sabe tão bem sentir-te nos dedos. Deixas-me voltar a esfregar-te o clítoris?
+before.callback.vulval_rubbing.target.plain,E se me esfregasses só o clítoris outra vez?
+before.callback.vulval_rubbing.target.Perfectionist,Quero outra vez os teus dedos no meu clítoris. Não mudes nada.
+before.callback.vulval_rubbing.target.Activist,Novo plano... que tal voltares a esfregar-me o clítoris?
+before.callback.vulval_rubbing.target.Helper,Voltas a pôr a mão no meu clítoris... por favor?
+before.callback.vulval_rubbing.target.Popular,Ainda pensas em esfregar-me o clítoris? Eu cá repetia…
+before.callback.vulval_rubbing.target.Achiever,Volta a esfregar-me o clítoris!
+before.callback.vulval_rubbing.target.Artist,Eu aqui a tentar ter graça e o que quero mesmo é a tua mão outra vez no meu clítoris.
+before.callback.vulval_rubbing.target.Independent,Vinha mesmo a calhar ter outra vez a tua mão no meu clítoris.
+before.callback.vulval_rubbing.target.Observer,Alinhas noutra com os teus dedos no meu clítoris?
+before.callback.vulval_rubbing.target.Intellect,"Pedia-te que me esfregasses o clítoris outra vez, mas… pronto, estou a pedir."
+before.callback.vulval_rubbing.target.Risk-averse,Posso voltar a sentir a tua mão no meu clítoris?
+before.callback.vulval_rubbing.target.Cooperator,Tenho pensado nos teus dedos no meu clítoris. Mais uma ronda?
+before.callback.vulval_rubbing.target.Entertainer,Queres voltar a esfregar-me o clítoris? Até digo «por favor»...
+before.callback.vulval_rubbing.target.Adventurer,Era tão bom sentir outra vez a tua mão no meu clítoris!
+before.callback.vulval_rubbing.target.Arrogant,Põe-me outra vez a mão no clítoris.
+before.callback.vulval_rubbing.target.Leader,"Vá, esfrega-me outra vez o clítoris, mesmo assim."
+before.callback.vulval_rubbing.target.Peacemaker,"Voltavas a tocar-me no clítoris, por favor?"
+before.callback.vulval_rubbing.target.Dreamer,Voltavas a esfregar-me o clítoris mais um bocadinho…? Tenho saudades.
+before.callback.vulval_rubbing.target.Romantic,Tenho um fraquinho por essas mãos. Apetece-te voltar a esfregar-me o clítoris?
+before.callback.vaginal_sex.actor.plain,Apetece-me voltar a foder-te a cona.
+before.callback.vaginal_sex.actor.Perfectionist,O meu caralho na tua cona... tal e qual como da última vez?
+before.callback.vaginal_sex.actor.Activist,E se eu pudesse foder essa cona mais uma vez?
+before.callback.vaginal_sex.actor.Helper,Deixavas-me voltar a foder-te a cona? Por favor?
+before.callback.vaginal_sex.actor.Popular,Já sentes falta da minha pila dentro da tua cona?
+before.callback.vaginal_sex.actor.Achiever,Mais uma ronda a foder-te a cona?
+before.callback.vaginal_sex.actor.Artist,"Meu Deus, escrevi mesmo isto… quero outra vez o meu caralho dentro da tua cona."
+before.callback.vaginal_sex.actor.Independent,Adorei foder-te a cona. Quero mais.
+before.callback.vaginal_sex.actor.Observer,Que tal voltares a ter a minha pila nessa cona?
+before.callback.vaginal_sex.actor.Intellect,"A minha pila na tua cona até resultou bastante bem. Por mim, é repetir."
+before.callback.vaginal_sex.actor.Risk-averse,Tenho saudades de sentir a tua cona à minha volta...
+before.callback.vaginal_sex.actor.Cooperator,Aposto que te faço corar só de perguntar se posso voltar a foder-te a cona.
+before.callback.vaginal_sex.actor.Entertainer,Outra vez? Voltava a enfiar-te a pila na cona sem pensar duas vezes.
+before.callback.vaginal_sex.actor.Adventurer,"Foda-se, quero outra vez o meu caralho nessa cona!"
+before.callback.vaginal_sex.actor.Arrogant,Dá-me cá essa cona para eu ta foder outra vez.
+before.callback.vaginal_sex.actor.Leader,Vamos repetir. Quero voltar a estar dentro da tua cona.
+before.callback.vaginal_sex.actor.Peacemaker,Apetece-te que te foda a cona mais uma vez?
+before.callback.vaginal_sex.actor.Dreamer,Tenho saudades da tua cona… querias voltar a sentir-me lá dentro?
+before.callback.vaginal_sex.actor.Romantic,Voltava já a foder essa cona linda.
+before.callback.vaginal_sex.target.plain,Quero voltar a sentir a tua pila na minha cona.
+before.callback.vaginal_sex.target.Perfectionist,"Fodes-me a cona outra vez, mesmo daquela maneira?"
+before.callback.vaginal_sex.target.Activist,Ouve lá... e se esse caralho voltasse para dentro da minha cona?
+before.callback.vaginal_sex.target.Helper,Não me atrevo a pedir-te isto em voz alta. Voltas a foder-me a cona?
+before.callback.vaginal_sex.target.Popular,Confessa… tens saudades de ter a pila dentro da minha cona?
+before.callback.vaginal_sex.target.Achiever,Fode-me a cona outra vez. Vamos a isso.
+before.callback.vaginal_sex.target.Artist,Foda-se. Que vontade de voltar a ter o teu caralho na minha cona.
+before.callback.vaginal_sex.target.Independent,Adorei o teu caralho na minha cona. Quero mais.
+before.callback.vaginal_sex.target.Observer,Podíamos repetir aquilo? Tu a foder-me a cona?
+before.callback.vaginal_sex.target.Intellect,A tua pila dentro da minha cona outra vez. É uma ideia.
+before.callback.vaginal_sex.target.Risk-averse,Tenho umas saudades da tua pila dentro de mim... queres voltar a foder-me a cona?
+before.callback.vaginal_sex.target.Cooperator,Aposto que adoravas voltar a foder-me a cona.
+before.callback.vaginal_sex.target.Entertainer,"A minha cona tem saudades da tua pila. Agora que penso nisso, eu também."
+before.callback.vaginal_sex.target.Adventurer,"Porra, preciso outra vez desse caralho dentro da minha cona!"
+before.callback.vaginal_sex.target.Arrogant,Volta a meter esse caralho na minha cona.
+before.callback.vaginal_sex.target.Leader,Quero-te dentro da minha cona como da última vez.
+before.callback.vaginal_sex.target.Peacemaker,Voltavas a foder-me a cona assim?
+before.callback.vaginal_sex.target.Dreamer,Tenho saudades do que senti quando me fodeste a cona…
+before.callback.vaginal_sex.target.Romantic,Soube tão bem ter-te na minha cona. Outra vez?
+before.callback.cunnilingus.actor.plain,Queres que te volte a lamber a cona?
+before.callback.cunnilingus.actor.Perfectionist,A minha boca na tua cona. Como da última vez. Apetece-te?
+before.callback.cunnilingus.actor.Activist,E se voltasse a fazer-te um minete… alinhavas?
+before.callback.cunnilingus.actor.Helper,Voltava já a fazer-te um minete... só tens de pedir.
+before.callback.cunnilingus.actor.Popular,Já tens saudades da minha boca na tua cona? Posso tratar disso.
+before.callback.cunnilingus.actor.Achiever,Deixa-me fazer-te outro minete!
+before.callback.cunnilingus.actor.Artist,"Meu Deus, estou mesmo a escrever isto... quero voltar a lamber-te a cona."
+before.callback.cunnilingus.actor.Independent,Quero voltar a pôr a boca na tua cona. Alinhas?
+before.callback.cunnilingus.actor.Observer,"Podemos repetir aquilo? Eu a fazer-te um minete, quero dizer."
+before.callback.cunnilingus.actor.Intellect,Lembro-me do teu sabor. Mas não me importava de refrescar a memória. Faço-te um minete?
+before.callback.cunnilingus.actor.Risk-averse,Quero outra vez a minha boca na tua cona...
+before.callback.cunnilingus.actor.Cooperator,Desafia-me a fazer-te outro minete e vais ver.
+before.callback.cunnilingus.actor.Entertainer,Não paro de pensar em fazer-te um minete. Deixas-me provar-te outra vez?
+before.callback.cunnilingus.actor.Adventurer,Posso fazer-te outro minete? Adorava!
+before.callback.cunnilingus.actor.Arrogant,A tua cona. A minha boca. Outra vez. É só dizeres.
+before.callback.cunnilingus.actor.Leader,Vamos repetir aquilo. Eu faço-te um minete.
+before.callback.cunnilingus.actor.Peacemaker,"Gostava de voltar a fazer-te um minete, se te apetecer..."
+before.callback.cunnilingus.actor.Dreamer,Tenho saudades de pôr a boca em ti… posso voltar a comer-te a cona?
+before.callback.cunnilingus.actor.Romantic,"Porra, essa cona sabe mesmo bem. Faço-te outro minete?"
+before.callback.cunnilingus.target.plain,Voltas a fazer-me um minete?
+before.callback.cunnilingus.target.Perfectionist,"A tua boca outra vez na minha cona, tal e qual como antes. Pode ser?"
+before.callback.cunnilingus.target.Activist,"Ouve lá... a tua boca, a minha cona, outra ronda?"
+before.callback.cunnilingus.target.Helper,Adorava que me fizesses outro minete... quando te apetecer.
+before.callback.cunnilingus.target.Popular,"Tens saudades de me comer a cona? Por mim, repetíamos…"
+before.callback.cunnilingus.target.Achiever,Fazes-me outro minete?
+before.callback.cunnilingus.target.Artist,"Foda-se, é mais fácil por mensagem... quero que me voltes a lamber."
+before.callback.cunnilingus.target.Independent,Preciso outra vez da tua boca na minha cona.
+before.callback.cunnilingus.target.Observer,Queres voltar a fazer-me um minete? Tive uma ideia.
+before.callback.cunnilingus.target.Intellect,"Fazias-me outro minete? E não, não estou a perguntar para um amigo."
+before.callback.cunnilingus.target.Risk-averse,Ando a pensar na tua boca na minha cona... quero outra vez.
+before.callback.cunnilingus.target.Cooperator,Tens coragem para me fazer outro minete?
+before.callback.cunnilingus.target.Entertainer,Apetece-te voltar a fazer-me um minete? Olha que estou a pedir com muita educação.
+before.callback.cunnilingus.target.Adventurer,"Meu Deus, adorava que me voltasses a comer a cona!"
+before.callback.cunnilingus.target.Arrogant,Volta a pôr essa boca na minha cona.
+before.callback.cunnilingus.target.Leader,Sei bem o que quero. Faz-me outro minete.
+before.callback.cunnilingus.target.Peacemaker,A tua boca na minha cona. Repetimos?
+before.callback.cunnilingus.target.Dreamer,Tenho saudades da tua boca… voltavas a fazer-me um minete?
+before.callback.cunnilingus.target.Romantic,Tens tanto jeito para me fazer minetes. Queres repetir?
+before.callback.vaginal_fingering.actor.plain,E que tal os meus dedos outra vez na tua cona?
+before.callback.vaginal_fingering.actor.Perfectionist,Lembras-te de como te meti os dedos? Repetia tudo ao pormenor.
+before.callback.vaginal_fingering.actor.Activist,Ocorreu-me agora... e se voltasse a meter os dedos dentro de ti?
+before.callback.vaginal_fingering.actor.Helper,Adorava voltar a meter os dedos dentro de ti... se me mandares.
+before.callback.vaginal_fingering.actor.Popular,Aposto que tens saudades dos meus dedos lá dentro. Queres voltar a senti-los?
+before.callback.vaginal_fingering.actor.Achiever,Deixa-me voltar a meter-te os dedos.
+before.callback.vaginal_fingering.actor.Artist,Até por mensagem sinto a cara a arder... posso voltar a meter-te os dedos na cona?
+before.callback.vaginal_fingering.actor.Independent,Quero outra vez os meus dedos na tua cona.
+before.callback.vaginal_fingering.actor.Observer,Os meus dedos dentro de ti… repetimos?
+before.callback.vaginal_fingering.actor.Intellect,Tenho uma pergunta perfeitamente razoável. Posso voltar a meter-te os dedos?
+before.callback.vaginal_fingering.actor.Risk-averse,Anda-me a apetecer voltar a meter-te os dedos...
+before.callback.vaginal_fingering.actor.Cooperator,Achas que mantinhas a cara séria se te voltasse a meter os dedos?
+before.callback.vaginal_fingering.actor.Entertainer,Os meus dedos têm saudades da tua cona. Marcamos um reencontro?
+before.callback.vaginal_fingering.actor.Adventurer,"Porra, adorava voltar a meter os dedos dentro de ti!"
+before.callback.vaginal_fingering.actor.Arrogant,Quero voltar a meter os dedos nessa cona. Desta vez dito eu o ritmo.
+before.callback.vaginal_fingering.actor.Leader,Deixa-me voltar a meter os dedos na tua cona. Tive uma ideia.
+before.callback.vaginal_fingering.actor.Peacemaker,Gostava de voltar a sentir-te à volta dos meus dedos...
+before.callback.vaginal_fingering.actor.Dreamer,Tenho saudades de ter os dedos dentro de ti. Deixas-me repetir?
+before.callback.vaginal_fingering.actor.Romantic,Adoro sentir-te à volta dos meus dedos. Repetimos?
+before.callback.vaginal_fingering.target.plain,Voltavas a meter os dedos dentro de mim?
+before.callback.vaginal_fingering.target.Perfectionist,Voltavas a meter-me os dedos? Mesmo como da última vez.
+before.callback.vaginal_fingering.target.Activist,E se te pedisse para voltares a meter esses dedos na minha cona?
+before.callback.vaginal_fingering.target.Helper,Posso voltar a sentir os teus dedos dentro de mim... por favor?
+before.callback.vaginal_fingering.target.Popular,Aposto que já pensaste em voltar a meter-me os dedos. Queres?
+before.callback.vaginal_fingering.target.Achiever,Volta a meter-me os dedos!
+before.callback.vaginal_fingering.target.Artist,Ia só dizer olá e agora só penso nisto... volta a meter os dedos dentro de mim.
+before.callback.vaginal_fingering.target.Independent,Já sei do que tenho saudades. Dos teus dedos na minha cona. Repetimos?
+before.callback.vaginal_fingering.target.Observer,"E que tal repetirmos, com os teus dedos dentro de mim?"
+before.callback.vaginal_fingering.target.Intellect,Quero que voltes a meter-me os dedos. Só para o caso de a indireta te ter passado ao lado.
+before.callback.vaginal_fingering.target.Risk-averse,Os teus dedos na minha cona... repetes?
+before.callback.vaginal_fingering.target.Cooperator,Aposto que basta perguntar para te fazer corar… voltas a meter-me os dedos?
+before.callback.vaginal_fingering.target.Entertainer,Esses dedos estão ocupados ou posso voltar a tê-los dentro de mim?
+before.callback.vaginal_fingering.target.Adventurer,"Meu Deus, preciso outra vez desses dedos dentro de mim!"
+before.callback.vaginal_fingering.target.Arrogant,Mete outra vez esses dedos na minha cona.
+before.callback.vaginal_fingering.target.Leader,Quero outra vez os teus dedos dentro de mim.
+before.callback.vaginal_fingering.target.Peacemaker,"Podia voltar a sentir os teus dedos dentro de mim, como antes?"
+before.callback.vaginal_fingering.target.Dreamer,Tenho saudades dos teus dedos dentro de mim. Mesmo muitas. Voltas a meter-me os dedos?
+before.callback.vaginal_fingering.target.Romantic,Essas tuas mãos lindas... queres voltar a meter os dedos dentro de mim?
+before.callback.penile_licking.actor.plain,"Por mim, voltava a lamber-te a pila como da última vez."
+before.callback.penile_licking.actor.Perfectionist,Queres que te lamba o caralho como da última vez?
+before.callback.penile_licking.actor.Activist,E se voltasse a pôr a língua no teu caralho?
+before.callback.penile_licking.actor.Helper,Podia voltar a lamber-te a pila… se te apetecesse?
+before.callback.penile_licking.actor.Popular,Tens saudades da minha língua no teu caralho? Voltava a pô-la lá de boa vontade…
+before.callback.penile_licking.actor.Achiever,Quero provar essa pila outra vez. Deixa-me lambê-la.
+before.callback.penile_licking.actor.Artist,"Porra, quero mesmo voltar a lamber-te esse caralho."
+before.callback.penile_licking.actor.Independent,Apetece-me voltar a lamber-te a pila. Que dizes?
+before.callback.penile_licking.actor.Observer,Deixas-me voltar a experimentar passar a língua pelo teu caralho?
+before.callback.penile_licking.actor.Intellect,"Se ajudar, tenho a língua livre para voltar a lamber-te o caralho."
+before.callback.penile_licking.actor.Risk-averse,"Não paro de pensar em voltar a lamber-te. O caralho, quero eu dizer."
+before.callback.penile_licking.actor.Cooperator,Aposto que desta vez te ponho duro só a lamber-te a pila.
+before.callback.penile_licking.actor.Entertainer,"Estou a tentar portar-me bem, mas apetecia-me tanto dar outra lambidela nessa pila..."
+before.callback.penile_licking.actor.Adventurer,"Por mim, volto já a lamber-te o caralho!"
+before.callback.penile_licking.actor.Arrogant,"Dá cá esse caralho. Se alinhares, volto a lambê-lo."
+before.callback.penile_licking.actor.Leader,Deixa-me voltar a pôr a língua na tua pila.
+before.callback.penile_licking.actor.Peacemaker,Queres outra vez a minha língua no teu caralho?
+before.callback.penile_licking.actor.Dreamer,Tenho saudades do teu sabor… posso voltar a lamber-te a pila?
+before.callback.penile_licking.actor.Romantic,Sabes tão bem. Adorava dar outra lambidela no teu caralho.
+before.callback.penile_licking.target.plain,Voltavas a lamber-me a pila?
+before.callback.penile_licking.target.Perfectionist,Podes lamber-me o caralho tal e qual como antes?
+before.callback.penile_licking.target.Activist,E se voltasses a lamber-me o caralho?
+before.callback.penile_licking.target.Helper,Quem me dera que voltasses a lamber-me o caralho…
+before.callback.penile_licking.target.Popular,Ainda te apetece provar a minha pila? Podes voltar a lambê-la…
+before.callback.penile_licking.target.Achiever,Lambes-me o caralho outra vez?
+before.callback.penile_licking.target.Artist,Devo mesmo mandar isto? Quero outra vez a tua língua no meu caralho.
+before.callback.penile_licking.target.Independent,Lambe-me o caralho como fizeste da última vez.
+before.callback.penile_licking.target.Observer,Podia voltar a sentir a tua língua no meu caralho?
+before.callback.penile_licking.target.Intellect,Ando a ver se arranjo uma maneira subtil de te pedir que me voltes a lamber a pila.
+before.callback.penile_licking.target.Risk-averse,Gostava mesmo que me voltasses a lamber o caralho.
+before.callback.penile_licking.target.Cooperator,Atreve-te a pôr outra vez a língua no meu caralho.
+before.callback.penile_licking.target.Entertainer,É muito cedo para já ter saudades da tua língua na minha pila? Quero-a cá outra vez.
+before.callback.penile_licking.target.Adventurer,Adorava voltar a sentir-te a lamber a minha pila!
+before.callback.penile_licking.target.Arrogant,Volta a pôr essa língua no meu caralho.
+before.callback.penile_licking.target.Leader,Volta a pôr a língua na minha pila. Eu sei do que gosto.
+before.callback.penile_licking.target.Peacemaker,Tenho saudades daquela sensação. Voltavas a lamber-me a pila?
+before.callback.penile_licking.target.Dreamer,Tenho saudades de quando me lambeste a pila… repetimos?
+before.callback.penile_licking.target.Romantic,Tens tanto jeito com a língua. Apetece-te voltar a lamber-me o caralho?
+before.callback.vulval_licking.actor.plain,Posso voltar a lamber-te a cona?
+before.callback.vulval_licking.actor.Perfectionist,"Deixa-me voltar a lamber-te a cona. Como antes, pode ser?"
+before.callback.vulval_licking.actor.Activist,Tive uma ideia... que tal outra lambidela nessa cona?
+before.callback.vulval_licking.actor.Helper,Deixas-me lamber-te a cona como da última vez? Desta vez dizes-me como…
+before.callback.vulval_licking.actor.Popular,Aposto que já te vinha a calhar a minha língua outra vez na tua cona…
+before.callback.vulval_licking.actor.Achiever,Deixa-me voltar a lamber-te a cona!
+before.callback.vulval_licking.actor.Artist,Dei por mim a querer sentir outra vez a tua cona na língua…
+before.callback.vulval_licking.actor.Independent,"Só mais uma prova, vá. Quero voltar a lamber-te a cona."
+before.callback.vulval_licking.actor.Observer,Que tal voltares a ter a minha língua na tua cona?
+before.callback.vulval_licking.actor.Intellect,"Pelos vistos, lamber-te a cona uma vez não me chegou. Outra?"
+before.callback.vulval_licking.actor.Risk-averse,Lembras-te de quando te lambi a cona? Quero repetir.
+before.callback.vulval_licking.actor.Cooperator,"Diz que queres que te volte a lamber a cona. Vá, atreve-te."
+before.callback.vulval_licking.actor.Entertainer,"Só mais uma lambidela na tua cona? Pronto, se calhar mais de uma."
+before.callback.vulval_licking.actor.Adventurer,Quero lamber-te a cona como da última vez!
+before.callback.vulval_licking.actor.Arrogant,Deixa-me voltar a passar a língua por essa cona.
+before.callback.vulval_licking.actor.Leader,Outra vez a minha língua na tua cona. Que me dizes?
+before.callback.vulval_licking.actor.Peacemaker,Apetece-te que volte a lamber-te lá em baixo?
+before.callback.vulval_licking.actor.Dreamer,Aquele sabor… posso voltar a pôr a língua na tua cona?
+before.callback.vulval_licking.actor.Romantic,Sabes tão bem. Posso voltar a lamber-te a cona?
+before.callback.vulval_licking.target.plain,Apetece-te lamber-me a cona outra vez?
+before.callback.vulval_licking.target.Perfectionist,Podia voltar a ter a tua língua na minha cona? Mesmo como fizeste antes.
+before.callback.vulval_licking.target.Activist,E se repetíssemos... a tua língua na minha cona?
+before.callback.vulval_licking.target.Helper,"Tenho vergonha de pedir, mas… voltavas a lamber-me a cona?"
+before.callback.vulval_licking.target.Popular,Confessa lá. Não te apetece voltar a lamber-me a cona?
+before.callback.vulval_licking.target.Achiever,Pões outra vez a língua na minha cona?
+before.callback.vulval_licking.target.Artist,Ia dizer que tinha saudades tuas. Quero é que me voltes a lamber a cona.
+before.callback.vulval_licking.target.Independent,"Se queres a minha opinião, o lugar da tua língua é na minha cona."
+before.callback.vulval_licking.target.Observer,Achas que consegues lamber-me a cona assim outra vez?
+before.callback.vulval_licking.target.Intellect,Queria a tua língua outra vez na minha cona. Era só isto.
+before.callback.vulval_licking.target.Risk-averse,Foda-se... quero outra vez a tua língua na minha cona.
+before.callback.vulval_licking.target.Cooperator,Fazemos uma aposta? Lambe-me a cona outra vez e vemos se consigo ficar calada!
+before.callback.vulval_licking.target.Entertainer,Será que a tua língua tem tantas saudades da minha cona como eu dela?
+before.callback.vulval_licking.target.Adventurer,"Ai, volta a pôr essa língua na minha cona, por favor!"
+before.callback.vulval_licking.target.Arrogant,Volta a lamber-me a cona. Quero essa língua.
+before.callback.vulval_licking.target.Leader,Sem complicações. Quero outra vez a tua língua na minha cona.
+before.callback.vulval_licking.target.Peacemaker,Gostei da tua língua na minha cona... repetimos?
+before.callback.vulval_licking.target.Dreamer,Podes lamber-me lá em baixo outra vez? Tenho mesmo saudades da tua língua…
+before.callback.vulval_licking.target.Romantic,"Essa tua língua... apetece-te voltar a lamber-me a cona, amor?"
+before.callback.anal_sex.actor.plain,Queres outra vez o meu caralho no teu cu?
+before.callback.anal_sex.actor.Perfectionist,Posso voltar a foder-te o cu tal e qual como antes?
+before.callback.anal_sex.actor.Activist,Que tal foder-te o cu mais um bocadinho?
+before.callback.anal_sex.actor.Helper,Gostava de voltar a foder-te o cu… se quiseres.
+before.callback.anal_sex.actor.Popular,"Confessa, tens saudades de me sentir a foder-te o cu?"
+before.callback.anal_sex.actor.Achiever,O meu caralho. O teu cu. Outra vez?
+before.callback.anal_sex.actor.Artist,Dei por mim a pensar em voltar a foder-te o cu…
+before.callback.anal_sex.actor.Independent,Tenho saudades de sentir o teu cu à volta do meu caralho. Quero mais.
+before.callback.anal_sex.actor.Observer,Posso voltar a foder-te o cu?
+before.callback.anal_sex.actor.Intellect,"Pelos vistos, foder-te o cu uma vez não me chegou. Que tal outra ronda?"
+before.callback.anal_sex.actor.Risk-averse,Não paro de pensar em voltar a enfiar-to no cu.
+before.callback.anal_sex.actor.Cooperator,Desafias-me a meter-te outra vez o caralho no cu?
+before.callback.anal_sex.actor.Entertainer,Deixas-me voltar a foder-te o cu ou continuo a fazer-me a ti?
+before.callback.anal_sex.actor.Adventurer,Adorava ter outra oportunidade de te foder o cu!
+before.callback.anal_sex.actor.Arrogant,Quero esse cu outra vez no meu caralho.
+before.callback.anal_sex.actor.Leader,Vamos a outra. Quero foder-te o cu.
+before.callback.anal_sex.actor.Peacemaker,Apetece-te que volte a foder-te o cu?
+before.callback.anal_sex.actor.Dreamer,Tenho saudades de te foder o cu… repetimos?
+before.callback.anal_sex.actor.Romantic,Soube tão bem sentir-te à volta do meu caralho. Posso voltar a foder-te o cu?
+before.callback.anal_sex.target.plain,Foi um tesão ter o teu caralho no meu cu. Repetimos?
+before.callback.anal_sex.target.Perfectionist,"O teu caralho no meu cu, como da última vez. Que achas?"
+before.callback.anal_sex.target.Activist,E se voltasses a foder-me o cu?
+before.callback.anal_sex.target.Helper,Podias… voltar a foder-me o cu? Por favor?
+before.callback.anal_sex.target.Popular,"Já pensaste em voltar a foder-me o cu, lindo?"
+before.callback.anal_sex.target.Achiever,O teu caralho outra vez no meu cu. Combinado?
+before.callback.anal_sex.target.Artist,Foda-se… tenho saudades do teu caralho no meu cu.
+before.callback.anal_sex.target.Independent,Sei bem o que quero. Volta a foder-me o cu.
+before.callback.anal_sex.target.Observer,Tenho curiosidade. Apetecia-te voltar a foder-me o cu…?
+before.callback.anal_sex.target.Intellect,"Eu voto em mais sexo anal. Tu a foder-me a mim, que fique claro."
+before.callback.anal_sex.target.Risk-averse,Quero outra vez o teu caralho dentro do meu cu.
+before.callback.anal_sex.target.Cooperator,Aposto que ainda queres meter a pila no meu cu.
+before.callback.anal_sex.target.Entertainer,"Estava a tentar dar-te uma indireta. Que se lixe, queres voltar a foder-me o cu?"
+before.callback.anal_sex.target.Adventurer,Preciso outra vez do teu caralho no meu cu!
+before.callback.anal_sex.target.Arrogant,Volta a foder-me o cu. É uma ordem.
+before.callback.anal_sex.target.Leader,Mete-me a pila no cu como fizeste da outra vez.
+before.callback.anal_sex.target.Peacemaker,Adorava que voltasses a foder-me o cu...
+before.callback.anal_sex.target.Dreamer,"Tenho saudades da tua pila no meu cu. Pronto, já disse."
+before.callback.anal_sex.target.Romantic,Adorei como me encheste o cu. Queres voltar a foder-me assim?
+before.callback.breast_job.actor.plain,A tua pila entre as minhas mamas… podemos repetir?
+before.callback.breast_job.actor.Perfectionist,Faço-te outra espanhola tal e qual como aquela?
+before.callback.breast_job.actor.Activist,E se repetíssemos aquilo? A tua pila entre as minhas mamas...
+before.callback.breast_job.actor.Helper,Gostava de te fazer outra espanhola… se me deixares.
+before.callback.breast_job.actor.Popular,Já tens saudades da tua pila entre as minhas mamas? Queres voltar a pô-la lá?
+before.callback.breast_job.actor.Achiever,Outra vez a tua pila entre as minhas mamas?
+before.callback.breast_job.actor.Artist,Não pensei que me fosse apetecer tanto voltar a ter o teu caralho entre as mamas…
+before.callback.breast_job.actor.Independent,Apetece-me fazer-te outra espanhola.
+before.callback.breast_job.actor.Observer,Deixas-me fazer-te outra espanhola?
+before.callback.breast_job.actor.Intellect,Acho que as minhas mamas precisam de companhia. A tua pila outra vez?
+before.callback.breast_job.actor.Risk-averse,Quero outra vez o teu caralho entre as minhas mamas...
+before.callback.breast_job.actor.Cooperator,Aposto que não aguentas ficar sério enquanto te faço outra espanhola.
+before.callback.breast_job.actor.Entertainer,Queres que te faça outra espanhola? Ocorrem-me logo duas boas razões...
+before.callback.breast_job.actor.Adventurer,Vamos voltar a pôr a tua pila entre as minhas mamas!
+before.callback.breast_job.actor.Arrogant,Volta a pôr o caralho entre as minhas mamas. Do resto trato eu.
+before.callback.breast_job.actor.Leader,Quero fazer-te outra espanhola daquelas. Deixa isso comigo.
+before.callback.breast_job.actor.Peacemaker,Gostei daquilo... apetece-te outra espanhola?
+before.callback.breast_job.actor.Dreamer,Tenho saudades de te sentir entre as minhas mamas. Queres outra espanhola?
+before.callback.breast_job.actor.Romantic,Encaixas tão bem entre as minhas mamas. Deixas-me voltar a pôr lá o teu caralho?
+before.callback.breast_job.target.plain,Outra espanhola? Gostei de ter a pila entre as tuas mamas.
+before.callback.breast_job.target.Perfectionist,"Quero que me faças outra espanhola, igualzinha à última."
+before.callback.breast_job.target.Activist,E se voltasses a meter a minha pila entre as tuas mamas?
+before.callback.breast_job.target.Helper,Queres experimentar fazer-me outra espanhola?
+before.callback.breast_job.target.Popular,Achas que há outra vez espaço para o meu caralho entre as tuas mamas?
+before.callback.breast_job.target.Achiever,Fazes-me outra espanhola?
+before.callback.breast_job.target.Artist,Não me sai aquela espanhola da cabeça. Quero outra…
+before.callback.breast_job.target.Independent,Apetece-me outra espanhola das tuas.
+before.callback.breast_job.target.Observer,Posso voltar a sentir as tuas mamas à volta da minha pila?
+before.callback.breast_job.target.Intellect,"Tenho uma sugestão. Outra espanhola daquelas, por favor."
+before.callback.breast_job.target.Risk-averse,Tenho saudades das tuas mamas à volta do meu caralho... mais uma?
+before.callback.breast_job.target.Cooperator,Outra vez a minha pila entre as tuas mamas. Tens coragem?
+before.callback.breast_job.target.Entertainer,Posso voltar a meter a pila entre as tuas mamas? Tenho saudades dessas duas.
+before.callback.breast_job.target.Adventurer,Faz-me outra espanhola! Aquilo deu-me cá um tesão.
+before.callback.breast_job.target.Arrogant,Volta a apertar o meu caralho com essas mamas.
+before.callback.breast_job.target.Leader,Quero outra vez o meu caralho entre as tuas mamas.
+before.callback.breast_job.target.Peacemaker,Adorei sentir os teus seios contra a minha pila. Fazias-me outra espanhola?
+before.callback.breast_job.target.Dreamer,Não paro de imaginar a minha pila entre as tuas mamas… alinhas outra vez?
+before.callback.breast_job.target.Romantic,As tuas mamas sabem tão bem à volta do meu caralho. Vamos repetir.
+before.callback.tribadism.actor.plain,Adorei esfregar a minha cona na tua. Repetimos?
+before.callback.tribadism.actor.Perfectionist,Quero voltar a esfregar a minha cona na tua.
+before.callback.tribadism.actor.Activist,Lembras-te de nos esfregarmos cona contra cona? Tenho uma ideia para a próxima...
+before.callback.tribadism.actor.Helper,Voltamos a esfregar as nossas conas... contigo a mandar?
+before.callback.tribadism.actor.Popular,Já tens saudades de te esfregares na minha cona? Eu tenho saudades da tua.
+before.callback.tribadism.actor.Achiever,Quero outra vez a minha cona a roçar na tua.
+before.callback.tribadism.actor.Artist,Só nos imagino às duas a roçar cona com cona… repetimos?
+before.callback.tribadism.actor.Independent,Voltamos a esfregar as conas uma na outra?
+before.callback.tribadism.actor.Observer,Quero voltar a sentir a tua cona a roçar na minha. E tu?
+before.callback.tribadism.actor.Intellect,Eu voto em repetirmos aquilo de esfregar cona contra cona.
+before.callback.tribadism.actor.Risk-averse,Tão encostadas como daquela vez... mais uma ronda?
+before.callback.tribadism.actor.Cooperator,Vamos voltar a esfregar as conas uma na outra e ver quem se vem primeiro.
+before.callback.tribadism.actor.Entertainer,Diz só uma palavra e voltamos a esfregar as conas. Alinhas?
+before.callback.tribadism.actor.Adventurer,Mais uma ronda de cona contra cona? Eu alinho!
+before.callback.tribadism.actor.Arrogant,Volta a encostar a tua cona à minha. Quero sentir-te a roçar.
+before.callback.tribadism.actor.Leader,Chega-te outra vez a mim. Cona contra cona.
+before.callback.tribadism.actor.Peacemaker,"Adorava voltar a sentir-te tão perto, a tua cona contra a minha..."
+before.callback.tribadism.actor.Dreamer,Tenho saudades de esfregar a minha cona na tua. Podemos repetir?
+before.callback.tribadism.actor.Romantic,Soube bem para caraças esfregarmos as conas uma na outra. Repetimos?
+before.callback.tribadism.target.plain,Apetece-te voltar a roçar cona com cona?
+before.callback.tribadism.target.Perfectionist,"Esfregamo-nos como da última vez? Mesmo assim, cona contra cona."
+before.callback.tribadism.target.Activist,"E se voltássemos a esfregar as conas, mas mais devagar desta vez?"
+before.callback.tribadism.target.Helper,Quero voltar a sentir-te toda colada a mim... mandas tu desta vez?
+before.callback.tribadism.target.Popular,Queres voltar a sentir como fico molhada quando esfrego a minha cona na tua?
+before.callback.tribadism.target.Achiever,Quero a tua cona outra vez contra a minha. Preciso disso.
+before.callback.tribadism.target.Artist,"Foda-se, tenho saudades de me roçar em ti... repetimos?"
+before.callback.tribadism.target.Independent,Sei bem o que quero. Voltar a esfregar a minha cona na tua.
+before.callback.tribadism.target.Observer,Será que nos sabia tão bem como da última vez se voltássemos a roçar as conas?
+before.callback.tribadism.target.Intellect,Temos de repetir aquela coisa de esfregar as conas.
+before.callback.tribadism.target.Risk-averse,Adorei quando as nossas conas se tocaram. Mais?
+before.callback.tribadism.target.Cooperator,"Tu, eu, outra vez a esfregar as conas. Aposto que te arranco um palavrão."
+before.callback.tribadism.target.Entertainer,Damos descanso às mãos e voltamos a esfregar as conas?
+before.callback.tribadism.target.Adventurer,Não paro de pensar em voltar a esfregar a minha cona na tua!
+before.callback.tribadism.target.Arrogant,Volta a esfregar a tua cona na minha. Quero sentir tudo.
+before.callback.tribadism.target.Leader,Vamos voltar a roçar-nos. A tua cona na minha.
+before.callback.tribadism.target.Peacemaker,Apetece-te que nos esfreguemos como antes? A tua cona contra a minha...
+before.callback.tribadism.target.Dreamer,"Podemos voltar a esfregar as nossas conas, por favor?"
+before.callback.tribadism.target.Romantic,Soube tão bem sentir-te esfregar a tua cona na minha. Outra ronda?
+before.callback.penis_to_penis_rubbing.actor.plain,Voltamos a esfregar as pilas uma na outra. Alinhas?
+before.callback.penis_to_penis_rubbing.actor.Perfectionist,"Quero a tua pila bem encostada à minha, como da última vez."
+before.callback.penis_to_penis_rubbing.actor.Activist,Já pensaste em voltarmos a esfregar as pilas? Tive uma ideia...
+before.callback.penis_to_penis_rubbing.actor.Helper,Quero voltar a sentir o teu caralho contra o meu... guias-me tu?
+before.callback.penis_to_penis_rubbing.actor.Popular,Já sentes falta do meu caralho a roçar no teu?
+before.callback.penis_to_penis_rubbing.actor.Achiever,Deu-me tesão esfregarmos os caralhos um no outro. Vamos repetir.
+before.callback.penis_to_penis_rubbing.actor.Artist,Acabei de nos imaginar a esfregar as pilas outra vez… e se passássemos à prática?
+before.callback.penis_to_penis_rubbing.actor.Independent,Voltamos a esfregar os caralhos um no outro?
+before.callback.penis_to_penis_rubbing.actor.Observer,Achas que desta vez nos conseguimos vir só a esfregar os caralhos um no outro?
+before.callback.penis_to_penis_rubbing.actor.Intellect,Que tal uma desforra? Caralho contra caralho.
+before.callback.penis_to_penis_rubbing.actor.Risk-averse,A minha pila a tocar na tua... repetimos?
+before.callback.penis_to_penis_rubbing.actor.Cooperator,Que tal voltarmos a esfregar as pilas uma na outra para ver quem cede primeiro?
+before.callback.penis_to_penis_rubbing.actor.Entertainer,Devíamos voltar a esfregar as pilas. A minha pediu-me que te perguntasse.
+before.callback.penis_to_penis_rubbing.actor.Adventurer,Adorei sentir as nossas pilas a deslizar uma na outra. Vamos repetir!
+before.callback.penis_to_penis_rubbing.actor.Arrogant,Quero outra vez o teu caralho contra o meu. Não me faças esperar.
+before.callback.penis_to_penis_rubbing.actor.Leader,Quero outra vez o teu caralho contra o meu. Eu marco o ritmo.
+before.callback.penis_to_penis_rubbing.actor.Peacemaker,Voltavas a esfregar o teu caralho no meu?
+before.callback.penis_to_penis_rubbing.actor.Dreamer,Tenho saudades de sentir a tua pila contra a minha… queres repetir?
+before.callback.penis_to_penis_rubbing.actor.Romantic,"Meu Deus, soube tão bem sentir o teu caralho a roçar no meu. Repetimos?"
+before.callback.penis_to_penis_rubbing.target.plain,Foi tão bom sentir a tua pila na minha. Apetece-te repetir?
+before.callback.penis_to_penis_rubbing.target.Perfectionist,"Caralho contra caralho, outra vez? Só isso, tal e qual."
+before.callback.penis_to_penis_rubbing.target.Activist,Tive uma ideia para a próxima vez que esfregarmos os caralhos. Alinhas?
+before.callback.penis_to_penis_rubbing.target.Helper,Quero voltar a esfregar o meu caralho no teu... se me mostrares como.
+before.callback.penis_to_penis_rubbing.target.Popular,"Diz lá, queres outra vez a minha pila a esfregar na tua?"
+before.callback.penis_to_penis_rubbing.target.Achiever,A tua pila outra vez contra a minha. Tens tempo?
+before.callback.penis_to_penis_rubbing.target.Artist,Estive agora a imaginar-nos outra vez a esfregar as pilas. Alinhas?
+before.callback.penis_to_penis_rubbing.target.Independent,Repetia de boa vontade. As nossas pilas bem encostadas.
+before.callback.penis_to_penis_rubbing.target.Observer,Lembras-te de como soube bem roçarmos as pilas? Quero experimentar mais devagar.
+before.callback.penis_to_penis_rubbing.target.Intellect,Tenho de repetir a experiência. Queres esfregar os caralhos?
+before.callback.penis_to_penis_rubbing.target.Risk-averse,As nossas pilas a tocarem-se... quero outra vez.
+before.callback.penis_to_penis_rubbing.target.Cooperator,Aposto que desta vez te faço vir só de esfregar a minha pila na tua.
+before.callback.penis_to_penis_rubbing.target.Entertainer,"Por mim, deixamos as pilas voltarem a esfregar-se. Deram-se tão bem."
+before.callback.penis_to_penis_rubbing.target.Adventurer,Pronto para voltarmos a esfregar as pilas? Eu estou!
+before.callback.penis_to_penis_rubbing.target.Arrogant,"O teu caralho contra o meu, outra vez. Quero sentir-te a roçar."
+before.callback.penis_to_penis_rubbing.target.Leader,Vem esfregar a tua pila na minha como da última vez.
+before.callback.penis_to_penis_rubbing.target.Peacemaker,Voltamos a ficar assim tão perto? Só os nossos caralhos a tocar-se...
+before.callback.penis_to_penis_rubbing.target.Dreamer,"Os nossos caralhos encostadinhos outra vez, por favor…"
+before.callback.penis_to_penis_rubbing.target.Romantic,"Foda-se, foi incrível sentir o teu caralho a esfregar no meu. Mais?"
+before.callback.anal_fingering.actor.plain,Quero voltar a meter-te um dedo no cu.
+before.callback.anal_fingering.actor.Perfectionist,"O teu cu, o meu dedo, tal e qual como da última vez. Alinhas?"
+before.callback.anal_fingering.actor.Activist,E se te voltasse a meter um dedo no cu? Alinhas?
+before.callback.anal_fingering.actor.Helper,Posso… voltar a enfiar-te o dedo no cu?
+before.callback.anal_fingering.actor.Popular,Lembras-te do meu dedo no teu cu? Já tens saudades minhas?
+before.callback.anal_fingering.actor.Achiever,Queres outra vez um dedo no cu?
+before.callback.anal_fingering.actor.Artist,"Voltava a meter-te um dedo no cu. Foda-se, se me apetecia."
+before.callback.anal_fingering.actor.Independent,Adorava voltar a sentir o teu cu à volta do meu dedo.
+before.callback.anal_fingering.actor.Observer,Como será voltar a sentir-te à volta do meu dedo? Deixas-me metê-lo no teu cu outra vez?
+before.callback.anal_fingering.actor.Intellect,Começo a achar que gostava mesmo de voltar a ter o dedo no teu cu.
+before.callback.anal_fingering.actor.Risk-averse,Adorei ter o dedo no teu cu. Outra vez?
+before.callback.anal_fingering.actor.Cooperator,Atreves-te a deixar-me meter outra vez o dedo nesse cu?
+before.callback.anal_fingering.actor.Entertainer,Adivinha quem está com vontade de te meter outra vez um dedo no cu… alinhas?
+before.callback.anal_fingering.actor.Adventurer,Adorava voltar a meter um dedo nesse cu!
+before.callback.anal_fingering.actor.Arrogant,Quero voltar a enfiar o dedo nesse teu cu.
+before.callback.anal_fingering.actor.Leader,Vamos repetir. Eu a meter-te o dedo no cu.
+before.callback.anal_fingering.actor.Peacemaker,Importavas-te que voltasse a meter-te um dedo no cu?
+before.callback.anal_fingering.actor.Dreamer,Tenho saudades de te meter o dedo no cu. Tu também tens?
+before.callback.anal_fingering.actor.Romantic,O meu dedo nesse teu cu lindo... mais uma vez?
+before.callback.anal_fingering.target.plain,Apetece-te voltar a meter o dedo no meu cu?
+before.callback.anal_fingering.target.Perfectionist,Lembras-te de me meteres um dedo no cu? Faz mesmo assim outra vez.
+before.callback.anal_fingering.target.Activist,Tive uma ideia... que tal voltar a sentir esse teu dedo no meu cu?
+before.callback.anal_fingering.target.Helper,Por favor… voltavas a meter-me um dedo no cu?
+before.callback.anal_fingering.target.Popular,Já andas a pensar em voltar a enfiar-me o dedo no cu?
+before.callback.anal_fingering.target.Achiever,Voltas a meter-me um dedo no cu?
+before.callback.anal_fingering.target.Artist,Tenho saudades do teu dedo no meu cu.
+before.callback.anal_fingering.target.Independent,Volta a meter-me um dedo no cu. Adorei.
+before.callback.anal_fingering.target.Observer,Soube tão bem. Podemos experimentar outra vez com o teu dedo no meu cu?
+before.callback.anal_fingering.target.Intellect,"Afinal, quero mesmo voltar a ter o teu dedo no meu cu."
+before.callback.anal_fingering.target.Risk-averse,O teu dedo no meu cu... quero repetir.
+before.callback.anal_fingering.target.Cooperator,Aposto que só me voltas a meter o dedo no cu se eu pedir. Estou a pedir.
+before.callback.anal_fingering.target.Entertainer,Será que te convenço a voltar a meter-me um dedo no cu? Por favorzinho?
+before.callback.anal_fingering.target.Adventurer,Adorei aquilo! Podes voltar a meter-me o dedo no cu?
+before.callback.anal_fingering.target.Arrogant,Volta a enfiar-me o dedo no cu.
+before.callback.anal_fingering.target.Leader,Meteste-me o dedo no cu. Quero que voltes a fazê-lo.
+before.callback.anal_fingering.target.Peacemaker,Podia voltar a sentir o teu dedo dentro do meu cu?
+before.callback.anal_fingering.target.Dreamer,Tenho saudades de sentir o teu dedo no meu cu. Tu também tens assim tantas?
+before.callback.anal_fingering.target.Romantic,Estou a ganhar o vício desse teu toque. Voltas a meter-me um dedo no cu?
+before.callback.anilingus.actor.plain,Posso voltar a comer-te o cu com a língua?
+before.callback.anilingus.actor.Perfectionist,Queres que te lamba o cu como da última vez?
+before.callback.anilingus.actor.Activist,Queres voltar a experimentar a minha língua no teu cu?
+before.callback.anilingus.actor.Helper,Posso voltar a pôr-te a língua no cu? Apetecia-me…
+before.callback.anilingus.actor.Popular,Já tens saudades da minha língua no teu cu?
+before.callback.anilingus.actor.Achiever,Deixa-me voltar a lamber-te esse cu.
+before.callback.anilingus.actor.Artist,Não paro de imaginar a minha língua no teu cu… queres outra vez?
+before.callback.anilingus.actor.Independent,Lamber-te o cu. É isso que quero repetir.
+before.callback.anilingus.actor.Observer,Deixas-me experimentar lamber-te o cu outra vez?
+before.callback.anilingus.actor.Intellect,Afinal comer-te o cu com a língua não foi coisa de uma vez só. Queres mais?
+before.callback.anilingus.actor.Risk-averse,Adorei lamber-te o cu. Voltava a fazê-lo.
+before.callback.anilingus.actor.Cooperator,Alinhas noutra ronda com a minha língua no teu cu?
+before.callback.anilingus.actor.Entertainer,Dás-me licença para te lamber o cu? Vês como até tenho maneiras?
+before.callback.anilingus.actor.Adventurer,Quero voltar a lamber esse cu!
+before.callback.anilingus.actor.Arrogant,Dá cá esse cu. Quero voltar a comê-lo com a língua.
+before.callback.anilingus.actor.Leader,Quero provar outra vez. Deixa-me lamber-te o cu.
+before.callback.anilingus.actor.Peacemaker,Apetece-te voltar a sentir a minha língua no teu cu?
+before.callback.anilingus.actor.Dreamer,Tenho saudades do teu sabor… posso voltar a lamber-te o cu?
+before.callback.anilingus.actor.Romantic,"Porra, o teu cu soube mesmo bem. Posso voltar a lambê-lo?"
+before.callback.anilingus.target.plain,Vamos repetir. A tua língua no meu cu.
+before.callback.anilingus.target.Perfectionist,"Aquilo que me fizeste no cu com a língua? Queria mesmo aquilo outra vez, por favor."
+before.callback.anilingus.target.Activist,Sabes o que me passou agora pela cabeça? Tu a lamberes-me o cu outra vez.
+before.callback.anilingus.target.Helper,Não consigo dizer-to na cara… quero voltar a sentir a tua língua no meu cu.
+before.callback.anilingus.target.Popular,Lembras-te de me lamberes o cu? Apetece-te voltar a provar?
+before.callback.anilingus.target.Achiever,Lambe-me o cu outra vez.
+before.callback.anilingus.target.Artist,"Que se foda, vou perguntar. Voltas a comer-me o cu com a língua?"
+before.callback.anilingus.target.Independent,Apetece-me que me lambas o cu outra vez. Alinhas?
+before.callback.anilingus.target.Observer,E se experimentássemos outra vez a tua língua no meu cu?
+before.callback.anilingus.target.Intellect,Não me importava nada de sentir mais um bocado a tua língua no meu cu.
+before.callback.anilingus.target.Risk-averse,Adorei quando me lambeste o cu... repetimos?
+before.callback.anilingus.target.Cooperator,Consegues voltar a pôr essa língua no meu cu sem me provocares?
+before.callback.anilingus.target.Entertainer,E se eu te implorasse que me voltasses a lamber o cu?
+before.callback.anilingus.target.Adventurer,"A sério, estou a morrer de vontade que me voltes a comer o cu com a língua!"
+before.callback.anilingus.target.Arrogant,Volta a pôr essa língua no meu cu.
+before.callback.anilingus.target.Leader,Volta a pôr essa boca no meu cu. Gostei.
+before.callback.anilingus.target.Peacemaker,Tenho saudades da tua língua no meu cu. Repetias?
+before.callback.anilingus.target.Dreamer,Não paro de pensar em ti a comer-me o cu com a língua. Apetecia-me mais…
+before.callback.anilingus.target.Romantic,"Adorei a tua língua no meu cu. Queres provar outra vez, amor?"
+before.hint.free.sender.plain,Dava-me jeito uma ajudinha tua para tirar a roupa...
+before.hint.free.sender.Perfectionist,Quero as tuas mãos em mim. Devagarinho...
+before.hint.free.sender.Activist,Bastava um toque teu para eu perder a cabeça. Queres ver?
+before.hint.free.sender.Helper,Apetece-me que me digas o que fazer com as mãos...
+before.hint.free.sender.Popular,Gostava de te ver com as mãos a percorrer-me o corpo todo.
+before.hint.free.sender.Achiever,Quero a tua boca em mim.
+before.hint.free.sender.Artist,Não paro de pensar no teu corpo. Fazemos alguma coisa para matar a vontade?
+before.hint.free.sender.Independent,Estou a imaginar-te sem roupa. Preferia ter-te aqui.
+before.hint.free.sender.Observer,Tenho curiosidade em saber o que farias se me pusesse de joelhos…
+before.hint.free.sender.Intellect,Só de escrever o teu nome já me deu tesão. Queres piorar a coisa?
+before.hint.free.sender.Risk-averse,Vou abrir o jogo... quero-te sem roupa.
+before.hint.free.sender.Cooperator,Queres descobrir os gritos que te consigo arrancar?
+before.hint.free.sender.Entertainer,Ajudas-me a despir? Depois é a tua vez.
+before.hint.free.sender.Adventurer,Não me sai da cabeça a ideia de te levar para a cama. Alinhas?
+before.hint.free.sender.Arrogant,Quero ouvir-te implorar. Apetece-te brincar?
+before.hint.free.sender.Leader,"Apetece-me ficar a sós contigo, sem roupa. Interessa-te?"
+before.hint.free.sender.Peacemaker,"Acho que íamos ficar bem assim, pele com pele."
+before.hint.free.sender.Dreamer,Tenho-te imaginado a tocar-me como eu faço quando estou a sós…
+before.hint.free.sender.Romantic,Essa tua voz… quero ouvir-te falar-me ao ouvido na cama.
+before.suggest.free.sender.plain,Apetece-te foder logo?
+before.suggest.free.sender.Perfectionist,"Já sei o que quero para logo. Foder contigo, devagar e sem pressa de acabar."
+before.suggest.free.sender.Activist,E se fodêssemos logo? É só uma ideia...
+before.suggest.free.sender.Helper,Queres mandar em mim e foder-me logo?
+before.suggest.free.sender.Popular,Então… até que ponto estás a morrer por me foder?
+before.suggest.free.sender.Achiever,Estou com tesão. Queres foder?
+before.suggest.free.sender.Artist,Podíamos dar uma foda mais logo?
+before.suggest.free.sender.Independent,Quero foder contigo. Alinhas?
+before.suggest.free.sender.Observer,Quero descobrir se fodes bem. Logo?
+before.suggest.free.sender.Intellect,Tens um espacinho na agenda para uma foda?
+before.suggest.free.sender.Risk-averse,"Não consigo dizer isto em voz alta, mas quero foder contigo."
+before.suggest.free.sender.Cooperator,Que se foda a subtileza. Queres fazer sexo logo?
+before.suggest.free.sender.Entertainer,"Devíamos foder. Até dizia que estava a brincar, mas não estou."
+before.suggest.free.sender.Adventurer,Fodemos logo? Apetece-me experimentar uma coisa nova!
+before.suggest.free.sender.Arrogant,Vem foder-me mais logo. Quem manda sou eu.
+before.suggest.free.sender.Leader,Vamos arranjar tempo para foder. Só nós.
+before.suggest.free.sender.Peacemaker,Gostava mesmo de foder contigo logo... se também te apetecer.
+before.suggest.free.sender.Dreamer,Já escrevi e apaguei isto várias vezes… apetece-te foder?
+before.suggest.free.sender.Romantic,"Foda-se, dás-me um tesão. Adorava apanhar-te a sós para fodermos."
+before.play.free.sender.plain,Achas que me consegues fazer vir primeiro?
+before.play.free.sender.Perfectionist,Consegues foder-me sem usar as mãos?
+before.play.free.sender.Activist,Achas que conseguíamos foder devagar do princípio ao fim?
+before.play.free.sender.Helper,Atreve-te a mandar em mim. Diz-me exatamente como me queres...
+before.play.free.sender.Popular,Aposto que adoravas descobrir o barulho que faço na cama.
+before.play.free.sender.Achiever,Desafio-te a foder-me.
+before.play.free.sender.Artist,Aposto que não consegues foder-me sem fazer barulho.
+before.play.free.sender.Independent,Vamos ver quanto tempo aguentas a foder sem gemer.
+before.play.free.sender.Observer,Tenho uma curiosidade… queres ver quem despe quem primeiro?
+before.play.free.sender.Intellect,Aposto que na cama eras tu a quebrar o silêncio primeiro. Experimentamos?
+before.play.free.sender.Risk-averse,Aposto que só com uma mão te fazia perder a cabeça...
+before.play.free.sender.Cooperator,Quem se vier primeiro perde. Queres jogar?
+before.play.free.sender.Entertainer,Desafio-te a fazer-me corar enquanto me fodes.
+before.play.free.sender.Adventurer,Vamos ver quem aguenta mais tempo na cama!
+before.play.free.sender.Arrogant,Achas que sabes obedecer na cama?
+before.play.free.sender.Leader,Quero demorar-me contigo. A ver quanto tempo aguentas.
+before.play.free.sender.Peacemaker,Aposto que não ficávamos pelos beijos. Queres experimentar?
+before.play.free.sender.Dreamer,Será que me conseguias fazer vir só a tocar-me?
+before.play.free.sender.Romantic,"Com uma boca como a tua, aposto que me punhas a implorar. Queres tentar?"
+before.close.free.sender.plain,Posso apertar-te bem contra mim enquanto fodemos?
+before.close.free.sender.Perfectionist,"Pele com pele, do princípio ao fim da foda. Que dizes?"
+before.close.free.sender.Activist,E se nos enroscássemos e fodêssemos mesmo devagarinho?
+before.close.free.sender.Helper,Quero que me guies as mãos enquanto fodemos...
+before.close.free.sender.Popular,Tens ar de quem dá cá uns abraços. Experimentamos sem roupa?
+before.close.free.sender.Achiever,Quero os teus lábios nos meus quando me vier.
+before.close.free.sender.Artist,Gostava que me abraçasses bem enquanto fodemos.
+before.close.free.sender.Independent,Quero sentir-te a respirar no meu pescoço enquanto fodemos.
+before.close.free.sender.Observer,Posso passar o polegar pelos teus lábios enquanto fodemos?
+before.close.free.sender.Intellect,Posso beijar-te a palma da mão durante o sexo ou é lamechas de mais para nós?
+before.close.free.sender.Risk-averse,Quero tanto as tuas mãos nas minhas ancas na cama...
+before.close.free.sender.Cooperator,Queres dizer-me umas porcarias ao ouvido enquanto fodemos?
+before.close.free.sender.Entertainer,Olha que na cama sou de me agarrar e não largar. Queres ver até que ponto?
+before.close.free.sender.Adventurer,Puxa-me para ti cada vez que eu gemer. Combinado?
+before.close.free.sender.Arrogant,Aperta-me bem contra ti enquanto me fodes.
+before.close.free.sender.Leader,Passa-me os dedos pelas costas abaixo enquanto fodemos.
+before.close.free.sender.Peacemaker,Gostava de te dar a mão enquanto fazemos amor.
+before.close.free.sender.Dreamer,Ando a desejar os teus lábios no meu pescoço enquanto fodemos.
+before.close.free.sender.Romantic,"Meu Deus, quero esse corpo lindo apertado contra o meu. Sem roupa."
+before.yes.free.recipient.plain,"Sim, também te quero."
+before.yes.free.recipient.Perfectionist,Sim. É mesmo isso que quero.
+before.yes.free.recipient.Activist,Alinho... também tenho umas ideias.
+before.yes.free.recipient.Helper,Sim... mandas tu.
+before.yes.free.recipient.Popular,Ai se quero! Acertaste em cheio.
+before.yes.free.recipient.Achiever,Vamos a isso.
+before.yes.free.recipient.Artist,"Foda-se, as ganas que eu tenho de ti..."
+before.yes.free.recipient.Independent,"Se quero, caralho!"
+before.yes.free.recipient.Observer,"Ai, sim. Vamos experimentar."
+before.yes.free.recipient.Intellect,Sim. Só para o caso de eu ter sido demasiado subtil.
+before.yes.free.recipient.Risk-averse,"Bolas, tinha tantas saudades de te ter."
+before.yes.free.recipient.Cooperator,"Foda-se, claro que alinho!"
+before.yes.free.recipient.Entertainer,Alinho! Lá se foi o meu ar de indiferença.
+before.yes.free.recipient.Adventurer,"Foda-se, sim! Quero!"
+before.yes.free.recipient.Arrogant,Sim. Tenho tanta vontade como tu.
+before.yes.free.recipient.Leader,"Por mim, já. Vamos a isso."
+before.yes.free.recipient.Peacemaker,Quero-te.
+before.yes.free.recipient.Dreamer,"Meu Deus, sim... por favor!"
+before.yes.free.recipient.Romantic,"Sim, meu amor. Quero-te."
+before.later.free.recipient.plain,Talvez noutra altura.
+before.later.free.recipient.Perfectionist,Fica para mais logo.
+before.later.free.recipient.Activist,Tentador. Experimentamos mais logo.
+before.later.free.recipient.Helper,"Hmm, talvez mais tarde."
+before.later.free.recipient.Popular,"Talvez mais logo, coisa boa."
+before.later.free.recipient.Achiever,Mais logo parece-me bem.
+before.later.free.recipient.Artist,Talvez mais logo... vontade não falta.
+before.later.free.recipient.Independent,Noutra altura.
+before.later.free.recipient.Observer,Agora fiquei com curiosidade. Talvez mais logo.
+before.later.free.recipient.Intellect,"Noutra altura, se me der para isso."
+before.later.free.recipient.Risk-averse,Agora não... talvez mais logo.
+before.later.free.recipient.Cooperator,"Mais logo, se te atreveres."
+before.later.free.recipient.Entertainer,Fica para a próxima. Porta-te bem até lá.
+before.later.free.recipient.Adventurer,"Noutra altura. Bolas, bem que me apetecia!"
+before.later.free.recipient.Arrogant,"Quero, mas agora não dá."
+before.later.free.recipient.Leader,Voltamos a falar nisso mais logo.
+before.later.free.recipient.Peacemaker,Talvez mais tarde...
+before.later.free.recipient.Dreamer,Quero... só que agora não.
+before.later.free.recipient.Romantic,"Agora não, amor. Talvez mais logo."
+before.no.free.recipient.plain,"Não, não me apetece."
+before.no.free.recipient.Perfectionist,Não quero. Desculpa.
+before.no.free.recipient.Activist,"Não, mas soube bem ouvir isso."
+before.no.free.recipient.Helper,"Hum... não, desculpa."
+before.no.free.recipient.Popular,"Não, mas és um amor."
+before.no.free.recipient.Achiever,Nem penses.
+before.no.free.recipient.Artist,Não estou nessa.
+before.no.free.recipient.Independent,"Não, dispenso."
+before.no.free.recipient.Observer,"Não, vou passar."
+before.no.free.recipient.Intellect,"Não, mas gostei da tentativa."
+before.no.free.recipient.Risk-averse,"Não, deixa lá isso."
+before.no.free.recipient.Cooperator,"Nah, nem pensar."
+before.no.free.recipient.Entertainer,Não. Mas foi bem tentado.
+before.no.free.recipient.Adventurer,"Não, desta vez passo."
+before.no.free.recipient.Arrogant,Não. Esquece.
+before.no.free.recipient.Leader,Não. Tenho a certeza.
+before.no.free.recipient.Peacemaker,"Não, não quero."
+before.no.free.recipient.Dreamer,"Oh... não, preferia que não."
+before.no.free.recipient.Romantic,"Não, mas continuas a fazer-me suspirar."
+before.ack.free.sender.plain,É mesmo isso que eu também quero.
+before.ack.free.sender.Perfectionist,"Mmm, era mesmo isso que eu queria ouvir."
+before.ack.free.sender.Activist,"Porra, já estou a ter ideias..."
+before.ack.free.sender.Helper,Estou nas tuas mãos. Mandas tu...
+before.ack.free.sender.Popular,Sabia que não me resistias!
+before.ack.free.sender.Achiever,"Foda-se, preciso de ti agora."
+before.ack.free.sender.Artist,"Foda-se, vais ver como te vou foder bem."
+before.ack.free.sender.Independent,"Foda-se, dás-me a volta à cabeça."
+before.ack.free.sender.Observer,Agora quero mesmo sentir-te.
+before.ack.free.sender.Intellect,"Pronto, lá se foi a concentração."
+before.ack.free.sender.Risk-averse,Não costumo dizer isto... mas estou com um tesão daqueles.
+before.ack.free.sender.Cooperator,Quero ver se te aguentas comigo.
+before.ack.free.sender.Entertainer,"Bolas, agora quem está a corar sou eu."
+before.ack.free.sender.Adventurer,"Foda-se, sim, preciso mesmo disto!"
+before.ack.free.sender.Arrogant,Ótimo. Agora pertences-me.
+before.ack.free.sender.Leader,Sei exatamente como te quero.
+before.ack.free.sender.Peacemaker,Só me apetece estar ao pé de ti.
+before.ack.free.sender.Dreamer,Mal posso esperar por te sentir…
+before.ack.free.sender.Romantic,Deixa-me mostrar-te a vontade que tenho de ti.
+before.ack_later.free.sender.plain,"Claro, fica para outra altura."
+before.ack_later.free.sender.Perfectionist,"Sim, fica para quando der mesmo jeito."
+before.ack_later.free.sender.Activist,Dá-me tempo para pensar numa proposta melhor.
+before.ack_later.free.sender.Helper,Está bem... manda mensagem quando te apetecer.
+before.ack_later.free.sender.Popular,"Boa, falamos depois!"
+before.ack_later.free.sender.Achiever,"Por mim, tudo bem. Sabes onde me encontrar."
+before.ack_later.free.sender.Artist,"Bom, sempre posso sonhar um bocadinho..."
+before.ack_later.free.sender.Independent,Está bem. Vou à minha vida.
+before.ack_later.free.sender.Observer,Está bem. Mas fiquei com curiosidade…
+before.ack_later.free.sender.Intellect,Um talvez já é alguma coisa.
+before.ack_later.free.sender.Risk-averse,Está bem. Fico à espera de notícias tuas.
+before.ack_later.free.sender.Cooperator,"Pronto, vou portar-me bem… por enquanto."
+before.ack_later.free.sender.Entertainer,Até lá vou piscando o olho ao espelho.
+before.ack_later.free.sender.Adventurer,"Ah, boa! Diz-me quando te apetecer."
+before.ack_later.free.sender.Arrogant,Está bem. Depois dizes-me quando.
+before.ack_later.free.sender.Leader,"Está bem. Quando quiseres, dizes."
+before.ack_later.free.sender.Peacemaker,Claro. Temos tempo.
+before.ack_later.free.sender.Dreamer,Está bem… até gosto deste compasso de espera.
+before.ack_later.free.sender.Romantic,"Quando te apetecer, coisa linda."
+before.ack_no.free.sender.plain,"Está bem, na boa."
+before.ack_no.free.sender.Perfectionist,Percebi. Fico por aqui.
+before.ack_no.free.sender.Activist,Percebo. Tinha de tentar!
+before.ack_no.free.sender.Helper,Oh... está bem.
+before.ack_no.free.sender.Popular,"Na boa, está tudo bem!"
+before.ack_no.free.sender.Achiever,Entendido. Ainda bem que perguntei.
+before.ack_no.free.sender.Artist,"Pronto, de volta à realidade!"
+before.ack_no.free.sender.Independent,Percebo. Sei aceitar um não.
+before.ack_no.free.sender.Observer,"Ah, está bem. Agora já sei."
+before.ack_no.free.sender.Intellect,Registado. Lá se foi a minha teoria.
+before.ack_no.free.sender.Risk-averse,Está bem. Isto fica entre nós.
+before.ack_no.free.sender.Cooperator,"Pronto, vou portar-me bem!"
+before.ack_no.free.sender.Entertainer,"Bolas, não é fácil arrancar-te um aplauso!"
+before.ack_no.free.sender.Adventurer,"Olha, tinha de tentar!"
+before.ack_no.free.sender.Arrogant,Percebi. Fica por aqui.
+before.ack_no.free.sender.Leader,Percebi. Ficamos por aqui.
+before.ack_no.free.sender.Peacemaker,Tudo bem. Agradeço que mo digas.
+before.ack_no.free.sender.Dreamer,Oh… acho que me adiantei um bocadinho.
+before.ack_no.free.sender.Romantic,"Está bem, amor. Por mim está tudo bem entre nós."
